@@ -270,6 +270,8 @@ export function createGlobeRenderer(canvas: HTMLCanvasElement): GlobeRenderer | 
       b.lineFlat.put(new Float32Array(edges.length * 4))
       b.checkFlat.put(new Float32Array(counts.checks * 2))
       pixels = new Uint8Array(counts.checks * 8)
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, counts.checks, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
       looks = new Float32Array(edges.length * 4)
     },
     setFlat(node, line, core) {
@@ -291,7 +293,7 @@ export function createGlobeRenderer(canvas: HTMLCanvasElement): GlobeRenderer | 
         pixels.set([byte(c.strong), byte(c.dim), byte(c.scoped), 0], half + i * 4)
       })
       gl.bindTexture(gl.TEXTURE_2D, texture)
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, counts.checks, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, counts.checks, 2, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
       lines.forEach((l, i) => looks.set([l.alpha, l.flow, l.bright, l.grown], i * 4))
       b.lineLook.put(looks, true)
 

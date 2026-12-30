@@ -153,7 +153,7 @@ export function globeDots(layout: GlobeLayout, count: number): Float32Array {
     const p: V3 = [r * Math.cos(GOLDEN * i), y, r * Math.sin(GOLDEN * i)]
     let owner = -1
     for (const m of layout.modules) {
-      const away = angleBetween(p, m.dir)
+      const away = Math.acos(Math.max(-1, Math.min(1, dot(p, m.dir)))) // both have length 1
       // A coast that is not a perfect circle, and differs from module to module.
       const turn = Math.atan2(p[1] - m.dir[1], p[0] * m.dir[2] - p[2] * m.dir[0])
       if (away > m.spread * (1 + 0.07 * Math.sin(3 * turn + m.order * 1.7) + 0.05 * Math.sin(7 * turn + m.order * 2.9))) continue
