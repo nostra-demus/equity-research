@@ -79,6 +79,9 @@ button.screen__name::after { content: ''; position: absolute; inset: 0; border-r
 
 .screen__tick { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; border: 1px solid transparent; background: var(--accent); color: var(--accent-ink); font: 700 11px/1 var(--font-sans); }
 .screen__tick:empty { background: transparent; border-color: var(--hairline-strong); }
+/* One of several: a ring, filled for the chosen one. */
+.screen__tick--one { border-radius: 50%; }
+.screen__group[aria-pressed='true'] .screen__tick--one { border: 5px solid var(--accent); }
 .screen__tile { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; padding: 6px 4px; border: 1px solid var(--hairline-strong); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 22%, var(--surface-1)); color: var(--text); font: 500 var(--type-sm)/1.25 var(--font-sans); text-align: center; }
 .screen__tile b { font: 600 14px/1 var(--font-mono); }
 .screen__tile > span { color: var(--text-muted); }

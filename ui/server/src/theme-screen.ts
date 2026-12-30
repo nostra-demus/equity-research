@@ -124,7 +124,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
       return [...shown, ...sides].sort((a, b) => b.reported_at.localeCompare(a.reported_at))
     }
     const facts: Facts = {
-      ticker: row.ticker, name: row.company, industry, country: t('country'), exchange: t('exchange'), covered: true, market_cap_musd: cap,
+      ticker: row.ticker, name: row.company, industry, country: t('country'), exchange: t('exchange'), index: t('index'), covered: true, market_cap_musd: cap,
       return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forward !== null && forward > 0 ? forward : null,
@@ -211,7 +211,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     if (f) { add(f.ticker, place); continue }
     const listed = uncovered.find((u) => u.ticker === c.ticker && u.name === c.name)
     if (listed) { if (!listed.groups.includes(place)) listed.groups.push(place); continue }
-    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, exchange: c.exchange, groups: [place], named: true, covered: false, ...NOTHING })
+    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, exchange: c.exchange, index: null, groups: [place], named: true, covered: false, ...NOTHING })
   }
 
   const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {

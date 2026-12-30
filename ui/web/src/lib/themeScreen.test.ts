@@ -5,14 +5,15 @@
 //   - the score never flatters: unknown points are not passes, and are not counted as answers;
 //   - the picture of a step holds everyone who reaches it once, and colours them by the step's own verdict;
 //   - a step that is off drops nobody and keeps its level; a typed level is read as it is written;
+//   - the market is picked before everything else, and every company is in exactly one;
 //   - settings from an older page keep only what still means something;
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import type { ScreenCompany, ScreenGroup } from '../../../shared/theme-screen'
-import { STEPS, answersFor, barWords, googleFinance, freshPicks, freshSettings, growth, levelWords, money, readLevel, readSettings, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, type Settings, type StepId } from './themeScreen'
+import { STEPS, answersFor, barWords, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, type Settings, type StepId } from './themeScreen'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', groups: [0], named: false, covered: true, market_cap_musd: 5000, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
+  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', index: null, groups: [0], named: false, covered: true, market_cap_musd: 5000, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
   sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null,
   insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null, ...extra })
 const groups: ScreenGroup[] = [
@@ -24,7 +25,7 @@ const names = (list: ScreenCompany[]) => list.map((c) => c.ticker).join(' ')
 const stage = (stages: ReturnType<typeof runFunnel>, id: string) => stages.find((s) => s.id === id)!
 const news = (direction: 'positive' | 'negative' | 'mixed', headline = 'x') => ({ headline, url: 'https://example.com/a', source: 'Reuters', reported_at: '2026-12-01T00:00:00Z', direction })
 
-// The steps are his points: 13 first, then 1 to 12 in order, with point 2 left to the panel.
+// The market comes first, then the steps are his points: 13 first, then 1 to 12 in order, with point 2 left to the panel.
 const all = runFunnel([co('A')], groups, freshPicks(groups), freshSettings())
 assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 
@@ -55,6 +56,28 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.equal(names(stage(run({ groups: [0, 1], chain: 'all' }), 'suppliers').left), 'MAKER USER BOTH', 'a supplier group switched off')
   assert.equal(stage(runFunnel(list.slice(0, 2), groups.slice(0, 2), { groups: [0], chain: 'all' }, off()), 'suppliers').setting, null, 'a theme with no supplier group has nothing to choose')
   assert.equal(names(stage(runFunnel(list.slice(0, 2), groups.slice(0, 2), { groups: [0], chain: 'suppliers' }, off()), 'suppliers').left), 'MAKER', 'a kept "only suppliers" drops nobody once the supplier groups are gone')
+}
+
+// The market: where a company is run from, not where it trades.
+{
+  const at = (country: string | null, extra: Partial<ScreenCompany> = {}) => marketOf(co('A', { country, ...extra }))
+  assert.equal(at('Taiwan'), 'Taiwan', 'TSMC trades in New York'); assert.equal(at('Netherlands'), 'Europe'); assert.equal(at('Hong Kong'), 'China'); assert.equal(at('Bermuda'), 'Other')
+  assert.equal(at('Ireland', { index: 'S&P 500' }), 'US', 'Eaton: a legal seat in Ireland, run from Ohio'); assert.equal(at('Ireland', { index: null }), 'Europe', 'the index is not read yet, so the country stands')
+  assert.equal(at('Netherlands', { index: 'NASDAQ 100' }), 'Europe', 'ASML: that index takes foreign companies'); assert.equal(at('Monaco', { index: 'RUSSELL 2000' }), 'Europe', 'Scorpio Tankers: so does that one')
+  assert.equal(at(null, { exchange: 'NSE' }), 'India'); assert.equal(at(null, { exchange: 'NASD' }), 'US'); assert.equal(at(null, { exchange: 'US' }), 'US'); assert.equal(at(null, { exchange: null }), 'Other')
+  assert.equal(marketOf(co('6501', { country: null, exchange: 'TSE' })), 'Japan'); assert.equal(marketOf(co('SHOP', { country: null, exchange: 'TSE' })), 'Other', 'Toronto writes TSE too')
+
+  const list = [co('TSM', { country: 'Taiwan', groups: [1] }), co('ETN', { country: 'Ireland', index: 'S&P 500' }), co('SAP', { country: 'Germany' }), co('ASML', { country: 'Netherlands' }), co('BM', { country: 'Bermuda' })]
+  assert.deepEqual(marketsIn(list).map((m) => `${m.market} ${m.n}`), ['US 1', 'Europe 2', 'Taiwan 1', 'Other 1'], 'the US first, then by size, the rest last')
+  const run = (market: string | null) => runFunnel(list, groups, { groups: [0, 1], chain: 'all' }, { ...off(), market })
+  assert.equal(names(run(null)[0].left), 'TSM ETN SAP ASML BM'); assert.equal(run(null)[0].setting, 'All')
+  const europe = run('Europe')
+  assert.equal(names(europe[0].left), 'SAP ASML'); assert.equal(europe[0].dropped, 3); assert.equal(names(europe[europe.length - 1].left), 'SAP ASML')
+  assert.equal(stage(europe, 'sector').setting, '1 of 1', 'sectors are counted in the chosen market'); assert.equal(stage(run(null), 'sector').setting, '2 of 2')
+  const japan = run('Japan')
+  assert.equal(japan[0].left.length, 0, 'a theme with nobody there says so, and does not quietly show other markets'); assert.equal(japan[0].setting, 'Japan'); assert.equal(japan[0].dropped, 5)
+  assert.equal(inMarket('US'), 'in the US'); assert.equal(inMarket('Other'), 'in other markets')
+  assert.equal(readSettings({ ...freshSettings(), market: 'Japan' }).market, 'Japan'); assert.equal(readSettings({ ...freshSettings(), market: 'Atlantis' }).market, null)
 }
 
 // Every test at its edge, in the direction it reads.
