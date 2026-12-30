@@ -53,7 +53,7 @@ export const STEPS: Step[] = [
     test: (c, level) => (c.loss_making ? 'fail' : atMost(c.forward_pe, level)), show: (c) => (c.loss_making ? 'Loss' : c.forward_pe === null ? null : `${c.forward_pe >= 100 ? Math.round(c.forward_pe) : Math.round(c.forward_pe * 10) / 10}×`) },
   { id: 'peers', point: 5, label: 'Peers', measure: 'Price against its industry', choices: [{ value: -20, label: '20% cheaper' }, { value: 0, label: 'Cheaper' }, { value: 25, label: 'Up to 25% dearer' }], usual: 0, on: false,
     test: (c, level) => (c.loss_making ? 'fail' : atMost(c.pe_vs_peers_pct, level)), show: (c) => (c.pe_vs_peers_pct === null ? null : signed(c.pe_vs_peers_pct)) },
-  { id: 'scale', point: 6, label: 'Scale', measure: 'Sales growth, past year', choices: rises([5, 10, 20, 30], ''), usual: 10, on: true,
+  { id: 'scale', point: 6, label: 'Scale', measure: 'Sales, latest quarter on a year ago', choices: rises([5, 10, 20, 30], ''), usual: 10, on: true,
     test: (c, level) => atLeast(c.sales_growth_pct, level), show: (c) => (c.sales_growth_pct === null ? null : signed(c.sales_growth_pct)) },
   { id: 'orders', point: 8, label: 'Order book', measure: 'Signed orders, past year', choices: rises([0, 10, 25], 'Growing'), usual: 10, on: false,
     test: (c, level) => (level === 0 && growth(c.order_book) === 0 ? 'fail' : atLeast(growth(c.order_book), level)), show: (c) => { const g = growth(c.order_book); return g === null ? null : signed(g) } },
@@ -128,8 +128,10 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
   const direct = (c: ScreenCompany) => c.groups.some((i) => groups[i].side !== 'supplier' && chosen.has(i))
   // A company that only supplies the theme is point 7's to keep or drop, not the sector step's.
   push('sector', 13, 'Sector', `${on} of ${rows.length}`, left.filter((c) => direct(c) || c.groups.some((i) => groups[i].side === 'supplier')))
-  const suppliers = () => push('suppliers', 7, 'Suppliers', !groups.some((g) => g.side === 'supplier') ? null : { all: 'Included', direct: 'Left out', suppliers: 'Only these' }[picks.chain],
-    left.filter((c) => (picks.chain === 'suppliers' ? supplier(c) : picks.chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
+  // A choice kept from before a refresh means nothing once the theme has no supplier group: the step is then off.
+  const chain = groups.some((g) => g.side === 'supplier') ? picks.chain : null
+  const suppliers = () => push('suppliers', 7, 'Suppliers', chain && { all: 'Included', direct: 'Left out', suppliers: 'Only these' }[chain],
+    left.filter((c) => (chain === 'suppliers' ? supplier(c) : chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
   for (const step of STEPS) {
     if (step.point === 8) suppliers()
     const level = settings.levels[step.id]
@@ -181,7 +183,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'monopoly': return c.sales_rank === null ? none : { ...base, text: `#${c.sales_rank} of ${c.industry_size} by sales, ${percent(c.sales_share_pct ?? 0)} of the group` }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : c.forward_pe === null ? none : { ...base, text: `${step.show(c)} next year’s earnings` }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, text: `${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×` }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, text: `Sales ${signed(c.sales_growth_pct)} in a year${c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five`}` }
+      case 'scale': return c.sales_growth_pct === null ? none : { ...base, text: `Latest quarter’s sales ${signed(c.sales_growth_pct)} on a year ago${c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five`}` }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, text: c.order_book ? `Signed orders ${filing(c.order_book)}` : 'Contract news only', news: c.contracts ?? [], ...(c.order_book ? { link: { url: c.order_book.url, label: 'Filing' } } : {}) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         return c.red_flags === null ? { ...none, text: own || none.text } : { ...base, text: `${c.red_flags.length ? 'Red flag in the news' : `No red flag in ${newsDays ? `${newsDays} days of news` : 'the news'}`}${own ? `. ${own}` : ''}`, news: c.red_flags } }
@@ -197,7 +199,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
 export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E vs industry %',
-    'Sales growth %', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Plant and equipment growth %']
+    'Sales growth %, latest quarter on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Plant and equipment growth %']
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newestSided(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n?.direction ?? null, c.price_change_1y_pct, growth(c.plant)] })

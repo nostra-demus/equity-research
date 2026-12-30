@@ -51,6 +51,7 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.equal(names(stage(run({ ...picks, chain: 'suppliers' }), 'suppliers').left), 'WIRE BOTH')
   assert.equal(names(stage(run({ groups: [0, 1], chain: 'all' }), 'suppliers').left), 'MAKER USER BOTH', 'a supplier group switched off')
   assert.equal(stage(runFunnel(list.slice(0, 2), groups.slice(0, 2), { groups: [0], chain: 'all' }, off()), 'suppliers').setting, null, 'a theme with no supplier group has nothing to choose')
+  assert.equal(names(stage(runFunnel(list.slice(0, 2), groups.slice(0, 2), { groups: [0], chain: 'suppliers' }, off()), 'suppliers').left), 'MAKER', 'a kept "only suppliers" drops nobody once the supplier groups are gone')
 }
 
 // Every test at its edge, in the direction it reads.
@@ -99,6 +100,7 @@ assert.equal(signed(-7.26), '−7.3%'); assert.equal(signed(0), '0%'); assert.eq
 assert.equal(levelWords(STEPS.find((s) => s.id === 'valuation')!, 22), 'Under 22×')
 {
   const text = (c: ScreenCompany, point: number) => answersFor(c, freshSettings()).find((a) => a.point === point)!.text
+  assert.equal(text(co('A', { sales_growth_pct: 12, sales_growth_5y_pct: 9 }), 6), 'Latest quarter’s sales +12% on a year ago, +9% a year over five')
   assert.equal(text(co('A', { order_book: { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 8), 'Signed orders $2.5bn, +25% in a year (30 Sept 2026)')
   assert.equal(text(co('A', { plant: { now: 4.5e8, prior: 4.5e8, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 12), 'Plant and equipment $450m, 0% in a year (30 Sept 2026)')
   assert.equal(text(co('A', { pe_vs_peers_pct: 0, peer_pe: 14 }), 5), 'In line with its industry’s 14×')

@@ -56,6 +56,7 @@ export interface ScreenCompany {
   /** Forward P/E against the middle one of its industry, in percent. */
   pe_vs_peers_pct: number | null
   peer_pe: number | null
+  /** The latest quarter against the same quarter a year before. Not a full year's growth, and never called one. */
   sales_growth_pct: number | null
   sales_growth_5y_pct: number | null
   /** Contracted sales not yet delivered (remaining performance obligation). */
