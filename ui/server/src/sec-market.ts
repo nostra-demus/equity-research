@@ -173,7 +173,8 @@ export function marketLines(shares: Map<string, Share>, funds: SecMarket['funds'
 
 async function collect(sec: Sec, now: number, last: SecMarket | null): Promise<SecMarket> {
   const files = closeFiles(await sec.text(CLOSES_PAGE), now)
-  if (files.length < 22) throw new Error('The SEC page lists less than a year of files.')
+  // A year is 23 files, or a few less while the newest are late.
+  if (files.length < 20) throw new Error('The SEC page lists less than a year of files.')
   const shares = new Map<string, Share>()
   for (const url of files) await sec.file(url, (file) => readCloses(file, shares, sec.check))
   // The fund reports are a hundred megabytes and change once a quarter, so a set that was read is kept. A bad moment
