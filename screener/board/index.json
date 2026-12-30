@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:10:33Z",
+  "generated_at": "2026-12-30T03:18:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -149,6 +149,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-137",
+      "headline": "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/education/physicswallah-to-acquire-6585-stake-in-smartschool-education-in-169-crore-deal/article71870455.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:07:05Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Physicswallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Physicswallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Physicswallah",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "SmartSchool Education",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1310,6 +1364,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-136",
+      "headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-banks-it-dixon-yes-bank-sagar-defence-lenskart-groww-cupid-waaree-share-price-liveblog-20062414.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:11:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vinati Organics",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-098",
       "headline": "Paytm's Rs 165 Target Cut Comes With A Twist, BofA Sees Strong Q3 Momentum Despite UPI MDR Delay",
       "headline_en": null,
@@ -1894,104 +1997,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-046",
-      "headline": "Google says hacker stole code of two Gemini AI models in data breach",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Google confirmed a data breach involving the theft of source code for its Gemini AI models.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Google confirmed a data breach involving the theft of source code for its Gemini AI models.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Google",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-057",
-      "headline": "Bhopal Metro: MP Alok Sharma Demands Probe Into Alleged Engineering Negligence Causing ₹14 Crore Loss; 10 Pillars Being Rebuilt",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/bhopal-metro-mp-alok-sharma-demands-probe-into-alleged-engineering-negligence-causing-14-crore-loss-10-pillars-being-rebuilt",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Allegations of engineering negligence leading to a 140 million INR loss and reconstruction requirements indicate operational and financial risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Allegations of engineering negligence leading to a 140 million INR loss and reconstruction requirements indicate operational and financial risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bhopal Metro",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373668,9 +373673,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1001,
-    "news_picked_today": 184,
-    "news_dropped_today": 796
+    "news_seen_today": 1032,
+    "news_picked_today": 192,
+    "news_dropped_today": 819
   },
   "book_momentum": {
     "live_count": 8,
