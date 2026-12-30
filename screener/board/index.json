@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:19:11Z",
+  "generated_at": "2026-12-30T03:31:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -656,6 +656,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-138",
+      "headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korean regulators blocked Naver's acquisition of a crypto exchange, halting a strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "South Korean regulators blocked Naver's acquisition of a crypto exchange, halting a strategic expansion.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1757,6 +1807,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-140",
+      "headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:21:06Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Google reported a theft of Gemini AI source code, posing a significant operational and intellectual property risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Google reported a theft of Gemini AI source code, posing a significant operational and intellectual property risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-131",
       "headline": "FBI to investigate as Google says hacker stole software code from recently released AI models",
       "headline_en": null,
@@ -1894,104 +1993,6 @@
       "companies": [
         {
           "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-075",
-      "headline": "Google says cutting-edge AI code stolen in Christmas hack",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:21:01Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Google reported a theft of proprietary AI code, representing a significant operational and intellectual property risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Google reported a theft of proprietary AI code, representing a significant operational and intellectual property risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-100",
-      "headline": "Google Gemini AI Code Stolen In Cyberattack: What Happened, What Was Exposed And What It Means | Explained",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/technology/google-gemini-ai-code-stolen-in-cyberattack-what-happened-what-was-exposed-and-what-it-means-explained-12528409#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:14:38Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A cyberattack involving the theft of proprietary AI code poses a significant risk to Google's intellectual property and competitive advantage.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A cyberattack involving the theft of proprietary AI code poses a significant risk to Google's intellectual property and competitive advantage.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Google",
           "ticker": null,
           "listing_country": "US"
         }
@@ -329091,6 +329092,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-2d8c445be76c",
+      "idea_version": "IDEAV-e5c9c83aace155f3",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "035420.KS",
+      "company": "Naver",
+      "exchange": "Korea",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "South Korea's regulatory body has blocked Naver's proposed takeover of a top crypto exchange, which represents a significant setback for its expansion plans in the digital asset space.",
+      "why_now": "The regulatory block was announced today.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9daabb096824"
+      ],
+      "primary_source_event_id": "EVT-9daabb096824",
+      "source_headlines": [
+        "South Korea Blocks Naver’s Takeover of Top Crypto Exchange"
+      ],
+      "source_headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
+      "source_name": "Bloomberg",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-30T03:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T03:29:28Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b2e158570d6f",
       "idea_version": "IDEAV-d46baf5dd9afcf0e",
       "idea_version_started_at": "2026-12-29T21:53:43Z",
@@ -329232,6 +329303,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-3bb4c249dc6a",
+      "idea_version": "IDEAV-1f57a429720225e7",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "GOOGL",
+      "company": "Alphabet",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Google Gemini AI code was stolen in a cyberattack, exposing sensitive intellectual property and raising concerns about the security of Alphabet's AI development.",
+      "why_now": "The cyberattack and code theft were reported today.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2fd0c9ac1876"
+      ],
+      "primary_source_event_id": "EVT-2fd0c9ac1876",
+      "source_headlines": [
+        "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
+      ],
+      "source_headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
+      "source_url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-30T03:21:06Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/GOOGL_2026-11-03",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-30T01:54:34Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:21:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b9aeb42ab704",
       "idea_version": "IDEAV-eee3dfe84eab98da",
       "idea_version_started_at": "2026-12-29T17:38:04Z",
@@ -329297,76 +329438,6 @@
       "surfaced_at": "2026-12-29T17:38:04Z",
       "updated_at": "2026-12-29T17:38:04Z",
       "decay_at": "2026-12-31T05:05:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-3bb4c249dc6a",
-      "idea_version": "IDEAV-e1d4e7709ebe8be5",
-      "idea_version_started_at": "2026-12-30T01:54:34Z",
-      "ticker": "GOOGL",
-      "company": "Alphabet Inc",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The theft of proprietary AI code creates significant operational risk and potential long-term competitive disadvantage in the generative AI space.",
-      "why_now": "The breach was reported on December 30, 2026, following a Christmas hack.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 61,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-568ed19555cb"
-      ],
-      "primary_source_event_id": "EVT-568ed19555cb",
-      "source_headlines": [
-        "Google says cutting-edge AI code stolen in Christmas hack"
-      ],
-      "source_headline": "Google says cutting-edge AI code stolen in Christmas hack",
-      "source_url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-30T01:21:01Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/GOOGL_2026-11-03",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-30T01:54:34Z",
-      "updated_at": "2026-12-30T01:54:34Z",
-      "decay_at": "2026-12-31T13:21:01Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -329650,6 +329721,78 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:28:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-c706c3cfe335",
+      "idea_version": "IDEAV-f0265dc8094d3373",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "PWLL",
+      "company": "Physics Wallah",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Physics Wallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore, which should expand its educational offerings and market reach.",
+      "why_now": "The deal was announced today.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ac0d5b2d0db1"
+      ],
+      "primary_source_event_id": "EVT-ac0d5b2d0db1",
+      "source_headlines": [
+        "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal"
+      ],
+      "source_headline": "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal",
+      "source_url": "https://www.thehindubusinessline.com/news/education/physicswallah-to-acquire-6585-stake-in-smartschool-education-in-169-crore-deal/article71870455.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T03:07:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T03:29:28Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:07:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331731,6 +331874,78 @@
       "surfaced_at": "2026-12-30T02:29:57Z",
       "updated_at": "2026-12-30T02:29:57Z",
       "decay_at": "2026-12-31T13:57:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-98667b656980",
+      "idea_version": "IDEAV-75ad4736650351f0",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "VINATIORG.NS",
+      "company": "Vinati Organics",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Kotak Equity has downgraded Vinati Organics, indicating potential headwinds for the company's financial performance.",
+      "why_now": "The downgrade was reported today.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-07faf14a0117"
+      ],
+      "primary_source_event_id": "EVT-07faf14a0117",
+      "source_headlines": [
+        "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org"
+      ],
+      "source_headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
+      "source_url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-banks-it-dixon-yes-bank-sagar-defence-lenskart-groww-cupid-waaree-share-price-liveblog-20062414.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-30T03:11:43Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T03:29:28Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:11:43Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336605,78 +336820,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-535e529d3ef7",
-      "idea_version": "IDEAV-683a4d73a2c30b81",
-      "idea_version_started_at": "2026-12-27T04:54:39Z",
-      "ticker": "TATASTEEL",
-      "company": "Tata Steel",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The NCLT approval of the Neelachal Ispat merger allows Tata Steel to consolidate its steelmaking capacity and streamline operations, improving long-term cost efficiency.",
-      "why_now": "The NCLT order copy was received on 2026-12-27, providing the final legal clearance for the integration.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b5e1b72163d5"
-      ],
-      "primary_source_event_id": "EVT-b5e1b72163d5",
-      "source_headlines": [
-        "Merger News: Tata Steel receives NCLT order copy approving Neelachal Ispat merger with itself"
-      ],
-      "source_headline": "Merger News: Tata Steel receives NCLT order copy approving Neelachal Ispat merger with itself",
-      "source_url": "https://www.livemint.com/companies/merger-news-tata-steel-receives-nclt-order-copy-approving-neelachal-ispat-merger-with-itself-11798341247023.html",
-      "source_name": "Mint",
-      "materiality_max": 63,
-      "newest_source_at": "2026-12-27T03:23:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T04:54:39Z",
-      "updated_at": "2026-12-27T04:54:39Z",
-      "decay_at": "2026-12-28T15:23:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -336689,14 +336832,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 555,
     "shown_count": 497,
-    "hidden_count": 59,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 32
       },
       "short": {
         "total_count": 276,
@@ -336706,12 +336849,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3160,
+      "evicted_count": 3161,
       "oldest_retained_at": "2026-12-10T04:07:17Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1970,
-          "oldest_retained_at": "2026-12-16T02:52:08Z"
+          "evicted_count": 1971,
+          "oldest_retained_at": "2026-12-16T03:53:29Z"
         },
         "short": {
           "evicted_count": 1194,
@@ -341039,8 +341182,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T15:23:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T03:30:04Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373653,8 +373796,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3772,
-    "live_count": 55,
+    "surfaced_total": 3775,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373673,9 +373816,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1032,
-    "news_picked_today": 192,
-    "news_dropped_today": 819
+    "news_seen_today": 1063,
+    "news_picked_today": 196,
+    "news_dropped_today": 846
   },
   "book_momentum": {
     "live_count": 8,
