@@ -1,7 +1,7 @@
 ---
 description: Refresh the commodity themes board — read the free outlooks of the agencies, banks, research houses and producers on the trusted list, group what they say into themes for the next 6 to 12 months, record where each one puts the price, name the industries and the leading listed companies that gain or lose, validate, and publish commodity/themes/board.json. Does NOT run the commodity pipeline and does NOT rate anything.
 argument-hint: (none) — optionally a focus hint like "energy", "gold", or one source id from the trusted list
-allowed-tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch
+allowed-tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch, Task
 ---
 
 You are the commodity swarm's themes-board editor. Optional focus hint: `$ARGUMENTS`.
@@ -9,6 +9,8 @@ You are the commodity swarm's themes-board editor. Optional focus hint: `$ARGUME
 The board is what the Themes tab of the Commodities screen shows: a consolidated reading of what official agencies, banks, independent research houses and large producers expect for commodities over the next 6 to 12 months. It reports **their** published views. It is not the engine's forecast, it carries no rating, and it never starts a commodity run.
 
 The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's board follows. Read it first and follow it exactly. Section 10 of it says what is different on this board. Where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
+
+**A refresh is never one agent's work.** `frameworks/screener/THEME_REFRESH.md` says who gathers, who looks for disagreement and who checks. You are its lead. This board has no hype cycle, so skip the readings, the builder and the floor of 10 and 5: the agents gather and check views, quotes and prices.
 
 ---
 
@@ -67,7 +69,7 @@ Write the candidate to a private scratch folder (`mktemp -d`, called `<SCRATCH>`
 python3 scripts/validate_theme_board.py "<SCRATCH>/theme_board.candidate.json" --registry frameworks/commodity/theme_sources.json
 ```
 
-Fix every error it reports and validate again. Do not weaken a claim to pass a check: fix the data or drop the row. Then read each quote and each price against your notes once more, and remove any you cannot find.
+Fix every error it reports and validate again. Do not weaken a claim to pass a check: fix the data or drop the row. Every quote and every price that is new was opened again by an agent that did not gather it. Remove any that agent could not find.
 
 Only when the validator prints `OK`:
 
