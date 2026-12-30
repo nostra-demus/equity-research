@@ -413,13 +413,13 @@ export function LiveFeed({ personalScopeEnabled: scoped = false }: { personalSco
             {archiveMode
               ? archive.loading
                 ? 'Searching all history…'
-                : `Searched all history${archive.scannedThrough ? ` back to ${dateLabel(archive.scannedThrough)}` : ''} — genuinely nothing matches these filters. This is the WHOLE archive, not just the loaded window.`
+                : `Searched all history${archive.scannedThrough ? ` back to ${dateLabel(archive.scannedThrough)}` : ''}: nothing matches these filters.`
               : personal.scope !== 'universe'
                 ? `No matching news for your ${personal.label.toLowerCase()} in this window. Choose Universe to see all companies.`
               : items.length
                 ? gicsEmptyMessage(filters) || 'Nothing matches these filters — clear them to see everything again.'
                 : status?.enabled
-                  ? `Nothing read yet today. The scanner looks every ${status.intervalMin} minutes; items appear here the moment they are scored.`
+                  ? `Nothing read yet today. The scanner looks every ${status.intervalMin} minutes.`
                   : 'The auto-scan is off, so there is nothing to show. It needs a free Groq key in the engine.'}
           </div>
         )}

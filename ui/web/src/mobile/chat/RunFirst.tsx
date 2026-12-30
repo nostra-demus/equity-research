@@ -33,9 +33,8 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode }: 
   return (
     <div className="mrunfirst">
       <div className="mrunfirst__h">This {scope === 'run' ? 'run' : scope} hasn’t been produced yet</div>
-      <p>Chat answers only from output the engine has already written. Run it first, then come back to ask about it.</p>
       {isFlow ? (
-        <p className="mrunfirst__hint">This part of the signal hasn’t finished yet — it runs as part of the gauntlet. Come back once it completes.</p>
+        <p className="mrunfirst__hint">This part of the check has not finished yet.</p>
       ) : scope === 'run' ? (
         <p className="mrunfirst__hint">Running the whole pipeline is a desktop action — use <b>Run full ▸</b> there, then ask here.</p>
       ) : (

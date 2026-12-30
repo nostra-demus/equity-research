@@ -835,7 +835,7 @@ export function EventRail() {
                       </button>
                     </>
                   )
-                  : `Searched all history${archiveScannedThrough ? ` back to ${dateLabel(archiveScannedThrough)}` : ''} — genuinely nothing matches ${filterSummary || 'these filters'}${personal.scope === 'universe' ? '' : ` in your ${personal.label.toLowerCase()}`}. This is the WHOLE archive, not just the last two days.`
+                  : `Searched all history${archiveScannedThrough ? ` back to ${dateLabel(archiveScannedThrough)}` : ''}: nothing matches ${filterSummary || 'these filters'}${personal.scope === 'universe' ? '' : ` in your ${personal.label.toLowerCase()}`}.`
               : gicsEmptyLine
               ? gicsEmptyLine
               : broadActive || filtersActive(filters) || (subjectMode && subjectSel.size > 0)
@@ -843,11 +843,11 @@ export function EventRail() {
               : items.length
                 ? tab === 'wire'
                   ? 'Nothing worth a look yet. Switch to All to see everything the scanner read.'
-                  : 'Nothing here yet — new events appear the moment the scanner scores them.'
+                  : 'Nothing here yet.'
                 : subjectMode && rawItems.length
-                  ? 'Nothing on this wire in the loaded window — the scanner keeps watching; use the filters to search all history.'
+                  ? 'Nothing on this wire in the loaded window. Use the filters to search all history.'
                   : status?.enabled
-                  ? 'Nothing read yet. New events appear here the moment the scanner scores them.'
+                  ? 'Nothing read yet.'
                   : 'The auto-scan is off, so the wire is quiet. You can still check an event yourself from the top bar.'}
           </div>
         )}
