@@ -19,6 +19,7 @@ import { clearRunMarker, hasRunMarker, isValidCalendarISODate, readRunMarker, re
 import { assertCommitRunAllowed, commitRunScriptFor } from './commit-run'
 import { isReadinessCancelledError, ReadinessCancelledError, runReadiness } from './readiness'
 import { poolDocuments } from './data-status'
+import { addMissingReports } from './company-filings'
 import { writePriceNote } from './market-price'
 import { PUBLICATION_REFUSED_REASON, requiresManualResume } from './resume-policy'
 import { buildSwarmGraph, downstreamCascade } from './roster'
@@ -10017,13 +10018,15 @@ async function checkReadiness(
   activeReadinessByRun.set(run, active)
   try {
     const scope = readinessScopeForRun(run)
-    // Today's price goes into the folder just before the folder is frozen, so every part of this run reads the
-    // same dated quote. A run without one still runs, capped as before. A paired canary must read exactly the
-    // evidence its twin read, so its folder is left alone.
+    // Today's price and the newest reports go into the folder just before the folder is frozen, so every part of
+    // this run reads the same ones. A run without them still runs, capped as before. A paired canary must read
+    // exactly the evidence its twin read, so its folder is left alone.
     if (!run.parityCanary) {
+      const reports = addMissingReports(run.ticker)
       try { await writePriceNote(run.ticker, poolDocuments(run.ticker)) } catch (e) {
         console.warn(`[market-price] no price note for ${run.ticker}:`, (e as Error)?.message || e)
       }
+      await reports // nothing may still be landing when the folder is frozen
     }
     if (controller.signal.aborted) throw new ReadinessCancelledError()
     const report = await runReadiness(run.ticker, scope.kind, scope.module, {

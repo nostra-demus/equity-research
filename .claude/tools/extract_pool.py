@@ -852,7 +852,7 @@ def sniff_format(path):
     if (b"mime-version:" in low or low.lstrip().startswith(b"x-sender:")
             or b"content-type: multipart" in low or low.lstrip().startswith(b"from:")):
         return "mime"          # MHTML (HTML wrapped in MIME) — CIQ filing exports
-    if b"<html" in low or b"<table" in low or b"<!doctype html" in low or b"<spreadsheet" in low:
+    if b"<html" in head.lower() or b"<table" in low or b"<!doctype html" in low or b"<spreadsheet" in low:
         return "html"          # HTML table mislabeled .xls
     return "text"
 
@@ -1596,7 +1596,8 @@ def _read_rtf(path):
 def _html_to_text(b):
     """Strip an HTML/XHTML byte string to readable text (no external deps)."""
     t = b.decode("utf-8", "ignore") if isinstance(b, (bytes, bytearray)) else b
-    t = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", t)
+    # `ix:header` is the hidden machine-readable block of a filing: thousands of bare dates and codes, no text.
+    t = re.sub(r"(?is)<(script|style|head|ix:header)\b.*?</\1>", " ", t)
     t = re.sub(r"(?is)<(br|/p|/tr|/div|/h[1-6])\s*>", "\n", t)
     t = re.sub(r"(?is)</td>\s*<td[^>]*>", "\t", t)
     t = re.sub(r"(?s)<[^>]+>", " ", t)

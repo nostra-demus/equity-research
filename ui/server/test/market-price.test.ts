@@ -12,6 +12,11 @@ import path from 'node:path'
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'market-price-'))
 process.env.ENGINE_REPO_ROOT = TMP
+// The real list of a swarm whose subjects are not companies, for the folders that share the root with them.
+for (const file of ['.claude/agents/commodity/SWARM.md', 'frameworks/commodity/COMMODITY_PROFILES.md']) {
+  fs.mkdirSync(path.dirname(path.join(TMP, file)), { recursive: true })
+  fs.copyFileSync(path.join(import.meta.dirname, '../../..', file), path.join(TMP, file))
+}
 const { countryCurrency, listingCountry } = await import('../src/news/equity-quote')
 const { identifyListing, knownListing, marketPrice, poolMarketPrice, priceState, renderPriceNote, textTags, writePriceNote } = await import('../src/market-price')
 const { analyzeTicker, poolDocuments, quoteAsOfMonths } = await import('../src/data-status')
@@ -138,6 +143,11 @@ await check('a folder that names its exchange never takes the same letters from 
   assert.equal(await identifyListing('ACME.DE', both.slice(0, 1), deps([])), null)
   assert.equal(await identifyListing('ACME.DE', [doc('Acme Holdings Co NYSE ACME Financials.xls')], deps([])), null)
   assert.equal((await identifyListing('ACME.DE', both, deps([])))?.exchange, 'Xetra')
+})
+await check('the folder of a commodity is not a company, whatever ticker its letters are', async () => {
+  const docs = [doc('outlook.txt', 'Goldmine Holdings Co (NYSE:GOLD) > Outlook')]
+  assert.equal(await identifyListing('GOLD', docs, deps([])), null)
+  assert.equal((await identifyListing('GOLD', docs, deps([], { known: () => ACME })))?.ticker, 'ACME', 'unless the engine has settled that it is one')
 })
 await check('a folder named after the company finds the symbol its exports agree on', async () => {
   const open = (t: string) => `Midland Appliance Group Co., Ltd. (SZSE:${t}) > Financials`

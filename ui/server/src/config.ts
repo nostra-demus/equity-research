@@ -1284,6 +1284,10 @@ export const RESERVED_DATA_FOLDERS = new Set(['news-archive', 'NEWS-ARCHIVE', 'E
 export const PRICE_NOTE = 'nostra_live_price.txt'
 export const isPriceNote = (file: string): boolean => path.basename(file) === PRICE_NOTE
 
+/** The day a report the engine fetched itself (company-filings.ts) runs to, from the name it was given; null for every
+ *  other file. Such a report is a document like any other, except that its arrival never starts a paid analysis. */
+export const fetchedFiling = (file: string): string | null => / (\d{4}-\d{2}-\d{2}) \(SEC\)\.htm$/.exec(path.basename(file))?.[1] ?? null
+
 export function isReservedDataFolder(name: string, dataDir: string = DATA_DIR, archiveDir: string = NEWS.newsArchiveDir): boolean {
   const lower = name.toLowerCase()
   for (const r of RESERVED_DATA_FOLDERS) if (r.toLowerCase() === lower) return true

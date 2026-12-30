@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { analyzeTicker } from './data-status'
+import { addMissingReports } from './company-filings'
 import { poolMarketPrice } from './market-price'
 import type { DataScanProgress, DataScanStage, DataStatus } from './types'
 
@@ -101,4 +102,9 @@ export function createDataScanCoordinator(analyzer: DataAnalyzer = analyzeTicker
   }
 }
 
-export const dataScans = createDataScanCoordinator((ticker, progress) => analyzeTicker(ticker, progress, { livePrice: poolMarketPrice }))
+// The reports are fetched after the scan has answered: a file that lands is noticed like any other and scanned again.
+export const dataScans = createDataScanCoordinator(async (ticker, progress) => {
+  const status = await analyzeTicker(ticker, progress, { livePrice: poolMarketPrice })
+  if (status.hasAnyData) void addMissingReports(ticker, { files: status.files })
+  return status
+})
