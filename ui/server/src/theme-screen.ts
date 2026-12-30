@@ -7,12 +7,13 @@ import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
-import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ScreenSource, Sourced, ThemeScreenRead } from '../../shared/theme-screen'
+import { officialFor, type ScreenCompany, type ScreenGroup, type ScreenNews, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { PRICE_YEAR_MS, marketSymbol, splitIn, type MarketLine, type SecMarket } from './sec-market'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
-// them; the numbers are the ones the engine already collects for every US-listed company above $2bn, plus the
-// order book and plant figures companies file with the SEC. Nothing here asks a model, rates a company, or
+// them; the numbers are the ones the engine already collects for every US-listed company above $2bn, plus what
+// companies, and the funds that hold them, file with the SEC. Nothing here asks a model, rates a company, or
 // fetches anything for one reader: it joins what is already on disk.
 
 const MAX_MAP_BYTES = 2 * 1024 * 1024
@@ -78,22 +79,34 @@ function found(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: st
 /** Results are out about forty days after a quarter ends. From here on Finviz can hold a newer quarter than the last
  *  filing, so the two say different things without either being wrong. */
 const FRESH_FILING_MS = 115 * 86_400_000
-/** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. */
-const APART = { size: 0.15, return: 5, margin: 5, sales: 0.15, growth: 3 } as const
+/** The fund reports of a quarter are out two months after it, and stand until the next ones are. */
+const FRESH_FUNDS_MS = 170 * 86_400_000
+/** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
+ *  change is held against the price it leads to, because +200% and +210% are nearly the same price. */
+const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growth: 3, owners: 10 } as const
+const apart = (key: keyof typeof APART, a: number, b: number) => Math.abs(a - b) / (key === 'size' || key === 'sales' ? Math.abs(a) : key === 'price' ? 100 + a : 1)
 type Read = { value: number; at: string }
-/** One number from two sources. The company's own filing goes first; `lead` names the other one where every company
- *  of a list must be measured the same way. The other fills in when the first has nothing. */
-function settle(key: keyof typeof APART, filing: Read | null, finviz: Read | null, fresh: boolean, lead: ScreenSource['from'] = 'filing'): { value: number | null; source?: ScreenSource } {
-  const first = finviz && (!filing || !fresh || lead === 'finviz') ? 'finviz' : 'filing'
-  const [used, other] = first === 'finviz' ? [finviz, filing] : [filing, finviz]
+/** One number from two sources. The official one goes first; `lead` names the other one where every company of a list must
+ *  be measured the same way. The other fills in when the first has nothing. */
+function settle(key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, fresh: boolean, lead: 'official' | 'finviz' = 'official'): { value: number | null; source?: ScreenSource } {
+  const first = finviz && (!official || !fresh || lead === 'finviz') ? 'finviz' : officialFor(key)
+  const [used, other] = first === 'finviz' ? [finviz, official] : [official, finviz]
   if (!used) return { value: null }
   const source: ScreenSource = { from: first, at: used.at.slice(0, 10) }
-  if (other && fresh) {
-    const gap = Math.abs(other.value - used.value)
-    source.agrees = (key === 'size' || key === 'sales' ? gap / Math.abs(used.value) : gap) <= APART[key]
-    source.other = round(other.value)
-  }
+  if (other && fresh) Object.assign(source, { agrees: apart(key, used.value, other.value) <= APART[key], other: round(other.value), other_at: other.at.slice(0, 10) })
   return { value: used.value, source }
+}
+/** The change over a year from the SEC's close of a year ago to a price of today. A split in between shows as a jump, and
+ *  so does a crash. After a jump there is a number only where one of the two readings is the one Finviz has. */
+function yearChange(line: MarketLine | undefined, price: Read | null, finviz: Read | null): Read | null {
+  if (!line || !price || price.value <= 0) return null
+  const day = Date.parse(price.at) - PRICE_YEAR_MS
+  const [near] = line.year_ago.map(([d, p]) => ({ p, off: Math.abs(Date.parse(d) - day) })).sort((a, b) => a.off - b.off)
+  if (!near || near.off > 6 * 86_400_000) return null
+  const change = (split: number) => (price.value * split / near.p - 1) * 100
+  const split = line.split * splitIn(line.last[1], price.value)
+  const value = split === 1 ? change(1) : [change(split), change(1)].find((v) => finviz && apart('price', finviz.value, v) <= APART.price)
+  return value === undefined ? null : { value, at: price.at }
 }
 const round = (v: number, places = 1) => { const f = 10 ** places; return Math.round(v * f) / f }
 function middle(values: number[]): number | null {
@@ -104,7 +117,7 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now()): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
   // and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
@@ -131,14 +144,22 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // The same two sums Finviz makes: a year's profit on equity, or on equity and long-term debt together.
     const invested = financial ? book?.equity : book?.equity !== undefined && book.long_term_debt !== undefined ? book.equity + book.long_term_debt : undefined
     const sources: Facts['sources'] = {}
-    const take = (key: Sourced & keyof typeof APART, filing: Read | null, finviz: Read | null, lead?: ScreenSource['from']) => {
-      const { value, source } = settle(key, filing, finviz, fresh, lead)
+    const take = (key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, lead?: 'finviz', current = fresh) => {
+      const { value, source } = settle(key, official, finviz, current, lead)
       if (source) sources[key] = source
       return value === null ? null : key === 'size' || key === 'sales' ? value : round(value)
     }
     const price = n('price')
     // An average share count says little about a foreign company, whose US share can stand for several of its own.
     const size = take('size', own(t('country') === 'USA' && price !== null && book?.shares ? price * book.shares / 1e6 : null), r('marketCap'), 'finviz')
+    // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
+    const line = market?.lines[marketSymbol(row.ticker)]
+    const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', true)
+    // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
+    // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
+    const held = line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
+    // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
+    const funds = take('owners', held !== null && held <= 130 ? { value: held, at: market!.funds!.end } : null, r('instOwn'), 'finviz', !!market?.funds && now - Date.parse(market.funds.end) < FRESH_FUNDS_MS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
@@ -170,7 +191,6 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const trailing = forward || industry?.startsWith('REIT') ? null
       : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && cap ? { value: round(cap * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
     if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
-    for (const [key, field] of [['owners', 'instOwn'], ['price', 'perf52w']] as const) { const only = r(field); if (only) sources[key] = { from: 'finviz', at: only.at.slice(0, 10) } }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
@@ -183,7 +203,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       pe_vs_peers_pct: null, peer_pe: null,
       sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years'),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
-      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
+      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change,
       contracts: news('contracts'), guidance: outlook(),
       red_flags: flags(), capacity: news('capacity'),
       debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
@@ -295,6 +315,7 @@ export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenM
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
+  market?: () => Promise<SecMarket | null>
   repoRoot?: string
 }) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT
@@ -302,9 +323,9 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null; failed: ScreenUniverse['failed'] } | null = null
   let pending: Promise<void> | null = null
   const refresh = async () => {
-    const [universe, filings] = await Promise.all([deps.universe(), deps.filings()])
+    const [universe, filings, market] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
-    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
       filings_end: filings?.newest_end ?? null, news_days: universe.news_days, failed: universe.failed }
   }
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {

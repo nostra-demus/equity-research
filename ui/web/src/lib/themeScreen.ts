@@ -8,7 +8,7 @@
 //   - a step that is off tests nothing, but its number is still shown and still counts in "fits", at the level in its row.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { SOURCED, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type Sourced } from '../../../shared/theme-screen'
+import { SOURCED, otherSource, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type SourceId, type Sourced } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type StepId = 'market' | 'sector' | 'suppliers' | 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
@@ -39,7 +39,7 @@ export interface Step {
   on: boolean
   test: (c: ScreenCompany, level: number) => Verdict
   /** The number this step tests, where two sources report it. When they disagree about the answer, there is none. */
-  sourced?: { key: Sourced; field: 'return_pct' | 'sales_growth_pct' }
+  sourced?: { key: Sourced; field: 'return_pct' | 'sales_growth_pct' | 'price_change_1y_pct' }
   /** The company's own number, short enough for a row. null = not known. */
   show: (c: ScreenCompany) => string | null
 }
@@ -94,7 +94,7 @@ export const STEPS: Step[] = [
     test: (c) => { const n = newsSays(c.guidance); return n === 'positive' ? 'pass' : n === 'negative' ? 'fail' : 'unknown' }, show: (c) => { const n = newsSays(c.guidance); return n && { positive: 'Good', negative: 'Bad', mixed: 'Mixed' }[n] } },
   { id: 'discovered', point: 11, label: 'Discovered', measure: 'Share price, past year', usual: 50,
     level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `Down ${-n}% or more` : `Up under ${n}%`), axis: { from: -50, to: 150, bar: 10, by: 5, marks: [-50, 0, 50, 100, 150].map(mark('%')) }, at: (c) => c.price_change_1y_pct },
-    on: false,
+    on: false, sourced: { key: 'price', field: 'price_change_1y_pct' },
     test: (c, level) => atMost(c.price_change_1y_pct, level), show: (c) => (c.price_change_1y_pct === null ? null : signed(c.price_change_1y_pct)) },
   { id: 'capacity', point: 12, label: 'Capacity', measure: 'Plant and equipment, past year', level: least((c) => growth(c.plant), -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: false,
     test: (c, level) => atLeast(growth(c.plant), level), show: (c) => { const g = growth(c.plant); return g === null ? null : signed(g) } },
@@ -288,7 +288,12 @@ export function sortCompanies(list: ScreenCompany[], settings: Settings, key: So
 }
 
 export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_000).toFixed(1)}tn` : musd >= 10_000 ? `$${Math.round(musd / 1000)}bn` : `$${(musd / 1000).toFixed(1)}bn`)
-const dollars = (v: number) => (v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000))
+/** An amount from a filing, in the currency it was filed in. */
+const amount = (v: number, currency?: string) => { const text = v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000); return currency ? text.replace('$', `${currency} `) : text }
+
+/** What each source is called: as the name under a number, and in front of a second one. */
+export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz' }
+const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says' }
 
 /** "TSE" is Tokyo only with a Tokyo number: Toronto writes it too. */
 const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)
@@ -309,27 +314,28 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
   const filing = (what: string, f: ScreenFiling, news: ScreenNews[] | null) => {
     const since = newsSays((news ?? []).filter((n) => n.reported_at.slice(0, 10) > f.end))
     const doubt = since === 'negative' || since === 'mixed'
-    return { text: `${what} ${dollars(f.now)}, ${signed(growth(f)!)} in a year (${day(f.end)})${doubt ? `. News since then is ${SAYS[since]}` : ''}`, mixed: doubt, link: { url: f.url, label: 'Filing' } }
+    return { text: `${what} ${amount(f.now, f.currency)}, ${signed(growth(f)!)} in a year (${day(f.end)})${doubt ? `. News since then is ${SAYS[since]}` : ''}`, mixed: doubt, link: { url: f.url, label: 'Filing' } }
   }
-  const finviz = (at: string) => `Finviz, ${day(at).slice(0, -5)}`
+  /** A source with its day: the end of a quarter in full, the day of a read without the year. */
+  const named = ({ from, at }: Pick<ScreenSource, 'from' | 'at'>) => (from === 'filing' || from === 'funds' ? `${SOURCE_NAME[from].toLowerCase()} to ${day(at)}` : `${SOURCE_NAME[from]}, ${day(at).slice(0, -5)}`)
   /** The other source's number, where the two are apart. `told` asks for it anyway. */
-  const versus = (s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${s.from === 'filing' ? 'Finviz' : 'its filing'} says ${say(s.other)}`] : [])
+  const versus = (key: Sourced, s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${SOURCE_SAYS[otherSource(key, s.from)]} ${say(s.other)}`] : [])
   const noted = (text: string, notes: string[]) => (notes.length ? `${text} (${notes.join(', ')})` : text)
   /** A second number in the same answer. It names its own source where that is not the first one's. */
   const also = (text: string, key: Sourced, first: Sourced, say: (v: number) => string) => {
     const s = c.sources[key]
-    return s ? noted(text, [...(s.from === c.sources[first]?.from ? [] : [s.from === 'filing' ? `filing to ${day(s.at)}` : finviz(s.at)]), ...versus(s, say)]) : text
+    return s ? noted(text, [...(s.from === c.sources[first]?.from ? [] : [named(s)]), ...versus(key, s, say)]) : text
   }
   return STEPS.map((step): Answer => {
     const doubt = disputed(step, c, settings)
     const base = { point: step.point, label: step.label, verdict: verdictOf(step, c, settings), ...(doubt ? { mixed: true } : {}) }
-    /** What stands under a number: a filing to open, or Finviz and the day it was read. `rest` follows the number and
+    /** What stands under a number: a filing to open, or its source and the day it was read. `rest` follows the number and
      *  its note, and is not that source's own number. */
     const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String) => {
       const s = c.sources[key]
       if (!s) return { text: text + rest }
       const own = s.from === 'filing'
-      return { text: noted(text, [...(own ? [`to ${day(s.at)}`] : []), ...versus(s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: c.filing.url, label: 'Filing' } } : { source: finviz(s.at) }) }
+      return { text: noted(text, [...(own ? [`to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: c.filing.url, label: 'Filing' } } : { source: named(s) }) }
     }
     const none = { ...base, text: 'No number yet' }
     switch (step.id) {
@@ -340,11 +346,11 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`Latest quarter’s sales ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, news: c.contracts ?? [], ...(c.order_book ? filing('Signed orders', c.order_book, c.contracts) : { text: 'Contract news only' }) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
-        const read = own && c.sources.owners ? { source: finviz(c.sources.owners.at) } : {}
+        const read = own && c.sources.owners?.from === 'finviz' ? { source: named(c.sources.owners) } : {}
         return c.red_flags === null ? { ...none, ...read, text: own || none.text } : { ...base, ...read, text: `${c.red_flags.length ? 'Red flag in the news' : `No red flag in ${newsDays ? `${newsDays} days of news` : 'the news'}`}${own ? `. ${own}` : ''}`, news: c.red_flags } }
       case 'guidance': { const says = newsSays(c.guidance)
         return !c.guidance?.length ? none : { ...base, text: says ? `Latest news is ${SAYS[says]}` : 'News takes no side', news: c.guidance, mixed: says === 'mixed' } }
-      case 'discovered': return c.price_change_1y_pct === null ? none : { ...base, ...from(`Shares ${signed(c.price_change_1y_pct)} in a year${c.institutions_own_pct === null ? '' : `, institutions own ${percent(c.institutions_own_pct)}`}${c.named ? '. Named by the sources' : ''}`, 'price') }
+      case 'discovered': return c.price_change_1y_pct === null ? none : { ...base, ...from(`Shares ${signed(c.price_change_1y_pct)} in a year`, 'price', `${c.institutions_own_pct === null ? '' : `, ${also(`institutions own ${percent(c.institutions_own_pct)}`, 'owners', 'price', percent)}`}${c.named ? '. Named by the sources' : ''}`, signed) }
       case 'capacity': return !c.plant && !c.capacity?.length ? none : { ...base, news: c.capacity ?? [], ...(c.plant ? filing('Plant and equipment', c.plant, c.capacity) : { text: 'Expansion news only' }) }
       default: return none
     }
@@ -355,10 +361,10 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
 export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E on last year', 'P/E vs industry %',
-    'Sales growth %, latest quarter on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
-  const source = (s?: ScreenSource) => s ? `${s.from === 'filing' ? 'Filing to' : 'Finviz on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
+    'Sales growth %, latest quarter on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Institutions own %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
+  const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${s.from === 'filing' || s.from === 'funds' ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
-      c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n, c.price_change_1y_pct, growth(c.plant), ...SOURCED.map((key) => source(c.sources[key]))] })
+      c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n, c.price_change_1y_pct, c.institutions_own_pct, growth(c.plant), ...SOURCED.map((key) => source(c.sources[key]))] })
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n')
 }

@@ -1,6 +1,7 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
-import { createFilingFacts } from './filing-facts'
+import { createFilingFacts, createForeignFilings, withForeign } from './filing-facts'
+import { createSecMarket } from './sec-market'
 import { registerThemeScreen } from './theme-screen'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
@@ -6920,9 +6921,12 @@ const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveD
 const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
 // The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
 const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
-registerThemeScreen(app, { universe: universeModel.companies, filings: filingFacts.read })
-app.addHook('onReady', async () => { filingFacts.start() })
-app.addHook('onClose', async () => { await filingFacts.close() })
+const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filings.json'))
+const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
+const secReaders = [filingFacts, foreignFilings, secMarket]
+registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read })
+app.addHook('onReady', async () => { for (const reader of secReaders) reader.start() })
+app.addHook('onClose', async () => { await Promise.all(secReaders.map((reader) => reader.close())) })
 
 app.get('/api/screener/board', async (_req, reply) => {
   try {
