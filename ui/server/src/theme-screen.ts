@@ -191,8 +191,15 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
     const held = reports && line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
+    // The funds reported on one quarter (`reports.end`), so their share is only as good as the share count of that same
+    // quarter. `book.shares` can be a cover-page count up to 130 days later, which a share issue or buy-back in between
+    // would make the wrong denominator; so ownership divides by the quarter's diluted average (`avg_shares`), and only
+    // when that quarter is within ~100 days of the funds' date. Size keeps the larger count, where it belongs.
+    const avg = whole ? book!.avg_shares : undefined
+    const owned = avg !== undefined && reports && Math.abs(Date.parse(book!.end) - Date.parse(reports.end)) <= 100 * 86_400_000
+      ? lots.reduce<number>((sum, x) => sum + (x ?? 0), 0) / avg * 100 : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : reports && whole ? { value: part!, at: reports.end } : null, r('instOwn'), 'finviz', FUNDS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : reports && owned !== null && owned <= 130 ? { value: owned, at: reports.end } : null, r('instOwn'), 'finviz', FUNDS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.

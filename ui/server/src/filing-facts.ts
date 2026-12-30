@@ -33,7 +33,9 @@ const CASH = 'NetCashProvidedByUsedInOperatingActivities'
 const CAPEX = ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'] as const
 /** Software and rights that were built or bought, where the filing shows them apart from plant. */
 const CAPEX_MORE = ['PaymentsToDevelopSoftware', 'PaymentsToAcquireIntangibleAssets'] as const
-const DIVIDENDS = ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends'] as const
+// Only the dividend on the common shares. `PaymentsOfDividends` also carries preferred and minority (noncontrolling)
+// distributions, so it would overstate the yield a common shareholder receives; it is not used.
+const DIVIDENDS = ['PaymentsOfDividendsCommonStock'] as const
 const GROWTH_YEARS = 5
 
 /** One company's accounts at its newest reported quarter. Money in dollars; sales and profits are the year to `end`. */
@@ -51,6 +53,9 @@ export interface FilingAccounts {
   operating_income?: number
   /** Diluted, the average of the quarter, or the count on the report's first page where that is more. */
   shares?: number
+  /** The diluted average of the quarter alone — the count that belongs to `end`, never a later cover-page count. The
+   *  funds' ownership is divided by this, so its denominator matches the quarter the funds reported on. */
+  avg_shares?: number
   /** Many more or fewer than a quarter before, as after a split. */
   recount?: true
   /** The last full year: cash from operations less all that was paid for plant, equipment, software and rights, the dividends paid, and its sales
@@ -166,7 +171,7 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const quarter = widest((flow) => (quarterTo(flow, end - 364 * DAY_MS) ?? 0) > 0 ? quarterTo(flow, end) : null)
   const year = widest((flow) => yearTo(flow, end))
   const accounts: FilingAccounts = { end: last.end, url: filingUrl(cik, last.accn) }
-  const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'debt' | 'operating_income' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
+  const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'debt' | 'operating_income' | 'shares' | 'avg_shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
   if (quarter) accounts.quarter_sales = { now: quarter.v, prior: quarterTo(quarter.flow, end - 364 * DAY_MS)! }
   if (year && year.v > 0) accounts.sales = year.v
   put('gross_profit', yearTo(lines.gross_profit, end))
@@ -181,6 +186,7 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const most = Math.max(average ?? 0, cover ?? 0)
   if (most > 0 && most <= 1.5 * Math.min(average ?? most, cover ?? most) && !(others !== undefined && held !== undefined && others > OTHERS_MOST * (held + others))) {
     put('shares', most)
+    put('avg_shares', average)
     const earlier = lines.shares.quarters.find((f) => near(f.end, end - 91 * DAY_MS))?.val
     if (earlier && earlier > 0 && splitIn(earlier, most) !== 1) accounts.recount = true
   }
@@ -213,7 +219,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
   const number = (v: unknown) => v === undefined || typeof v === 'number' && Number.isFinite(v)
   const link = (v: unknown) => typeof v === 'string' && v.startsWith('https://www.sec.gov/')
   const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
-  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares].every(number)
+  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares, v.avg_shares].every(number)
     && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.sales, v.year.sales_before].every(number))
     && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
   return !!f && (f.version === 2 || f.version === 3) && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')

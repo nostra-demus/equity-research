@@ -61,7 +61,7 @@ assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', u
 assert.equal(accountsOf(1, empty), null)
 { // The last full year for what is filed as a sum since January, and all of the debt only where the filing shows the near part.
   const day = (end: string, val: number) => facts([['2025-01-01', end, val]])
-  const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [[], day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748)] }
+  const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748)] }
   const full = accountsOf(18230, all)!
   assert.deepEqual(full.year, { end: '2025-12-31', free_cash: (11739 - 4285) * 1e6, dividends: 2749e6, sales: 67589e6, sales_before: 41748e6 }); assert.equal(Math.round(full.operating_income! / 1e6), Math.round(77773 * 0.2))
   const paid = (plant: number | null, wide: number | null, ...more: number[]) => accountsOf(1, { ...all, capex: [plant, wide].map((v) => (v === null ? [] : day('2025-12-31', v))), capex_more: more.map((v) => day('2025-12-31', v)) })!.year!.free_cash! / 1e6
@@ -83,6 +83,10 @@ assert.equal(accountsOf(1, empty), null)
   assert.deepEqual(count([['2026-09-30', 100]], [['2026-10-23', 98]]), [100, undefined]); assert.deepEqual(count([], [['2026-10-23', 98]]), [98, undefined])
   assert.deepEqual(count([['2026-09-30', 100]], [['2026-10-23', 400]]), [undefined, undefined], 'two counts that do not fit'); assert.deepEqual(count([['2026-06-30', 25], ['2026-09-30', 100]]), [100, true], 'four for one since the quarter before')
   assert.deepEqual([count([['2026-09-30', 100]], [], 90, 40), count([['2026-09-30', 100]], [], 90, 60)], [[100, undefined], [undefined, undefined]], 'others own more than a third of the business')
+  // `shares` is the larger count (for size); `avg_shares` is the quarter's own average alone (for the funds' ownership
+  // denominator — Codex P2, 2026-12-30; CLAUDE.md §15, same-basis ratio).
+  const counted = accountsOf(1, { ...empty, sales: [caterpillar], equity: facts([['', '2026-09-30', 90]]), shares: { quarters: facts([['2026-09-30', '2026-09-30', 100]]), years: [] }, cover: facts([['', '2026-10-23', 120]]) })!
+  assert.deepEqual([counted.shares, counted.avg_shares], [120e6, 100e6], 'size takes the cover count, ownership the quarter average')
 }
 // A quarter without any sales, after one that had some, is a fall of all of it and not a missing number.
 const stopped = accountsOf(1, { ...empty, sales: [none, { ...caterpillar, quarters: caterpillar.quarters.map((q) => (q.end === '2026-09-30' ? { ...q, val: 0 } : q)) }] })!
@@ -110,13 +114,16 @@ try {
     [`${ORDERS} CY2026Q3I`]: [[10, 150], [40, 0], [50, 9], [60, -4]], [`${ORDERS} CY2025Q3I`]: [[10, 100], [20, 80], [40, 60], [50, 0], [60, 5]], // 20 last gave its order book in June
     [`${ORDERS} CY2026Q2I`]: [[10, 999], [20, 120], [40, 90]], [`${ORDERS} CY2025Q2I`]: [[10, 1], [20, 100], [40, 30]],
     [`${PLANT} CY2026Q3I`]: [[10, 70], [30, 5]], [`${PLANT} CY2025Q3I`]: [[10, 50]], // 30 is new: nothing to compare with
-    'Revenues CY2026Q3': [[10, 30], [30, 7]], 'Revenues CY2025Q3': [[10, 20]], 'Revenues CY2025': [[30, 25]],
+    'Revenues CY2026Q3': [[10, 30], [30, 7], [80, 30]], 'Revenues CY2025Q3': [[10, 20], [80, 20]], 'Revenues CY2025': [[30, 25], [80, 100]],
     'NetIncomeLoss CY2026Q3': [[10, 3]], 'StockholdersEquity CY2026Q3I': [[10, 40]], 'WeightedAverageNumberOfDilutedSharesOutstanding CY2026Q3': [[10, 5]],
+    // GGG (80) files only the aggregate PaymentsOfDividends (which also covers preferred and minority holders), never the
+    // common-stock line, so its common dividend must stay unknown — not the whole distribution.
+    'NetCashProvidedByUsedInOperatingActivities CY2025': [[80, 50]], 'PaymentsToAcquirePropertyPlantAndEquipment CY2025': [[80, 10]], 'PaymentsOfDividends CY2025': [[80, 9]],
   }
   const deps = { now: () => clock, wait: async () => {}, fetchJson: async (url: string) => {
     asked.push(url)
     if (broken || stumble-- > 0) throw new Error('HTTP 503')
-    if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[10, 'A', 'AAA', 'NYSE'], [10, 'A', 'AAA-B', 'NYSE'], [20, 'B', 'BBB', 'Nasdaq'], [30, 'C', 'CCC', null], [40, 'D', 'DDD', 'NYSE'], [50, 'E', 'EEE', 'NYSE'], [60, 'F', 'FFF', 'NYSE'], [70, 'bad', null, 'OTC']] }
+    if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[10, 'A', 'AAA', 'NYSE'], [10, 'A', 'AAA-B', 'NYSE'], [20, 'B', 'BBB', 'Nasdaq'], [30, 'C', 'CCC', null], [40, 'D', 'DDD', 'NYSE'], [50, 'E', 'EEE', 'NYSE'], [60, 'F', 'FFF', 'NYSE'], [70, 'bad', null, 'OTC'], [80, 'G', 'GGG', 'NYSE']] }
     const [, tag, unit, ccp] = /(?:us-gaap|dei)\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
     const rows = table[`${tag} ${ccp}`]
     return rows && !(thin && !ccp.endsWith('I')) ? frame(tag, ccp, rows, unit) : null // the SEC has no file for a period nobody filed
@@ -133,8 +140,11 @@ try {
   assert.deepEqual(value.companies['AAA-B'], value.companies.AAA, 'both share classes')
   assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end, value.companies.BBB.exchange], [120, '2026-06-30', 'Nasdaq'], 'an older quarter where the newest has none, with its own date')
   assert.equal(value.companies.AAA.plant!.url, 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm')
-  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
+  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5, avg_shares: 5 }, 'no full year filed, so no yearly figure')
   assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
+  // GGG filed cash and an AGGREGATE dividend but no common-stock dividend line: its free cash flow is known, but its
+  // dividend stays unknown, because the aggregate also pays preferred and minority holders (Codex P2, 2026-12-30).
+  assert.deepEqual([value.companies.GGG.accounts!.year!.free_cash, value.companies.GGG.accounts!.year!.dividends], [40, undefined], 'the aggregate dividend is not read as the common one')
   const first = asked.length
   assert.ok(first <= 170, `a whole market for ${first} requests`)
 
