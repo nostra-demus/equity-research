@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:31:25Z",
+  "generated_at": "2026-12-30T02:38:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1257,6 +1257,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-123",
+      "headline": "ENT: Proposed issue of securities - ENT",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ENT?key=2924-03179349-6A1362421",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T02:33:30Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Enterprise Metals announced a proposed issue of securities, which may dilute existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Enterprise Metals announced a proposed issue of securities, which may dilute existing shareholders.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Enterprise Metals",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-016",
       "headline": "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]",
       "headline_en": null,
@@ -1940,56 +1989,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-077",
-      "headline": "Dixon Tech shares in focus after HKC JV falls through; Co to go solo on display modules",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/dixon-technologies-share-price-hkc-jv-called-off-going-solo-on-display-modules-factors-implications-20062421.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:23:05Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Dixon Technologies' joint venture with HKC has been terminated, forcing the company to pursue display module manufacturing independently.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Dixon Technologies' joint venture with HKC has been terminated, forcing the company to pursue display module manufacturing independently.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373738,9 +373737,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 783,
-    "news_picked_today": 142,
-    "news_dropped_today": 620
+    "news_seen_today": 854,
+    "news_picked_today": 156,
+    "news_dropped_today": 677
   },
   "book_momentum": {
     "live_count": 8,
