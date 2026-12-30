@@ -9,8 +9,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  STEPS, answersFor, barWords, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, sortCompanies, spread, toCsv, verdictOf,
-  type Picks, type Settings, type SortKey, type Stage, type Step, type Verdict,
+  SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  sortCompanies, sourcesOf, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, verdictOf,
+  type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
 import type { ScreenCompany, ScreenGroup, ThemeScreenRead } from '../../../../shared/theme-screen'
 import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
@@ -35,20 +36,19 @@ const store = {
   write(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* private mode: the choice lasts until the page closes */ } },
 }
 /** Sector choices are kept by the row's own words: a refreshed board may put the same row in another place. */
+const rowName = (g: ScreenGroup) => `${g.side}:${g.label}`
 function savedPicks(key: string, groups: ScreenGroup[]): Picks {
-  const v = store.read(key) as { off?: unknown; on?: unknown; chain?: unknown } | null
+  const v = store.read(key) as { off?: unknown; on?: unknown; out?: unknown; chain?: unknown } | null
   const fresh = freshPicks(groups)
   if (!v) return fresh
-  const has = (list: unknown, g: ScreenGroup) => Array.isArray(list) && list.includes(`${g.side}:${g.label}`)
-  return {
-    groups: groups.flatMap((g, i) => (has(v.on, g) || !has(v.off, g) && fresh.groups.includes(i) ? [i] : [])),
-    chain: v.chain === 'direct' || v.chain === 'suppliers' ? v.chain : 'all',
-  }
+  const has = (list: unknown, g: ScreenGroup) => Array.isArray(list) && list.includes(rowName(g))
+  const left = (g: ScreenGroup): string[] => { const list = (v.out as Record<string, unknown> | undefined)?.[rowName(g)]; return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : [] }
+  const on = groups.flatMap((g, i) => (has(v.on, g) || !has(v.off, g) && fresh.groups.includes(i) ? [i] : []))
+  return { groups: on, out: Object.fromEntries(on.flatMap((i) => (left(groups[i]).length ? [[i, left(groups[i])]] : []))), chain: v.chain === 'direct' || v.chain === 'suppliers' ? v.chain : 'all' }
 }
 const keepPicks = (key: string, groups: ScreenGroup[], picks: Picks) => {
-  const name = (i: number) => `${groups[i].side}:${groups[i].label}`
-  const all = groups.map((_, i) => i)
-  store.write(key, { on: all.filter((i) => picks.groups.includes(i)).map(name), off: all.filter((i) => !picks.groups.includes(i)).map(name), chain: picks.chain })
+  const names = (on: boolean) => groups.flatMap((g, i) => (picks.groups.includes(i) === on ? [rowName(g)] : []))
+  store.write(key, { on: names(true), off: names(false), out: Object.fromEntries(Object.entries(picks.out).map(([i, list]) => [rowName(groups[Number(i)]), list])), chain: picks.chain })
 }
 
 const MARK: Record<Verdict | 'mixed', { glyph: string; word: string }> = { mixed: { glyph: '◆', word: 'mixed' }, pass: { glyph: '✓', word: 'passes' }, fail: { glyph: '✕', word: 'fails' }, unknown: { glyph: '–', word: 'not known' } }
@@ -146,9 +146,10 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
   const [picks, setPicksState] = useState<Picks>(() => savedPicks(picksKey, data.groups))
-  const [opened, setAt] = useState<Stage['id'] | 'adoption' | null>(null)
-  // Adoption is one answer for the whole theme, so opening it lists nobody.
-  const at = opened === 'adoption' ? null : opened
+  const [at, setAt] = useState<StepId | null>(null)
+  /** What the theme itself is, and the filters to add: both open apart from the steps. */
+  const [curve, setCurve] = useState(false)
+  const [adding, setAdding] = useState(false)
   const [side, setSide] = useState<'left' | 'dropped'>('left')
   const [shown, setShown] = useState(PAGE)
   const [openRow, setOpenRow] = useState<string | null>(null)
@@ -159,9 +160,9 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   const setSettings = (next: Settings) => { setSettingsState(next); store.write(settingsKey, next) }
   const setPicks = (next: Picks) => { setPicksState(next); keepPicks(picksKey, data.groups, next) }
-  const reset = () => { setSettings(freshSettings()); setPicks(freshPicks(data.groups)); setAt(null); setSide('left') }
+  const reset = () => { setSettings(freshSettings()); setPicks(freshPicks(data.groups)); setAt(null); setAdding(false); setSide('left') }
 
-  const stages = useMemo(() => runFunnel(data.companies, data.groups, picks, settings), [data, picks, settings])
+  const stages = useMemo(() => runFunnel(data.companies, data.groups, picks, settings, 'by home country'), [data, picks, settings])
   const last = stages[stages.length - 1]
   const index = at ? stages.findIndex((s) => s.id === at) : stages.length - 1
   const stage = stages[index] ?? last
@@ -190,7 +191,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   if (!open) return <Tab label="Screening" left={last.left.length} onOpen={() => setOpen(true)} />
 
-  const step = (id: Stage['id'] | 'adoption') => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenRow(null) }
+  const step = (id: StepId) => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenRow(null) }
   const touched = JSON.stringify(settings) !== JSON.stringify(freshSettings()) || JSON.stringify(picks) !== JSON.stringify(freshPicks(data.groups))
   const save = () => {
     const url = URL.createObjectURL(new Blob(['\ufeff', toCsv(rows, data.groups, settings)], { type: 'text/csv;charset=utf-8' }))
@@ -199,39 +200,51 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const kept = (s: Stage) => (s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : s.unknownOut ? `${count(s.unknownOut)} not known left out` : s.unknown && `incl. ${count(s.unknown)} not known`) || ''
+  const rowsOf = (picked: (s: Stage) => boolean) => stages.map((s, i) => {
+    if (!picked(s)) return null
+    const tested = STEPS.find((x) => x.id === s.id)
+    const reached = i ? stages[i - 1].left : data.companies
+    const choose = { data: here, all: data, market, picks, setPicks }
+    return (
+      <FunnelStep key={s.id} stage={s} kept={kept(s)} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings} onRemove={tested?.group ? () => { setSettings(removeStep(settings, tested)); setAt(null) } : undefined}>
+        {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'], ['Read', `Companies over $2bn: ${['US-listed', ...data.scope.home].join(', ')}`]]} /></>
+          : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
+          : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
+          : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} />}
+      </FunnelStep>
+    )
+  })
+  const whom = (s: Stage) => s.id === 'market' || s.id === 'sector' || s.id === 'suppliers'
+  const choices = toAdd(settings)
   const funnel = (
-    <ol className="screen__funnel" aria-label="Screening steps">
-      {stages.map((s, i) => {
-        const tested = STEPS.find((x) => x.id === s.id)
-        const reached = i ? stages[i - 1].left : data.companies
-        return (
-          <FunnelStep key={s.id} stage={s} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings}
-            value={s.id === 'market' || s.id === 'sector' || s.id === 'suppliers' ? s.setting ?? 'None' : undefined}>
-            {s.id === 'market' ? <Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} />
-              : s.id === 'sector' ? <><Groups side="beneficiary" data={here} market={market} picks={picks} setPicks={setPicks} /><Groups side="harmed" data={here} market={market} picks={picks} setPicks={setPicks} /></>
-              : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <Chain data={here} market={market} reached={reached} picks={picks} setPicks={setPicks} />)
-              : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} />}
-          </FunnelStep>
-        )
-      }).flatMap((node, i) => (stages[i].id === 'moat' && theme.hype_cycle ? [node, (
-        <li key="adoption" className={`screen__step${opened === 'adoption' ? ' screen__step--open' : ''}`}>
-          <div className="screen__row">
-            <span /><span className="screen__point">2</span>
-            <button type="button" className="screen__name" aria-expanded={opened === 'adoption'} aria-label={`Adoption: ${HYPE_PHASE_LABEL[theme.hype_cycle.phase]}`} onClick={() => step('adoption')}>Adoption</button>
-            <span className="screen__fact">{HYPE_PHASE_LABEL[theme.hype_cycle.phase]}</span>
-          </div>
-          {opened === 'adoption' && <div className="screen__choices screen__choices--curve"><HypeMiniCurve hype={theme.hype_cycle} /></div>}
-        </li>
-      )] : [node]))}
-    </ol>
+    <>
+      {theme.hype_cycle && (
+        <div className={`screen__about${curve ? ' screen__about--open' : ''}`}>
+          <button type="button" aria-expanded={curve} title="One answer for the whole theme, so it removes no company" onClick={() => setCurve(!curve)}><span>Adoption</span><b>{HYPE_PHASE_LABEL[theme.hype_cycle.phase]}</b><small>not a filter</small></button>
+          {curve && <div className="screen__curve"><HypeMiniCurve hype={theme.hype_cycle} /></div>}
+        </div>
+      )}
+      <div className="screen__cols" aria-hidden><span>Filter</span><span>Keeps</span><span>Left</span><span>Removed</span></div>
+      <ol className="screen__funnel" aria-label="Which companies">{rowsOf(whom)}</ol>
+      <ol className="screen__funnel screen__funnel--tests" aria-label="Filters">{rowsOf((s) => !whom(s))}</ol>
+      {choices.length > 0 && (
+        <div className="screen__add">
+          <button type="button" className="screen__addbtn" aria-expanded={adding} onClick={() => setAdding(!adding)}><span aria-hidden>{adding ? '−' : '+'}</span>Add a filter</button>
+          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
+        </div>
+      )}
+    </>
   )
+  const passing = clean(last.left, settings)
   const listHead = (
     <div className="screen__listhead">
-      <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? (stage.id === 'market' ? 'in the other markets' : `dropped at ${stage.label}`) : stage.id === 'market' ? (market === null ? 'in this theme' : inMarket(market)) : `left after ${stage.label}`}</span>}</h3>
+      <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? (stage.id === 'market' ? 'in the other markets' : `removed by ${stage.label}`) : stage.id === 'market' ? (market === null ? 'in this theme' : inMarket(market)) : `left after ${stage.label}`}</span>}</h3>
+      {!at && !needle && rows.length > 0 && passing < rows.length && <p>{count(passing)} pass every filter, {count(rows.length - passing)} not fully known</p>}
       {at && dropped.length > 0 && (
         <span className="screen__seg">
           <button type="button" aria-pressed={looking === 'left'} onClick={() => setSide('left')}>Left</button>
-          <button type="button" aria-pressed={looking === 'dropped'} onClick={() => setSide('dropped')}>Dropped</button>
+          <button type="button" aria-pressed={looking === 'dropped'} onClick={() => setSide('dropped')}>Removed</button>
         </span>
       )}
       {full && <>
@@ -240,18 +253,18 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       </>}
     </div>
   )
-  // The narrow panel cuts the end off, so what holds for every company comes first.
-  const scope = `Over $2bn, ${['US-listed', ...data.scope.home].join(', ').replace(/, ([^,]*)$/, ' and $1')}`
+  // The narrow panel has room for what holds in every market. The open Market step names the markets.
+  const scope = `Over $2bn${full ? `, ${['US-listed', ...data.scope.home].join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}`
   const visible = rows.slice(0, shown)
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
   const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
 
   return (
-    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={opened !== null || openRow !== null || full || checking || undefined}>
+    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={at !== null || adding || openRow !== null || full || checking || undefined}>
       <header className="screen__head">
         <h2>Screening{full && <span> {theme.title}</span>}</h2>
-        <span className="screen__scope" title={scope}>{scope}</span>
+        <span className="screen__scope">{scope}</span>
         <span className="screen__tools">
           {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
           <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
@@ -275,57 +288,73 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   )
 }
 
-/** One step: a switch, its name, its level, the bar in the middle and what it dropped. Everything in the row that
- *  changes the step does it there; a click anywhere else opens the step. The hatched ends of a bar are the companies
- *  kept only because there is no number for them. */
-function FunnelStep({ stage, total, open, onOpen, step, settings, setSettings, value, children }: {
-  stage: Stage; total: number; open: boolean; onOpen: () => void; step?: Step; settings: Settings; setSettings: (s: Settings) => void; value?: React.ReactNode; children: React.ReactNode
+/** One step: a switch, its name with the period under it, its level, the bar with how many are left, and what it
+ *  removed. Everything in the row that changes the step does it there; a click anywhere else opens the step. The hatched
+ *  ends of a bar are the companies kept only because there is no number for them. A step that is off is its name alone. */
+function FunnelStep({ stage, kept, total, open, onOpen, step, settings, setSettings, onRemove, children }: {
+  stage: Stage; kept: string; total: number; open: boolean; onOpen: () => void; step?: Step; settings: Settings; setSettings: (s: Settings) => void; onRemove?: () => void; children: React.ReactNode
 }) {
   const n = stage.left.length
   const off = stage.setting === null
-  const spoken = `${stage.label}, ${off ? 'off' : stage.setting}: ${n} left${stage.dropped ? `, ${stage.dropped} dropped` : ''}${stage.unknown ? `, ${stage.unknown} without a number` : ''}`
+  const spoken = `${stage.label}, ${stage.note}, ${off ? 'off' : stage.setting}: ${n} left${stage.dropped ? `, ${stage.dropped} removed` : ''}${kept && `, ${kept}`}`
   return (
     <li className={`screen__step${open ? ' screen__step--open' : ''}${off ? ' screen__step--off' : ''}`}>
       <div className="screen__row">
-        {step ? <button type="button" className="screen__switch" role="switch" aria-checked={!off} aria-label={stage.label} title={off ? 'Switch on' : 'Switch off'} onClick={() => setSettings(setStep(settings, step.id, off))} /> : <span />}
-        <span className="screen__point">{stage.point !== null && stage.point < 13 ? stage.point : ''}</span>
-        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} title={stage.unknown ? `${stage.unknown} of ${n} have no clear number and are kept` : undefined} onClick={onOpen}>
-          {stage.label}{step?.id === 'moat' && settings.aiProof && <small>after AI</small>}
-        </button>
-        {step?.level ? <LevelBox step={step} settings={settings} setSettings={setSettings} onOpen={open ? undefined : onOpen} /> : <span className="screen__value">{value ?? step?.kinds?.pass}</span>}
-        <span className="screen__track">
-          <span className="screen__bar" style={{ '--share': total ? n / total : 0, '--gap': n ? stage.unknown / n : 0 } as CSSProperties} />
-          {!off && <b>{count(n)}</b>}
-        </span>
-        <span className="screen__drop">{stage.dropped ? `−${count(stage.dropped)}` : ''}</span>
+        {onRemove ? <button type="button" className="screen__cross" aria-label={`Remove the filter ${stage.label}`} title="Remove the filter" onClick={onRemove}>×</button>
+          : step ? <button type="button" className="screen__switch" role="switch" aria-checked={!off} aria-label={stage.label} title={off ? 'Switch on' : 'Switch off'} onClick={() => setSettings(setStep(settings, step.id, off))} /> : <span />}
+        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} onClick={onOpen}>{stage.label}<small>{stage.note}{step?.id === 'moat' && settings.aiProof && !off && ', after AI'}</small></button>
+        {off ? <span className="screen__value">Off</span> : step?.level ? <LevelBox step={step} settings={settings} setSettings={setSettings} onOpen={open ? undefined : onOpen} /> : <span className="screen__value">{stage.setting}</span>}
+        {!off && <>
+          <span className="screen__track">
+            <span className="screen__bar" style={{ '--share': total ? n / total : 0, '--gap': step && n ? stage.unknown / n : 0 } as CSSProperties} />
+            <b>{count(n)}</b>
+          </span>
+          <span className="screen__drop">{stage.dropped ? `−${count(stage.dropped)}` : ''}</span>
+          {kept && <small className="screen__kept">{kept}</small>}
+        </>}
       </div>
       {open && children && <div className="screen__choices">{children}</div>}
     </li>
   )
 }
 
-/** The level, typed where it stands. The funnel follows every key. Setting a level switches its step on. Enter is
- *  done and Escape puts back what was there. */
+/** The level, typed where it stands. The funnel follows every key. Enter is done and Escape puts back what was there.
+ *  On a step that can be read both ways the sign turns round with a click. */
 function LevelBox({ step, settings, setSettings, onOpen }: { step: Step; settings: Settings; setSettings: (s: Settings) => void; onOpen?: () => void }) {
-  const { sign, unit } = step.level!
+  const { unit, lead, either } = step.level!
   const level = settings.levels[step.id]
+  const sign = signOf(step, settings)
   const [typed, setTyped] = useState<string | null>(null)
   const before = useRef(settings)
   const text = typed ?? String(level)
   return (
-    <label className="screen__level" title={levelWords(step, level)} onClick={onOpen}>
-      {sign}
-      <input type="text" inputMode="decimal" autoComplete="off" aria-label={`${step.label}, level`} value={text} style={{ width: `${Math.min(6, Math.max(1, text.length)) + 0.3}ch` }}
-        onFocus={(e) => { before.current = settings; setTyped(String(level)); e.currentTarget.select() }}
-        onChange={(e) => { setTyped(e.target.value); const next = readLevel(step, e.target.value); if (next !== null) setSettings(setStep(settings, step.id, true, next)) }}
-        onBlur={() => setTyped(null)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur()
-          else if (e.key === 'Escape') { e.preventDefault(); setSettings(before.current); e.currentTarget.blur() }
-        }} />
-      {unit}
-    </label>
+    <span className="screen__level">
+      {either ? <button type="button" aria-label={`${step.label}: ${sign === '≥' ? 'at least' : 'at most'}`} title={sign === '≥' ? 'At least. Click for at most' : 'At most. Click for at least'} onClick={() => setSettings(flipStep(settings, step))}>{sign}</button> : step.id !== 'monopoly' && <i>{sign}</i>}
+      <label title={levelWords(step, level, sign)} onClick={onOpen}>
+        {lead}
+        <input type="text" inputMode="decimal" autoComplete="off" aria-label={`${step.label}, level`} value={text} style={{ width: `${Math.min(6, Math.max(1, text.length)) + 0.3}ch` }}
+          onFocus={(e) => { before.current = settings; setTyped(String(level)); e.currentTarget.select() }}
+          onChange={(e) => { setTyped(e.target.value); const next = readLevel(step, e.target.value); if (next !== null) setSettings(setStep(settings, step.id, true, next)) }}
+          onBlur={() => setTyped(null)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur()
+            else if (e.key === 'Escape') { e.preventDefault(); setSettings(before.current); e.currentTarget.blur() }
+          }} />
+        {unit}
+      </label>
+    </span>
   )
+}
+
+/** What stands behind a step, in as few words as it takes: one fact a line. */
+const Facts = ({ rows }: { rows: [string, React.ReactNode][] }) => <dl className="screen__facts">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+function RuleFacts({ step, reached, settings }: { step: Step; reached: ScreenCompany[]; settings: Settings }) {
+  const { measure, against, source, gap } = step.rule
+  const from = sourcesOf(step, reached)
+  return <Facts rows={[
+    ['Measures', measure], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
+    ['Source', <>{source}{from.length > 0 && <small>{from.map((f) => `${SOURCE_NAME[f.from]} ${count(f.n)}`).join(' · ')}</small>}</>], ['Not known', gap],
+  ]} />
 }
 
 type StepProps = { step: Step; reached: ScreenCompany[]; settings: Settings; setSettings: (s: Settings) => void }
@@ -349,6 +378,7 @@ function StepPicture(props: StepProps) {
           <i className="screen__tick" aria-hidden>{strict ? '' : '✓'}</i>Undercut by AI<b>{count(undercut)}</b>
         </button>
       )}
+      <RuleFacts step={step} reached={reached} settings={settings} />
     </>
   )
 }
@@ -363,14 +393,17 @@ function Dial(props: StepProps) {
   const level = settings.levels[step.id]
   const shown = min === undefined ? bars : bars.slice(1) // nothing lies under a scale that starts at its lowest number
   const tallest = Math.max(1, ...shown.map((b) => b.stay + b.go))
-  const x = (v: number) => ((v - axis.from) / axis.bar + (min === undefined ? 1 : 0)) / shown.length * 100
+  const x = (v: number) => (placeOn(axis, v) + (min === undefined ? 1 : 0)) / shown.length * 100
   const low = Math.max(axis.from, min ?? axis.from)
   const held = Math.min(axis.to, Math.max(low, level))
+  // Where the scale runs by stops, the slider goes from stop to stop.
+  const { stops } = axis
+  const range = stops ? { min: 0, max: barsOf(axis), step: 1, value: Math.round(placeOn(axis, held)) } : { min: low, max: axis.to, step: axis.by, value: held }
   const none = flipUnknown(props)
   const bar = over === null ? null : shown[over]
   return (
     <div className={`screen__dial${settings.off.includes(step.id) ? ' screen__dial--off' : ''}`}>
-      <p className="screen__measure">{step.measure}{bar && <span>{barWords(step, bar)}<b>{count(bar.stay + bar.go)}</b></span>}</p>
+      <p className="screen__measure">{count(reached.length)} companies reach this filter{bar && <span>{barWords(step, bar)}<b>{count(bar.stay + bar.go)}</b></span>}</p>
       <div className="screen__plot" onPointerLeave={() => setOver(null)}
         onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); setOver(Math.min(shown.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * shown.length)))) }}>
         {shown.map((b, i) => (
@@ -378,13 +411,13 @@ function Dial(props: StepProps) {
             {b.go > 0 && <i className="screen__go" style={{ height: `${b.go / tallest * 100}%` }} />}{b.stay > 0 && <i className="screen__stay" style={{ height: `${b.stay / tallest * 100}%` }} />}
           </span>
         ))}
-        <input type="range" aria-label={`${step.label}: ${step.measure}`} aria-valuetext={levelWords(step, level)} min={low} max={axis.to} step={axis.by} value={held} style={{ left: `calc(${x(low)}% - 8px)`, width: `calc(${x(axis.to) - x(low)}% + 16px)` }}
-          onChange={(e) => setSettings(setStep(settings, step.id, true, Number(e.target.value)))} />
+        <input type="range" aria-label={`${step.label}, ${noteOf(step, settings)}`} aria-valuetext={levelWords(step, level, signOf(step, settings))} {...range} style={{ left: `calc(${x(low)}% - 8px)`, width: `calc(${x(axis.to) - x(low)}% + 16px)` }}
+          onChange={(e) => setSettings(setStep(settings, step.id, true, stops ? stops[Number(e.target.value)] : Number(e.target.value)))} />
         <span className="screen__handle" style={{ left: `${x(held)}%` }} aria-hidden />
       </div>
       <div className="screen__axis" aria-hidden>{axis.marks.map(([v, words]) => <span key={v} style={{ left: `${x(v)}%` }}>{words}</span>)}</div>
       {losses > 0 && <Tile place="loss" n={losses} label="Losses" kept={settings.off.includes(step.id)} />}
-      {unknown > 0 && <Tile place="none" n={unknown} label={step.sourced ? 'Not known' : 'No number'} kept={!none.out} onFlip={none.flip} />}
+      {unknown > 0 && <Tile place="none" n={unknown} label="Not known" kept={!none.out} onFlip={none.flip} />}
     </div>
   )
 }
@@ -405,7 +438,7 @@ function Kinds(props: StepProps) {
   for (const c of reached) n[verdictOf(step, c, settings)]++
   return (
     <>
-      <p className="screen__measure">{step.measure}</p>
+      <p className="screen__measure">{count(reached.length)} companies reach this filter</p>
       <div className="screen__kinds">
         <Tile place="kind" n={n.pass} label={step.kinds!.pass} kept grow={n.pass} />
         <Tile place="kind" n={n.fail} label={step.kinds!.fail} kept={!on} grow={n.fail} onFlip={() => setSettings(setStep(settings, step.id, !on))} />
@@ -435,33 +468,69 @@ function Markets({ reached, market, pick }: { reached: ScreenCompany[]; market: 
   )
 }
 
-type PickProps = { data: Loaded; market: string | null; picks: Picks; setPicks: (p: Picks) => void }
+/** `data`: the companies of the chosen market. `all`: of every market, which is what a choice is kept for. */
+type PickProps = { data: Loaded; all: Loaded; market: string | null; picks: Picks; setPicks: (p: Picks) => void }
 const SIDE_WORDS = { beneficiary: 'Likely to gain', harmed: 'Likely to lose', supplier: 'Supplier groups' } as const
-/** The groups of one side, each a bar as long as it has companies, ticked in or out one by one or all at once. */
-function Groups({ side, data, market, picks, setPicks }: PickProps & { side: ScreenGroup['side'] }) {
-  const sizes = useMemo(() => data.groups.map((_, i) => data.companies.filter((c) => c.groups.includes(i)).length), [data])
-  const rows = data.groups.map((g, i) => ({ g, i })).filter(({ g }) => g.side === side)
-  const listed = rows.filter(({ i }) => sizes[i]).map(({ i }) => i)
+const TICK = { true: '✓', mixed: '–', false: '' } as const
+type Ticked = keyof typeof TICK
+const ticked = (n: number, of: number): Ticked => (!n ? 'false' : n === of ? 'true' : 'mixed')
+/** The groups of one side, each a bar as long as it has companies, ticked in or out one by one or all at once. A group
+ *  that covers several industries opens on them, and they are ticked the same way. */
+function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side: ScreenGroup['side'] }) {
+  const [open, setOpen] = useState<number | null>(null)
+  const rows = useMemo(() => data.groups.flatMap((g, i) => {
+    if (g.side !== side) return []
+    const subs = subsectorsIn(data.companies, i)
+    return [{ g, i, subs, n: subs.reduce((sum, s) => sum + s.n, 0), everywhere: subsectorsIn(all.companies, i).map((s) => s.industry) }]
+  }), [data, all, side])
   if (!rows.length) return null
-  const chosen = listed.filter((i) => picks.groups.includes(i)).length
-  const most = Math.max(1, ...sizes)
-  const turn = (ids: number[], on: boolean) => setPicks({ ...picks, groups: on ? [...new Set([...picks.groups, ...ids])].sort((a, b) => a - b) : picks.groups.filter((x) => !ids.includes(x)) })
+  const chosen = (i: number, industry: string) => picks.groups.includes(i) && !picks.out[i]?.includes(industry)
+  const state = (r: typeof rows[number]) => ticked(r.subs.filter((s) => chosen(r.i, s.industry)).length, r.subs.length)
+  const listed = rows.filter((r) => r.n)
+  const states = listed.map(state)
+  const whole: Ticked = states.every((s) => s === 'true') ? 'true' : states.every((s) => s === 'false') ? 'false' : 'mixed'
+  const most = Math.max(1, ...data.groups.map((_, i) => data.companies.filter((c) => c.groups.includes(i)).length))
+  const only = (r: typeof rows[number], industry: string | null) => <button type="button" className="screen__only" aria-label={`Only ${industry === null ? r.g.label : subsectorName(industry)}`} onClick={() => setPicks(pickOnly(data.groups, r.i, industry, r.everywhere))}>Only</button>
   return (
     <section className={`screen__side screen__side--${side}`}>
-      <button type="button" className="screen__group screen__group--all" role="checkbox" aria-checked={!chosen ? false : chosen === listed.length ? true : 'mixed'} disabled={!listed.length} onClick={() => turn(listed, chosen < listed.length)}>
-        <i className="screen__tick" aria-hidden>{!chosen ? '' : chosen === listed.length ? '✓' : '–'}</i><span>{side !== 'supplier' && <em aria-hidden>{SIDE_GLYPH[side]} </em>}{SIDE_WORDS[side]}</span>
+      <button type="button" className="screen__group screen__group--all" role="checkbox" aria-checked={listed.length ? whole : 'false'} disabled={!listed.length} onClick={() => setPicks(pickGroups(picks, listed.map((r) => r.i), whole !== 'true'))}>
+        <i className="screen__tick" aria-hidden>{listed.length ? TICK[whole] : ''}</i><span>{side !== 'supplier' && <em aria-hidden>{SIDE_GLYPH[side]} </em>}{SIDE_WORDS[side]}</span>
       </button>
       <ul className="screen__groups">
-        {rows.map(({ g, i }) => {
-          const on = picks.groups.includes(i) && sizes[i] > 0
+        {rows.map((r) => {
+          const { g, i, subs, n } = r
+          const now = n ? state(r) : 'false'
+          const several = subs.length > 1
+          const inside = subs.filter((s) => chosen(i, s.industry)).length
           return (
             <li key={i}>
-              <button type="button" className="screen__group" aria-pressed={on} disabled={!sizes[i]} onClick={() => turn([i], !on)}>
-                <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i>
-                <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!sizes[i] && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
-                <span className="screen__size" aria-hidden><i style={{ width: `${sizes[i] / most * 100}%` }} /></span>
-                <b>{count(sizes[i])}</b>
-              </button>
+              <div className="screen__pick">
+                <button type="button" className="screen__group" aria-pressed={now} disabled={!n} onClick={() => setPicks(pickGroups(picks, [i], now !== 'true'))}>
+                  <i className="screen__tick" aria-hidden>{TICK[now]}</i>
+                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
+                  <span className="screen__size" aria-hidden><i style={{ width: `${n / most * 100}%` }} /></span>
+                  <b>{count(n)}</b>
+                </button>
+                {n > 0 && only(r, null)}
+              </div>
+              {several && <button type="button" className="screen__more-in" aria-expanded={open === i} aria-label={`Subsectors of ${g.label}`} onClick={() => setOpen(open === i ? null : i)}>{now === 'mixed' ? `${inside} of ${subs.length}` : subs.length} subsectors<span aria-hidden> {open === i ? '▾' : '▸'}</span></button>}
+              {several && open === i && (
+                <ul className="screen__groups screen__groups--in" aria-label={`Subsectors of ${g.label}`}>
+                  {subs.map((s) => {
+                    const on = chosen(i, s.industry)
+                    return (
+                      <li key={s.industry} className="screen__pick">
+                        <button type="button" className="screen__group" aria-pressed={on} onClick={() => setPicks(pickSubsector(picks, i, s.industry, r.everywhere))}>
+                          <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i><span>{subsectorName(s.industry)}</span>
+                          <span className="screen__size" aria-hidden><i style={{ width: `${s.n / most * 100}%` }} /></span>
+                          <b>{count(s.n)}</b>
+                        </button>
+                        {only(r, s.industry)}
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
             </li>
           )
         })}
@@ -470,18 +539,18 @@ function Groups({ side, data, market, picks, setPicks }: PickProps & { side: Scr
   )
 }
 
-/** Point 7 as the chain it is: who supplies, and who is supplied. At least one end stays. */
-function Chain({ reached, ...props }: PickProps & { reached: ScreenCompany[] }) {
+/** The supply chain as it is: who supplies, and who is supplied. At least one end stays. */
+function Chain(props: PickProps) {
   const { data, picks, setPicks } = props
-  const chosen = new Set(picks.groups)
-  const size = (supplier: boolean) => reached.filter((c) => c.groups.some((i) => chosen.has(i) && (data.groups[i].side === 'supplier') === supplier)).length
+  // Who is on each side is the funnel's own count, taken as if that side stood alone.
+  const size = (chain: Picks['chain']) => { const both = runFunnel(props.data.companies, data.groups, { ...picks, chain }, freshSettings()); return both.find((s) => s.id === 'suppliers')!.left.length }
   const suppliers = picks.chain !== 'direct'; const direct = picks.chain !== 'suppliers'
   return (
     <>
       <div className="screen__kinds screen__kinds--chain">
-        <Tile place="kind" n={size(true)} label="Suppliers" kept={suppliers} onFlip={() => setPicks({ ...picks, chain: suppliers ? 'direct' : direct ? 'all' : 'suppliers' })} />
+        <Tile place="kind" n={size('suppliers')} label="Suppliers" kept={suppliers} onFlip={() => setPicks({ ...picks, chain: suppliers ? 'direct' : direct ? 'all' : 'suppliers' })} />
         <span aria-hidden>→</span>
-        <Tile place="kind" n={size(false)} label="Companies they supply" kept={direct} onFlip={() => setPicks({ ...picks, chain: direct ? 'suppliers' : 'all' })} />
+        <Tile place="kind" n={size('direct')} label="Companies they supply" kept={direct} onFlip={() => setPicks({ ...picks, chain: direct ? 'suppliers' : 'all' })} />
       </div>
       {suppliers && <Groups side="supplier" {...props} />}
     </>
@@ -491,14 +560,14 @@ function Chain({ reached, ...props }: PickProps & { reached: ScreenCompany[] }) 
 const Marks = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   const card = scorecard(c, settings)
   return (
-    <span className="screen__marks" role="img" aria-label={`Passes ${card.passed} of ${card.known} points we have a number for`}>
-      {card.marks.map(({ step, verdict }) => <i key={step.id} className={`screen__mark screen__mark--${verdict}`} title={`${step.label}: ${step.show(c) ?? 'no number'}`} />)}
+    <span className="screen__marks" role="img" aria-label={`Passes ${card.passed} of ${card.known} filters it has a number for`}>
+      {card.marks.map(({ step, verdict }) => <i key={step.id} className={`screen__mark screen__mark--${verdict}`} title={`${step.label}: ${step.show(c) ?? 'not known'}`} />)}
     </span>
   )
 }
 const Score = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   const card = scorecard(c, settings)
-  return <span className="screen__score" title={`Passes ${card.passed} of the ${card.known} points we have a number for`}><b>{card.passed}</b>/{card.known}</span>
+  return <span className="screen__score" title={`Passes ${card.passed} of the ${card.known} filters it has a number for`}><b>{card.passed}</b>/{card.known}</span>
 }
 
 function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Loaded; settings: Settings; open: boolean; toggle: (row: string) => void }) {
@@ -527,7 +596,7 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
       <ul className="screen__where">{c.groups.map((i) => <li key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}><span aria-hidden>{SIDE_GLYPH[data.groups[i].side]}</span> {data.groups[i].label}</li>)}</ul>
       <dl className="screen__answers">
         {answersFor(c, settings, data.news_days).map((a) => ({ ...a, sign: a.mixed && a.verdict !== 'fail' ? 'mixed' as const : a.verdict })).map((a) => (
-          <div key={a.point}>
+          <div key={a.id}>
             <dt><i className={`screen__sign screen__sign--${a.sign}`} aria-label={MARK[a.sign].word}>{MARK[a.sign].glyph}</i>{a.label}</dt>
             <dd>
               {a.text}{a.link && <> <a className="screen__source" href={a.link.url} target="_blank" rel="noreferrer">{a.link.label} ↗</a></>}{a.source && <> <span className="screen__from">{a.source}</span></>}
@@ -541,11 +610,13 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
 }
 
 /** The way a column is usually read: best first. */
-const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'discovered'])
+const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'discovered', 'debt', 'short', 'funds'])
 
 function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
   rows: ScreenCompany[]; data: Loaded; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
 }) {
+  // The market value has a column of its own, also where it is a filter.
+  const shown = stepsOf(settings).filter((s) => s.id !== 'size')
   const head = (key: SortKey, label: string, note?: string) => (
     <th key={key} scope="col" aria-sort={sort.key === key ? (sort.down ? 'descending' : 'ascending') : undefined} title={note}>
       <button type="button" onClick={() => setSort({ key, down: sort.key === key ? !sort.down : !LOW_FIRST.has(key) })}>{label}<span aria-hidden>{sort.key === key ? (sort.down ? ' ↓' : ' ↑') : ''}</span></button>
@@ -555,8 +626,8 @@ function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
     <div className="screen__tablewrap">
       <table className="screen__table">
         <thead><tr>
-          <th scope="col">Company</th>{head('fits', 'Fits')}{head('size', 'Size', 'Market value')}
-          {STEPS.map((s) => head(s.id, s.label, `${s.measure}: ${levelWords(s, settings.levels[s.id])}`))}
+          <th scope="col">Company</th>{head('fits', 'Fits')}{head('size', 'Market value')}
+          {shown.map((s) => head(s.id, s.label, `${noteOf(s, settings)}: ${levelWords(s, settings.levels[s.id], s.level && signOf(s, settings))}`))}
         </tr></thead>
         <tbody>
           {rows.map((c) => {
@@ -566,9 +637,9 @@ function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
                 <th scope="row"><button type="button" aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle(rowOf(c)) }}>{c.name}</button><small>{c.ticker}{c.industry && ` · ${c.industry}`}</small></th>
                 <td><Score c={c} settings={settings} /></td>
                 <td>{c.market_cap_musd === null ? '–' : money(c.market_cap_musd)}</td>
-                {scorecard(c, settings).marks.map(({ step, verdict }) => <td key={step.id}><span className={`screen__cell screen__cell--${verdict}`}>{step.show(c) ?? '–'}<span className="smap__sr"> {MARK[verdict].word}</span></span></td>)}
+                {scorecard(c, settings).marks.filter(({ step }) => step.id !== 'size').map(({ step, verdict }) => <td key={step.id}><span className={`screen__cell screen__cell--${verdict}`}>{step.show(c) ?? '–'}<span className="smap__sr"> {MARK[verdict].word}</span></span></td>)}
               </tr>,
-              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={STEPS.length + 3}><Detail c={c} data={data} settings={settings} /></td></tr>,
+              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={shown.length + 3}><Detail c={c} data={data} settings={settings} /></td></tr>,
             ]
           })}
         </tbody>
