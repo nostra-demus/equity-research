@@ -18,10 +18,13 @@ async function check(name: string, fn: () => Promise<void> | void) {
   }
 }
 
-async function eventually(predicate: () => boolean, message: string) {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    if (predicate()) return
-    await new Promise((resolve) => setTimeout(resolve, 0))
+/** Waits by the clock, not by a count of turns: a refresh syncs its saved view to disk, which a busy machine can hold
+ *  up for longer than any number of empty turns. */
+async function eventually(predicate: () => boolean | Promise<boolean>, message: string) {
+  const end = performance.now() + 10_000
+  while (performance.now() < end) {
+    if (await predicate()) return
+    await new Promise((resolve) => setTimeout(resolve, 1))
   }
   assert.fail(message)
 }
@@ -367,10 +370,7 @@ await check('serves last-good immediately while exactly one slow background refr
   release()
   await eventually(() => calls === 4, 'the background query did not finish')
   let fresh = await reader.read()
-  for (let attempt = 0; attempt < 100 && fresh.status.state !== 'healthy'; attempt++) {
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    fresh = await reader.read()
-  }
+  await eventually(async () => (fresh = await reader.read()).status.state === 'healthy', 'the finished refresh was never served')
   assert.equal(fresh.items[0].summary, 'Generation 2')
   assert.equal(fresh.status.state, 'healthy')
 })
