@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:53:06Z",
+  "generated_at": "2026-12-30T13:01:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-628",
@@ -493,6 +493,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-652",
+      "headline": "SMBC to become Yes Bank promoter by acquiring 62% stake; to infuse Rs 53,180 cr",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/companies/smbc-to-become-yes-bank-promoter-by-acquiring-62-stake-to-infuse-rs-53180-cr-4272353",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T12:48:58Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SMBC will acquire a 62% stake in Yes Bank for Rs 53,180 crore, becoming its promoter.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SMBC will acquire a 62% stake in Yes Bank for Rs 53,180 crore, becoming its promoter.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "SMBC",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-650",
       "headline": "Taser Maker Axon Bets $1.1 Billion on Drone Maker Skydio",
       "headline_en": null,
@@ -751,6 +805,104 @@
           "name": "YES Bank",
           "ticker": "YESBANK",
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-661",
+      "headline": "ADNOC transfers 24.9% stake in Austrian energy company",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/energy/adnoc-transfers-24-9-per-cent-stake-in-austrian-energy-company",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T11:49:09Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "ADNOC is transferring a 24.9% stake in an Austrian energy company, representing a significant capital and strategic transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ADNOC is transferring a 24.9% stake in an Austrian energy company, representing a significant capital and strategic transaction.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ADNOC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-660",
+      "headline": "Leaked video shows Gucci chief Luca de Meo saying his top customers are ‘cows’ who should be milked ‘until exhaustion,’ tanking company stock",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/30/leaked-video-gucci-kering-luca-de-meo-cows-milked-until-exhaustion/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T11:41:57Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "A leaked video showing the CEO making derogatory comments about customers creates a severe management credibility and brand risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A leaked video showing the CEO making derogatory comments about customers creates a severe management credibility and brand risk event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gucci",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -1859,159 +2011,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-220",
-      "headline": "South Korea blocks Naver’s US$11 billion takeover of crypto exchange operator",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/south-korea-blocks-navers-us11-billion-takeover-of-crypto-exchange-operator",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T06:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-119",
-      "headline": "Hyundai Motor, Kia Agree to $80 Million U.S. Settlement Over Engine Defect Claims",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284958",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:40:05Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Hyundai and Kia agreed to an $80 million settlement regarding engine defect claims, impacting cash flow and legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hyundai and Kia agreed to an $80 million settlement regarding engine defect claims, impacting cash flow and legal risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Kia",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-280",
-      "headline": "Waaree Energies shares fall as firm cancels Rs 3,900 capex plans for Greenfield Project, but announces these new investments",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/waaree-energies-shares-fall-as-firm-cancels-rs-3900-capex-plans-for-greenfield-project-but-announces-these-new-investments/articleshow/137159571.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:34:02Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Waaree Energies",
-          "ticker": "WAAREEENER",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329606,77 +329605,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4ecf8bb31ab3",
-      "idea_version": "IDEAV-084d978204252480",
-      "idea_version_started_at": "2026-12-29T01:37:30Z",
-      "ticker": "NUS",
-      "company": "Nu Skin Enterprises, Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Nu Skin announced a proposed buyout by Sandlot Partners NS Parent LLC, which typically provides a price floor or premium over current trading levels.",
-      "why_now": "The proposed acquisition was disclosed on December 29, 2026, with an anticipated closing window in the first half of 2027.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-296312b13b23"
-      ],
-      "primary_source_event_id": "EVT-296312b13b23",
-      "source_headlines": [
-        "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027"
-      ],
-      "source_headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
-      "source_url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T00:58:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-29T01:37:30Z",
-      "decay_at": "2026-12-30T12:58:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-9a8245c32e89",
       "idea_version": "IDEAV-9624ff456f1794ce",
       "idea_version_started_at": "2026-12-30T02:13:34Z",
@@ -331540,78 +331468,6 @@
       "surfaced_at": "2026-12-29T03:46:46Z",
       "updated_at": "2026-12-29T03:46:46Z",
       "decay_at": "2026-12-30T14:21:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-83131c32c3ef",
-      "idea_version": "IDEAV-d7444fca6f33fa0b",
-      "idea_version_started_at": "2026-12-29T01:37:30Z",
-      "ticker": "NXT",
-      "company": "NextDC Ltd",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "NextDC rejected control bids from Goodman Group and Digital Realty, signaling potential ongoing takeover premiums or bidding competition for data center assets.",
-      "why_now": "NextDC publicly rejected the unsolicited takeover pressure on December 29, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8f6b2ee80e0d"
-      ],
-      "primary_source_event_id": "EVT-8f6b2ee80e0d",
-      "source_headlines": [
-        "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
-      ],
-      "source_headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
-      "source_url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T00:54:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-29T01:37:30Z",
-      "decay_at": "2026-12-30T12:54:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -334326,6 +334182,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4ecf8bb31ab3",
+      "idea_version": "IDEAV-084d978204252480",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "NUS",
+      "company": "Nu Skin Enterprises, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Nu Skin announced a proposed buyout by Sandlot Partners NS Parent LLC, which typically provides a price floor or premium over current trading levels.",
+      "why_now": "The proposed acquisition was disclosed on December 29, 2026, with an anticipated closing window in the first half of 2027.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-296312b13b23"
+      ],
+      "primary_source_event_id": "EVT-296312b13b23",
+      "source_headlines": [
+        "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027"
+      ],
+      "source_headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
+      "source_url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T00:58:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:58:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-05912cd9fdd0",
       "idea_version": "IDEAV-4d4932bb805db728",
       "idea_version_started_at": "2026-12-29T01:37:30Z",
@@ -334461,6 +334388,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-83131c32c3ef",
+      "idea_version": "IDEAV-d7444fca6f33fa0b",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "NXT",
+      "company": "NextDC Ltd",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "NextDC rejected control bids from Goodman Group and Digital Realty, signaling potential ongoing takeover premiums or bidding competition for data center assets.",
+      "why_now": "NextDC publicly rejected the unsolicited takeover pressure on December 29, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8f6b2ee80e0d"
+      ],
+      "primary_source_event_id": "EVT-8f6b2ee80e0d",
+      "source_headlines": [
+        "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
+      ],
+      "source_headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
+      "source_url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T00:54:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:54:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336705,14 +336704,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 46,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 269,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 21
       },
       "short": {
         "total_count": 277,
@@ -336736,6 +336735,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4ecf8bb31ab3",
+        "idea_version": "IDEAV-084d978204252480",
+        "idea_version_started_at": "2026-12-29T01:37:30Z",
+        "ticker": "NUS",
+        "company": "Nu Skin Enterprises, Inc.",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Nu Skin announced a proposed buyout by Sandlot Partners NS Parent LLC, which typically provides a price floor or premium over current trading levels.",
+        "why_now": "The proposed acquisition was disclosed on December 29, 2026, with an anticipated closing window in the first half of 2027.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-296312b13b23"
+        ],
+        "primary_source_event_id": "EVT-296312b13b23",
+        "source_headlines": [
+          "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027"
+        ],
+        "source_headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
+        "source_url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T00:58:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T01:37:30Z",
+        "updated_at": "2026-12-29T01:37:30Z",
+        "decay_at": "2026-12-30T12:58:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T12:58:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-83131c32c3ef",
+        "idea_version": "IDEAV-d7444fca6f33fa0b",
+        "idea_version_started_at": "2026-12-29T01:37:30Z",
+        "ticker": "NXT",
+        "company": "NextDC Ltd",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "NextDC rejected control bids from Goodman Group and Digital Realty, signaling potential ongoing takeover premiums or bidding competition for data center assets.",
+        "why_now": "NextDC publicly rejected the unsolicited takeover pressure on December 29, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8f6b2ee80e0d"
+        ],
+        "primary_source_event_id": "EVT-8f6b2ee80e0d",
+        "source_headlines": [
+          "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
+        ],
+        "source_headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
+        "source_url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T00:54:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T01:37:30Z",
+        "updated_at": "2026-12-29T01:37:30Z",
+        "decay_at": "2026-12-30T12:54:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T12:54:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-021cb7d43110",
         "idea_version": "IDEAV-1e334ab2a315ab8f",
@@ -366825,156 +366973,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-da6afb69149d",
-        "idea_version": "IDEAV-9da879d8f0dea6a1",
-        "idea_version_started_at": "2026-12-16T04:11:35Z",
-        "ticker": "6723",
-        "company": "Renesas Electronics",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Acquiring a large-scale LCD plant for 85 billion yen allows Renesas to rapidly expand its internal manufacturing capacity for AI data center chips, reducing reliance on third-party foundries.",
-        "why_now": "The deal was announced on 2026-12-16, providing a clear catalyst for capacity-driven growth.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-724f42b02905"
-        ],
-        "primary_source_event_id": "EVT-724f42b02905",
-        "source_headlines": [
-          "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
-        ],
-        "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
-        "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
-        "source_name": "The Mainichi",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T04:00:08Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T04:11:35Z",
-        "updated_at": "2026-12-16T04:11:35Z",
-        "decay_at": "2026-12-17T16:00:08Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T04:13:54Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d38b8f11d860",
-        "idea_version": "IDEAV-04c1edbdc48ff225",
-        "idea_version_started_at": "2026-12-16T03:51:28Z",
-        "ticker": "MGH",
-        "company": "Maas Group Holdings",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company has formally rejected a $1.4 billion takeover bid on the grounds that it significantly undervalues the business, signaling potential for a higher revised offer.",
-        "why_now": "The rejection was reported on December 16, 2026, placing the stock in a live M&A valuation gap.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-24c11089cacd"
-        ],
-        "primary_source_event_id": "EVT-24c11089cacd",
-        "source_headlines": [
-          "ASX extends sell-off; Maas says $1.4b bid undervalues company"
-        ],
-        "source_headline": "ASX extends sell-off; Maas says $1.4b bid undervalues company",
-        "source_url": "https://www.afr.com/markets/equity-markets/asx-to-fall-dow-slides-as-investor-angst-persists-20261216-p61mr7?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 94,
-        "newest_source_at": "2026-12-16T03:27:03Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T23:11:10Z",
-        "updated_at": "2026-12-16T03:51:28Z",
-        "decay_at": "2026-12-17T15:27:03Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T04:13:54Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-18143907a2b3",
         "idea_version": "IDEAV-7f8e27456c3a11a0",
         "idea_version_started_at": "2026-12-16T02:51:28Z",
@@ -373675,7 +373673,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3793,
-    "live_count": 67,
+    "live_count": 65,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373694,9 +373692,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18671,
-    "news_picked_today": 1089,
-    "news_dropped_today": 10381
+    "news_seen_today": 18832,
+    "news_picked_today": 1128,
+    "news_dropped_today": 10503
   },
   "book_momentum": {
     "live_count": 8,
