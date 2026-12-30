@@ -522,11 +522,8 @@ function withRevisionRegistry<T>(
   throw new Error('revision clock registry recovery failed')
 }
 
-function upsertRevisionRecords(
-  db: DatabaseSync,
-  partitionDate: string,
-  records: Iterable<RevisionClockRecord>,
-): void {
+/** Writes one record at a time with one prepared statement: a cold registry takes in every row of every day. */
+function revisionUpsert(db: DatabaseSync, partitionDate: string): (record: RevisionClockRecord) => void {
   const insert = db.prepare(`
     INSERT INTO revision_clocks (
       revision_key, event_id, partition_date, found_at, observed_at, source_is_english
@@ -539,7 +536,7 @@ function upsertRevisionRecords(
       source_is_english = excluded.source_is_english
     WHERE excluded.partition_date < revision_clocks.partition_date
   `)
-  for (const record of records) {
+  return (record) => {
     insert.run(
       registryRevisionKey(record.revision_key),
       record.event_id,
@@ -549,28 +546,6 @@ function upsertRevisionRecords(
       record.source_is_english === true ? 1 : 0,
     )
   }
-}
-
-function upsertRevisionRecord(db: DatabaseSync, partitionDate: string, record: RevisionClockRecord): void {
-  db.prepare(`
-    INSERT INTO revision_clocks (
-      revision_key, event_id, partition_date, found_at, observed_at, source_is_english
-    ) VALUES (?, ?, ?, ?, ?, ?)
-    ON CONFLICT(revision_key) DO UPDATE SET
-      event_id = excluded.event_id,
-      partition_date = excluded.partition_date,
-      found_at = excluded.found_at,
-      observed_at = excluded.observed_at,
-      source_is_english = excluded.source_is_english
-    WHERE excluded.partition_date < revision_clocks.partition_date
-  `).run(
-    registryRevisionKey(record.revision_key),
-    record.event_id,
-    partitionDate,
-    record.found_at,
-    record.observed_at || null,
-    record.source_is_english === true ? 1 : 0,
-  )
 }
 
 function syncRevisionPartition(
@@ -594,10 +569,11 @@ function syncRevisionPartition(
     } catch { /* try archive/firehose */ }
   }
   const seen = new Set<string>()
+  const upsert = revisionUpsert(db, partitionDate)
   const accept = (record: RevisionClockRecord) => {
     if (seen.has(record.revision_key)) return
     seen.add(record.revision_key)
-    upsertRevisionRecord(db, partitionDate, record)
+    upsert(record)
   }
   for (const record of sweep?.records?.values() || []) accept(record)
   const needsLegacyFirehose = !sweep?.records
@@ -770,7 +746,7 @@ function prepareRevisionPartitionWrite(
   let active = true
   try {
     db.exec('BEGIN IMMEDIATE')
-    upsertRevisionRecords(db, partitionDate, durableRecords)
+    durableRecords.forEach(revisionUpsert(db, partitionDate))
     // The sweep bytes are not installed yet, so mark this partition dirty. The next lookup verifies
     // its durable source stamp after the atomic rename and reconciles if a crash interrupted either side.
     db.prepare(`
