@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { MODEL_PRICE_REFRESH_MS, MODEL_REFRESH_MS, MODEL_SIGNALS, modelAssessed, modelTotal, rankModel, signalResult, UNIVERSE_URL,
+import { MODEL_PRICE_REFRESH_MS, MODEL_SIGNALS, modelAssessed, modelTotal, rankModel, signalResult, UNIVERSE_URL,
   type ModelPricesRead, type ModelRead, type ModelRow } from '../../../../shared/universe-model'
 import { api } from '../../lib/api'
 import { ModelSignalDialog, type ModelSelection } from './ModelSignalDialog'
@@ -9,8 +9,7 @@ const date = (value: string | null) => value ? new Date(value).toLocaleString() 
 
 export function modelPriceView(row: ModelRow, prices?: ModelPricesRead | null, unavailable = false, now = Date.now()) {
   const quote = prices?.rows.find((entry) => entry.ticker === row.ticker && entry.company === row.company)?.quote
-  if (!quote) return { price: row.price, label: `${now - Date.parse(row.retrieved_at) >= MODEL_REFRESH_MS ? 'Saved · ' : ''}Finviz · delayed`,
-    time: `Checked ${date(row.retrieved_at)}`, title: `Retrieved ${date(row.retrieved_at)}. Finviz does not supply an individual quote timestamp here.` }
+  if (!quote) return { price: null, label: 'Not available', time: '', title: 'No current price from the feed' }
   const age = quote.as_of ? now - Date.parse(quote.as_of) : Infinity
   const saved = unavailable || quote.stale || now - Date.parse(quote.retrieved_at) > 3 * MODEL_PRICE_REFRESH_MS
   const state = !quote.as_of ? 'Time unavailable' : quote.as_of_is_close ? 'Last close' : quote.delayed || quote.real_time === false ? 'Delayed'
@@ -137,10 +136,10 @@ export function ModelView() {
     {failure && <div className="model__error" role="alert"><span>{failure}{(read?.error || read?.data?.error) && read?.next_refresh_at && ` Retry after ${date(read.next_refresh_at)}.`}</span>
       {read?.error?.startsWith('Model updated.') ? <button type="button" onClick={() => window.location.reload()}>Reload</button>
         : <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
-    {priceError && !!shown.length && <p role="status">Price feed unavailable · saved prices shown.</p>}
+    {priceError && !!shown.length && <p role="status">Price feed unavailable{prices?.rows.some((row) => row.quote) ? ' · saved prices shown' : ''}.</p>}
     <details className="model__rules"><summary>Data & coverage</summary>
-      <p>{read?.closed ? 'Finviz is no longer read: its companies, prices and data are the last copy, each with its own date.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
-      <p>Company data · {read?.data ? `${read.data.captured.toLocaleString()} / ${read.data.expected.toLocaleString()} views collected${read.data.refreshing ? ' · collecting' : ''}` : 'awaiting collection'}{read?.closed ? '' : ' · hourly refresh target between price checks'}. Open a company for details.</p>
+      <p>{read?.closed ? 'The company list is the last one read from Finviz. Its prices and company data are hidden.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
+      <p>Company data · {read?.closed ? 'not available' : read?.data ? `${read.data.captured.toLocaleString()} / ${read.data.expected.toLocaleString()} views collected${read.data.refreshing ? ' · collecting' : ''}` : 'awaiting collection'}{read?.closed ? '' : ' · hourly refresh target between price checks'}. Open a company for details.</p>
       {read?.data?.error && <p role="alert">{read.data.error}</p>}
       {!read?.complete && <p>Partial coverage · only retrieved companies are ranked.</p>}
       <p>Event archive · {eventCoverage?.reports_scanned ? `checked ${date(eventCoverage.checked_at)}` : eventCoverage?.refreshing ? 'loading saved reports' : 'coverage unavailable'} · {eventCoverage?.archive_days ?? 0} days covered in the 90-day window.</p>

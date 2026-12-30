@@ -18,6 +18,13 @@ export interface ExchangeRequests {
 
 let logging: string | null = null
 
+/** Every host this process asked since it started counting, barred or not. A site that is missing here was not asked, and
+ *  the sites that are here show that the counting sees the traffic. Host names only: an address can carry a key. */
+export interface OutboundHosts { since: string | null; hosts: { host: string; count: number; last_at: string }[] }
+const hosts = new Map<string, { count: number; last_at: string }>()
+let counting: string | null = null
+export const outboundHosts = (): OutboundHosts => ({ since: counting, hosts: [...hosts].map(([host, seen]) => ({ host, ...seen })).sort((a, b) => b.count - a.count || a.host.localeCompare(b.host)) })
+
 /** Write down every request to these exchanges from now on. Called once by whichever process runs the scanner. */
 export function logExchangeRequests(stateDir: string): void {
   const write = (line: Line) => {
@@ -32,9 +39,11 @@ export function logExchangeRequests(stateDir: string): void {
     } catch { /* the count must never stop a read */ }
   }
   if (!logging) {
+    counting = new Date().toISOString()
     diagnostics.subscribe('undici:request:create', (message: any) => {
       try {
         const host = new URL(String(message.request.origin)).hostname
+        hosts.set(host, { count: (hosts.get(host)?.count ?? 0) + 1, last_at: new Date().toISOString() })
         if (logging && barsPrograms(host)) write({ at: new Date().toISOString(), host, path: String(message.request.path).split('?')[0] })
       } catch { /* not an address: nothing to count */ }
     })

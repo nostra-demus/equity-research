@@ -2,8 +2,9 @@
 
 **Stopped on 30 December 2026.** Finviz's `robots.txt` has `Disallow: /screener/stocks?*` for every program (`User-agent: *`).
 Every address this collector asked is one of those, and none is among the few it allows. The app no longer sends any request
-to Finviz: the code that did is gone, `next_refresh_at` is null and `closed` is true. The saved file stays as it was, each
-view with its own date. Everything below describes how that data was collected.
+to Finviz: the code that did is gone, `next_refresh_at` is null and `closed` is true. The saved file stays as it was.
+Its numbers are not shown, because nothing found on the site allows it: only the companies' names, countries, sectors and
+industries leave the collector, with the day they were read. Everything below describes how that data was collected.
 
 The Universe Model collector uses the explicit filters in the owner's screen: market cap over
 $2bn and average volume over 50k. The saved preset ID is account-local; it is not authentication.
