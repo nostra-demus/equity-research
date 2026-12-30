@@ -334,7 +334,7 @@ function identify(req: FastifyRequest): { user: string; userVia: 'cf-access' | '
   return { user: 'local', userVia: 'local' }
 }
 
-// CSRF guard for non-preflighted writes. multipart/form-data is a CORS "simple request" (no preflight),
+// CSRF guard for writes. multipart/form-data is a CORS "simple request" (no preflight),
 // so a hostile cross-origin page could POST one carrying the operator's Access cookie and write to Drive
 // (CORS only blocks reading the response, not the write). Reject when an Origin header is present and not
 // on the CORS allow-list. A MISSING Origin = same-origin browser request or a non-browser client (curl,
@@ -345,6 +345,14 @@ function originAllowed(req: FastifyRequest): boolean {
   if (!origin) return true
   return CORS_ALLOWED_ORIGINS.some((o) => (o instanceof RegExp ? o.test(origin) : o === origin))
 }
+// Every write goes through it here, not route by route: bodyless POSTs and form-encoded bodies need no
+// preflight either (the '*' parser above reads JSON out of them), so a route that forgot its own check
+// could be driven from any page a signed-in user opened.
+app.addHook('onRequest', async (req, reply) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !originAllowed(req)) {
+    return reply.code(403).send({ error: 'cross-origin request rejected' })
+  }
+})
 
 // ---------- SSE helper ----------
 // Every live SSE response is tracked here so graceful shutdown can end them cleanly (see below). All four
