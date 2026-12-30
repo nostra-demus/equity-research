@@ -47,7 +47,8 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   await bar.getByRole('button', { name: new RegExp(second.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(second.title)
   const tally = themeTally(second, board.sources)
-  await expect(reader.getByText(`${tally.sources} sources: ${tally.counted} public-market`, { exact: false })).toBeVisible()
+  // The top of a theme is two cards and no more: how widely held, and where it sits on the hype cycle.
+  await expect(reader.locator('.treader__facts dt')).toHaveText(['How widely held', 'On the hype cycle'])
 
   // Who gains and who loses, as a map: losers left of the centre line and gainers right of it, every
   // industry the board names drawn once, inference said plainly.
@@ -63,7 +64,9 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   // Companies: only the ones the sources name, each filed under a sector.
   const companies = reader.locator('#treader-companies')
   if (second.companies.length) {
-    await expect(companies.getByRole('columnheader')).toHaveText(['Company', 'Sector', 'Side', 'Why the source names it', 'Named by'])
+    // The Sector column says in its own heading that the filing is ours, not a source's.
+    await expect(companies.getByRole('columnheader')).toHaveText(['Company', 'Sector Our filing', 'Side', 'Why the source names it', 'Named by'])
+    await expect(companies.getByRole('columnheader', { name: /Sector/ })).toHaveAttribute('title', /not the source’s words/)
     await expect(companies.locator('tbody tr')).toHaveCount(second.companies.length)
     await expect(companies.getByText(second.companies[0].name, { exact: true })).toBeVisible()
     await expect(companies.locator('tbody tr').first().locator('.treader__cosectorname')).toHaveText(second.companies[0].sector!)
@@ -84,7 +87,18 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
     await expect(views.locator('.treader__source')).toHaveCount(tally.challenges)
     await views.getByRole('button', { name: /^Everyone/ }).click()
   }
-  if (tally.apart.venture_capital) await expect(views.getByText('cannot lift this theme', { exact: false })).toBeVisible()
+  // Venture capital is its own group. What that does to the label is the heading's tooltip, never a box.
+  if (tally.apart.venture_capital) await expect(views.getByRole('heading', { name: /^Venture capital firms/ })).toHaveAttribute('title', 'Venture capital firms cannot lift a label.')
+
+  // No paragraph on the page explains how to read it (DESIGN.md §12): a section goes from its heading
+  // straight to its content, and the footer is the one line that says what the page is.
+  await expect(reader.locator('.treader__lede, .treader__note, .hype__rule')).toHaveCount(0)
+  for (const gone of ['Sectors and their industries', 'Only companies a source named', 'Each source’s own claim', 'invest in private companies', 'No source names these sectors']) {
+    await expect(reader.getByText(gone, { exact: false })).toHaveCount(0)
+  }
+  await expect(reader.locator('#treader-sectors > h3 + .smap')).toHaveCount(1)
+  await expect(reader.locator('#treader-views > h3 + .treader__filters')).toHaveCount(1)
+  await expect(reader.locator('.treader__foot')).toContainText('not our forecast and not a recommendation')
 
   // The page has these sections and no others. The board still records what would change a theme, but
   // that section was taken off the page at the owner's request.
@@ -154,7 +168,8 @@ test('the agreement label follows the balance of views, with a bar of the same c
     await expect(held.locator('.tdesk__label')).toHaveText(CONSENSUS_LABEL[theme.consensus])
     await expect(held.locator('.agree--full')).toHaveAttribute('aria-label', words(tally))
     await expect(held.locator('.agree__counts > span')).toHaveText(parts.map((k) => new RegExp(`^${tally[k]} `)))
-    await expect(held).toContainText(CONSENSUS_MEANING[theme.consensus])
+    await expect(held.locator('.tdesk__label')).toHaveAttribute('title', new RegExp(`^${CONSENSUS_MEANING[theme.consensus].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+    await expect(held).not.toContainText(CONSENSUS_MEANING[theme.consensus]) // the rule is the label's tooltip, not a sentence under it
     if (parts.length > 1) {
       const widths = await held.locator('.agree--full .agree__part').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width))
       const order = parts.map((k) => tally[k])
@@ -435,7 +450,8 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   const hype = page.getByRole('region', { name: 'All themes on the hype cycle' })
 
   // It says whose chart this is, and how much went into it.
-  await expect(hype.locator('.hype__head')).toContainText('This is our own hype cycle, not Gartner’s')
+  await expect(hype.locator('.hype__head h2 .treader__inference')).toHaveText('Our own, not Gartner’s')
+  await expect(hype.locator('.hype__head p')).toHaveCount(0) // a tag in the title, never a paragraph under it
   await expect(hype.locator('.hype__facts dd')).toHaveText(['3', '5', '3']) // firms, readings, themes
 
   // A marker's look says how sure its place is, and the legend lists only the looks on show.
@@ -522,10 +538,16 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await first.click()
   const reader = page.getByRole('article')
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(raw.themes[0].title)
+  // The top card is the curve in miniature: the dot at the best guess, the stretch of the votes, few words.
   const card = reader.locator('.treader__hypecard')
-  await expect(card).toContainText('Trough of disillusionment, mid in the phase.')
-  await expect(card).toContainText('Our best guess from 3 firms and our own reading: firms differ.')
-  await expect(card.locator('.hrange__cell--in')).toHaveCount(6)
+  await expect(card.locator('strong')).toHaveText('Trough of disillusionment, mid')
+  await expect(card.locator('.hype__agree--mixed')).toHaveText('Firms differ')
+  await expect(card.locator('.hmini')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
+  await expect(card.locator('.hmini__range, .hmini__dot')).toHaveCount(2)
+  const dot = (await card.locator('.hmini__dot').boundingBox())!
+  const band = (await card.locator('.hmini__band').boundingBox())!
+  expect(dot.x).toBeGreaterThan(band.x) // the dot sits inside the band drawn over its own phase
+  expect(dot.x + dot.width).toBeLessThan(band.x + band.width)
   const section = reader.locator('#treader-hype')
   await expect(section.locator('.hype__agree--mixed')).toHaveText('Firms differ')
   await expect(section.locator('.hype__range')).toHaveCount(1) // drawn without pointing: this theme is the subject
@@ -539,22 +561,25 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await voices.first().focus()
   await expect(section.getByRole('status')).toContainText('Generative AI: Trial ring')
   await voices.first().blur()
-  await expect(section).toContainText('Our own best guess, not Gartner’s chart: worked out from 3 readings by 3 firms and our own reading.')
-  await expect(section).toContainText('The votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
-  await expect(section).toContainText('The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.')
+  // Whose chart it is: three words in the heading. How a place is worked out: tooltips, not sentences.
+  await expect(section.getByRole('heading', { level: 3 }).locator('.treader__inference')).toHaveText('Our own, not Gartner’s')
+  await expect(section.locator('.hype__agree--mixed')).toHaveAttribute('title', 'The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.')
+  await expect(section.getByRole('list', { name: 'How to read the markers' }).getByRole('listitem').filter({ hasText: 'From the earliest to the latest vote' })).toHaveAttribute('title', /^One vote per firm, plus our own\./)
+  await expect(section).not.toContainText('Our own best guess, not Gartner’s chart')
   const mine = section.locator('.hype__readings tbody tr')
   await expect(mine).toHaveCount(4)
   await expect(mine.locator('th')).toHaveText(['Thoughtworks', 'Gartner', 'McKinsey', 'Our own reading']) // earliest place first, ours last
   await expect(mine.nth(3)).toContainText('Trough of disillusionment, early')
   await expect(mine.nth(3)).toContainText('Counts once')
-  await expect(section).toContainText('One vote per firm.')
+  await expect(section).not.toContainText('One vote per firm')
   await expect(section).toContainText(raw.themes[0].hype_cycle.rationale)
   await expect(section).not.toContainText('Gartner does not chart this theme itself')
 
   // A theme no firm places says so, and shows no range, no firms and no table.
   await page.getByRole('navigation', { name: 'Investor themes' }).getByRole('button', { name: new RegExp(raw.themes[1].title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(raw.themes[1].title)
-  await expect(reader.locator('.treader__facts')).toContainText('our own reading alone: no firm places it')
+  await expect(reader.locator('.treader__hypecard .treader__inference')).toHaveText('Our inference')
+  await expect(reader.locator('.treader__hypecard .hmini__range')).toHaveCount(0)
   const lone = reader.locator('#treader-hype')
   await expect(lone).toContainText('None of the firms we read places this theme.')
   await expect(lone.locator('.hype__range, .hype__lane, .hype__readings, .hype__agree')).toHaveCount(0)
@@ -566,7 +591,6 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await expect(single.locator('.hype__agree--single')).toHaveText('One firm only')
   await expect(single.locator('.hype__range')).toHaveCount(0)
   await expect(single.getByRole('list', { name: 'How to read the markers' })).not.toContainText('From the earliest to the latest vote')
-  await expect(single).toContainText('Every vote lands on the same place: Innovation trigger, late.')
   await expect(single.locator('.hype__readings tbody tr')).toHaveCount(2)
 })
 
@@ -580,7 +604,13 @@ test('the sources view lists who was read and marks a paywalled source instead o
   const row = view.locator('.tsources__row', { hasText: paywalled.name })
   await expect(row.getByText('Behind a paywall')).toBeVisible()
   await expect(row.locator('details')).toHaveCount(0)
+  // The counts open the page, because they say how complete the board is. How it was built waits in a fold.
+  await expect(view.locator('.hype__facts dt').first()).toHaveText('On the trusted list')
+  await expect(view.locator('.hype__facts dd').first()).toHaveText(String(trusted.length))
+  await expect(view.getByText('/screener:themes')).toBeHidden()
+  await view.getByText('How this board was built').click()
   await expect(view.getByText('/screener:themes')).toBeVisible()
+  await expect(view.locator('.tsources__why:not(.tsources__why--note), .treader__note')).toHaveCount(0) // no line says who a source is
   const readSource = board.sources.find((s) => s.status === 'read' && s.documents.length > 0)!
   const readRow = view.locator('.tsources__row', { hasText: readSource.name }).first()
   await readRow.locator('summary').click()

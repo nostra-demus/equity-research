@@ -37,8 +37,6 @@ export interface SectorMapModel {
   lanes: MapLane[]
   /** Blocks reserved on each side of the centre line, so every bar shares one scale. */
   scale: number
-  /** Standard sectors the theme names nowhere, in the standard order. */
-  untouched: GicsSector[]
   gainRows: number
   loseRows: number
   /** Sectors with rows on both sides. */
@@ -99,7 +97,6 @@ export function buildSectorMap(theme: Pick<InvestorTheme, 'sectors' | 'companies
   return {
     lanes,
     scale: Math.max(1, ...rows.map((r) => r.blocks)),
-    untouched: GICS_SECTORS.filter((sector) => !lanes.some((lane) => lane.sector === sector)),
     gainRows: rows.filter((r) => r.row.side === 'beneficiary').length,
     loseRows: rows.filter((r) => r.row.side === 'harmed').length,
     split: lanes.filter((lane) => lane.standing === 'split').map((lane) => lane.sector),

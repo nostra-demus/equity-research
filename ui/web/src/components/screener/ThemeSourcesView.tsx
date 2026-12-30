@@ -1,8 +1,10 @@
-// The trusted list beside what the board actually read: who was read, who could not be, and why each is
-// on the list. A source behind a paywall is listed and marked — it is never quoted (free material only).
+// The trusted list beside what the board actually read: who was read and who could not be. The counts are
+// the page's first line, because they say how complete the board is. Why a source is on the list is its
+// name's tooltip, and how the board was built waits in a fold: neither is printed on the page (ui/web/DESIGN.md
+// §12, "No paragraph explains the page"). A source behind a paywall is listed and marked, and never quoted.
 
-import { SOURCE_STATUS_LABEL, sourceMix, type BoardCounts, type SourceGroup, type SourceRowStatus } from '../../lib/themeDesk'
-import { KEPT_APART_NOTE, countsTowardLabel, formatLooseDate, type ThemeBoard } from '../../../../shared/theme-board'
+import { SOURCE_STATUS_LABEL, type BoardCounts, type SourceGroup, type SourceRowStatus } from '../../lib/themeDesk'
+import { CONSENSUS_COUNTING_NOTE, countsTowardLabel, formatLooseDate, type ThemeBoard } from '../../../../shared/theme-board'
 
 const STATUS_GLYPH: Record<SourceRowStatus, string> = { read: '✓', paywalled: '⊘', unreachable: '!', no_recent_outlook: '–', not_on_board: '–' }
 
@@ -12,39 +14,39 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
   counts: BoardCounts
   refreshCommand: string | null
 }) {
-  const unread: string[] = []
-  if (counts.noRecentOutlook) unread.push(`${counts.noRecentOutlook} had no recent outlook we could find`)
-  if (counts.paywalled) unread.push(`${counts.paywalled} ${counts.paywalled === 1 ? 'sits' : 'sit'} behind a paywall`)
-  if (counts.unreachable) unread.push(`${counts.unreachable} could not be reached`)
-  if (counts.notOnBoard) unread.push(`${counts.notOnBoard} ${counts.notOnBoard === 1 ? 'has' : 'have'} not been read yet`)
+  const facts: [string, number][] = [
+    ['On the trusted list', counts.listed],
+    [`Read for ${formatLooseDate(board.as_of)}`, counts.read],
+    ['No recent outlook found', counts.noRecentOutlook],
+    ['Behind a paywall', counts.paywalled],
+    ['Could not be reached', counts.unreachable],
+    ['Not read yet', counts.notOnBoard],
+  ]
   return (
     <section className="tsources" aria-labelledby="tsources-title">
       <header className="hype__head">
         <h2 id="tsources-title">Sources we read</h2>
-        <p>
-          {counts.listed} sources are on the trusted list. For the board dated {formatLooseDate(board.as_of)}, {counts.read} were read
-          ({sourceMix(counts.countedRead, counts.apartRead, board.sources)}){unread.length ? `; ${unread.join(', ')}` : ''}.
-          Only free material is read. A source behind a paywall is listed and marked, never quoted.
-        </p>
-        <p className="treader__muted">{board.method}</p>
-        {refreshCommand && <p className="treader__muted">To rebuild the board from the sources: <code>{refreshCommand}</code></p>}
       </header>
+      <dl className="hype__facts">
+        {facts.filter(([, n], at) => at < 2 || n > 0).map(([label, n]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
+      </dl>
+      <details className="hype__fold tsources__method">
+        <summary>How this board was built</summary>
+        <p className="hype__note">{board.method}</p>
+        {refreshCommand && <p className="hype__note">To rebuild it from the sources: <code>{refreshCommand}</code></p>}
+      </details>
 
       {groups.map((g) => (
         <section key={g.kind} className="tsources__group" aria-label={g.label}>
-          <h3>{g.label} <span>{g.read} of {g.rows.length} read</span></h3>
-          {!countsTowardLabel(g.kind) && (
-            <p className="treader__note">{KEPT_APART_NOTE[g.kind]} Their views appear in each theme apart from the others and can never lift a theme’s label.</p>
-          )}
+          <h3 title={countsTowardLabel(g.kind) ? undefined : CONSENSUS_COUNTING_NOTE[g.kind]}>{g.label} <span>{g.read} of {g.rows.length} read</span></h3>
           <ul className="tsources__rows">
             {g.rows.map((r) => (
               <li key={r.source_id} className="tsources__row">
                 <div className="tsources__rowhead">
-                  <span className="treader__sourcename">{r.name}</span>
+                  <span className="treader__sourcename" title={r.why_trusted || undefined}>{r.name}</span>
                   <span className={`tsources__status tsources__status--${r.status}`}><span aria-hidden>{STATUS_GLYPH[r.status]}</span> {SOURCE_STATUS_LABEL[r.status]}</span>
                   {r.themes > 0 && <span className="tsources__themes">in {r.themes} {r.themes === 1 ? 'theme' : 'themes'}</span>}
                 </div>
-                {r.why_trusted && <p className="tsources__why">{r.why_trusted}</p>}
                 {r.status_note && <p className="tsources__why tsources__why--note">{r.status_note}</p>}
                 {r.documents.length > 0 && (
                   <details className="tsources__docs">

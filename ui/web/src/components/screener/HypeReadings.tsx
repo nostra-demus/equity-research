@@ -1,23 +1,51 @@
-// The parts of our own hype cycle that are not the curve (ui/web/DESIGN.md "Themes desk"): a small strip
-// that shows how far apart the firms are, and the table of what each firm said.
+// The small parts of our own hype cycle (ui/web/DESIGN.md "Themes desk"): the curve in miniature for a
+// theme's top card, a strip that shows how far apart the firms are, and the table of what each firm said.
 //
-// Both show what the board carries. Neither works a place out: that sum belongs to the publish gate
+// All three show what the board carries. None works a place out: that sum belongs to the publish gate
 // (frameworks/screener/THEME_BOARD.md §7).
 
 import { HYPE_PHASES, HYPE_PHASE_LABEL, HYPE_POSITIONS, formatLooseDate, type HypeSlot, type ThemeHype } from '../../../../shared/theme-board'
-import { slotIndex } from '../../lib/hypeCurve'
+import { HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, hypeCurvePath, hypeRangePath, hypeX, hypeY, slotIndex, slotT } from '../../lib/hypeCurve'
 import { HYPE_MAPPING_LABEL, rangeWords, readFrom, slotWords, type FirmReading } from '../../lib/hypeReadings'
+
+type Placed = Pick<ThemeHype, 'phase' | 'position' | 'range'>
+
+/** A place and its range in words: what the two small pictures below say to a screen reader. */
+const placeWords = (hype: Placed): string =>
+  `Best guess: ${slotWords(hype)}.${hype.range && slotIndex(hype.range.high) > slotIndex(hype.range.low) ? ` Votes run from ${rangeWords(hype.range)}.` : ''}`
+
+/** The mini curve's window onto the big drawing's own coordinates: the plot area and a little air around it. */
+const MINI = { x: HYPE_BOX.left - 16, y: HYPE_BOX.top - 34, width: HYPE_BOX.width - HYPE_BOX.left - HYPE_BOX.right + 32, height: HYPE_BASELINE_Y - HYPE_BOX.top + 50 }
+const MINI_CURVE = hypeCurvePath(120)
+
+/** The hype cycle in miniature, for a theme's top card: the curve, a faint band over the theme's phase, the
+ *  thick stretch from the earliest to the latest vote, and one dot at the best guess. It uses the big
+ *  drawing's geometry (lib/hypeCurve.ts), so the dot sits exactly where the theme's marker sits below. The
+ *  place is also said in words beside it, so nothing rests on the picture alone. */
+export function HypeMiniCurve({ hype }: { hype: Placed }) {
+  const at = slotT(hype.phase, hype.position)
+  const [from, to] = PHASE_SPAN[hype.phase]
+  const range = hype.range ? hypeRangePath(hype.range.low, hype.range.high) : null
+  return (
+    <svg className="hmini" role="img" aria-label={placeWords(hype)} viewBox={`${MINI.x} ${MINI.y} ${MINI.width} ${MINI.height}`}>
+      <rect className="hmini__band" x={hypeX(from)} width={hypeX(to) - hypeX(from)} y={MINI.y} height={HYPE_BASELINE_Y - MINI.y} />
+      <line className="hmini__base" x1={hypeX(0)} x2={hypeX(1)} y1={HYPE_BASELINE_Y} y2={HYPE_BASELINE_Y} />
+      {range && <path className="hmini__range" d={range} />}
+      <path className="hmini__curve" d={MINI_CURVE} />
+      <circle className="hmini__dot" cx={hypeX(at)} cy={hypeY(at)} r={22} />
+    </svg>
+  )
+}
 
 /** The curve's 15 places as a strip, in five groups of three. The stretch from the earliest to the latest
  *  vote is tinted and the best guess is the one tall, solid cell, so the strip reads without colour.
  *  A place with no range (one reading only, or a board from before our own hype cycle) is the tall cell alone. */
-export function HypeRangeStrip({ hype }: { hype: Pick<ThemeHype, 'phase' | 'position' | 'range'> }) {
+export function HypeRangeStrip({ hype }: { hype: Placed }) {
   const best = slotIndex(hype)
   const low = hype.range ? slotIndex(hype.range.low) : best
   const high = hype.range ? slotIndex(hype.range.high) : best
-  const words = `Best guess: ${slotWords(hype)}.${hype.range && high > low ? ` Votes run from ${rangeWords(hype.range)}.` : ''}`
   return (
-    <span className="hrange" role="img" aria-label={words}>
+    <span className="hrange" role="img" aria-label={placeWords(hype)}>
       {HYPE_PHASES.map((phase, p) => (
         <span key={phase} className="hrange__phase">
           {HYPE_POSITIONS.map((position, q) => {

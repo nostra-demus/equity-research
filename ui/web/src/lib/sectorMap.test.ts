@@ -64,7 +64,6 @@ const company = (name: string, side: ThemeCompany['side'], sector?: GicsSector, 
   assert.equal(map.scale, 4, 'one scale for every bar: the widest row')
   assert.deepEqual([map.gainRows, map.loseRows], [6, 3])
   assert.deepEqual(map.split, ['Information Technology'])
-  assert.deepEqual(map.untouched, GICS_SECTORS.filter((s) => !['Industrials', 'Health Care', 'Utilities', 'Information Technology', 'Energy', 'Financials'].includes(s)))
   assert.equal(sectorMapSummary(map), '6 industries likely to gain and 3 likely to lose, across 6 sectors. Information Technology has industries on both sides.')
 
   // Companies: a tie lands on the row with that sector AND those words; everything else stays off the map.
@@ -120,7 +119,6 @@ for (const rel of ['frameworks/screener/fixtures/theme_board.json', 'screener/th
     assert.equal(rows.length, theme.sectors.length, `${rel} ${theme.theme_id}: no row dropped or repeated`)
     assert.equal(new Set(rows.map((r) => r.key)).size, rows.length)
     assert.ok(map.lanes.every((l) => l.gains.every((r) => r.row.side === 'beneficiary' && r.row.sector === l.sector) && l.loses.every((r) => r.row.side === 'harmed' && r.row.sector === l.sector)))
-    assert.equal(map.lanes.length + map.untouched.length, GICS_SECTORS.length, 'every standard sector is either a band or listed as not named')
     assert.ok(rows.every((r) => r.blocks <= map.scale && map.scale <= MAX_BLOCKS))
     for (const c of theme.companies) {
       assert.ok(c.sector, `${rel} ${theme.theme_id}: ${c.name} is filed under a sector`)
