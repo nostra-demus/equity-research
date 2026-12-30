@@ -320,6 +320,10 @@ assert.equal(levelWords(stepOf('valuation'), 22), '22× or less')
   assert.ok(answersFor(co('A'), freshSettings()).every((a) => a.verdict === 'unknown' && a.text === (a.id === 'governance' ? 'News not read for it' : 'No number yet')))
 }
 
+// Governance: news with nothing bad, no news, news nobody could read, and news that is not clear are four answers.
+assert.deepEqual([co('A', { red_flags: [], in_news: true }), co('A', { red_flags: [] }), co('A'), co('A', { in_news: true })].map((c) => { const a = answersFor(c, freshSettings(), 90).find((x) => x.id === 'governance')!; return `${a.verdict}: ${a.text}` }),
+  ['pass: No bad report in 90 days of news', 'unknown: No important news in 90 days', 'unknown: News not read for it', 'unknown: The news is not clear on it'])
+
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
 assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
   ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE'])

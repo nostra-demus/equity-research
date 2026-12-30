@@ -509,7 +509,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const read = own && c.sources.owners?.from === 'finviz' ? { source: named(c.sources.owners) } : {}
         const period = newsDays ? `${newsDays} days` : 'the news'
-        const says = c.red_flags?.length ? 'Bad report in the news' : !c.in_news ? (c.red_flags ? `No important news in ${period}` : 'News not read for it') : c.red_flags ? `No bad report in ${newsDays ? `${period} of news` : period}` : 'A report that does not say if it is good or bad'
+        const says = c.red_flags?.length ? 'Bad report in the news' : !c.in_news ? (c.red_flags ? `No important news in ${period}` : 'News not read for it') : c.red_flags ? `No bad report in ${newsDays ? `${period} of news` : period}` : 'The news is not clear on it'
         return { ...base, ...read, text: `${says}${own && `. ${own}`}`, ...(c.red_flags?.length ? { news: c.red_flags } : {}) } }
       case 'guidance': { const says = newsSays(c.guidance)
         return !c.guidance?.length ? none : { ...base, text: says ? `Latest news is ${SAYS[says]}` : 'News takes no side', news: c.guidance, mixed: says === 'mixed' } }
