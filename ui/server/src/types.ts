@@ -1,3 +1,4 @@
+import type { MarketPrice } from './market-price'
 import type { ProviderExecutionProfile, RunProvider } from './providers/types'
 
 export type Sufficiency = 'Sufficient' | 'Partial' | 'Insufficient'
@@ -266,12 +267,13 @@ export interface CoverageGroup {
   tier: 'critical' | 'core' | 'recommended' | 'optional' // how much a gap costs (drives ordering + the chip)
   helps: string // precise: how much / how recent to upload + the consequence if absent
   present: boolean
-  via: 'file' | 'tab' | null // how it was satisfied (null when absent)
+  via: 'file' | 'tab' | 'live' | null // how it was satisfied (null when absent); 'live' = fetched, no document needed
   filename: string | null // the file that satisfies it (named, so "which document" is answered)
   sheet: string | null // the tab that satisfies it, when via === 'tab'
   ageMonths: number | null
   stale: boolean // present but older than this group's freshness threshold
   covers?: CoverageSub[] // sub-facets a group bundles (e.g. governance: board · shareholding · insider)
+  price?: MarketPrice // the live price itself, when via === 'live'
 }
 
 export interface DataStatus {

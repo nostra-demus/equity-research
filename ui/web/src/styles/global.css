@@ -1710,6 +1710,10 @@ a { color: inherit; }
 .cov__bar i { flex: 1; height: 7px; border-radius: 2px; background: var(--surface-3); }
 .cov__bar i[data-part="ok"] { background: var(--live); }
 .cov__bar i[data-part="old"] { background: var(--conv-warn); }
+.cov__price { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px; margin-top: 12px; }
+.cov__price b { color: var(--text); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cov__price .cov__why { grid-column: 1 / -1; }
+.cov__price .cov__why[data-doubt] { color: var(--warn-ink); }
 .cov[data-mode="guide"] .cov__scroll { max-height: 44vh; overflow-y: auto; }
 .cov__band h4 { display: flex; align-items: baseline; margin: 14px 0 6px; font-size: 12px; font-weight: 600; }
 .cov__band h4[data-need="must"] { color: var(--bad); }

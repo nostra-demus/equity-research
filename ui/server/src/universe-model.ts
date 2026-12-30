@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
 import type { FastifyRequest } from 'fastify'
 import { createUniverseEngine } from './universe-engine'
+import type { ListedPrice } from './market-price'
 import { isModelRead, MODEL_CLIENT_VERSION, MODEL_PRICE_REFRESH_MS, MODEL_REFRESH_MS, MODEL_SCHEMA, UNIVERSE_URL, type ModelPricesRead, type ModelRead, type ModelRow } from '../../shared/universe-model'
 import { createUniverseEventsReader } from './universe-events'
 import type { ScreenUniverse } from './theme-screen'
@@ -483,6 +484,11 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
   })
   app.addHook('onClose', async () => { await engine.close(); await model.close() })
   return {
+    /** One company's price as last read, whatever the rest of the list is doing. */
+    async price(ticker: string): Promise<ListedPrice | null> {
+      const row = (await model.read()).rows.find((r) => r.ticker.replace(/-/g, '.') === ticker)
+      return row?.price ? { company: row.company, price: row.price, retrieved_at: row.retrieved_at } : null
+    },
     /** Every covered company with its collected data and its dated news signals, for a reader inside the engine. */
     async companies(): Promise<ScreenUniverse> {
       const read = await model.read()

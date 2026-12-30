@@ -189,6 +189,15 @@ const CURRENCY_COUNTRY: Record<string, string> = {
   PLN: 'PL', TRY: 'TR', CZK: 'CZ', HUF: 'HU',
 }
 
+const EURO_COUNTRIES = new Set(['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'GR', 'IE', 'IT', 'NL', 'PT'])
+
+/** The currency a country's exchange quotes in, for a listing known only by its exchange. A line that trades in
+ *  another currency there then fails the currency gate, which is the safe way to be wrong. */
+export function countryCurrency(country: string | null | undefined): string | null {
+  if (country && EURO_COUNTRIES.has(country)) return 'EUR'
+  return Object.entries(CURRENCY_COUNTRY).find(([, cc]) => cc === country)?.[0] ?? null
+}
+
 /** Longest-substring match of the record's exchange against EXCHANGE_COUNTRY. Null when unrecognised. */
 
 
@@ -320,6 +329,10 @@ export function namesMatch(a: string | null | undefined, b: string | null | unde
  */
 const PLAUSIBLE_MIN_RATIO = 0.05
 const PLAUSIBLE_MAX_RATIO = 20
+export function plausibleScale(price: number, entry: number | null | undefined): boolean {
+  if (typeof entry !== 'number' || !Number.isFinite(entry) || entry <= 0) return true // nothing to hold it against
+  return price / entry >= PLAUSIBLE_MIN_RATIO && price / entry <= PLAUSIBLE_MAX_RATIO
+}
 
 /**
  * Run every gate against one candidate row. Returns the usable price (already converted to the major
@@ -348,11 +361,7 @@ export function gateRow(
 
   const price = row.last / units.divisor
 
-  const entry = subject.entryPrice
-  if (typeof entry === 'number' && Number.isFinite(entry) && entry > 0) {
-    const ratio = price / entry
-    if (ratio < PLAUSIBLE_MIN_RATIO || ratio > PLAUSIBLE_MAX_RATIO) return { ok: false, reason: 'implausible_price' }
-  }
+  if (!plausibleScale(price, subject.entryPrice)) return { ok: false, reason: 'implausible_price' }
   return { ok: true, price, currency: units.currency }
 }
 
