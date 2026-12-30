@@ -90,15 +90,91 @@ test('turn it by dragging and with the arrow keys', async ({ page }) => {
   await expect.poll(x).toBeLessThan(dragged - 20)
 })
 
-test('land is lit only by checks that finished, and a live run never restarts the drawing', async ({ page }) => {
+test('the keyboard moves at once and never lands on a name that is not in sight', async ({ page }) => {
+  await open(page, false) // with motion on: the jump must not depend on the reduced-motion setting
+  await switchTo(page, 'Globe').click()
+  await expect(drawn(page)).toBeVisible()
+  await page.waitForTimeout(2_000) // the opening has played
+  const settled = async (press: () => Promise<void>, module: string) => {
+    await press()
+    await expect(name(page, module)).toHaveAttribute('aria-expanded', 'true')
+    const at = () => page.evaluate(async (m) => {
+      for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r))
+      const r = [...document.querySelectorAll('.globelabel')].find((e) => e.textContent!.startsWith(m))!.getBoundingClientRect()
+      return [r.x + r.width / 2, r.bottom]
+    }, module)
+    const now = await at()
+    await page.waitForTimeout(700)
+    const later = await at()
+    expect(Math.hypot(now[0] - later[0], now[1] - later[1])).toBeLessThan(3)
+  }
+  await settled(() => name(page, 'alpha').press('Enter'), 'alpha')
+  await settled(() => bar(page).getByRole('button', { name: 'Next module' }).press('Enter'), 'bravo')
+
+  await stage(page).focus()
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Tab')
+    const seen = await page.evaluate(() => { const el = document.activeElement!; return { inGlobe: !!el.closest('.globe'), shown: Number(getComputedStyle(el.closest('.globelabel, .globename') ?? el).opacity), text: el.textContent } })
+    if (seen.inGlobe) expect(seen.shown, `focus is on "${seen.text}"`).toBeGreaterThan(0.9)
+  }
+})
+
+test('closing the report chooser does not press the check behind it', async ({ page }) => {
   await open(page)
+  await page.evaluate(() => window.__globe.store.setState({ moduleReports: { alpha: { synthesis: 'a.md', memo: 'b.md' } } }))
+  await switchTo(page, 'Globe').click()
+  await expect(drawn(page)).toBeVisible()
+  await name(page, 'alpha').click()
+  const spot = async (label: string | RegExp) => { const b = (await stage(page).getByRole('button', { name: label, exact: true }).boundingBox())!; return b }
+  const check = await spot('check 1 Says alpha')
+  const hub = await spot('summary')
+  await page.mouse.click(hub.x + hub.width / 2, hub.y - 14)
+  await expect(page.locator('.reportpop')).toBeVisible()
+  await page.mouse.click(check.x - 12, check.y + check.height / 2) // the mark of check 1, under the scrim
+  await expect(page.locator('.reportpop')).toHaveCount(0)
+  await page.waitForTimeout(200)
+  expect(await page.evaluate(() => { const s = window.__globe.store.getState(); return [s.selectedNodeKey, s.openOutput?.nodeKey ?? null] })).toEqual([null, null])
+  await expect(name(page, 'alpha')).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('land is lit only by checks that finished, and a live run never restarts the drawing', async ({ page }) => {
+  // Keep what the drawing was told about each check, and how much of the picture is bright once it is drawn.
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype
+    const [tell, paint] = [gl.texSubImage2D, gl.drawArraysInstanced]
+    gl.texSubImage2D = function (this: WebGL2RenderingContext, ...a: unknown[]) { (window as never as { told: number[] }).told = [...(a.at(-1) as Uint8Array)]; return (tell as (...x: unknown[]) => void).apply(this, a) } as never
+    gl.drawArraysInstanced = function (this: WebGL2RenderingContext, ...a: Parameters<typeof paint>) {
+      paint.apply(this, a)
+      const [w, h] = [this.drawingBufferWidth, this.drawingBufferHeight]
+      const px = new Uint8Array(w * h * 4)
+      this.readPixels(0, 0, w, h, this.RGBA, this.UNSIGNED_BYTE, px)
+      let bright = 0
+      for (let i = 0; i < px.length; i += 4) if (px[i] > 200) bright++
+      ;(window as never as { bright: number }).bright = bright / (w * h)
+    }
+  })
+  await open(page)
+  const told = () => page.evaluate(() => {
+    const { told, bright, __globe } = window as never as { told: number[]; bright: number; __globe: Window['__globe'] }
+    const keys = __globe.store.getState().graph!.modules.flatMap((m) => Object.values(m.layers).flat().map((n) => n.key))
+    const at = (key: string) => told.slice(keys.indexOf(key) * 4)
+    return { lit: keys.filter((k) => at(k)[0] === 255), mark: at('bravo/00_check-1')[1], bright }
+  })
   await run(page, {})
   await switchTo(page, 'Globe').click()
   await expect(drawn(page)).toBeVisible()
-  const picture = async () => { await page.waitForTimeout(250); return page.locator('.globe canvas').screenshot() }
-  const dark = await picture()
-  await run(page, { alpha: 'done' })
-  await expect.poll(async () => (await picture()).equals(dark)).toBe(false)
+  const before = await told()
+  expect(before.lit).toEqual([])
+
+  // The document scan finishes: a check that can't run looks different from one that has not been looked at.
+  await page.evaluate(() => window.__globe.store.setState({ dataStatus: { hasAnyData: true, files: [], modules: { bravo: { status: 'Insufficient' } } } as never }))
+  await expect.poll(async () => (await told()).mark).not.toBe(before.mark)
+
+  await run(page, { alpha: 'done', 'alpha/03_check-4': 'failed' })
+  await expect.poll(async () => (await told()).lit.length).toBe(12)
+  const after = await told()
+  expect(after.lit.every((key) => key.startsWith('alpha/') && key !== 'alpha/03_check-4')).toBe(true)
+  expect(after.bright).toBeGreaterThan(before.bright * 1.2)
 
   await page.locator('.globe canvas').evaluate((el) => { el.dataset.first = 'yes' })
   await run(page, { alpha: 'done', bravo: 'running', 'bravo/00_check-1': 'done' }, true)

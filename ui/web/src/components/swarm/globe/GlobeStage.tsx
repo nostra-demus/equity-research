@@ -39,6 +39,7 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
   const ticker = useStore((s) => s.selectedTicker)
   const nodeStatus = useStore((s) => s.nodeStatus)
   const nodeRuntime = useStore((s) => s.nodeRuntime)
+  const dataStatus = useStore((s) => s.dataStatus) // `nodeStatus` reads it, and is the same function when it changes
   const selectedKey = useStore((s) => s.selectedNodeKey)
   const decision = useStore((s) => s.decision)
   const coreBloom = useStore((s) => s.coreBloom)
@@ -123,7 +124,7 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
       return { alpha: on ? 1 : pointing ? rest * 0.3 : rest, flow: (on || live) && !still ? 1 : 0, bright: on || live ? (e.kind === 'feeds' ? 0.4 : 0.8) : 0, grown: 1 }
     })
     return { checks, lines }
-  }, [nodes, layout, nodeStatus, nodeRuntime, pausedKeys, activeModules, finished, exp, now, hover, hoverModule, open, playing, selectedKey, intakeFocus, intakePlan, still])
+  }, [nodes, layout, nodeStatus, nodeRuntime, dataStatus, pausedKeys, activeModules, finished, exp, now, hover, hoverModule, open, playing, selectedKey, intakeFocus, intakePlan, still])
 
   // ---- the moving parts, outside React ----
   const live = useRef({
@@ -163,12 +164,14 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
     if (m && size) go({ ...facing(m.dir), zoom: zoomFor(m.spread, size.w, size.h, dock) }, jump)
     else go({ pitch: REST.pitch, zoom: 1 }, jump)
   }
-  const flyBy = (n: number) => {
+  /** A press from the keyboard has no click count; it moves at once (DESIGN.md §3). */
+  const byKey = (e: React.MouseEvent) => e.detail === 0
+  const flyBy = (n: number, jump: boolean) => {
     if (!layout) return
     const at = layout.modules.findIndex((m) => m.module === open)
     const next = at < 0 ? (n > 0 ? 0 : layout.modules.length - 1) : (at + n + layout.modules.length) % layout.modules.length
     setPlaying(null)
-    flyInto(layout.modules[next].module)
+    flyInto(layout.modules[next].module, jump)
   }
 
   // Play-through: every module in the order they feed each other, then the Memo they all end in.
@@ -388,7 +391,9 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
       return { cx: r.left + p.x, top: r.top + p.y - 14 }
     })
   }
-  const onPage = (e: { target: EventTarget }) => !!(e.target as HTMLElement).closest('.cluster__label, .globename, .globebar, .core')
+  // Not a gesture on the globe: a page element that stands on it, or a popup, whose events reach us through React
+  // although it is elsewhere on the page.
+  const onPage = (e: { target: EventTarget }) => !root.current?.contains(e.target as Node) || !!(e.target as HTMLElement).closest('.cluster__label, .globename, .globebar, .core')
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (onPage(e) || e.button !== 0) return
@@ -473,6 +478,7 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
     return () => el.removeEventListener('wheel', onWheel)
   }, [still])
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!root.current?.contains(e.target as Node)) return
     if (e.key === 'Escape' && (open || playing !== null || moved)) { e.stopPropagation(); setPlaying(null); flyInto(null, true); return }
     const { view } = live.current
     const by = ({ ArrowLeft: { yaw: view.yaw + 0.2 }, ArrowRight: { yaw: view.yaw - 0.2 }, ArrowUp: { pitch: view.pitch + 0.15 }, ArrowDown: { pitch: view.pitch - 0.15 }, '+': { zoom: view.zoom * 1.2 }, '=': { zoom: view.zoom * 1.2 }, '-': { zoom: view.zoom / 1.2 } } as Record<string, Partial<View>>)[e.key]
@@ -508,15 +514,15 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
             onMouseEnter={() => setHoverModule(m.module)} onMouseLeave={() => setHoverModule(null)}
           >
             <button
-              type="button" className="cluster__name" aria-expanded={open === m.module}
-              onClick={() => { setPlaying(null); flyInto(open === m.module ? null : m.module) }}
+              type="button" className="cluster__name" aria-expanded={open === m.module} tabIndex={open && open !== m.module ? -1 : undefined}
+              onClick={(e) => { setPlaying(null); flyInto(open === m.module ? null : m.module, byKey(e)) }}
               onFocus={(e) => { if (!open && e.currentTarget.matches(':focus-visible')) go(facing(m.dir), true) }}
             >
               {words(m.module)}
             </button>
             {h.verdict ? <div className="globelabel__verdict" title={h.verdict}>{h.verdict}</div> : h.status}
             {(!h.complete || (open === m.module && h.actionable)) && (h.actionable
-              ? <button type="button" className="globelabel__run" aria-label={h.label} onClick={() => onClusterClick(m.module)}>{h.line}</button>
+              ? <button type="button" className="globelabel__run" tabIndex={open && open !== m.module ? -1 : undefined} aria-label={h.label} onClick={() => onClusterClick(m.module)}>{h.line}</button>
               : h.line)}
           </div>
         )
@@ -536,8 +542,8 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
       })}
 
       <div className="globebar" role="toolbar" aria-label="Move around the globe">
-        {(moved || open) && <button type="button" aria-label="Whole globe" title="Whole globe" onClick={() => { setPlaying(null); flyInto(null) }}><Icon d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4" /></button>}
-        <button type="button" aria-label="Previous module" title="Previous module" onClick={() => flyBy(-1)}><Icon d="M14.5 6 8.5 12l6 6" /></button>
+        {(moved || open) && <button type="button" aria-label="Whole globe" title="Whole globe" onClick={(e) => { setPlaying(null); flyInto(null, byKey(e)) }}><Icon d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4" /></button>}
+        <button type="button" aria-label="Previous module" title="Previous module" onClick={(e) => flyBy(-1, byKey(e))}><Icon d="M14.5 6 8.5 12l6 6" /></button>
         <button
           type="button" aria-pressed={playing !== null}
           aria-label={playing === null ? 'Play through the modules' : 'Stop'} title={playing === null ? 'Play through the modules in the order they feed each other' : 'Stop'}
@@ -545,7 +551,7 @@ export function GlobeStage({ fromFlat }: { fromFlat: boolean }) {
         >
           {playing === null ? <Icon d="M8.5 5.5v13l10-6.5z" solid /> : <Icon d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" solid />}
         </button>
-        <button type="button" aria-label="Next module" title="Next module" onClick={() => flyBy(1)}><Icon d="m9.5 6 6 6-6 6" /></button>
+        <button type="button" aria-label="Next module" title="Next module" onClick={(e) => flyBy(1, byKey(e))}><Icon d="m9.5 6 6 6-6 6" /></button>
       </div>
 
       {hover && (
