@@ -68,11 +68,11 @@ export const holdingSets = (html: string): string[] => zipLinks(html, FUND_HOLDI
 /** The price of each wanted share on every day at least three funds report for. */
 export async function readHoldings(file: string, wanted: Set<string>, check: () => void = () => {}): Promise<Record<string, HeldShare>> {
   const days = new Map<string, string>()
-  await zipTable(file, /^SUBMISSION\.tsv$/i, '\t', ['ACCESSION_NUMBER', 'REPORT_DATE'], (id, date) => { const day = secDate(date); if (day) days.set(id, day) }, check)
+  await zipTable(file, /^SUBMISSION\.(tsv|txt)$/i, '\t', ['ACCESSION_NUMBER', 'REPORT_DATE'], (id, date) => { const day = secDate(date); if (day) days.set(id, day) }, check)
   const isins = new Map<string, string>()
-  await zipTable(file, /^IDENTIFIERS\.tsv$/i, '\t', ['HOLDING_ID', 'IDENTIFIER_ISIN'], (id, number) => { const isin = number.trim().toUpperCase(); if (wanted.has(isin)) isins.set(id, isin) }, check)
+  await zipTable(file, /^IDENTIFIERS\.(tsv|txt)$/i, '\t', ['HOLDING_ID', 'IDENTIFIER_ISIN'], (id, number) => { const isin = number.trim().toUpperCase(); if (wanted.has(isin)) isins.set(id, isin) }, check)
   const found = new Map<string, { issuers: Map<string, number>; days: Map<string, number[]> }>()
-  await zipTable(file, /^FUND_REPORTED_HOLDING\.tsv$/i, '\t', ['ACCESSION_NUMBER', 'HOLDING_ID', 'ISSUER_LEI', 'BALANCE', 'UNIT', 'CURRENCY_VALUE'], (report, id, issuer, balance, unit, value) => {
+  await zipTable(file, /^FUND_REPORTED_HOLDING\.(tsv|txt)$/i, '\t', ['ACCESSION_NUMBER', 'HOLDING_ID', 'ISSUER_LEI', 'BALANCE', 'UNIT', 'CURRENCY_VALUE'], (report, id, issuer, balance, unit, value) => {
     const isin = isins.get(id); const day = days.get(report)
     // A swap or an option on the share names it too, but counts contracts and not shares.
     if (!isin || !day || !/^(NS|number of shares)$/i.test(unit.trim())) return
