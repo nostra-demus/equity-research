@@ -106,16 +106,6 @@ export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
   venture_capital: 'Venture capital firms',
 }
 
-/** "21 public-market, 10 venture capital", or on a board that reads the industry itself "14 from outside the
- *  industry, 2 from inside it": how many sources can lift a label and how many are kept apart. */
-export function sourceMix(counted: number, apart: ThemeTally['apart'], sources: readonly Pick<ThemeSource, 'kind'>[]): string {
-  const industry = sources.some((s) => s.kind === 'industry_participant')
-  const parts = [`${counted} ${industry ? 'from outside the industry' : 'public-market'}`]
-  if (apart.industry_participant) parts.push(`${apart.industry_participant} from inside it`)
-  if (apart.venture_capital) parts.push(`${apart.venture_capital} venture capital`)
-  return parts.join(', ')
-}
-
 /** What the kinds kept apart cannot do, for each one that speaks to the theme; empty when none does. */
 export const countingNotes = (apart: ThemeTally['apart']): string =>
   KINDS_KEPT_APART.filter((kind) => apart[kind]).map((kind) => CONSENSUS_COUNTING_NOTE[kind]).join(' ')
@@ -225,7 +215,7 @@ export function sourceGroups(board: Pick<ThemeBoard, 'sources' | 'themes'>, trus
   return groups
 }
 
-export interface BoardCounts { listed: number; read: number; countedRead: number; apartRead: ThemeTally['apart']; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
+export interface BoardCounts { listed: number; read: number; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
 
 /** The headline counts, from the same rows the sources view lists — so the two can never disagree. */
 export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
@@ -234,8 +224,6 @@ export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
   return {
     listed: rows.length,
     read: read.length,
-    countedRead: read.filter((r) => countsTowardLabel(r.kind)).length,
-    apartRead: Object.fromEntries(KINDS_KEPT_APART.map((kind) => [kind, read.filter((r) => r.kind === kind).length])),
     paywalled: rows.filter((r) => r.status === 'paywalled').length,
     noRecentOutlook: rows.filter((r) => r.status === 'no_recent_outlook').length,
     unreachable: rows.filter((r) => r.status === 'unreachable').length,

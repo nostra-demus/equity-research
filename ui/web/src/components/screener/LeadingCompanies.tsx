@@ -19,7 +19,7 @@ export function LeadingCompanies({ board, onOpenTheme }: { board: ThemeBoard; on
       <header className="treader__head">
         <p className="treader__eyebrow">All themes</p>
         <h2 id="leaders-title">Leading companies worldwide</h2>
-        <p className="treader__summary">{reach.companies} listed companies in {reach.countries} countries: the largest we could prove in each industry, and any a source names. The tags show which themes help or hurt each one. Select a tag to read why.</p>
+        <p className="treader__summary">{reach.companies} listed companies in {reach.countries} countries. The largest listed in each industry, not a ranking.</p>
         <div className="treader__filters" role="group" aria-label="Show companies by kind of goods">
           <button type="button" aria-pressed={only === null} onClick={() => setOnly(null)}>All <span>{reach.companies}</span></button>
           {groups.map((g) => (

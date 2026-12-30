@@ -18,7 +18,7 @@
 
 import { inPhaseOrder } from '../../lib/hypeCurve'
 import {
-  HYPE_AGREEMENT_SHORT, HYPE_REPORT_KIND_LABEL, firmReports, firmsOf, isCombinedBoard, joinReading, markerLook, themeReadings, type MarkerLook,
+  HYPE_AGREEMENT_SHORT, HYPE_REPORT_KIND_LABEL, HYPE_VOTE_RULE, OWN_HYPE_CYCLE_TAG, firmReports, firmsOf, isCombinedBoard, joinReading, markerLook, themeReadings, type MarkerLook,
 } from '../../lib/hypeReadings'
 import {
   HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, type HypeBoard, type HypeTheme, type ThemeTally,
@@ -26,11 +26,12 @@ import {
 import { HypePlot } from './HypePlot'
 import { HypeRangeStrip, HypeReadingsTable } from './HypeReadings'
 
-/** The three looks a marker has on our own hype cycle, with what each says. */
+/** The three looks a marker has on our own hype cycle. The key names each one; what it is measured by is its
+ *  tooltip, not a sentence on the page. */
 const LOOKS: { look: MarkerLook; label: string; meaning: string }[] = [
-  { look: 'agree', label: 'Firms agree', meaning: 'their votes are 3 places apart or fewer, out of 15' },
-  { look: 'differ', label: 'Firms differ', meaning: 'their votes are 4 or more places apart' },
-  { look: 'thin', label: 'Little to go on', meaning: 'one firm or none places it' },
+  { look: 'agree', label: 'Firms agree', meaning: 'Their votes are 3 places apart or fewer, out of 15.' },
+  { look: 'differ', label: 'Firms differ', meaning: 'Their votes are 4 or more places apart, out of 15.' },
+  { look: 'thin', label: 'Little to go on', meaning: 'One firm or none places it.' },
 ]
 
 export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
@@ -58,19 +59,7 @@ export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
   return (
     <section className="hype" aria-labelledby="hype-title">
       <header className="hype__head">
-        <h2 id="hype-title">All themes on the hype cycle</h2>
-        {combined ? (
-          <p>
-            This is our own hype cycle, not Gartner’s. Each numbered marker is a theme from the left bar, placed at our best guess from what{' '}
-            {firms.length} firms publish about how far a story has run, plus our own reading. It is a second way to look at the same themes: how far along
-            the excitement is, not whether the theme is right. Select a marker to read the theme.
-          </p>
-        ) : (
-          <p>
-            Each numbered marker is a theme from the left bar, placed on the five phases of the Gartner hype cycle. It is a second way to look at the same themes:
-            how far along the excitement is, not whether the theme is right. Select a marker to read the theme.
-          </p>
-        )}
+        <h2 id="hype-title">All themes on the hype cycle{combined && <span className="treader__inference">{OWN_HYPE_CYCLE_TAG}</span>}</h2>
       </header>
 
       {combined ? (
@@ -82,9 +71,9 @@ export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
           </dl>
           <ul className="hype__legend" aria-label="What the marks mean">
             {LOOKS.filter(({ look }) => looks.has(look)).map(({ look, label, meaning }) => (
-              <li key={look}><span className={`hype__key hype__key--${look}`} aria-hidden /> <span><strong>{label}</strong>: {meaning} ({looks.get(look)} {looks.get(look) === 1 ? 'theme' : 'themes'})</span></li>
+              <li key={look} title={meaning}><span className={`hype__key hype__key--${look}`} aria-hidden /> <span><strong>{label}</strong> · {looks.get(look)} {looks.get(look) === 1 ? 'theme' : 'themes'}</span></li>
             ))}
-            <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest vote on one theme: one vote per firm, plus ours. Point at a marker to see it on the curve; the list below shows it for every theme.</li>
+            <li title={HYPE_VOTE_RULE}><span className="hype__rangekey" aria-hidden /> From the earliest to the latest vote on the theme you point at</li>
           </ul>
         </>
       ) : (
@@ -127,12 +116,12 @@ export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
       {combined ? (
         <>
           <h3 className="hype__sub">Where the readings come from</h3>
-          <p className="hype__note">{reference.note}</p>
           <ul className="hype__firms" aria-label="The firms read, with how many readings each gave">
             {firms.map(({ firm }) => <li key={firm}>{firm} <span>{readingsOf.get(firm) ?? 0}</span></li>)}
           </ul>
           <details className="hype__fold">
             <summary>The {reference.reports.length} publications, and how each firm’s own scale is read</summary>
+            <p className="hype__note">{reference.note}</p>
             <div className="treader__tablewrap">
               <table className="treader__companies hype__table">
                 <thead>

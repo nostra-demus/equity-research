@@ -33,7 +33,11 @@ const literal = (text: string) => new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g,
 test('the Themes tab opens the commodity board beside the news rail, under its own name and with its own voices', async ({ page, context }) => {
   const bar = await openDesk(page, context)
   await expect(bar.getByRole('heading', { name: 'Commodity themes' })).toBeVisible()
-  await expect(bar.getByText('What agencies, banks and producers expect', { exact: false })).toBeVisible()
+  // Whose views these are is the name's tooltip; the bar shows the period, the date and how much was read.
+  await expect(bar.getByRole('heading', { name: 'Commodity themes' })).toHaveAttribute('title', /^What agencies, banks and producers expect over the /)
+  await expect(bar.getByText('What agencies, banks and producers expect', { exact: false })).toHaveCount(0)
+  await expect(bar.locator('.tdesk__barhead p').first()).toHaveText(board.horizon.charAt(0).toUpperCase() + board.horizon.slice(1))
+  await expect(bar.locator('.tdesk__asof')).toContainText(/^As of .+ · \d+ of \d+ sources read$/)
   await expect(page.getByRole('button', { name: 'Resize or collapse the events rail' })).toBeVisible()
   // The views this board has, and not the one it lacks. No link to news themes while there are none.
   await expect(bar.locator('.tdesk__view')).toHaveText(['Where prices are heading', 'Leading companies worldwide', 'Sources we read'])
@@ -70,10 +74,15 @@ test('one theme: who says what price, the leading companies with proof of size, 
   await expect(row).toContainText(big.proof_of_scale!.fact)
   await expect(row.locator(`a[href="${big.proof_of_scale!.url}"]`)).toBeVisible()
 
-  // Producers and users are their own group, and the page says they cannot lift the label.
+  // Producers and users are their own group. That they cannot lift the label is a tooltip on the label and
+  // on the group's heading, never a box that explains who they are.
   const views = reader.locator('#treader-views')
-  await expect(views.getByText('they also gain or lose from the answer', { exact: false })).toBeVisible()
-  await expect(reader.getByText('Producers, users and their trade bodies cannot lift a label.', { exact: false })).toBeVisible()
+  await expect(views.getByRole('heading', { name: /^Producers, users and their trade bodies/ })).toHaveAttribute('title', 'Producers, users and their trade bodies cannot lift a label.')
+  await expect(reader.locator('.treader__held .tdesk__label')).toHaveAttribute('title', /Producers, users and their trade bodies cannot lift a label\.$/)
+  await expect(reader.locator('.treader__note, .treader__lede')).toHaveCount(0)
+  await expect(reader.getByText('they also gain or lose from the answer', { exact: false })).toHaveCount(0)
+  // The list of leading companies says in its heading, in a few words, that it is not a ranking.
+  await expect(reader.locator('#treader-companies h3')).toContainText('not a ranking')
 
   // A theme no source gives a number for has no price section, rather than an empty one.
   const unpriced = board.themes.find((t) => !t.price_outlook)!

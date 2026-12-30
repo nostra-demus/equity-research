@@ -236,7 +236,8 @@ in the pane, then the companies the sources name inside that theme.
   swarm declares the block and the server can serve it; the stage mounts the desk on that field alone
   (§5). No swarm id appears in the desk, its helpers or the server reader (CLAUDE.md §26).
 - **The board decides what the desk shows.** The manifest gives the name and whose voices they are
-  (`title`, `voices`). The links above the themes come from what the board carries: the hype cycle, or
+  (`title`, `voices`). The left bar shows the name, the period the board covers, its date and how many
+  sources were read; whose voices they are is the name's tooltip, not a sentence. The links above the themes come from what the board carries: the hype cycle, or
   "Where prices are heading"; "Leading companies worldwide" when companies are listed for their size;
   "Sources we read" always. A board without one of these has no empty page for it.
 - **On the wire surface the desk takes the main pane, beside the news rail.** The price tiles step aside
@@ -256,8 +257,9 @@ in the pane, then the companies the sources name inside that theme.
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
   keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms, and producers,
-  users and their trade bodies, are each their own group, with a note that they cannot lift the theme's label
-  and that their pushback counts against it.
+  users and their trade bodies, are each their own group. That they cannot lift a theme's label is the
+  tooltip of the label and of the group's heading (`CONSENSUS_COUNTING_NOTE`). No box explains who they
+  are: the owner had it removed (2026-12-30, "you think i dont know what they are").
 - **The agreement label follows the balance of views, and a bar of the same counts sits beside it.**
   Four labels, each its own word and its own look: "Widely agreed" (solid chip), "Mostly agreed"
   (outline in the same colour), "Divided" (amber wash), "Early" (blue wash). The board carries the
@@ -266,7 +268,7 @@ in the pane, then the companies the sources name inside that theme.
   (`AgreementBar.tsx`): one stacked bar, always agree, then in two minds, then disagree, each part as
   long as its share of the sources, every source counted once (`themeTally`). The order carries the
   meaning, so it reads without colour; the counts are its label for a screen reader and are printed
-  under it on the theme page. A part that is drawn keeps a least width, so one dissenter among thirty
+  under it on the theme page. What a label means in numbers is the label's tooltip, not a sentence under it. A part that is drawn keeps a least width, so one dissenter among thirty
   is still seen. In the left bar the bar comes first and is the same width on every row, so the bars
   read down the list as one column. Why it exists: the first label was "Disputed" on 18 of 22 themes,
   including one where 21 sources agreed and 3 disagreed. A label that is the same on nearly every row
@@ -296,33 +298,39 @@ in the pane, then the companies the sources name inside that theme.
 - **Our own hype cycle.** When any theme's place is `combined`, the board is our own hype cycle: each
   place is a best guess the publish gate worked out from what several firms publish, plus our own
   reading (`frameworks/screener/THEME_BOARD.md` §7). The screen shows that result and never works it
-  out again (`src/lib/hypeReadings.ts`, `HypeReadings.tsx`), and it says in the first line that this is
-  not Gartner's chart. What each mark means:
+  out again (`src/lib/hypeReadings.ts`, `HypeReadings.tsx`). A tag in the heading of both views says in
+  three words that it is ours and not Gartner's (`OWN_HYPE_CYCLE_TAG`); no paragraph says it. What each mark means:
   - *A marker's look says how sure its place is*: solid = the firms agree, ring = they differ (`mixed`
     and `split`), dashed ring = one firm or none places it. Fill and line carry it, never colour alone,
-    and the legend lists only the looks on show, each with its count of themes.
+    and the legend lists only the looks on show, each with its count of themes. What a look is measured
+    by is its key's tooltip.
   - *The range is a thick stretch of the curve itself* (`hypeRangePath`), from the earliest to the
     latest vote, drawn under the thin line. It follows the curve and is never a straight line across
     it. All themes' ranges at once would lie on top of each other on one curve, so the all-themes view
     draws the range of the theme under the pointer or the keyboard focus only; one theme's own section
     always draws its own. A theme whose votes share one place has no stretch. The words say "vote",
     not "reading", for the range: a firm with several readings votes with its middle one, so one of
-    its readings can sit outside the stretch, and the line under the table says so.
+    its readings can sit outside the stretch, and the tooltip of the range's key says so (`HYPE_VOTE_RULE`).
   - *Every firm reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
     the firm's own hype-cycle chart, a round dot was translated from the firm's own scale. Pointing at
     a theme lights the readings it was worked out from. Dots are not tab stops (there can be a hundred);
     the folded table of all readings names each one, so nothing depends on pointing at a dot.
   - *The strip* (`HypeRangeStrip`): the curve's 15 places in five groups of three, tinted from the
     earliest to the latest vote, with the best guess as the one tall, solid cell. It stands beside every
-    theme in "Themes by phase" and in the theme page's top card, so a range never depends on hover.
+    theme in "Themes by phase", so a range never depends on hover.
+  - *The curve in miniature* (`HypeMiniCurve`): the theme page's top card. The curve, a faint band over
+    the theme's phase, the stretch of the votes and one dot at the best guess, drawn with the big
+    drawing's own geometry so the dot sits where the marker sits below. Beside it: the phase and place
+    in words, and the agreement chip (or "Our inference" when no firm places the theme).
   - *One theme's section* names who puts the theme where in a row under the curve (firms as solid dots,
     our own reading hollow, each a tab stop with the firm's own words), then a table with one row per
     reading: the firm, what it was describing, its own words, where that lands on our curve, and where
     it was read. A copy hosted by someone else reads "reported by <source>, unverified". Our own reading
-    is the last row. The rule is stated under the table in two sentences; the sum is never repeated.
+    is the last row. The voting rule is not printed under the table: it is the tooltip of the range's key.
   - "Where the readings come from" shows the firms as chips with their count of readings; the
     publications and the full list of readings are folded (`<details>`), because the picture is the
-    answer and the tables are the proof.
+    answer and the tables are the proof. The board's own note on how the readings were gathered opens
+    the first fold.
 - **Price outlook.** The second angle of a board that has no hype cycle (`PriceOutlook.tsx`, data in
   `src/lib/priceOutlook.ts`). The job of the picture is "how far from today's price, and which way", so
   every scale is percent change from the latest price and the latest price is the one strong line. Inside a
@@ -332,10 +340,13 @@ in the pane, then the companies the sources name inside that theme.
   row. A filled dot is an average over a period and a hollow one is a price on one date, because the two are
   not the same thing. Colour never says "up is good": a higher price helps one company and hurts another, so
   all dots are the one accent. A row says all of it in words for a screen reader and opens its theme.
+  The key of the all-prices chart says that the middle forecast mixes periods and is a direction, not a
+  target (THEME_BOARD.md §8). No paragraph under the chart repeats the key.
 - **Leading companies.** On a board that lists companies for their size, the theme's table has the columns
   Company, Side, Why, How big: the last one is the fact and the page it was read on. The desk also has one
   page with every company by kind of goods and industry (`LeadingCompanies.tsx`), each with a tag for every
   theme that helps (▲) or hurts (▼) it. A company no source names carries "Our inference" on its reason.
+  That the list is the largest listed and not a ranking is said in a few words beside the heading.
 - **Who gains and who loses is a map, not two lists.** The section is a back-to-back bar chart
   (`SectorMap.tsx`, data in `src/lib/sectorMap.ts`): one centre line, losers to its left, gainers to its
   right, and one band per standard sector across both sides, so a sector with industries on both sides
@@ -354,8 +365,8 @@ in the pane, then the companies the sources name inside that theme.
   it, and "Show every reason" opens them all, so nothing is gated behind hover. Under 980px of pane
   width the two sides stack inside each band, each under its own ▼ / ▲ heading.
 - **Companies are filed under a sector and tied to the map.** The companies table has a Sector column:
-  the standard sector the board files the company under, said above the table to be our own filing and
-  not the source's words. Where the board ties the company to a row of the map, the industry is a link
+  the standard sector the board files the company under. The column's heading wears an "Our filing" tag,
+  with the full sentence (our own filing, not the source's words) as its tooltip. Where the board ties the company to a row of the map, the industry is a link
   that opens that row on the map, and the map shows the company as a chip under the row that goes back
   to its line in the table. A board written before companies were filed still loads: the column says
   "Not filed" and nothing is tied.
@@ -366,10 +377,19 @@ in the pane, then the companies the sources name inside that theme.
   asked the system for reduced motion (§3). The rule is one function, `glideBehavior` in
   `src/lib/themeDesk.ts`. Opening another theme still starts at the top with no glide: that is a new
   page, not a move within one.
+- **The top of a theme is two cards.** "How widely held": the label, the agreement bar and its three
+  counts. And the board's second angle: on a hype-cycle board the curve in miniature with the theme's
+  dot, on a price board the middle forecast. Each is a picture and a few words. The owner asked for
+  exactly these two, "in short", with "best visual for it" (2026-12-30); a third card that counted the
+  sources by kind was removed at the same time.
 - **What the page leaves out.** The board records what would change each theme
   (`what_would_change_it`), and the refresh still gathers and checks it. The theme page does not show
   it: the owner asked for that section to be removed (2026-12-29). Bringing it back is a change to
-  `ThemeReader.tsx` only.
+  `ThemeReader.tsx` only. On 2026-12-30 the owner had every explaining paragraph removed from the desk
+  (§12, "No paragraph explains the page"): the sentence under each section heading, the box about
+  venture capital firms, the method and voting-rule paragraphs by the hype cycle, the list of sectors no
+  source names, and why each source is on the trusted list (now the tooltip of its name). The board's
+  method text and the refresh command wait in one closed fold on "Sources we read".
 - **The hype cycle inside one theme.** A theme's "Hype cycle" section shows the same drawing
   (`HypePlot.tsx`, shared with the all-themes view) with that theme pointed out, so the section's jump
   button lands on the picture and not on a paragraph. Here the encoding changes, and only here: the
@@ -540,3 +560,17 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
   line if some figures are not yet proven, the call with its price line, then the text one part at a time. Notes on
   how the file was made are folded at the end; a correction never is. Downloads keep the untouched file.
   (`openReport`, `ReportCall`.)
+- **No paragraph explains the page.** Added 2026-12-30. The reader is a professional investor. A section
+  goes from its heading straight to its content: no sentence under a heading says how to read a chart,
+  who a kind of source is, or how we worked a number out. What a chart needs in order to be read is its
+  own key, column heads and labels. A caveat that has to stay (ours and not a source's, unverified, not
+  a ranking) is a tag of a few words on the thing it qualifies. How a number was worked out is a tooltip
+  on that tag or key, or one closed fold on the page that lists the sources, and the picture never
+  depends on it. What stays in plain sight is what §4 already keeps: how old the numbers are, how
+  complete they are, and anything the person can act on. (The themes desk had a paragraph under every
+  heading and a box telling an investor what a venture capital firm is. The owner: "remove fluff and
+  make pages cleaner so we set the best format". `ThemeReader`, `HypeCycleView`, `ThemeSourcesView`.)
+- **A summary card is a picture and a few words.** Added 2026-12-30. A card at the top of a page shows
+  one fact as its best small picture, with a label and at most a line of words: a bar of the counts, the
+  curve with one dot. Sentences belong in the section the card points to. (`AgreementBar`,
+  `HypeMiniCurve`.)

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {
   HYPE_AGREEMENT_LABEL, HYPE_AGREEMENT_MEANING, HYPE_AGREEMENT_SHORT, HYPE_MAPPING_LABEL, HYPE_REPORT_KIND_LABEL, firmReports, firmsOf, isCombinedBoard,
-  joinReading, markerLook, placeBasisWords, rangeWidth, rangeWords, readFrom, readingsBySlot, readingsCountWords, slotWords, themeReadings, themesByReading,
+  joinReading, markerLook, placeBasisWords, rangeWidth, rangeWords, readFrom, readingsBySlot, slotWords, themeReadings, themesByReading,
 } from './hypeReadings'
 import {
   HYPE_AGREEMENTS, HYPE_MAPPINGS, HYPE_REPORT_KINDS, type HypeBoard, type HypePhase, type HypePlacement, type HypePosition, type HypeReport, type ThemeHype,
@@ -55,8 +55,6 @@ const read = themeReadings(agents, reference)
 assert.deepEqual(read.map((r) => r.reading.reading_id), ['mck-agents', 'g-agents-2', 'g-agents', 'tw-agents'])
 assert.deepEqual(read.map((r) => r.firm), ['McKinsey', 'Gartner', 'Gartner', 'Thoughtworks'])
 assert.deepEqual(firmsOf(read), ['McKinsey', 'Gartner', 'Thoughtworks'], 'one firm is counted once however many readings it has')
-assert.equal(readingsCountWords(read), '4 readings by 3 firms')
-assert.equal(readingsCountWords(themeReadings(robots, reference)), '1 reading by 1 firm')
 assert.deepEqual(themeReadings(alone, reference), [], 'a place that is not combined has no readings to show')
 assert.deepEqual(themeReadings({ hype_cycle: hype({ reading_refs: ['gone', 'tw-agents'] }) }, reference).map((r) => r.reading.reading_id), ['tw-agents'], 'a reading the board does not carry is left out, never invented')
 assert.equal(joinReading(reading('x', 'x', 'no-such-report', 'innovation_trigger', 'early'), reference).firm, 'Its own site', 'without its report a reading is named after where it was read')

@@ -257,8 +257,8 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, loadedAt
     <div className="tdesk">
       <nav className="tdesk__bar" aria-label={title}>
         <header className="tdesk__barhead">
-          <h1>{title}</h1>
-          <p>What {voices} expect over the {board.horizon}.</p>
+          <h1 title={`What ${voices} expect over the ${board.horizon}.`}>{title}</h1>
+          <p>{board.horizon.charAt(0).toUpperCase() + board.horizon.slice(1)}</p>
           <p className="tdesk__asof">
             As of {formatLooseDate(board.as_of)} · {counts.read} of {counts.listed} sources read
           </p>
