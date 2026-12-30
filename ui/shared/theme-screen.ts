@@ -41,6 +41,11 @@ export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; ot
 export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]
 export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' ? 'closes' : 'filing')
+/** Numbers for the filters a reader can add to the framework's own. */
+export const MORE_IDS = ['operating_margin', 'profit_forecast', 'debt', 'cash_yield', 'dividend', 'short', 'target', 'below_high'] as const
+export type MoreId = typeof MORE_IDS[number]
+/** They have one source, which gives them all at once: Finviz, or the exchange of a home market. `at`: the oldest read. */
+export interface ScreenMore { from: SourceId; at: string; values: Partial<Record<MoreId, number>> }
 /** The source behind `other`. */
 export const otherSource = (key: Sourced, from: SourceId): SourceId => (from === 'finviz' ? officialFor(key) : 'finviz')
 
@@ -94,6 +99,10 @@ export interface ScreenCompany {
   insider_change_pct: number | null
   institutions_own_pct: number | null
   price_change_1y_pct: number | null
+  /** null: no source gives any of them. */
+  more: ScreenMore | null
+  /** The news archive holds an important report about it, of any kind. Without one, no red flag only means no news. */
+  in_news: boolean
   /** The sources say AI undercuts this company's kind of business. */
   ai_undercut: boolean
   /** null: the news archive cannot say. []: it was read and holds nothing. */
@@ -122,7 +131,7 @@ const link = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v)
 const NUMBERS = ['market_cap_musd', 'sales_musd', 'return_pct', 'gross_margin_pct', 'sales_rank', 'sales_share_pct', 'industry_size', 'forward_pe', 'trailing_pe', 'pe_vs_peers_pct', 'peer_pe',
   'sales_growth_pct', 'sales_growth_5y_pct', 'insider_own_pct', 'insider_change_pct', 'institutions_own_pct', 'price_change_1y_pct'] as const
 const NEWS = ['contracts', 'guidance', 'red_flags', 'capacity'] as const
-const FLAGS = ['named', 'covered', 'loss_making', 'ai_undercut'] as const
+const FLAGS = ['named', 'covered', 'loss_making', 'ai_undercut', 'in_news'] as const
 
 const isNews = (v: unknown): v is ScreenNews => {
   const n = v as ScreenNews | null
@@ -136,6 +145,11 @@ const isFiling = (v: unknown): v is ScreenFiling => {
 const isSource = (v: unknown): v is ScreenSource => {
   const s = v as ScreenSource | null
   return !!s && SOURCE_IDS.includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other) && text(s.other_at))
+}
+
+const isMore = (v: unknown): v is ScreenMore => {
+  const m = v as ScreenMore | null
+  return !!m && SOURCE_IDS.includes(m.from) && text(m.at) && !!m.values && typeof m.values === 'object' && Object.entries(m.values).every(([k, n]) => (MORE_IDS as readonly string[]).includes(k) && typeof n === 'number' && Number.isFinite(n))
 }
 
 /** The browser checks what the server sent before it draws anything (DESIGN.md §5): a newer or older engine
@@ -154,6 +168,6 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
     && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url))
-    && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
+    && (c.more === null || isMore(c.more)) && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
     && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
 }

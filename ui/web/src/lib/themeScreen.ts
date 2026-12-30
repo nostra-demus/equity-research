@@ -6,46 +6,65 @@
 //   - a company is dropped only by a number that fails a test. No number is "not known", and it stays in, unless
 //     the reader asks for known numbers only;
 //   - a step that is off tests nothing, but its number is still shown and still counts in "fits", at the level in its row.
+// A step is named after the number it tests. The framework's own word for it ("Moat") stands beside that, never instead.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { SOURCED, otherSource, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type SourceId, type Sourced } from '../../../shared/theme-screen'
+import { MORE_IDS, SOURCED, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type SourceId, type Sourced } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
-export type StepId = 'market' | 'sector' | 'suppliers' | 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
+export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
+export type StepId = 'market' | 'sector' | 'suppliers' | FrameworkId | 'size' | 'gross' | 'growth5' | 'insiders' | 'trades' | 'funds' | MoreId
 
-/** A step on a number: how its level reads, and the axis it is set on. `sign` and `unit` stand around the number
+export type Sign = '≥' | '≤'
+/** A step on a number: how its level reads, and the axis it is set on. The sign and `unit` stand around the number
  *  ("≥ 15%"), `words` says it in full, `min` is the lowest level that means anything. The axis runs from `from` to
- *  `to` in bars `bar` wide, and the slider moves by `by`. A company beyond an end has a bar of its own there. */
+ *  `to` in bars `bar` wide, and the slider moves by `by`. A company beyond an end has a bar of its own there. An axis
+ *  with `stops` has a bar between every two of them instead, for a number that runs over several powers of ten. */
 export interface Level {
-  sign: string; unit: string; min?: number
-  words: (level: number) => string
-  axis: { from: number; to: number; bar: number; by: number; marks: [number, string][] }
+  sign: Sign; unit: string; min?: number
+  /** Stands in front of the number: "$", or "Top" where that is what the sign means. */
+  lead?: string
+  /** The reader can turn the sign round. */
+  either?: true
+  words: (level: number, sign: Sign) => string
+  axis: { from: number; to: number; bar: number; by: number; marks: [number, string][]; stops?: number[] }
   /** The company's number on that axis. */
   at: (c: ScreenCompany) => number | null
 }
+/** What the open step says about its number. `against` only where it is held against something else than the level. */
+export interface Rule { measure: string; against?: string; source: string; gap: string }
 export interface Step {
   id: StepId
-  /** The point's number on the investor's list. */
-  point: number
+  /** The number it tests, by its own name. */
   label: string
-  /** What is measured, in a few words. */
-  measure: string
+  /** The framework's word for it. None on a filter the reader added. */
+  idea?: string
+  /** The period and the comparison, in the few words that stand under the name. */
+  basis: string | ((level: number) => string)
+  rule: Rule
   /** Without it the step has no number to set, and `kinds` names what a company can be there. */
   level?: Level
-  /** The words for pass, fail and not known, on a step with no number. */
-  kinds?: Record<Verdict, string>
+  /** The words for pass, fail and not known, on a step with no number, and `keeps` for its choice in the row. */
+  kinds?: Record<Verdict, string> & { keeps: string }
+  /** Where the filter stands in the list of filters to add. A step without it is one of the framework's. */
+  group?: string
+  /** An empty number nearly always is an answer here, so companies without one are left out from the start. */
+  strict?: true
   /** The starting level. */
   usual: number
   on: boolean
-  test: (c: ScreenCompany, level: number) => Verdict
+  /** Only on a step with no number. */
+  test?: (c: ScreenCompany) => Verdict
+  /** A company that loses money fails it: that is an answer, not a missing number. */
+  losses?: true
   /** The number this step tests, where two sources report it. When they disagree about the answer, there is none. */
-  sourced?: { key: Sourced; field: 'return_pct' | 'sales_growth_pct' | 'price_change_1y_pct' }
+  sourced?: { key: Sourced; field: 'return_pct' | 'sales_growth_pct' | 'price_change_1y_pct' | 'market_cap_musd' | 'gross_margin_pct' | 'institutions_own_pct' }
+  /** Whose source stands behind it, where a company's number can come from more than one. */
+  from?: Sourced
   /** The company's own number, short enough for a row. null = not known. */
   show: (c: ScreenCompany) => string | null
 }
 
-const atLeast = (v: number | null, level: number): Verdict => (v === null ? 'unknown' : v >= level ? 'pass' : 'fail')
-const atMost = (v: number | null, level: number): Verdict => (v === null ? 'unknown' : v <= level ? 'pass' : 'fail')
 export const times = (v: number) => `${v >= 100 ? Math.round(v) : Math.round(v * 10) / 10}×`
 /** The price to earnings a company is judged on: next year's, or last year's where nobody forecasts the next. */
 export const earnings = (c: ScreenCompany) => c.forward_pe ?? c.trailing_pe
@@ -63,42 +82,92 @@ export function newsSays(news: ScreenNews[] | null): 'positive' | 'negative' | '
 }
 const SAYS = { positive: 'good', negative: 'bad', mixed: 'mixed' } as const
 
-const mark = (unit: string) => (v: number): [number, string] => [v, `${v < 0 ? '−' : ''}${Math.abs(v)}${unit}`]
-const least = (at: Level['at'], from: number, to: number, bar: number, marks: number[]): Level => ({ sign: '≥', unit: '%', words: (n) => `${n}%+`, axis: { from, to, bar, by: 1, marks: marks.map(mark('%')) }, at })
+const mark = (unit: string, lead = '') => (v: number): [number, string] => [v, `${v < 0 ? '−' : ''}${lead}${Math.abs(v)}${unit}`]
+/** An axis in one unit, with its marks. */
+const axis = (unit: string, from: number, to: number, bar: number, marks: number[], by = 1): Level['axis'] => ({ from, to, bar, by, marks: marks.map(mark(unit)) })
+const plain = (unit: string, lead = ''): Level['words'] => (n, sign) => `${mark(unit, lead)(n)[1]} or ${sign === '≥' ? 'more' : 'less'}`
+const level = (sign: Sign, unit: string, at: Level['at'], on: Level['axis'], extra: Partial<Level> = {}): Level => ({ sign, unit, words: plain(unit, extra.lead), axis: on, at, ...extra })
+/** A company's number as a row shows it. */
+const shown = (at: Level['at'], say: (v: number) => string) => (c: ScreenCompany) => { const v = at(c); return v === null ? null : say(v) }
+const FILED_FIRST = 'The company’s SEC filing, else Finviz. Taiwan: its exchange'
+const APART = 'No number, or two sources that fall on different sides of the level'
 
-/** The steps that test a number, in the list's own order. The market comes first of all, then point 13 (sector, then names), and point 7
- *  (suppliers) sits between 6 and 8; these pick groups of companies, so runFunnel does them itself. Point 2
- *  (adoption) is one answer for the whole theme and drops nobody: the panel shows it as a line of its own. */
-export const STEPS: Step[] = [
-  { id: 'moat', point: 1, label: 'Moat', measure: 'Return on capital', level: least((c) => c.return_pct, 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), usual: 15, on: true, sourced: { key: 'return', field: 'return_pct' },
-    test: (c, level) => atLeast(c.return_pct, level), show: (c) => (c.return_pct === null ? null : percent(c.return_pct)) },
-  { id: 'monopoly', point: 3, label: 'Monopoly', measure: 'Rank by sales in its industry', usual: 5,
-    level: { sign: 'Top', unit: '', min: 1, words: (n) => `Top ${n}`, axis: { from: 0, to: 20, bar: 1, by: 1, marks: [[0.5, '#1'], [4.5, '#5'], [9.5, '#10'], [14.5, '#15'], [19.5, '#20']] }, at: (c) => c.sales_rank },
-    on: false,
-    test: (c, level) => atMost(c.sales_rank, level), show: (c) => (c.sales_rank === null ? null : `#${c.sales_rank}`) },
-  { id: 'valuation', point: 4, label: 'Valuation', measure: 'Price to next year’s earnings', usual: 30,
-    level: { sign: '≤', unit: '×', min: 1, words: (n) => `Under ${n}×`, axis: { from: 0, to: 60, bar: 3, by: 1, marks: [0, 15, 30, 45, 60].map(mark('×')) }, at: (c) => earnings(c) },
-    on: true,
-    test: (c, level) => (c.loss_making ? 'fail' : atMost(earnings(c), level)), show: (c) => { const pe = earnings(c); return c.loss_making ? 'Loss' : pe === null ? null : times(pe) } },
-  { id: 'peers', point: 5, label: 'Peers', measure: 'Price against its industry', usual: 0,
-    level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `${-n}% cheaper` : n ? `Up to ${n}% dearer` : 'Cheaper'), axis: { from: -60, to: 100, bar: 10, by: 5, marks: [[-50, 'Half'], [0, 'Its industry'], [50, '+50%'], [100, 'Double']] }, at: (c) => c.pe_vs_peers_pct },
-    on: false,
-    test: (c, level) => (c.loss_making ? 'fail' : atMost(c.pe_vs_peers_pct, level)), show: (c) => (c.pe_vs_peers_pct === null ? null : signed(c.pe_vs_peers_pct)) },
-  { id: 'scale', point: 6, label: 'Scale', measure: 'Sales on a year ago', level: least((c) => c.sales_growth_pct, -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: true, sourced: { key: 'growth', field: 'sales_growth_pct' },
-    test: (c, level) => atLeast(c.sales_growth_pct, level), show: (c) => (c.sales_growth_pct === null ? null : signed(c.sales_growth_pct)) },
-  { id: 'orders', point: 8, label: 'Order book', measure: 'Signed orders, past year', level: least((c) => growth(c.order_book), -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: false,
-    test: (c, level) => atLeast(growth(c.order_book), level), show: (c) => { const g = growth(c.order_book); return g === null ? null : signed(g) } },
-  { id: 'governance', point: 9, label: 'Governance', measure: 'Red flags in recent news', kinds: { pass: 'No flags', fail: 'Red flag', unknown: 'Not known' }, usual: 0, on: true,
-    test: (c) => (c.red_flags === null ? 'unknown' : c.red_flags.length ? 'fail' : 'pass'), show: (c) => (c.red_flags === null ? null : c.red_flags.length ? `${c.red_flags.length} flag${c.red_flags.length === 1 ? '' : 's'}` : 'None') },
-  { id: 'guidance', point: 10, label: 'Guidance', measure: 'Latest results or outlook news', kinds: { pass: 'Good news', fail: 'Bad news', unknown: 'Mixed or none' }, usual: 0, on: false,
+/** The framework's points that test a number or the news, in the list's own order. Points 13 (sector) and 7 (suppliers)
+ *  pick companies, so runFunnel does them itself, after the market. Point 2 (adoption) is one answer for the whole theme
+ *  and drops nobody: the panel shows it apart from the filters. */
+const FRAMEWORK: Step[] = [
+  { id: 'moat', idea: 'Moat', label: 'Return on capital', basis: 'past 12 months', usual: 15, on: true, sourced: { key: 'return', field: 'return_pct' },
+    rule: { measure: 'Profit ÷ (equity + long-term debt). Banks and insurers: profit ÷ equity', source: FILED_FIRST, gap: APART },
+    level: level('≥', '%', (c) => c.return_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50])), show: shown((c) => c.return_pct, percent) },
+  { id: 'monopoly', idea: 'Monopoly', label: 'Sales rank in industry', basis: 'past 12 months', from: 'sales', usual: 5, on: false,
+    rule: { measure: 'Place by yearly sales. A rank, not a share of the market', against: 'Companies over $2bn in the same industry, in every market we read', source: 'Finviz, so all are measured the same way. Taiwan: its exchange', gap: 'No sales figure for a full year' },
+    level: { sign: '≤', lead: 'Top', unit: '', min: 1, words: (n) => `Top ${n}`, axis: { from: 0, to: 20, bar: 1, by: 1, marks: [[0.5, '#1'], [4.5, '#5'], [9.5, '#10'], [14.5, '#15'], [19.5, '#20']] }, at: (c) => c.sales_rank }, show: shown((c) => c.sales_rank, (v) => `#${v}`) },
+  { id: 'valuation', idea: 'Valuation', label: 'Price to earnings', basis: 'next year’s forecast', from: 'earnings', usual: 30, on: true, losses: true,
+    rule: { measure: 'Share price ÷ next year’s forecast earnings, or last year’s where nobody forecasts. A company that loses money is removed', source: 'Finviz, else the SEC filing for last year. Taiwan: its exchange', gap: 'No earnings figure. Property trusts are never given one' },
+    level: level('≤', '×', (c) => earnings(c), axis('×', 0, 60, 3, [0, 15, 30, 45, 60]), { min: 1 }), show: (c) => { const pe = earnings(c); return c.loss_making ? 'Loss' : pe === null ? null : times(pe) } },
+  { id: 'peers', idea: 'Peers', label: 'P/E against industry', basis: (n) => (n < 0 ? `at least ${-n}% cheaper` : n ? `up to ${n}% dearer` : 'same or cheaper'), from: 'earnings', usual: 0, on: false, losses: true,
+    rule: { measure: 'Price to next year’s forecast earnings. A company that loses money is removed', against: 'The middle company of its industry', source: 'Finviz', gap: 'No forecast, or fewer than five others to compare with' },
+    level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `At least ${-n}% cheaper` : n ? `Up to ${n}% dearer` : 'Same or cheaper'), axis: { from: -60, to: 100, bar: 10, by: 5, marks: [[-50, 'Half'], [0, 'Its industry'], [50, '+50%'], [100, 'Double']] }, at: (c) => c.pe_vs_peers_pct }, show: shown((c) => c.pe_vs_peers_pct, (v) => signed(v)) },
+  { id: 'scale', idea: 'Scale', label: 'Sales growth', basis: 'latest quarter on a year ago', usual: 10, on: true, sourced: { key: 'growth', field: 'sales_growth_pct' },
+    rule: { measure: 'Sales of the latest reported quarter. Taiwan: the months of this year so far', against: 'The same months a year before', source: FILED_FIRST, gap: APART },
+    level: level('≥', '%', (c) => c.sales_growth_pct, axis('%', -20, 60, 5, [-20, 0, 20, 40, 60])), show: shown((c) => c.sales_growth_pct, (v) => signed(v)) },
+  { id: 'orders', idea: 'Order book', label: 'Order book growth', basis: 'on a year ago', usual: 10, on: false,
+    rule: { measure: 'Signed orders not yet delivered', against: 'The same line a year before', source: 'The company’s SEC filing only', gap: 'Its filings give no such figure' },
+    level: level('≥', '%', (c) => growth(c.order_book), axis('%', -20, 60, 5, [-20, 0, 20, 40, 60])), show: shown((c) => growth(c.order_book), (v) => signed(v)) },
+  { id: 'governance', idea: 'Governance', label: 'Bad governance news', basis: 'past 90 days', usual: 0, on: true, kinds: { keeps: 'None', pass: 'News, none bad', fail: 'Bad report', unknown: 'Not known' },
+    rule: { measure: 'Important reports on management, accounts, lawsuits and regulators. The board, pay and accounts themselves are not checked', source: 'Our news archive', gap: 'No important news on the company at all, or a report that does not say if it is good or bad for it' },
+    test: (c) => (c.red_flags === null ? 'unknown' : c.red_flags.length ? 'fail' : c.in_news ? 'pass' : 'unknown'),
+    show: (c) => (c.red_flags?.length ? `${c.red_flags.length} bad` : c.red_flags && c.in_news ? 'None bad' : null) },
+  { id: 'guidance', idea: 'Guidance', label: 'Results and outlook news', basis: 'past 90 days', usual: 0, on: false, kinds: { keeps: 'Good', pass: 'Good', fail: 'Bad', unknown: 'Not known' },
+    rule: { measure: 'What the newest reports on results and outlook say. Results are not held against what management promised', source: 'Our news archive', gap: 'No such news, or good and bad within a week' },
     test: (c) => { const n = newsSays(c.guidance); return n === 'positive' ? 'pass' : n === 'negative' ? 'fail' : 'unknown' }, show: (c) => { const n = newsSays(c.guidance); return n && { positive: 'Good', negative: 'Bad', mixed: 'Mixed' }[n] } },
-  { id: 'discovered', point: 11, label: 'Discovered', measure: 'Share price, past year', usual: 50,
-    level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `Down ${-n}% or more` : `Up under ${n}%`), axis: { from: -50, to: 150, bar: 10, by: 5, marks: [-50, 0, 50, 100, 150].map(mark('%')) }, at: (c) => c.price_change_1y_pct },
-    on: false, sourced: { key: 'price', field: 'price_change_1y_pct' },
-    test: (c, level) => atMost(c.price_change_1y_pct, level), show: (c) => (c.price_change_1y_pct === null ? null : signed(c.price_change_1y_pct)) },
-  { id: 'capacity', point: 12, label: 'Capacity', measure: 'Plant and equipment, past year', level: least((c) => growth(c.plant), -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: false,
-    test: (c, level) => atLeast(growth(c.plant), level), show: (c) => { const g = growth(c.plant); return g === null ? null : signed(g) } },
+  { id: 'discovered', idea: 'Discovered', label: 'Share price change', basis: 'past 12 months', usual: 50, on: false, sourced: { key: 'price', field: 'price_change_1y_pct' },
+    rule: { measure: 'Today’s share price', against: 'The price a year ago', source: 'Finviz, checked with the SEC’s prices', gap: APART },
+    level: level('≤', '%', (c) => c.price_change_1y_pct, axis('%', -50, 150, 10, [-50, 0, 50, 100, 150], 5), { either: true }), show: shown((c) => c.price_change_1y_pct, (v) => signed(v)) },
+  { id: 'capacity', idea: 'Capacity', label: 'Plant and equipment', basis: 'growth on a year ago', usual: 10, on: false,
+    rule: { measure: 'What its plants and equipment are worth in its accounts', against: 'The same line a year before', source: 'The company’s SEC filing only', gap: 'Its filings give no such figure' },
+    level: level('≥', '%', (c) => growth(c.plant), axis('%', -20, 60, 5, [-20, 0, 20, 40, 60])), show: shown((c) => growth(c.plant), (v) => signed(v)) },
 ]
+
+const FINVIZ_ONLY = 'Finviz only'
+const NO_NUMBER = 'Finviz has no number for it'
+/** One more filter on a number, off until the reader adds it. */
+function added(group: string, id: StepId, label: string, basis: string, usual: number, on: Level, say: (v: number) => string, rule: Partial<Rule> & { measure: string }, extra: Partial<Step> = {}): Step {
+  return { id, group, label, basis, usual, on: false, rule: { source: FINVIZ_ONLY, gap: NO_NUMBER, ...rule }, level: { ...on, either: true }, show: shown(on.at, say), ...extra }
+}
+const more = (id: MoreId) => (c: ScreenCompany) => c.more?.values[id] ?? null
+const MORE = new Set<string>(MORE_IDS)
+const billions = (c: ScreenCompany) => (c.market_cap_musd === null ? null : c.market_cap_musd / 1000)
+const SIZES = [2, 5, 10, 20, 50, 100, 200, 500, 1000]
+/** The filters a reader can add, by what they are about. */
+const ADDED: Step[] = [
+  added('Size', 'size', 'Market value', 'today', 10, level('≥', 'bn', billions, { from: 2, to: 1000, bar: 1, by: 1, stops: SIZES, marks: [2, 10, 50, 200].map(mark('bn', '$')).concat([[1000, '$1tn']]) }, { lead: '$' }), (v) => money(v * 1000),
+    { measure: 'All shares at today’s price', source: 'Finviz, checked with the SEC filing’s share count. Taiwan: its exchange', gap: APART }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
+  added('Profit', 'gross', 'Gross margin', 'past 12 months', 40, level('≥', '%', (c) => c.gross_margin_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100])), percent,
+    { measure: 'What is left of sales after the cost of what was sold', source: FILED_FIRST, gap: APART }, { sourced: { key: 'margin', field: 'gross_margin_pct' } }),
+  added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales' }),
+  added('Profit', 'cash_yield', 'Free cash flow yield', 'past 12 months', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5), { min: 0 }), percent,
+    { measure: 'Cash left after investment ÷ market value', gap: 'Finviz gives none where more cash goes out than comes in. Not worked out for banks and insurers' }, { strict: true }),
+  added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales over the past five years, as an average a year' }),
+  added('Growth', 'profit_forecast', 'Profit growth forecast', 'next year on this year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast earnings a share for next year', against: 'This year’s' }),
+  added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity', gap: 'No number, or equity below zero. Not used for banks and insurers' }),
+  added('Debt, payouts', 'dividend', 'Dividend yield', 'at today’s price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'A year’s dividend ÷ share price', gap: 'Finviz gives none where no dividend is paid' }, { strict: true }),
+  added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'What managers, directors and large insiders hold' }),
+  added('Owners', 'trades', 'Insider buying', 'past 6 months', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'The change in what insiders hold' }),
+  added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
+    { measure: 'What funds and other institutions hold', source: 'Finviz, checked with the funds’ own reports to the SEC', gap: APART }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
+  added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
+  added('Market view', 'target', 'Analysts’ price target', 'against today’s price', 15, level('≥', '%', more('target'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'The average target of the analysts who follow it', against: 'Today’s share price' }),
+  added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the share price is under its highest price' }),
+]
+export const STEPS: Step[] = [...FRAMEWORK, ...ADDED]
+/** The steps of the reader's own funnel: the framework's, on or off, and the filters that were added. */
+export const stepsOf = (settings: Settings): Step[] => STEPS.filter((s) => !s.group || !settings.off.includes(s.id))
+/** The filters that can still be added, by group. */
+export function toAdd(settings: Settings): { group: string; steps: Step[] }[] {
+  const left = ADDED.filter((s) => settings.off.includes(s.id))
+  return [...new Set(left.map((s) => s.group!))].map((group) => ({ group, steps: left.filter((s) => s.group === group) }))
+}
 
 /** The markets a reader can pick one of, with the countries in each: the provider's name for a country, and the code
  *  an exchange gives. A company from anywhere else is in "Other", so every company is in exactly one. */
@@ -134,6 +203,8 @@ export interface Settings {
   off: string[]
   /** Steps that keep only companies with a known number. */
   knownOnly: string[]
+  /** Steps whose sign the reader turned round. */
+  flipped: string[]
   /** Point 1, second half: leave out companies the sources say AI undercuts. */
   aiProof: boolean
   /** The one market the reader looks at, in every theme. null = all of them. */
@@ -142,27 +213,76 @@ export interface Settings {
 export interface Picks {
   /** Places in `groups` that are switched on. */
   groups: number[]
+  /** Subsectors left out of a group that is on, by the group's place. */
+  out: Record<number, string[]>
   chain: 'all' | 'direct' | 'suppliers'
 }
+/** A company's subsector: the industry its source files it under. */
+export const subsectorOf = (c: ScreenCompany) => c.industry ?? ''
+export const subsectorName = (industry: string) => industry || 'Industry not known'
+/** The subsectors of a group with how many companies each has, the largest first. */
+export function subsectorsIn(companies: ScreenCompany[], group: number): { industry: string; n: number }[] {
+  const n = new Map<string, number>()
+  for (const c of companies) if (c.groups.includes(group)) n.set(subsectorOf(c), (n.get(subsectorOf(c)) ?? 0) + 1)
+  return [...n].map(([industry, n]) => ({ industry, n })).sort((a, b) => Number(!a.industry) - Number(!b.industry) || b.n - a.n || a.industry.localeCompare(b.industry))
+}
+const chosenIn = (c: ScreenCompany, i: number, picks: Picks) => picks.groups.includes(i) && c.groups.includes(i) && !picks.out[i]?.includes(subsectorOf(c))
+const without = (out: Picks['out'], ids: number[]): Picks['out'] => Object.fromEntries(Object.entries(out).filter(([i]) => !ids.includes(Number(i))))
+/** Whole groups in or out. */
+export const pickGroups = (picks: Picks, ids: number[], on: boolean): Picks =>
+  ({ ...picks, out: without(picks.out, ids), groups: on ? [...new Set([...picks.groups, ...ids])].sort((a, b) => a - b) : picks.groups.filter((x) => !ids.includes(x)) })
+/** One subsector of a group in or out. `all`: every subsector the group has, in every market. A group with nothing left
+ *  is off, and the first subsector ticked in a group that is off is the only one in it. */
+export function pickSubsector(picks: Picks, group: number, industry: string, all: string[]): Picks {
+  const was = picks.groups.includes(group) ? picks.out[group] ?? [] : all
+  const now = was.includes(industry) ? was.filter((x) => x !== industry) : [...was, industry]
+  const next = pickGroups(picks, [group], all.some((x) => !now.includes(x)))
+  return now.length && next.groups.includes(group) ? { ...next, out: { ...next.out, [group]: all.filter((x) => now.includes(x)) } } : next
+}
+/** This group alone, or one subsector of it alone. In a sector it takes the suppliers out too: "only biotech" is not
+ *  biotech and the makers of its machines. */
+export function pickOnly(groups: ScreenGroup[], group: number, industry: string | null, all: string[]): Picks {
+  const supplier = groups[group].side === 'supplier'
+  const picks: Picks = { groups: supplier ? [...freshPicks(groups).groups.filter((i) => groups[i].side !== 'supplier'), group].sort((a, b) => a - b) : [group], out: {}, chain: supplier ? 'suppliers' : 'direct' }
+  const rest = industry === null ? [] : all.filter((x) => x !== industry)
+  return rest.length ? { ...picks, out: { [group]: rest } } : picks
+}
 
+export const signOf = (step: Step, settings: Settings): Sign => { const { sign } = step.level!; return settings.flipped.includes(step.id) ? (sign === '≥' ? '≤' : '≥') : sign }
+/** What a company's own number says at the reader's level. */
+function judge(step: Step, c: ScreenCompany, settings: Settings): Verdict {
+  if (!step.level) return step.test!(c)
+  if (step.losses && c.loss_making) return 'fail'
+  const v = step.level.at(c); const level = settings.levels[step.id]
+  return v === null ? 'unknown' : (signOf(step, settings) === '≥' ? v >= level : v <= level) ? 'pass' : 'fail'
+}
 /** One verdict for a company at a step, for the funnel, the marks, the card and the file alike. The second half of
- *  point 1 belongs to it: when the reader leaves out what AI undercuts, that company fails Moat whatever it earns. */
+ *  point 1 belongs to it: when the reader leaves out what AI undercuts, that company fails there whatever it earns. */
 export const verdictOf = (step: Step, c: ScreenCompany, settings: Settings): Verdict =>
-  (step.id === 'moat' && settings.aiProof && c.ai_undercut ? 'fail' : disputed(step, c, settings) ? 'unknown' : step.test(c, settings.levels[step.id]))
+  (step.id === 'moat' && settings.aiProof && c.ai_undercut ? 'fail' : disputed(step, c, settings) ? 'unknown' : judge(step, c, settings))
 /** Two sources give this company a different answer at the reader's level: one passes it and the other does not. */
 export function disputed(step: Step, c: ScreenCompany, settings: Settings): boolean {
   const other = step.sourced && c.sources[step.sourced.key]?.other
   if (other === undefined) return false
-  const level = settings.levels[step.id]
   const second = { ...c, [step.sourced!.field]: other }
   // Two numbers that read the same on the page are the same: 15.0% and 14.9% are no quarrel at 15%.
-  return step.show(c) !== step.show(second) && step.test(c, level) !== step.test(second, level)
+  return step.show(c) !== step.show(second) && judge(step, c, settings) !== judge(step, second, settings)
 }
 
-export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], aiProof: false, market: null })
+export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], flipped: [], aiProof: false, market: null })
 /** One step switched on or off, and its level with it where one is given. */
 export const setStep = (settings: Settings, id: StepId, on: boolean, level = settings.levels[id]): Settings =>
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
+/** A filter put into the funnel. */
+export const addStep = (settings: Settings, step: Step): Settings =>
+  ({ ...setStep(settings, step.id, true), knownOnly: step.strict ? [...settings.knownOnly.filter((x) => x !== step.id), step.id] : settings.knownOnly })
+/** A filter taken out again: it leaves nothing behind. */
+export function removeStep(settings: Settings, step: Step): Settings {
+  const rest = (list: string[]) => list.filter((x) => x !== step.id)
+  return { ...setStep(settings, step.id, false, step.usual), knownOnly: rest(settings.knownOnly), flipped: rest(settings.flipped) }
+}
+export const flipStep = (settings: Settings, step: Step): Settings =>
+  ({ ...setStep(settings, step.id, true), flipped: settings.flipped.includes(step.id) ? settings.flipped.filter((x) => x !== step.id) : [...settings.flipped, step.id] })
 
 /** The number in what the reader typed, or null while there is none yet ("", "−"). */
 export function readLevel(step: Step, text: string): number | null {
@@ -171,7 +291,7 @@ export function readLevel(step: Step, text: string): number | null {
   return typed === '' || !Number.isFinite(n) ? null : allowed(step, n)
 }
 const allowed = (step: Step, n: number) => Math.max(step.level?.min ?? -Infinity, step.level?.unit ? n : Math.round(n)) + 0
-export const freshPicks = (groups: ScreenGroup[]): Picks => ({ groups: groups.flatMap((g, i) => (g.side === 'harmed' ? [] : [i])), chain: 'all' })
+export const freshPicks = (groups: ScreenGroup[]): Picks => ({ groups: groups.flatMap((g, i) => (g.side === 'harmed' ? [] : [i])), out: {}, chain: 'all' })
 
 /** Settings kept in the browser may come from an older version of the page: only what still means something is used. */
 export function readSettings(value: unknown): Settings {
@@ -183,104 +303,142 @@ export function readSettings(value: unknown): Settings {
   const kept = v.levels as Record<string, unknown>
   for (const s of STEPS) { const level = kept[s.id]; if (typeof level === 'number' && Number.isFinite(level)) levels[s.id] = level }
   const off = STEPS.map((s) => s.id).filter((id) => (id in kept ? kept[id] === null || Array.isArray(v.off) && v.off.includes(id) : fresh.off.includes(id)))
-  const known = Array.isArray(v.knownOnly) ? v.knownOnly.filter((id) => STEPS.some((s) => s.id === id)) : []
-  return { levels, off, knownOnly: known, aiProof: v.aiProof === true, market: typeof v.market === 'string' && (v.market === 'Other' || MARKETS.some(([m]) => m === v.market)) ? v.market : null }
+  const steps = (list: unknown, may: (s: Step) => boolean) => (Array.isArray(list) ? list.filter((id) => STEPS.some((s) => s.id === id && may(s))) : [])
+  return { levels, off, knownOnly: steps(v.knownOnly, () => true), flipped: steps(v.flipped, (s) => !!s.level?.either), aiProof: v.aiProof === true, market: typeof v.market === 'string' && (v.market === 'Other' || MARKETS.some(([m]) => m === v.market)) ? v.market : null }
 }
 
 export interface Stage {
   id: StepId
-  point: number | null
   label: string
+  /** What stands under the name: the period and the comparison, or what the choice is made from. */
+  note: string
   /** The choice in force, in words. null while the step is off. */
   setting: string | null
   left: ScreenCompany[]
   dropped: number
-  /** Of the companies left, how many are here only because there is no number for them. */
+  /** Of the companies left, how many are here only because there is no clear number for them. At the sector: because
+   *  they supply the theme, which the next step decides. */
   unknown: number
+  /** Of the companies dropped, how many went because the reader asks for known numbers only. */
+  unknownOut: number
 }
 
-export const levelWords = (step: Step, level: number) => step.level?.words(level) ?? step.kinds!.pass
+export const levelWords = (step: Step, level: number, sign: Sign = step.level?.sign ?? '≥') => step.level?.words(level, sign) ?? step.kinds!.keeps
+export const noteOf = (step: Step, settings: Settings) => [...(step.idea ? [step.idea] : []), typeof step.basis === 'string' ? step.basis : step.basis(settings.levels[step.id])].join(' · ')
 
 /** One bar of a step's picture: the companies whose number lies there, split by whether they stay. */
 export interface Bar { from: number | null; to: number | null; stay: number; go: number }
 export interface Spread { bars: Bar[]; /** Lose money, so they have no price to earnings. */ losses: number; unknown: number }
+/** Where a number stands on its axis, counted in bars from the start, and the number at such a place. */
+export function placeOn({ from, bar, stops }: Level['axis'], v: number): number {
+  if (!stops) return Math.round((v - from) / bar * 1e6) / 1e6
+  const i = Math.min(stops.length - 2, Math.max(0, stops.findIndex((s) => v < s) < 0 ? stops.length - 2 : stops.findIndex((s) => v < s) - 1))
+  return i + (v - stops[i]) / (stops[i + 1] - stops[i])
+}
+export const barsOf = ({ from, to, bar, stops }: Level['axis']) => (stops ? stops.length - 1 : Math.round((to - from) / bar))
+const edge = ({ from, bar, stops }: Level['axis'], i: number) => (stops ? stops[i] : Math.round((from + i * bar) * 1e6) / 1e6)
 /** A bar's place in words, for the line that names the bar under the pointer. */
 export function barWords(step: Step, { from, to }: Bar): string {
-  const { unit } = step.level!
-  const say = (n: number) => (unit ? mark(unit)(n)[1] : `#${n}`)
+  const { unit, lead } = step.level!
+  const say = (n: number) => (unit ? mark(unit, lead)(n)[1] : `#${n}`)
   return from === null ? `Under ${say(to!)}` : to === null ? `Over ${say(from)}` : unit ? `${say(from)} to ${say(to)}` : say(to)
 }
 /** Where the companies that reach a step lie on its axis. Who stays is the step's own verdict, never the bar's place,
  *  so the picture and the funnel cannot disagree. The first and last bar hold what is beyond the axis. */
 export function spread(step: Step, reached: ScreenCompany[], settings: Settings): Spread {
-  const { axis: { from, to, bar }, at, sign } = step.level!
-  const n = Math.round((to - from) / bar)
-  const bars: Bar[] = Array.from({ length: n + 2 }, (_, i) => ({ from: i ? from + (i - 1) * bar : null, to: i <= n ? from + i * bar : null, stay: 0, go: 0 }))
+  const { axis, at, min } = step.level!
+  const sign = signOf(step, settings)
+  const n = barsOf(axis)
+  const bars: Bar[] = Array.from({ length: n + 2 }, (_, i) => ({ from: i ? edge(axis, i - 1) : null, to: i <= n ? edge(axis, i) : null, stay: 0, go: 0 }))
   const out: Spread = { bars, losses: 0, unknown: 0 }
-  const priced = step.id === 'valuation' || step.id === 'peers'
   for (const c of reached) {
     const v = at(c)
-    if (priced && c.loss_making) { out.losses++; continue }
+    if (step.losses && c.loss_making) { out.losses++; continue }
     const verdict = verdictOf(step, c, settings)
     // Two sources that give two answers leave the company without one, so it stands with the ones that have no number.
     if (v === null || verdict === 'unknown') { if (verdict === 'unknown') out.unknown++; continue }
     // A level keeps its own edge: "at least 15" starts a bar at 15, "at most 30" ends one there.
-    const place = (v - from) / bar
-    const i = Math.min(n + 1, Math.max(0, sign === '≥' ? Math.floor(place) + 1 : Math.ceil(place)))
+    const place = placeOn(axis, v)
+    const i = Math.min(n + 1, Math.max(min === undefined ? 0 : 1, sign === '≥' ? Math.floor(place) + 1 : Math.ceil(place)))
     bars[i][verdict === 'fail' ? 'go' : 'stay']++
   }
   return out
 }
 
-export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], picks: Picks, settings: Settings): Stage[] {
+/** The market, the sectors and the suppliers say which companies are looked at. Every step after them tests one number.
+ *  `scope` says whom the numbers cover. */
+export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], picks: Picks, settings: Settings, scope = ''): Stage[] {
   const stages: Stage[] = []
   let left = companies
-  const push = (id: StepId, point: number | null, label: string, setting: string | null, keep: ScreenCompany[], unknown = 0) => {
-    stages.push({ id, point, label, setting, left: keep, dropped: left.length - keep.length, unknown })
+  const push = (id: StepId, label: string, note: string, setting: string | null, keep: ScreenCompany[], unknown = 0, unknownOut = 0) => {
+    stages.push({ id, label, note, setting, left: keep, dropped: left.length - keep.length, unknown, unknownOut })
     left = keep
   }
   const { market } = settings
-  push('market', null, 'Market', market ?? 'All', market === null ? left : left.filter((c) => marketOf(c) === market))
-  const chosen = new Set(picks.groups)
+  push('market', 'Market', scope, market ?? 'All', market === null ? left : left.filter((c) => marketOf(c) === market))
   // A row with no listed company is nothing to switch, so it is not counted either.
-  const filled = new Set(left.flatMap((c) => c.groups))
-  const rows = groups.flatMap((g, i) => (g.side === 'supplier' || !filled.has(i) ? [] : [i]))
-  const on = rows.filter((i) => chosen.has(i)).length
-  const supplier = (c: ScreenCompany) => c.groups.some((i) => groups[i].side === 'supplier' && chosen.has(i))
-  const direct = (c: ScreenCompany) => c.groups.some((i) => groups[i].side !== 'supplier' && chosen.has(i))
-  // A company that only supplies the theme is point 7's to keep or drop, not the sector step's.
-  push('sector', 13, 'Sector', `${on} of ${rows.length}`, left.filter((c) => direct(c) || c.groups.some((i) => groups[i].side === 'supplier')))
+  const held = groups.map((_, i) => subsectorsIn(left, i).map((s) => s.industry))
+  const inIt = (i: number) => (picks.groups.includes(i) ? held[i].filter((x) => !picks.out[i]?.includes(x)).length : 0)
+  const tally = (supplier: boolean) => {
+    const rows = groups.flatMap((g, i) => ((g.side === 'supplier') === supplier && held[i].length ? [i] : []))
+    const sum = (n: (i: number) => number) => rows.reduce((total, i) => total + n(i), 0)
+    return { on: rows.filter(inIt).length, of: rows.length, subsectors: `${sum(inIt)} of ${sum((i) => held[i].length)} subsectors` }
+  }
+  const supplies = groups.flatMap((g, i) => (g.side === 'supplier' ? [i] : []))
+  const supplier = (c: ScreenCompany) => supplies.some((i) => chosenIn(c, i, picks))
+  const direct = (c: ScreenCompany) => c.groups.some((i) => groups[i].side !== 'supplier' && chosenIn(c, i, picks))
+  // A company that only supplies the theme is the next step's to keep or drop, not this one's, unless no supplier is wanted at all.
+  const some = picks.chain !== 'direct' && supplies.some((i) => picks.groups.includes(i))
+  const sectors = tally(false)
+  const inSector = left.filter((c) => direct(c) || some && c.groups.some((i) => supplies.includes(i)))
+  push('sector', 'Sector', sectors.subsectors, `${sectors.on} of ${sectors.of}`, inSector, inSector.filter((c) => !direct(c)).length)
   // A choice kept from before a refresh means nothing once the theme has no supplier group: the step is then off.
-  const chain = groups.some((g) => g.side === 'supplier') ? picks.chain : null
-  const suppliers = () => push('suppliers', 7, 'Suppliers', chain && { all: 'Included', direct: 'Left out', suppliers: 'Only these' }[chain],
+  const chain = supplies.length ? picks.chain : null
+  push('suppliers', 'Suppliers', chain ? 'sell to the likely winners' : 'none for this theme', chain && { all: some ? 'Included' : 'Left out', direct: 'Left out', suppliers: 'Only these' }[chain],
     left.filter((c) => (chain === 'suppliers' ? supplier(c) : chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
-  for (const step of STEPS) {
-    if (step.point === 8) suppliers()
-    if (settings.off.includes(step.id)) { push(step.id, step.point, step.label, null, left); continue }
+  for (const step of stepsOf(settings)) {
+    const note = noteOf(step, settings)
+    if (settings.off.includes(step.id)) { push(step.id, step.label, note, null, left); continue }
     const only = settings.knownOnly.includes(step.id)
-    const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) })).filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
-    push(step.id, step.point, step.label, levelWords(step, settings.levels[step.id]) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), verdicts.map(({ c }) => c), verdicts.filter(({ v }) => v === 'unknown').length)
+    const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) }))
+    const kept = verdicts.filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
+    const unknown = verdicts.filter(({ v }) => v === 'unknown').length
+    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), only ? 0 : unknown, only ? unknown : 0)
   }
   return stages
 }
+/** Of the companies left at the end, how many pass every step that is on. The others stand there with something not known. */
+export function clean(left: ScreenCompany[], settings: Settings): number {
+  const on = STEPS.filter((s) => !settings.off.includes(s.id))
+  return left.filter((c) => on.every((step) => verdictOf(step, c, settings) === 'pass')).length
+}
 
-/** One mark per point, in the list's own order, and how many of the known ones pass. */
+/** Which sources the numbers of a step come from, the most used first. Empty where the rule names its only one. */
+export function sourcesOf(step: Step, companies: ScreenCompany[]): { from: SourceId; n: number }[] {
+  const key = step.sourced?.key ?? step.from
+  const n = new Map<SourceId, number>()
+  if (key) for (const c of companies) { const s = c.sources[key]; if (s && step.level?.at(c) !== null) n.set(s.from, (n.get(s.from) ?? 0) + 1) }
+  return [...n].map(([from, n]) => ({ from, n })).sort((a, b) => b.n - a.n)
+}
+
+/** One mark per step of the reader's funnel, in its order, and how many of the known ones pass. */
 export function scorecard(c: ScreenCompany, settings: Settings): { marks: { step: Step; verdict: Verdict }[]; passed: number; known: number } {
-  const marks = STEPS.map((step) => ({ step, verdict: verdictOf(step, c, settings) }))
+  const marks = stepsOf(settings).map((step) => ({ step, verdict: verdictOf(step, c, settings) }))
   return { marks, passed: marks.filter((m) => m.verdict === 'pass').length, known: marks.filter((m) => m.verdict !== 'unknown').length }
 }
 
-export type SortKey = 'fits' | 'size' | StepId
+export type SortKey = 'fits' | StepId
 /** Best fit first. A company with few known numbers must not lead only because nothing is known against it. */
 export function sortCompanies(list: ScreenCompany[], settings: Settings, key: SortKey, down: boolean): ScreenCompany[] {
   const size = (c: ScreenCompany) => c.market_cap_musd ?? -1
-  const value: Record<string, (c: ScreenCompany) => number | null> = {
-    fits: (c) => scorecard(c, settings).passed, size: (c) => c.market_cap_musd,
-    moat: (c) => c.return_pct, monopoly: (c) => c.sales_rank, valuation: (c) => (c.loss_making ? Infinity : earnings(c)), peers: (c) => c.pe_vs_peers_pct, scale: (c) => c.sales_growth_pct,
-    orders: (c) => growth(c.order_book), governance: (c) => c.red_flags?.length ?? null, guidance: (c) => { const n = newsSays(c.guidance); return n && { positive: 2, mixed: 1, negative: 0 }[n] },
-    discovered: (c) => c.price_change_1y_pct, capacity: (c) => growth(c.plant),
+  const step = STEPS.find((s) => s.id === key)
+  const read = (c: ScreenCompany): number | null => {
+    if (key === 'size') return c.market_cap_musd
+    if (!step) return scorecard(c, settings).passed
+    if (step.level) return step.losses && c.loss_making ? Infinity : step.level.at(c)
+    if (step.id === 'governance') return c.red_flags?.length || (c.in_news ? c.red_flags && 0 : null)
+    const n = newsSays(c.guidance); return n && { positive: 2, mixed: 1, negative: 0 }[n]
   }
-  const read = value[key] ?? value.fits
   return list.map((c) => ({ c, v: read(c) })).sort((a, b) => {
     if (a.v === null || b.v === null) return a.v === b.v ? size(b.c) - size(a.c) : a.v === null ? 1 : -1
     return (a.v === b.v ? 0 : a.v < b.v === down ? 1 : -1) || size(b.c) - size(a.c)
@@ -310,7 +468,7 @@ const monthsTo = (at: string) => `Sales January to ${new Date(`${at}T12:00:00Z`)
 
 /** One company in full: every point, what was measured, and where the number came from. `mixed`: what stands behind it
  *  disagrees (news with news, news with a filing, one source with another), so it is not shown as a clean pass. */
-export interface Answer { point: number; label: string; verdict: Verdict; text: string; mixed?: boolean; news?: ScreenNews[]; link?: { url: string; label: string }; source?: string }
+export interface Answer { id: StepId; label: string; verdict: Verdict; text: string; mixed?: boolean; news?: ScreenNews[]; link?: { url: string; label: string }; source?: string }
 export function answersFor(c: ScreenCompany, settings: Settings, newsDays: number | null = null): Answer[] {
   const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   // A filing is as old as its date. News since then that is not good says so beside it.
@@ -329,9 +487,9 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
     const s = c.sources[key]
     return s ? noted(text, [...(s.from === c.sources[first]?.from ? [] : [named(s)]), ...versus(key, s, say)]) : text
   }
-  return STEPS.map((step): Answer => {
+  return stepsOf(settings).map((step): Answer => {
     const doubt = disputed(step, c, settings)
-    const base = { point: step.point, label: step.label, verdict: verdictOf(step, c, settings), ...(doubt ? { mixed: true } : {}) }
+    const base = { id: step.id, label: step.label, verdict: verdictOf(step, c, settings), ...(doubt ? { mixed: true } : {}) }
     /** What stands under a number: a filing to open, or its source and the day it was read. `rest` follows the number and
      *  its note, and is not that source's own number. */
     const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String) => {
@@ -350,24 +508,30 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, news: c.contracts ?? [], ...(c.order_book ? filing('Signed orders', c.order_book, c.contracts) : { text: 'Contract news only' }) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const read = own && c.sources.owners?.from === 'finviz' ? { source: named(c.sources.owners) } : {}
-        return c.red_flags === null ? { ...none, ...read, text: own || none.text } : { ...base, ...read, text: `${c.red_flags.length ? 'Red flag in the news' : `No red flag in ${newsDays ? `${newsDays} days of news` : 'the news'}`}${own ? `. ${own}` : ''}`, news: c.red_flags } }
+        const period = newsDays ? `${newsDays} days` : 'the news'
+        const says = c.red_flags?.length ? 'Bad report in the news' : !c.in_news ? (c.red_flags ? `No important news in ${period}` : 'News not read for it') : c.red_flags ? `No bad report in ${newsDays ? `${period} of news` : period}` : 'The news is not clear on it'
+        return { ...base, ...read, text: `${says}${own && `. ${own}`}`, ...(c.red_flags?.length ? { news: c.red_flags } : {}) } }
       case 'guidance': { const says = newsSays(c.guidance)
         return !c.guidance?.length ? none : { ...base, text: says ? `Latest news is ${SAYS[says]}` : 'News takes no side', news: c.guidance, mixed: says === 'mixed' } }
       case 'discovered': return c.price_change_1y_pct === null ? none : { ...base, ...from(`Shares ${signed(c.price_change_1y_pct)} in a year`, 'price', `${c.institutions_own_pct === null ? '' : `, ${also(`institutions own ${percent(c.institutions_own_pct)}`, 'owners', 'price', percent)}`}${c.named ? '. Named by the sources' : ''}`, signed) }
       case 'capacity': return !c.plant && !c.capacity?.length ? none : { ...base, news: c.capacity ?? [], ...(c.plant ? filing('Plant and equipment', c.plant, c.capacity) : { text: 'Expansion news only' }) }
-      default: return none
+      default: { const value = step.show(c); const key = step.sourced?.key
+        const text = `${value} · ${step.basis}`
+        return value === null ? none : { ...base, ...(key ? from(text, key, '', key === 'size' ? money : percent) : { text, source: c.more && MORE.has(step.id) ? named(c.more) : SOURCE_NAME.finviz }) } }
     }
   })
 }
 
+/** Every number of the filters a reader can add. The file holds them all, whichever are in the funnel. */
+const EXTRA = ADDED.filter((s) => s.id !== 'size')
 /** The list on screen as a spreadsheet file. A name is text whatever it starts with, so a cell is never a formula. */
 export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
-  const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E on last year', 'P/E vs industry %',
-    'Sales growth % on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Institutions own %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
+  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', 'Filters passed', 'Filters known', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
+    'Sales growth % on a year ago', 'Order book growth %', 'Bad governance reports, 90 days', 'Latest results or outlook news', 'Share price change 1 year %', 'Plant and equipment growth %', ...EXTRA.map((s) => `${s.label}${s.level!.unit === '%' ? ' %' : ''}`), ...SOURCED.map((key) => `Source: ${key}`)]
   const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${s.from === 'filing' || s.from === 'funds' ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
-      c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n, c.price_change_1y_pct, c.institutions_own_pct, growth(c.plant), ...SOURCED.map((key) => source(c.sources[key]))] })
+      c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.in_news || c.red_flags?.length ? c.red_flags?.length ?? null : null, n, c.price_change_1y_pct, growth(c.plant), ...EXTRA.map((s) => s.level!.at(c)), ...SOURCED.map((key) => source(c.sources[key]))] })
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n')
 }
