@@ -18,12 +18,14 @@ schemas_root: frameworks/screener
 # Investor themes board — the Screener's front page (doctrine §10 below; rules in
 # frameworks/screener/THEME_BOARD.md). A capability block the engine reads generically (CLAUDE.md §26):
 # `path` is the published board, `sources` the trusted source list inside schemas_root, `command` the
-# slash command that refreshes it (/screener:themes). The board is written only by that command and is
+# slash command that refreshes it (/screener:themes), `screen` the map from the board's sector rows to
+# listed companies that the Screening panel filters (THEME_BOARD.md §11). The board is written only by that command and is
 # validated by scripts/validate_theme_board.py before it is published.
 theme_board:
   path: screener/themes/board.json
   sources: theme_sources.json
   command: themes
+  screen: screener/themes/screen_map.json
 publication_schemas:
   - "run:intake.json=intake.schema.json"
   - "run:signal_payload.json=signal_payload.schema.json"

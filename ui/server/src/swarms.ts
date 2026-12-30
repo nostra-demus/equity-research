@@ -115,11 +115,15 @@ function parseThemeBoardDecl(v: any, dataRoot: string, schemasRoot: string | und
   if (sourcesName && !sources) return undefined
   const command = str(v.command)
   if (command && !/^[a-z0-9-]{1,80}$/.test(command)) return undefined
+  // The company map sits beside the board and is held to the same shape.
+  const screenPath = str(v.screen)
+  const screen = canonicalRepoPath(screenPath || '') || undefined
+  if (screenPath && (!screen || !screen.endsWith('.json') || !screen.startsWith(`${dataRoot}/`))) return undefined
   // Two short plain-text labels for the screen. A label too long for its place is a manifest mistake.
   const title = str(v.title)
   const voices = str(v.voices)
   if ((title && title.length > 40) || (voices && voices.length > 120)) return undefined
-  return { path: boardPath, ...(sources ? { sources } : {}), ...(command ? { command } : {}), ...(title ? { title } : {}), ...(voices ? { voices } : {}) }
+  return { path: boardPath, ...(sources ? { sources } : {}), ...(command ? { command } : {}), ...(title ? { title } : {}), ...(voices ? { voices } : {}), ...(screen ? { screen } : {}) }
 }
 
 function parseManifest(file: string): SwarmManifest | null {

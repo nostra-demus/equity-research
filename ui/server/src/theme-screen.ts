@@ -1,0 +1,229 @@
+import type { FastifyInstance } from 'fastify'
+import { REPO_ROOT } from './config'
+import { swarmById } from './swarms'
+import { readRepoJson, readThemeBoard } from './theme-board'
+import type { FilingFacts } from './filing-facts'
+import type { FinvizData } from '../../shared/finviz-data'
+import type { ModelRow, SignalId } from '../../shared/universe-model'
+import type { InvestorTheme } from '../../shared/theme-board'
+import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ThemeScreenRead } from '../../shared/theme-screen'
+
+// The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
+// by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
+// them; the numbers are the ones the engine already collects for every US-listed company above $2bn, plus the
+// order book and plant figures companies file with the SEC. Nothing here asks a model, rates a company, or
+// fetches anything for one reader: it joins what is already on disk.
+
+const MAX_MAP_BYTES = 2 * 1024 * 1024
+const MIN_PEERS = 5
+const NEWS_PER_POINT = 3
+
+export interface MapWhere { countries?: string[]; not_countries?: string[]; min_debt_to_equity?: number; max_net_margin?: number; min_price_to_sales?: number }
+export interface MapMembers { industries?: string[]; companies?: { ticker: string; name: string }[]; where?: MapWhere; none_listed?: string }
+export interface MapRow extends MapMembers { side: 'beneficiary' | 'harmed'; sub_sector: string; ai_undercuts?: true }
+export interface MapSupplier extends MapMembers { label: string; feeds: string }
+export interface ScreenMap { themes: { theme_id: string; rows: MapRow[]; suppliers: MapSupplier[] }[] }
+
+/** Runtime shape check. The publish gate is the full one; this only makes sure the join cannot trip. */
+export function parseScreenMap(value: unknown): { ok: true; map: ScreenMap } | { ok: false; errors: string[] } {
+  const v = value as any
+  if (!v || v.schema_version !== 'theme-screen-map/v1' || !Array.isArray(v.themes)) return { ok: false, errors: ['The company map has an unexpected form.'] }
+  const words = (x: unknown) => typeof x === 'string' && !!x.trim()
+  const list = (x: unknown) => x === undefined || Array.isArray(x) && x.every(words)
+  const level = (x: unknown) => x === undefined || typeof x === 'number' && Number.isFinite(x)
+  const members = (m: any) => m && list(m.industries) && (m.companies === undefined || Array.isArray(m.companies) && m.companies.every((c: any) => c && words(c.ticker) && words(c.name)))
+    && (m.none_listed === undefined || words(m.none_listed))
+    && (m.where === undefined || m.where && list(m.where.countries) && list(m.where.not_countries) && level(m.where.min_debt_to_equity) && level(m.where.max_net_margin) && level(m.where.min_price_to_sales))
+  const errors: string[] = []
+  for (const t of v.themes) {
+    if (!t || !words(t.theme_id) || !Array.isArray(t.rows) || !Array.isArray(t.suppliers)) { errors.push('A theme in the company map has an unexpected form.'); continue }
+    if (!t.rows.every((r: any) => members(r) && ['beneficiary', 'harmed'].includes(r.side) && words(r.sub_sector))) errors.push(`${t.theme_id}: a row has an unexpected form.`)
+    if (!t.suppliers.every((s: any) => members(s) && words(s.label) && words(s.feeds))) errors.push(`${t.theme_id}: a supplier group has an unexpected form.`)
+  }
+  return errors.length ? { ok: false, errors } : { ok: true, map: v as ScreenMap }
+}
+
+const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
+/** A ticker can be reused by another company, so a hand-listed company is taken only when its name fits too. */
+export const sameCompany = (listed: string, provider: string) => !!plain(listed) && plain(provider).startsWith(plain(listed))
+
+type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
+
+/** One field of a company, from the newest table that carries it. */
+function field(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): number | string | null {
+  let best: { at: string; value: number | string | null } | null = null
+  for (const view of Object.values(finviz ?? {})) {
+    if (!view || !Object.hasOwn(view[kind], key)) continue
+    if (!best || view.retrieved_at > best.at) best = { at: view.retrieved_at, value: view[kind][key] }
+  }
+  return best?.value ?? null
+}
+const round = (v: number, places = 1) => { const f = 10 ** places; return Math.round(v * f) / f }
+function middle(values: number[]): number | null {
+  if (!values.length) return null
+  const s = [...values].sort((a, b) => a - b); const m = s.length >> 1
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+}
+
+/** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
+ *  so they are worked out here once and not per theme. */
+export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map<string, Facts> {
+  // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
+  // and either ticker finds it.
+  const issuers = new Map<string, ModelRow[]>()
+  for (const row of rows) issuers.set(plain(row.company) || row.ticker, [...(issuers.get(plain(row.company) || row.ticker) ?? []), row])
+  const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? 0
+  const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], tickers: group.map((r) => r.ticker) }))
+  const base = lines.map(({ row, tickers }) => {
+    const n = (key: string) => field(row.finviz, 'numbers', key) as number | null
+    const t = (key: string) => { const v = field(row.finviz, 'text', key); return typeof v === 'string' && v.trim() ? v.trim() : null }
+    const industry = t('industry')
+    const financial = t('sector') === 'Financial'
+    const cap = n('marketCap'); const ps = n('PS')
+    // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
+    const forward = industry?.startsWith('REIT') ? null : n('forwardPE')
+    const news = (id: SignalId, only?: ScreenNews['direction']): ScreenNews[] | null => row.signals === null ? null
+      : (row.signals[id] ?? []).filter((e) => !only || e.direction === only).slice(0, NEWS_PER_POINT)
+        .map((e) => ({ headline: e.headline, url: e.url, source: e.source, reported_at: e.reported_at, direction: e.direction }))
+    const both = (a: ScreenNews[] | null, b: ScreenNews[] | null) => a === null || b === null ? null
+      : [...new Map([...a, ...b].map((e) => [e.url, e])).values()].sort((x, y) => y.reported_at.localeCompare(x.reported_at)).slice(0, NEWS_PER_POINT)
+    const facts: Facts = {
+      ticker: row.ticker, name: row.company, industry, country: t('country'), covered: true, market_cap_musd: cap,
+      return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
+      sales_rank: null, sales_share_pct: null, industry_size: null,
+      forward_pe: forward !== null && forward > 0 ? forward : null,
+      loss_making: !industry?.startsWith('REIT') && (forward === null || forward <= 0) && ((n('eps') ?? 0) < 0),
+      pe_vs_peers_pct: null, peer_pe: null,
+      sales_growth_pct: n('salesQoQ'), sales_growth_5y_pct: n('sales5Years'),
+      order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
+      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
+      contracts: news('contracts'), guidance: both(news('guidance'), news('results')),
+      red_flags: both(news('governance', 'negative'), news('legal', 'negative')), capacity: news('capacity'),
+      debt_to_equity: n('debtEq'), net_margin_pct: n('netMargin'), price_to_sales: ps,
+    }
+    return { tickers, industry, sales: cap !== null && ps !== null && ps > 0 ? cap / ps : null, facts }
+  })
+  const industries = new Map<string, typeof base>()
+  for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
+  for (const members of industries.values()) {
+    const sold = members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
+    const total = sold.reduce((sum, m) => sum + m.sales!, 0)
+    sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
+    for (const m of members) {
+      const peers = members.filter((p) => p !== m && p.facts.forward_pe !== null).map((p) => p.facts.forward_pe!)
+      const peer = peers.length >= MIN_PEERS ? middle(peers) : null
+      if (peer === null) continue
+      m.facts.peer_pe = round(peer)
+      if (m.facts.forward_pe !== null) m.facts.pe_vs_peers_pct = round((m.facts.forward_pe / peer - 1) * 100)
+    }
+  }
+  return new Map(base.flatMap((b) => b.tickers.map((ticker) => [ticker, b.facts] as const)))
+}
+
+function fits(f: Facts, where: MapWhere | undefined): boolean {
+  if (!where) return true
+  // A row that is about, say, indebted companies takes only those known to be indebted: an unknown is not a match.
+  if (where.countries && !(f.country && where.countries.includes(f.country))) return false
+  if (where.not_countries && !(f.country && !where.not_countries.includes(f.country))) return false
+  if (where.min_debt_to_equity !== undefined && !(f.debt_to_equity !== null && f.debt_to_equity >= where.min_debt_to_equity)) return false
+  if (where.max_net_margin !== undefined && !(f.net_margin_pct !== null && f.net_margin_pct <= where.max_net_margin)) return false
+  if (where.min_price_to_sales !== undefined && !(f.price_to_sales !== null && f.price_to_sales >= where.min_price_to_sales)) return false
+  return true
+}
+
+/** Which companies are in a theme, and in which of its rows. */
+export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Map<string, Facts>): { groups: ScreenGroup[]; companies: ScreenCompany[] } | null {
+  const mapped = map.themes.find((t) => t.theme_id === theme.theme_id)
+  if (!mapped) return null
+  const groups: (ScreenGroup & { members?: MapMembers; ai?: boolean })[] = theme.sectors.map((row) => {
+    const m = mapped.rows.find((r) => r.side === row.side && r.sub_sector === row.sub_sector)
+    return { side: row.side as ScreenSide, sector: row.sector, label: row.sub_sector, industries: m?.industries ?? [], ...(m?.none_listed ? { none_listed: m.none_listed } : {}), members: m, ai: m?.ai_undercuts === true }
+  })
+  for (const s of mapped.suppliers) groups.push({ side: 'supplier', sector: null, label: s.label, feeds: s.feeds, industries: s.industries ?? [], members: s })
+
+  const found = new Map<string, Set<number>>()
+  const add = (ticker: string, group: number) => { const set = found.get(ticker) ?? new Set<number>(); set.add(group); found.set(ticker, set) }
+  groups.forEach((g, i) => {
+    if (!g.members) return
+    const industries = new Set(g.members.industries ?? [])
+    for (const f of new Set(facts.values())) if (f.industry && industries.has(f.industry) && fits(f, g.members.where)) add(f.ticker, i)
+    for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
+  })
+
+  // Every listed company a source names is in the list, also when our numbers do not cover it (an Indian
+  // listing, a company under $2bn). Leaving it out would hide the very names the sources gave.
+  const uncovered: ScreenCompany[] = []
+  const named = new Set<string>()
+  for (const c of theme.companies) {
+    if (!c.ticker) continue
+    const at = groups.findIndex((g) => g.side !== 'supplier' && c.sub_sector && g.sector === c.sector && g.label === c.sub_sector && (c.side === 'mixed' || g.side === c.side))
+    const place = at >= 0 ? at : groups.findIndex((g) => g.sector === c.sector && g.side === (c.side === 'harmed' ? 'harmed' : 'beneficiary'))
+    if (place < 0) continue
+    const f = facts.get(c.ticker)
+    if (f && isUsListing(c.exchange) && firstWord(c.name) === firstWord(f.name)) { add(f.ticker, place); named.add(f.ticker); continue }
+    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, groups: [place], named: true, covered: false, ...NOTHING })
+  }
+
+  const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {
+    const { debt_to_equity: _d, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
+    const list = [...places].sort((a, b) => a - b)
+    // The same sources that say AI undercuts a kind of business also say which companies in it are safe.
+    const ai = list.some((i) => groups[i].ai) && !list.some((i) => groups[i].side === 'beneficiary')
+    return { ...f, groups: list, named: named.has(ticker), ai_undercut: ai }
+  })
+  companies.push(...uncovered)
+  companies.sort((a, b) => (b.market_cap_musd ?? -1) - (a.market_cap_musd ?? -1) || a.name.localeCompare(b.name))
+  return { groups: groups.map(({ members: _m, ai: _a, ...g }) => g), companies }
+}
+const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
+const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
+const NOTHING = { market_cap_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null,
+  loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
+  institutions_own_pct: null, price_change_1y_pct: null, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null }
+
+/** The themes whose map says AI undercuts a kind of business speak for every theme: the same company carries
+ *  the same mark wherever it is listed. */
+export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenMap, facts: Map<string, Facts>): Set<string> {
+  const out = new Set<string>()
+  for (const theme of board.themes) {
+    if (!map.themes.some((t) => t.theme_id === theme.theme_id && t.rows.some((r) => r.ai_undercuts))) continue
+    for (const c of buildThemeScreen(theme, map, facts)?.companies ?? []) if (c.ai_undercut) out.add(c.ticker)
+  }
+  return out
+}
+
+export function registerThemeScreen(app: FastifyInstance, deps: {
+  universe: () => Promise<{ rows: ModelRow[]; news_days: number | null }>
+  filings: () => Promise<FilingFacts | null>
+  repoRoot?: string
+}) {
+  const repoRoot = deps.repoRoot ?? REPO_ROOT
+  // The join is the same for every reader, and the numbers move once an hour: keep it for a minute.
+  let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null } | null = null
+  let pending: Promise<void> | null = null
+  const refresh = async () => {
+    const [universe, filings] = await Promise.all([deps.universe(), deps.filings()])
+    const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).map((v) => v!.retrieved_at)).sort()
+    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+      filings_end: filings?.newest_end ?? null, news_days: universe.news_days }
+  }
+  app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const swarm = req.query.swarm ? swarmById(req.query.swarm) : undefined
+    if (!swarm?.themeBoard?.screen) return reply.code(404).send({ error: 'no company screen declared for this swarm' })
+    const board = readThemeBoard(swarm, repoRoot)
+    const theme = board?.state === 'ok' ? board.board.themes.find((t) => t.theme_id === req.query.theme) : undefined
+    if (!theme || board?.state !== 'ok') return reply.code(404).send({ error: 'unknown theme' })
+    const file = readRepoJson(repoRoot, swarm.themeBoard.screen, MAX_MAP_BYTES)
+    if (file.kind === 'missing') return { state: 'unmapped' } satisfies ThemeScreenRead
+    if (file.kind === 'error') return { state: 'invalid', errors: [file.message] } satisfies ThemeScreenRead
+    const parsed = parseScreenMap(file.value)
+    if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
+    if (!kept || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
+    if (!kept?.facts.size) return { state: 'loading' } satisfies ThemeScreenRead
+    const built = buildThemeScreen(theme, parsed.map, kept.facts)
+    if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
+    const undercut = undercutTickers(board.board, parsed.map, kept.facts)
+    for (const c of built.companies) c.ai_undercut ||= undercut.has(c.ticker)
+    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news_days: kept.news_days } satisfies ThemeScreenRead
+  })
+}

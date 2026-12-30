@@ -481,4 +481,13 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       fields: Object.fromEntries([...keys].map((key) => [key, finvizField(key)])), rows }
   })
   app.addHook('onClose', async () => { await engine.close(); await model.close() })
+  return {
+    /** Every covered company with its collected data and its dated news signals, for a reader inside the engine. */
+    async companies(): Promise<{ rows: ModelRow[]; news_days: number | null }> {
+      const read = await model.read()
+      const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
+      const data = new Map(read.rows.map((row) => [row.ticker, row.finviz]))
+      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker) })), news_days: observed.events?.archive_days || null }
+    },
+  }
 }

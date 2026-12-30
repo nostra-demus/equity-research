@@ -2,6 +2,7 @@
 // does — inside `.app[data-swarm] > .stage` — with the board API answered by the spec's route mocks, so no
 // engine, no network and no research run is involved. `?stage=wire` mounts it the other way it is reached: in
 // the main pane of the shared wire surface, for a swarm whose Themes tab opens its published board.
+// `?screening=1` puts the Screening panel beside an open theme (e2e/theme-screen.spec.ts).
 import { createRoot } from 'react-dom/client'
 import '../src/styles/global.css'
 import { ThemeDesk } from '../src/components/screener/ThemeDesk'
@@ -32,7 +33,7 @@ createRoot(document.getElementById('root')!).render(
     <div className="stage">
       {onWire ? <WireSurface config={{ ...FLOW_WIRE_CONFIG, flow: false, gauntlet: false, swarmId: swarm }} home={<div data-testid="home-view">Constellation</div>} /> : (
         <ThemeDesk
-          swarmId={swarm} refreshCommand="/screener:themes" config={{ ...FLOW_WIRE_CONFIG, swarmId: swarm }}
+          swarmId={swarm} refreshCommand="/screener:themes" screening={params.get('screening') === '1'} config={{ ...FLOW_WIRE_CONFIG, swarmId: swarm }}
           checks={<div data-testid="checks-view">Event check view</div>}
         />
       )}
