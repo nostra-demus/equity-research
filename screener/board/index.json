@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:28:56Z",
+  "generated_at": "2026-12-30T15:45:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -789,6 +789,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-765",
+      "headline": "Snap to pay near $800m to settle US child-safety claims",
+      "headline_en": null,
+      "url": "https://www.afr.com/technology/snap-to-pay-near-800m-to-settle-us-child-safety-claims-20261231-p61pfk?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T15:33:53Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agreed to pay about $800 million to settle US child-safety claims, a quantified legal cost that is also the settlement linked to the teen time-limit in headline 4.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agreed to pay about $800 million to settle US child-safety claims, a quantified legal cost that is also the settlement linked to the teen time-limit in headline 4.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc.",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-761",
+      "headline": "Snap Agrees To Pay As Much As $500 Million To Settle With States",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states-12531868#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T15:31:27Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agrees to pay up to $500 million to settle claims brought by US states; the headline gives the cap, not the final agreed amount or terms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agrees to pay up to $500 million to settle claims brought by US states; the headline gives the cap, not the final agreed amount or terms.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc.",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-589",
       "headline": "SK hynix to Acquire 9.3-Trillion-Won ASML DUV Equipment",
       "headline_en": null,
@@ -833,6 +931,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-769",
+      "headline": "Japan's Sumitomo Mitsui to take control of India's Yes Bank in $5.7bn deal",
+      "headline_en": null,
+      "url": "https://www.gulf-times.com/article/741182/business/japans-sumitomo-mitsui-to-take-control-of-indias-yes-bank-in-57bn-deal",
+      "source_name": "Gulf Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T15:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Sumitomo Mitsui is set to take control of Yes Bank in a $5.7 billion deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sumitomo Mitsui is set to take control of Yes Bank in a $5.7 billion deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Sumitomo Mitsui Financial Group",
+          "ticker": "SMFG",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -997,31 +1149,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-739",
-      "headline": "Snap Agrees to Pay as Much as $500 Million to Settle With States",
+      "inbox_id": "INB-20261230-771",
+      "headline": "Snap Reaches $500 Million Deal With States Over Child Harms",
       "headline_en": null,
       "url": "https://www.bloomberg.com/news/articles/2026-12-30/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states",
       "source_name": "Bloomberg",
       "input_nature": "news_headline",
       "found_at": "2026-12-30T14:27:24Z",
       "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Snap agreed to pay up to $500 million to settle with US states, a quantified legal cost that is a clear hit to earnings and cash.",
+      "prelim_note": "Snap agreed to pay $500 million to US states to settle claims over harm to children, a quantified payout that adds to legal costs and regulatory risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Snap agreed to pay up to $500 million to settle with US states, a quantified legal cost that is a clear hit to earnings and cash.",
+      "triage_reason": "Snap agreed to pay $500 million to US states to settle claims over harm to children, a quantified payout that adds to legal costs and regulatory risk.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 82,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 82,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
+        "recency": 4,
+        "materiality_label_floor": 3,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1855,153 +2007,6 @@
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-542",
-      "headline": "Yes Bank clears Sumitomo investment; Japanese lender to own 62% stake",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/yes-bank-smfg-smbc-sumitomo-investment-deal-majority-stake-open-offer-india-11798548416883.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:39:23Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Yes Bank received approval for a 62% stake acquisition by Sumitomo, a major ownership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Yes Bank received approval for a 62% stake acquisition by Sumitomo, a major ownership change.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-538",
-      "headline": "British consumer goods giant Reckitt agrees to pay $425m to settle 15,000 baby formula cases in the US",
-      "headline_en": null,
-      "url": "https://www.thisismoney.co.uk/money/markets/article-16401465/Reckitt-agrees-pay-425m-settle-15-000-baby-formula-cases-US.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:29:51Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Reckitt agreed to a $425 million settlement regarding baby formula litigation in the US.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reckitt agreed to a $425 million settlement regarding baby formula litigation in the US.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-532",
-      "headline": "Yes Bank-SMBC deal gets board nod: Japanese lender to acquire majority stake, infuse up to ₹53,180 cr - Stock up 2.4%",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/yes-bank-smbc-deal-gets-board-nod-japanese-lender-to-acquire-majority-stake-infuse-up-to-rs-53-180-cr-stock-up-24-11798624972914.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:29:40Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Japanese lender SMBC to acquire a majority stake in Yes Bank with a capital infusion of ₹53,180 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Japanese lender SMBC to acquire a majority stake in Yes Bank with a capital infusion of ₹53,180 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -373564,9 +373569,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20615,
-    "news_picked_today": 1397,
-    "news_dropped_today": 11945
+    "news_seen_today": 20806,
+    "news_picked_today": 1420,
+    "news_dropped_today": 12089
   },
   "book_momentum": {
     "live_count": 8,
