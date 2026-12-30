@@ -339,8 +339,8 @@ sources:
     # ever corroborate an M0.1 fact, never gate a signal's intake. scripts/screener_confirmation_score.py
     # encodes this same tier order as its point table.
     fallback_search_order:
-      - official_ir_exchange     # tier 1 — company press release, IR page, exchange filing/announcement
-      - regulator_filing         # tier 2 — SEC EDGAR, SEBI, FCA, ASX/exchange regulator feeds, etc.
+      - official_ir_exchange     # tier 1 — company press release, IR page, the filing on the company's own site (exchange sites closed to programs: CLAUDE.md §4)
+      - regulator_filing         # tier 2 — SEC EDGAR, SEBI, FCA, ASIC, etc.
       - tier1_2_media            # tier 3 — sources.signal_gate.allowed (reused, not duplicated)
       - specialist_finance_blogs # tier 4 — sources.thesis_structure.specialist_blogs (below)
       - social_corroboration     # tier 5 — sources.thesis_structure.social_corroboration (below); weak, never sole
@@ -363,7 +363,7 @@ sources:
     preferred:
       - CapIQ
       - Bloomberg
-      - Exchange data (NSE / BSE / NYSE / NASDAQ / CBOE)
+      - Exchange data (NYSE / NASDAQ / CBOE, not the exchange sites that CLAUDE.md §4 closes to programs)
     allowed_market_data: "Reputable market-data sites are allowed for consensus, estimates, options, and positioning data — every such input is dated and labelled, and every unfilled field carries a missing_reason. Gate-0 strictness does NOT apply here."
   candidate_surfacing:
     exchanges_and_listings:

@@ -658,8 +658,9 @@ function loadCache(stateDir: string, onReadFailure?: () => void): Record<string,
 function saveCache(stateDir: string, cache: Record<string, EventEnrichment>): void {
   try {
     fs.mkdirSync(stateDir, { recursive: true })
-    // bound growth — keep the 400 most recent
-    const entries = Object.entries(cache).sort((a, b) => String(b[1].fetched_at).localeCompare(String(a[1].fetched_at))).slice(0, 400)
+    // bound growth — keep the 400 most recent, and what can never be read again (no more of those are added)
+    const lasting = (e: EventEnrichment) => { try { return e.read_from?.kind === 'filing_doc' && !!barsPrograms(new URL(e.read_from.url!).hostname) } catch { return false } }
+    const entries = Object.entries(cache).sort((a, b) => String(b[1].fetched_at).localeCompare(String(a[1].fetched_at))).filter(([, e], i) => i < 400 || lasting(e))
     const json = JSON.stringify(Object.fromEntries(entries))
     const main = path.join(stateDir, CACHE_FILE)
     // BACKUP: copy the current good file aside BEFORE overwriting, so a crash mid-write leaves a recoverable

@@ -22,7 +22,7 @@ script's, so every move stays deterministic and auditable (CLAUDE.md §12).
 Find the **real current value** of `metric_name` as of now, from sources allowed for this stage by
 the swarm's sources policy (`.claude/agents/screener/SWARM.md`):
 
-- **Filings / exchange / official data** (a kill metric on reported revenue, an exchange filing, an official rate): gate-strict — use a Grade-A/B on-list source (SEC EDGAR, the exchange, the company IR page, the official agency). Cite `[Source, Period, Date]`.
+- **Filings / exchange / official data** (a kill metric on reported revenue, an exchange filing, an official rate): gate-strict — use a Grade-A/B on-list source (SEC EDGAR, the company IR page, the official agency; never an exchange site closed to programs, `CLAUDE.md` §4). Cite `[Source, Period, Date]`.
 - **Market data** (consensus counts, options, prices, positioning): reputable market-data sites are allowed, each **dated and labelled**; never let an off-list source outrank an on-list one on the same fact.
 
 Use WebSearch + WebFetch. Read the actual number; do not infer it from a headline. Record each source

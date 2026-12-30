@@ -12,7 +12,7 @@ const MAX_BYTES = 2_000_000 // about five days of the permitted feeds
 
 interface Line { at: string; host?: string; path?: string }
 export interface ExchangeRequests {
-  since: string | null // counting from here; null = nothing was counted yet
+  since: string | null // counting from here; null = not counting now, so no number means anything
   requests: { host: string; path: string; published_feed: boolean; count: number; last_at: string }[]
 }
 
@@ -44,12 +44,15 @@ export function logExchangeRequests(stateDir: string): void {
   write({ at: new Date().toISOString() }) // counting began, so "no requests" can be told from "not counting"
 }
 
-/** The last 24 hours, one row per address, the ones that are not a feed the exchange publishes first. */
+/** The last 24 hours, one row per address, the ones that are not a feed the exchange publishes first. The feeds are asked
+ *  every few minutes and are counted too, so an hour without a line means that the counting stopped. */
 export function readExchangeRequests(stateDir: string, feedUrls: string[], now = new Date()): ExchangeRequests {
-  const feeds = new Set(feedUrls.map((u) => { try { return new URL(u).pathname } catch { return '' } }))
+  // A feed can move to another host of the same exchange, so it is known by its exchange and its path.
+  const feedAt = (host: string, path: string) => `${barsPrograms(host)} ${path}`
+  const feeds = new Set(feedUrls.map((u) => { try { return feedAt(new URL(u).hostname, new URL(u).pathname) } catch { return '' } }))
   const from = new Date(now.getTime() - 24 * 3_600_000).toISOString()
   const rows = new Map<string, ExchangeRequests['requests'][number]>()
-  let first: string | null = null
+  let first: string | null = null, last = ''
   let text = ''
   try { text = fs.readFileSync(path.join(stateDir, FILE), 'utf8') } catch { /* nothing counted yet */ }
   for (const raw of text.split('\n')) {
@@ -57,15 +60,16 @@ export function readExchangeRequests(stateDir: string, feedUrls: string[], now =
     try { line = JSON.parse(raw) } catch { continue }
     if (!line.at) continue
     first ??= line.at
+    last = line.at
     if (!line.host || !line.path || line.at < from) continue
     const key = line.host + line.path
-    const row = rows.get(key) ?? { host: line.host, path: line.path, published_feed: feeds.has(line.path), count: 0, last_at: line.at }
+    const row = rows.get(key) ?? { host: line.host, path: line.path, published_feed: feeds.has(feedAt(line.host, line.path)), count: 0, last_at: line.at }
     row.count++
     row.last_at = line.at
     rows.set(key, row)
   }
   return {
-    since: first && first < from ? from : first,
+    since: now.getTime() - Date.parse(last) < 3_600_000 ? (first! < from ? from : first) : null,
     requests: [...rows.values()].sort((a, b) => Number(a.published_feed) - Number(b.published_feed) || b.count - a.count),
   }
 }

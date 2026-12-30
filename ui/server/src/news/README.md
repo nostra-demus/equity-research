@@ -22,11 +22,12 @@ stays the human's one-click "check it ▸" action. There is no auto-promote.
    - **Exchanges whose terms forbid programs are not read:** NSE and BSE (India), HKEXnews (Hong Kong) and
      ASX (Australia). `BARS_PROGRAMS` in `sources/approved-domains.ts` holds the page with each one's terms. Every
      page or document fetch asks it first, a feed that redirects onto one of their pages is refused (`fetchFeed`),
-     and a Claude run is denied the same sites. Codex has no such switch, so there the rule in `CLAUDE.md` §4 is
-     all that stops it. India's headlines still come from the feeds NSE and BSE publish for programs
+     and the web tool of every Claude run the engine starts is denied the same sites. Codex has no such switch, and
+     neither has the shell of the feedback run (`feedback-dispatch.ts`, off by default), so there the rule in
+     `CLAUDE.md` §4 is all that stops it. India's headlines still come from the feeds NSE and BSE publish for programs
      (`rss_feeds.json`); the text of the filings does not. Hong Kong and Australian filings are a gap. The
-     Sources panel lists all of this as "Not allowed", with the number of requests the app really sent
-     (`exchange-requests.ts`, `/api/news/sources`), and the calendar shows India's results dates as "not read".
+     Sources panel lists all of this as "Not allowed", with the number of requests the app itself really sent
+     (`exchange-requests.ts`, `/api/news/sources`; Claude and Codex runs are not in it), and the calendar shows India's results dates as "not read".
 2. **Normalize + filter + dedup** — `normalize.ts` + `sources/approved-domains.ts`: drop off-list
    publishers (the Gate-0 firewall, ~154 domains, look-alike-safe; a `gdelt:false` flag keeps a domain
    on the firewall without bloating the GDELT query), compute the same `event_id` the gauntlet uses,

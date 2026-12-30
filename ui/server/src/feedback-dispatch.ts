@@ -23,6 +23,7 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { CLAUDE_BIN, CODE_PR_TOKEN, DEFAULT_MODEL, REPO_ROOT, STATE_DIR, feedbackDispatchReady } from './config'
 import { appendFeedbackEvent, itemDir, type FeedbackItemRecord } from './feedback-store'
+import { BARRED_WEBFETCH_RULES } from './news/sources/approved-domains'
 
 const execFileAsync = promisify(execFile)
 
@@ -206,7 +207,7 @@ async function runDispatch(item: FeedbackItemRecord, user: string): Promise<void
     try { await execFileAsync('gh', ['auth', 'setup-git'], { cwd: wt, env }) } catch { /* gh may be absent; push will then fail and we record assessed */ }
     const prompt = buildPrompt(item)
     const args = ['--print', prompt, '--output-format', 'stream-json', '--verbose',
-      '--permission-mode', 'bypassPermissions', '--model', DEFAULT_MODEL, '--max-turns', String(MAX_TURNS), '--max-budget-usd', String(BUDGET_USD)]
+      '--permission-mode', 'bypassPermissions', '--model', DEFAULT_MODEL, '--max-turns', String(MAX_TURNS), '--max-budget-usd', String(BUDGET_USD), '--disallowed-tools', BARRED_WEBFETCH_RULES.join(' ')]
     const logPath = path.join(wt, '.feedback-run.log')
     const out = fs.openSync(logPath, 'a')
     const code: number = await new Promise((resolve) => {

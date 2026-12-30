@@ -711,6 +711,13 @@ await check('a filing read before its site was closed to programs keeps that tex
   fs.writeFileSync(path.join(stateDir, 'news-enrich-cache.json'), JSON.stringify({ 'EVT-test-kept': saved }))
   const r = await enrichEvent({ event_id: 'EVT-test-kept' }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn: (async () => { throw new Error('nothing may be asked') }) as typeof fetch })
   assert.deepEqual(r.gist, saved.gist)
+
+  // And past the 400 newest reads the file holds.
+  const others = Object.fromEntries(Array.from({ length: 400 }, (_, i) => [`EVT-${i}`, { event_id: `EVT-${i}`, ok: true, fetched_at: '2026-06-01T00:00:00Z' }]))
+  fs.writeFileSync(path.join(stateDir, 'news-enrich-cache.json'), JSON.stringify({ 'EVT-test-kept': saved, ...others }))
+  await enrichEvent({ event_id: 'EVT-new', headline: 'Something else happened' }, { repoRoot, stateDir, force: true, articleProviders: [], fetchFn: (async () => new Response('', { status: 404 })) as typeof fetch })
+  const disk = JSON.parse(fs.readFileSync(path.join(stateDir, 'news-enrich-cache.json'), 'utf8'))
+  assert.deepEqual([!!disk['EVT-new'], disk['EVT-test-kept']?.gist, Object.keys(disk).length], [true, saved.gist, 401])
 })
 
 // The letterhead-suppression is scoped to the letterhead-prone BSE/NSE HOST, NOT to every direct PDF. A

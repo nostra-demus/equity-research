@@ -23,7 +23,7 @@ interface SourceMeta {
 }
 
 // Sites whose terms forbid programs, with the page that says so. No page, document or API of theirs is ever fetched
-// (barsPrograms below), and a Claude run started by the engine is refused them too (BARRED_WEBFETCH_RULES). An item
+// (barsPrograms below), and the web tool of a Claude run started by the engine is refused them too (BARRED_WEBFETCH_RULES). An item
 // from one can still arrive with the feed the site itself publishes for programs (rss_feeds.json). CLAUDE.md §4 tells
 // the agents the same and names the same sites.
 const NSE_TERMS = 'https://www.nseindia.in/static/nse-terms-of-use' // clause 9, updated 15 Dec 2026

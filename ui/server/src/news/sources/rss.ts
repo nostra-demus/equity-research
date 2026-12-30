@@ -428,7 +428,7 @@ export function parseFeed(xml: string, maxItems = 60, baseUrl?: string): { title
 }
 
 /** Ask for a feed and follow its redirects one by one, so that a feed can never lead us onto a page of a site that
- *  forbids programs. The one move accepted there is the same file on another of its hosts. */
+ *  forbids programs. The one move accepted there is the same file on another host of the same exchange. */
 export async function fetchFeed(url: string, init: RequestInit, fetchFn: typeof fetch = fetch): Promise<Response> {
   let at = new URL(url)
   for (let hop = 0; hop <= 5; hop++) {
@@ -437,7 +437,8 @@ export async function fetchFeed(url: string, init: RequestInit, fetchFn: typeof 
     if (!to) return res
     const next = new URL(to, at)
     if (!/^https?:$/.test(next.protocol)) throw new Error('redirect to an address that is not a web page')
-    if (barsPrograms(next.hostname) && next.pathname !== at.pathname) throw new Error(`redirect to a page of ${next.hostname}, which forbids programs`)
+    const bars = barsPrograms(next.hostname)
+    if (bars && (bars !== barsPrograms(at.hostname) || next.pathname !== at.pathname)) throw new Error(`redirect to a page of ${next.hostname}, which forbids programs`)
     await res.body?.cancel().catch(() => {})
     at = next
   }
@@ -448,7 +449,8 @@ export async function fetchFeed(url: string, init: RequestInit, fetchFn: typeof 
  *  headline alone, so join the two: "Company: what was filed". A description that only dates a routine table
  *  ("AS ON DATE : …") leaves the title as it is. */
 export function exchangeHeadline(title: string, description: string | null): string {
-  const parts = cleanText(description).split('|').map((p) => p.trim())
+  // BSE runs some names into the next word: "… International Ltdhas informed BSE".
+  const parts = cleanText(description).replace(/\b(Ltd|Limited)(?=has\b)/g, '$1 ').split('|').map((p) => p.trim())
   const field = (name: string) => parts.find((p) => p.toUpperCase().startsWith(`${name}:`))?.slice(name.length + 1).trim()
   const meeting = field('MEETING DATE')
   const filed = field('PURPOSE')

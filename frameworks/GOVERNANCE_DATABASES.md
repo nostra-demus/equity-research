@@ -174,7 +174,7 @@ What an unlisted entity still yields, and what to run:
 - **Founder trail (Phase 2):** entity About page → `"{entity}" founder` / `"founded by"` → Crunchbase/Tracxn → incorporation-era press → registry director list AT incorporation → identifier (DIN/officer ID) → the person core set + keyword battery on that identifier.
 - **Predecessor / phoenix:** former name (D-3) → IBBI mirror → NCLT/NCLAT via `site:` → Gazette / local insolvency register → continuity test (brands, address, staff, products) → the legal basis and consideration for the continuation.
 - **India litigation:** Indian Kanoon → eSCR judgments portal → eCourts (district) → NCLT/NCLAT via site: → IBBI mirror. Log which layers ran; district-court coverage is inherently partial — say so.
-- **India regulator:** SEBI orders.html (+ site:) → exchange debarred registers → Watchout Investors (triage only) → RBI press releases → suit.cibil.com (India egress only).
+- **India regulator:** SEBI orders.html (+ site:) → Watchout Investors (triage only) → RBI press releases → suit.cibil.com (India egress only).
 - **US person:** SALI → SEC litigation/admin search → CourtListener → DOJ site: → BrokerCheck (if ever licensed) → judyrecords/state portals.
 - **UK person:** Companies House officers + disqualified register → FCA register/notices → Gazette → BAILII.
 - **Global overlay (everyone):** OpenSanctions → OFAC (confirm) → World Bank debarred → Interpol public notices → OpenCorporates → adverse-media RSS.
