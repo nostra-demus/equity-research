@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T13:37:56Z",
+  "generated_at": "2026-12-30T13:46:59Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-667",
+      "headline": "REACH NEW HLDGS (08471): DISCLOSEABLE TRANSACTION IN RELATION TO DISPOSAL OF 90% OF THE EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001613.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T13:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "The company announced the disposal of a 90% equity interest in a target company, which qualifies as a discloseable transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced the disposal of a 90% equity interest in a target company, which qualifies as a discloseable transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reach New Holdings",
+          "ticker": "08471",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-663",
       "headline": "KINGSOFT (03888): CONNECTED TRANSACTIONS ACQUISITIONS OF SHARES IN KINGSOFT CLOUD",
@@ -1957,55 +2006,6 @@
       "companies": [
         {
           "name": "Patanjali Foods",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-399",
-      "headline": "Honasa Consumer To Acquire 26% Additional Stake In Fang Oral For ₹85 Crore, Expands Premium Personal Care Portfolio",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/honasa-consumer-to-acquire-26-additional-stake-in-fang-oral-for-85-crore-expands-premium-personal-care-portfolio",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T07:38:57Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honasa Consumer",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -373696,9 +373696,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19260,
-    "news_picked_today": 1216,
-    "news_dropped_today": 10843
+    "news_seen_today": 19368,
+    "news_picked_today": 1231,
+    "news_dropped_today": 10936
   },
   "book_momentum": {
     "live_count": 8,
