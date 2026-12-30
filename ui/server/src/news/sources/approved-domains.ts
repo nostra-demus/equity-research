@@ -30,6 +30,7 @@ const NSE_TERMS = 'https://www.nseindia.in/static/nse-terms-of-use' // clause 9,
 const HKEX_TERMS = 'https://www.hkex.com.hk/Global/Exchange/Terms-of-Use?sc_lang=en' // section 5, updated 19 Aug 2025
 const ASX_TERMS = 'https://www.asx.com.au/legals/terms-of-use' // updated 25 May 2026
 const BSE_TERMS = 'https://www.bseindia.com/static/fpi/Disclaimer.aspx' // no copying or storing without permission; no clause on programs was found, so it is treated like the others
+const FINVIZ_ROBOTS = 'https://finviz.com/robots.txt' // bars every program from /screener/stocks?*, the only pages the app read. The owner stopped the rest too, 30 Dec 2026
 const BARS_PROGRAMS: Record<string, string> = {
   'nseindia.com': NSE_TERMS,
   'nseindia.in': NSE_TERMS, // where nseindia.com sends its pages since December 2026
@@ -38,6 +39,7 @@ const BARS_PROGRAMS: Record<string, string> = {
   'hkex.com.hk': HKEX_TERMS,
   'asx.com.au': ASX_TERMS,
   'markitdigital.com': ASX_TERMS, // the servers behind asx.com.au
+  'finviz.com': FINVIZ_ROBOTS,
 }
 export const BARRED_DOMAINS = Object.keys(BARS_PROGRAMS)
 /** The same list as Claude Code permission rules. A rule for a domain leaves out its subdomains, so each needs two. */
@@ -388,7 +390,7 @@ export function barsPrograms(rawDomain: string): string | null {
   return site ? BARS_PROGRAMS[site] : null
 }
 /** What the reader is told in place of the text. */
-export const BARRED_NOTE = 'The app does not read filings on this site, because its terms do not allow it. Open the original to read it.'
+export const BARRED_NOTE = 'The app does not read pages of this site, because its rules do not allow it. Open the original to read it.'
 
 /** The bare domains to ask GDELT for (so the firehose is pre-filtered to approved sources). Excludes
  *  domains flagged gdelt:false — those reach the inbox through their own feed, and adding

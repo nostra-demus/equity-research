@@ -1,4 +1,4 @@
-// What this app really sends to the exchanges whose terms forbid programs. Node announces every request its fetch
+// What this app really sends to the exchanges and other sites whose rules forbid programs. Node announces every request its fetch
 // sends, each step of a redirect included, so this sees the traffic itself and not what the code means to do.
 // It covers the engine's own process. A Claude or Codex run is a program of its own and is not counted here.
 

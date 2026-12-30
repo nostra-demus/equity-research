@@ -50,7 +50,7 @@ try {
 
   // No other file of the engine may name the site as an address to read.
   const src = fileURLToPath(new URL('../src', import.meta.url))
-  const named = (fs.readdirSync(src, { recursive: true }) as string[]).filter((f) => f.endsWith('.ts') && /finviz\.com/.test(fs.readFileSync(path.join(src, f), 'utf8'))).filter((f) => !f.endsWith('approved-domains.ts'))
+  const named = (fs.readdirSync(src, { recursive: true }) as string[]).filter((f) => f.endsWith('.ts') && /https:\/\/finviz\.com/.test(fs.readFileSync(path.join(src, f), 'utf8'))).filter((f) => !f.endsWith('approved-domains.ts'))
   assert.deepEqual(named, ['universe-model.ts']); assert.doesNotMatch(fs.readFileSync(path.join(src, 'universe-model.ts'), 'utf8'), /\bfetch\(/)
 } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 console.log('finviz-stopped: no request, whatever is asked; the last numbers stay with their dates')

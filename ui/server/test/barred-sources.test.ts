@@ -66,7 +66,7 @@ await check('opening such an event asks the exchange for nothing, and says why',
     const fetchFn = (async (input: any) => { asked.push(String(input?.url || input)); return new Response('x', { status: 503 }) }) as typeof fetch
     const read = await enrichEvent({ event_id: 'E' }, { repoRoot: root, stateDir: tmp(), force: true, articleProviders: [], fetchFn })
     assert.deepEqual(asked.filter(exchange), [], url)
-    assert.match(read.note || '', /does not read filings on this site/, url)
+    assert.match(read.note || '', /does not read pages of this site/, url)
     assert.match(read.summary || '', /Board Meeting/i, 'the headline is still told')
   }
 })
@@ -140,10 +140,13 @@ await check('a feed that leads to a page is not followed there, and every real r
     await (await fetch(`http://www.nseindia.in:${port}/companies-listing/filings?symbol=ACME`)).text()
     await (await fetch(`http://www.hkexnews.hk:${port}/content/RSS/Good.xml`)).text()
     assert.equal(readExchangeRequests(state, feedUrls).requests.find((r) => r.host === 'www.hkexnews.hk')!.published_feed, false, 'a feed of one exchange is no feed of another')
+    // The company screen's old source is counted the same way, whatever part of the app would ask it.
+    await (await fetch(`http://finviz.com:${port}/screener/stocks?v=111&t=CO`)).text()
     const report = buildSourcesReport(root, state)
+    assert.equal(report.sources.find((s) => s.id === 'barred:finviz.com')!.requests, 1)
     row = report.sources.find((s) => s.id === 'barred:nseindia.com')!
     assert.equal(row.requests, 1)
-    assert.deepEqual(report.exchange_requests.requests.filter((r) => !r.published_feed).map((r) => r.host + r.path).sort(), ['www.hkexnews.hk/content/RSS/Good.xml', 'www.nseindia.in/companies-listing/filings'])
+    assert.deepEqual(report.exchange_requests.requests.filter((r) => !r.published_feed).map((r) => r.host + r.path).sort(), ['finviz.com/screener/stocks', 'www.hkexnews.hk/content/RSS/Good.xml', 'www.nseindia.in/companies-listing/filings'])
     assert.deepEqual(readExchangeRequests(state, feedUrls, new Date(Date.now() + 25 * 3_600_000)), { since: null, requests: [] }, 'an hour without a line is not a zero')
 
     // A second start with another folder counts there.
@@ -158,7 +161,7 @@ await check('a feed that leads to a page is not followed there, and every real r
 await check('a Claude run is refused these sites, and every agent is told the same list', () => {
   const settings: any = claudeSandboxSettings({ prompt: 'x', kind: 'full', profile: {} as any, cwd: REPO, additionalWritableDataRoot: path.join(REPO, 'data'), writablePaths: [], env: {}, guard: { maxTurns: 1, budgetUsd: 1 } } as any)
   for (const doc of ['CLAUDE.md', 'AGENTS.md']) {
-    const rule = fs.readFileSync(path.join(REPO, doc), 'utf8').split('\n').find((l) => l.startsWith('**Some exchange sites are closed to programs'))!
+    const rule = fs.readFileSync(path.join(REPO, doc), 'utf8').split('\n').find((l) => l.startsWith('**Some exchange and market-data sites are closed to programs'))!
     for (const domain of BARRED_DOMAINS) assert.ok(rule.includes(`\`${domain}\``), `${doc} names ${domain}`)
   }
   for (const domain of BARRED_DOMAINS) for (const rule of [`WebFetch(domain:${domain})`, `WebFetch(domain:*.${domain})`]) {
@@ -202,8 +205,8 @@ await check('the feed list holds nothing of theirs but the feeds NSE and BSE pub
 await check('the source list shows each gap with its terms, and counts none of them as working', () => {
   const report = buildSourcesReport(REPO, tmp())
   const gaps = report.sources.filter((s) => s.health === 'barred')
-  assert.deepEqual(gaps.map((s) => s.region).sort(), ['AU', 'HK', 'IN', 'IN'])
-  assert.equal(report.counts.barred, 4)
+  assert.deepEqual(gaps.map((s) => s.region).sort(), ['AU', 'HK', 'IN', 'IN', 'US'])
+  assert.equal(report.counts.barred, 5)
   assert.ok(gaps.every((s) => s.terms_url && s.last_data_at === null && !s.items_24h))
   assert.ok(!report.sources.some((s) => ['nse', 'hkex', 'asx'].includes(s.via)))
   for (const region of ['HK', 'AU']) assert.equal(report.coverage!.groups.find((g) => g.id === `filing:${region}`)!.covered, false)

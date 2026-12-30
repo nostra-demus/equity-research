@@ -128,12 +128,13 @@ export interface SourcesReport {
 }
 
 const MS_H = 3_600_000
-// What nothing here reads, because the terms of the site do not allow it. No approved feed covers the same filings.
-const BARRED = [
+// What nothing here reads, because the rules of the site do not allow it. No approved feed covers the same.
+const BARRED: { name: string; region: string; host: string; feed_type?: string }[] = [
   { name: 'Hong Kong company filings (HKEXnews)', region: 'HK', host: 'hkexnews.hk' },
   { name: 'Australian company filings (ASX)', region: 'AU', host: 'asx.com.au' },
   { name: 'Text of Indian company filings (NSE). Its own feeds bring one line for each', region: 'IN', host: 'nseindia.com' },
   { name: 'Text of Indian company filings (BSE). Its own feeds bring one line for each', region: 'IN', host: 'bseindia.com' },
+  { name: 'US company list and numbers (Finviz). The last copy stays in use, with its dates', region: 'US', host: 'finviz.com', feed_type: 'market data' },
 ]
 // "Failing" must mean a SUSTAINED problem, not one unlucky cycle. undici raises a generic "fetch failed"
 // for transient host-level network blips (a momentary DNS/connectivity hiccup, the laptop waking), and
@@ -273,7 +274,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
     for (const b of BARRED) {
       const terms = barsPrograms(b.host)
       const asked = sent.requests.filter((r) => !r.published_feed && barsPrograms(r.host) === terms).reduce((n, r) => n + r.count, 0)
-      if (terms) rows.push({ id: `barred:${b.host}`, name: b.name, url: null, region: b.region, feed_type: 'filing', via: 'none', terms_url: terms, health: 'barred', requests: asked, requests_since: sent.since,
+      if (terms) rows.push({ id: `barred:${b.host}`, name: b.name, url: null, region: b.region, feed_type: b.feed_type ?? 'filing', via: 'none', terms_url: terms, health: 'barred', requests: asked, requests_since: sent.since,
         last_data_at: null, items_24h: 0, items_7d: 0, fetch_status: null, last_error: null, last_ok_at: null, repair: { state: 'none', fallback_covered: false, action: null } })
     }
 
