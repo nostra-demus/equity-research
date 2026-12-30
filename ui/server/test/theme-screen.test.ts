@@ -5,7 +5,8 @@
 //   2. a number that is missing stays missing (null) and is never a zero, and a loss is an answer of its own;
 //   3. rank, share and the peers' middle P/E are taken over companies, not share classes;
 //   4. a reused ticker never brings in another company, and a source's named company is kept without numbers;
-//   5. the route says loading / unmapped / invalid / ok honestly, and is closed where no manifest declares it.
+//   5. a number comes from the company's own filing first, Finviz fills in, and where they differ both are told;
+//   6. the route says loading / unmapped / invalid / ok honestly, and is closed where no manifest declares it.
 // Run: npx tsx test/theme-screen.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
@@ -76,7 +77,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     company('JPM', 'JPMorgan', 'Banks - Diversified', { roi: 3, roe: 16 }, { sector: 'Financial' }), company('PLD', 'Prologis', 'REIT - Industrial', { forwardPE: 44, eps: 3 }),
     company('NEW', 'News Inc', 'Semiconductors', {}, { signals: { results: [news('Results up', 'positive', '2026-11-01')], guidance: [news('Outlook cut', 'negative', '2026-12-01')], legal: [news('Sued', 'negative'), news('Case closed', 'positive')], governance: [news('CFO leaves', 'negative', '2026-12-22')] } }),
     company('DIM', 'Dim Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown')] } }), company('DIR', 'Dire Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown'), news('Fined', 'negative')] } }),
-  ], { retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { order_book: { now: 120, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/x' } } } })
+  ], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { order_book: { now: 120, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/x' } } } })
   const get = (t: string) => facts.get(t)!
   assert.equal(get('AAA').return_pct, 22); assert.equal(get('AAA').return_basis, 'capital'); assert.equal(get('AAA').loss_making, false); assert.equal(get('AAA').order_book!.now, 120)
   assert.equal(get('LOS').forward_pe, null); assert.equal(get('LOS').loss_making, true)
@@ -156,7 +157,48 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   }
 }
 
-// 5. The route, on a repository of its own so a refreshed board never changes this test.
+{ // 5. Two sources. The filing goes first, Finviz fills in, and a difference is told and never averaged.
+  const NOW = Date.parse(AT); const URL = 'https://www.sec.gov/Archives/edgar/data/1/2/'
+  const year = { end: '2026-09-30', url: URL, quarter_sales: { now: 112e6, prior: 100e6 }, sales: 400e6, gross_profit: 160e6, net_income: 60e6, equity: 200e6, long_term_debt: 100e6, shares: 50e6 }
+  const nv = { price: 20, marketCap: 1050, PS: 2.5, roi: 21, roe: 30, grossMargin: 40.4, salesQoQ: 12.4, forwardPE: 18, instOwn: 70, perf52w: 9 }
+  const only = (numbers: Numbers, accounts: object | undefined, more: Parameters<typeof company>[4] = {}) =>
+    companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', numbers, more)], accounts ? { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: accounts as typeof year, exchange: 'NASDAQ' } } } : null, NOW).get('AAA')!
+  const both = only(nv, year)
+  assert.deepEqual([both.return_pct, both.gross_margin_pct, both.sales_growth_pct], [20, 40, 12], 'the number is the filing\u2019s, not a blend')
+  assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true }); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true })
+  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true }, '50m shares at $20 is $1.0bn: within reach')
+  assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true }, 'an industry is ranked on one measure')
+  assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL })
+  assert.deepEqual([both.sources.owners, both.sources.price], [{ from: 'finviz', at: '2026-12-30' }, { from: 'finviz', at: '2026-12-30' }])
+
+  const apart = only({ ...nv, roi: 9, salesQoQ: 2, marketCap: 3000 }, year)
+  assert.equal(apart.return_pct, 20); assert.deepEqual(apart.sources.return, { from: 'filing', at: '2026-09-30', agrees: false, other: 9 })
+  assert.deepEqual(apart.sources.growth, { from: 'filing', at: '2026-09-30', agrees: false, other: 2 })
+  assert.deepEqual([apart.market_cap_musd, apart.sources.size], [3000, { from: 'finviz', at: '2026-12-30', agrees: false, other: 1000 }])
+  assert.equal(only({ ...nv, marketCap: 3000 }, year, { country: 'Taiwan' }).sources.size!.agrees, undefined, 'a foreign share can stand for several, so its size has one source')
+
+  const alone = only({}, year); assert.deepEqual([alone.return_pct, alone.sales_musd, alone.sources.return], [20, 400, { from: 'filing', at: '2026-09-30' }], 'Finviz has nothing: the filing stands')
+  const finviz = only(nv, undefined); assert.deepEqual([finviz.return_pct, finviz.sources.return, finviz.filing], [21, { from: 'finviz', at: '2026-12-30' }, null], 'no filing: Finviz stands')
+  const none = only({}, undefined); assert.deepEqual([none.return_pct, none.sales_growth_pct, none.sources], [null, null, {}], 'neither: a gap, and no source')
+
+  const old = { ...year, end: '2026-06-30' }
+  assert.deepEqual([only(nv, old).return_pct, only(nv, old).sources.return], [21, { from: 'finviz', at: '2026-12-30' }], 'a filing with a newer quarter due is not held against a newer number')
+  assert.deepEqual([only({}, old).return_pct, only({}, old).sources.return], [20, { from: 'filing', at: '2026-06-30' }], 'an old filing still beats a gap, with its date')
+
+  // Banks are measured on equity, whoever says it.
+  const bank = only({ ...nv, roe: 31 }, year, { sector: 'Financial' }); assert.deepEqual([bank.return_pct, bank.return_basis, bank.sources.return!.agrees], [30, 'equity', true])
+  // Debt that is not filed is not nought.
+  const { long_term_debt: _d, ...debtless } = year; assert.deepEqual([only(nv, debtless).return_pct, only(nv, debtless).sources.return!.from], [21, 'finviz'])
+
+  // Nobody forecasts next year: last year's earnings stand in under a name of their own, and peers ignore them.
+  const { forwardPE: _f, ...unforecast } = nv
+  const past = only({ ...unforecast, PE: 14 }, year); assert.deepEqual([past.forward_pe, past.trailing_pe, past.sources.earnings], [null, 14, { from: 'finviz', at: '2026-12-30' }])
+  const sum = only(unforecast, year); assert.deepEqual([sum.trailing_pe, sum.sources.earnings], [17.5, { from: 'filing', at: '2026-09-30' }], '$1,050m for $60m a year')
+  assert.equal(only({ ...nv, PE: 14 }, year).trailing_pe, null, 'a forecast is used when there is one'); assert.equal(only({ ...unforecast }, { ...year, net_income: -5e6 }).loss_making, true); assert.equal(only({ ...unforecast }, { ...year, net_income: -5e6 }).trailing_pe, null)
+  assert.equal(only(nv, year).exchange, 'NYSE', 'the SEC writes plain NYSE for its sister markets, so it only fills a gap'); assert.equal(only(nv, year, { exchange: ' ' }).exchange, 'NASDAQ')
+}
+
+// 6. The route, on a repository of its own so a refreshed board never changes this test.
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-screen-'))
 try {
   const board = JSON.parse(fs.readFileSync(path.join(repoRoot, 'frameworks/screener/fixtures/theme_board.json'), 'utf8'))
@@ -194,4 +236,4 @@ try {
   const text = structuredClone(ok.body); text.companies[0].forward_pe = '18'; assert.equal(isThemeScreenRead(text), false)
   await app.close()
 } finally { fs.rmSync(root, { recursive: true, force: true }) }
-console.log('theme-screen: membership, honest gaps, companies not share classes, names, route')
+console.log('theme-screen: membership, honest gaps, companies not share classes, names, two sources, route')

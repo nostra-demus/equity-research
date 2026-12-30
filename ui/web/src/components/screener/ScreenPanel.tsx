@@ -15,6 +15,7 @@ import {
 import type { ScreenCompany, ScreenGroup, ThemeScreenRead } from '../../../../shared/theme-screen'
 import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
+import { ScreenData } from './ScreenData'
 import './screenpanel.css'
 
 type Loaded = Extract<ThemeScreenRead, { state: 'ok' }>
@@ -151,6 +152,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const [side, setSide] = useState<'left' | 'dropped'>('left')
   const [shown, setShown] = useState(PAGE)
   const [openRow, setOpenRow] = useState<string | null>(null)
+  const [checking, setChecking] = useState(false)
   const [sort, setSort] = useState<{ key: SortKey; down: boolean }>({ key: 'fits', down: true })
   const [query, setQuery] = useState('')
   const panel = useRef<HTMLElement>(null)
@@ -244,19 +246,20 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
 
   return (
-    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={opened !== null || openRow !== null || full || undefined}>
+    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={opened !== null || openRow !== null || full || checking || undefined}>
       <header className="screen__head">
         <h2>Screening{full && <span> {theme.title}</span>}</h2>
-        <span className="screen__scope" title={data.scope.newest ? `Prices and accounts of ${dayMonth(data.scope.newest)}${data.filings_end ? `, order book and plant from filings to ${dayMonth(data.filings_end)}` : ''}` : undefined}>US-listed, over $2bn{data.scope.newest ? ` · ${dayMonth(data.scope.newest)}` : ''}</span>
+        <span className="screen__scope">US-listed, over $2bn</span>
         <span className="screen__tools">
-          {touched && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
+          {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
+          <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
           <button type="button" className="screen__icon" aria-label={full ? 'Leave full screen' : 'Full screen'} title={full ? 'Leave full screen (Esc)' : 'Full screen'} onClick={() => setFull(!full)}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d={full ? 'M6.5 2.5v4h-4M9.5 13.5v-4h4' : 'M9.5 2.5h4v4M6.5 13.5h-4v-4'} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      <div className="screen__body">
+      {checking ? <ScreenData companies={here.companies} /> : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">
           {listHead}
@@ -265,7 +268,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
             : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
           {more}
         </div>
-      </div>
+      </div>}
     </aside>
   )
 }
@@ -284,7 +287,7 @@ function FunnelStep({ stage, total, open, onOpen, step, settings, setSettings, v
       <div className="screen__row">
         {step ? <button type="button" className="screen__switch" role="switch" aria-checked={!off} aria-label={stage.label} title={off ? 'Switch on' : 'Switch off'} onClick={() => setSettings(setStep(settings, step.id, off))} /> : <span />}
         <span className="screen__point">{stage.point !== null && stage.point < 13 ? stage.point : ''}</span>
-        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} title={stage.unknown ? `${stage.unknown} of ${n} have no number and are kept` : undefined} onClick={onOpen}>
+        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} title={stage.unknown ? `${stage.unknown} of ${n} have no clear number and are kept` : undefined} onClick={onOpen}>
           {stage.label}{step?.id === 'moat' && settings.aiProof && <small>after AI</small>}
         </button>
         {step?.level ? <LevelBox step={step} settings={settings} setSettings={setSettings} onOpen={open ? undefined : onOpen} /> : <span className="screen__value">{value ?? step?.kinds?.pass}</span>}
@@ -379,7 +382,7 @@ function Dial(props: StepProps) {
       </div>
       <div className="screen__axis" aria-hidden>{axis.marks.map(([v, words]) => <span key={v} style={{ left: `${x(v)}%` }}>{words}</span>)}</div>
       {losses > 0 && <Tile place="loss" n={losses} label="Losses" kept={settings.off.includes(step.id)} />}
-      {unknown > 0 && <Tile place="none" n={unknown} label="No number" kept={!none.out} onFlip={none.flip} />}
+      {unknown > 0 && <Tile place="none" n={unknown} label={step.sourced ? 'Not known' : 'No number'} kept={!none.out} onFlip={none.flip} />}
     </div>
   )
 }
@@ -525,7 +528,7 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
           <div key={a.point}>
             <dt><i className={`screen__sign screen__sign--${a.sign}`} aria-label={MARK[a.sign].word}>{MARK[a.sign].glyph}</i>{a.label}</dt>
             <dd>
-              {a.text}{a.link && <> <a className="screen__source" href={a.link.url} target="_blank" rel="noreferrer">{a.link.label} ↗</a></>}
+              {a.text}{a.link && <> <a className="screen__source" href={a.link.url} target="_blank" rel="noreferrer">{a.link.label} ↗</a></>}{a.source && <> <span className="screen__from">{a.source}</span></>}
               {a.news?.map((n) => <a key={n.url} className="screen__news" href={n.url} target="_blank" rel="noreferrer">{NEWS_SIGN[n.direction] && <i className={`screen__dir screen__dir--${n.direction}`} aria-label={NEWS_SIGN[n.direction]![1]}>{NEWS_SIGN[n.direction]![0]}</i>}{n.headline} <span>{n.source}, {dayMonth(n.reported_at)}</span></a>)}
             </dd>
           </div>

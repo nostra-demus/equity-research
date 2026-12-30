@@ -1,82 +1,127 @@
-// The daily read of two balance-sheet lines from the SEC (filing-facts.ts).
-// It proves: a figure is compared with the same company's figure a year before; the newest quarter wins and an
-// older one fills a gap; a failed read keeps the last good file and waits before it tries again; a good file is
-// not fetched again within the day; a changed SEC format stops the read instead of saving nonsense.
+// What US companies report, read from the SEC once a day (filing-facts.ts).
+// It proves: a quarter is compared with the same quarter a year before, also when the company never filed it on its
+// own; a year is the twelve months to the newest quarter; figures that do not add up are left out; the newest quarter
+// wins and an older one fills a gap; a failed or suddenly thin read keeps the last good file; one good read a day.
 // Run: npx tsx test/filing-facts.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { SEC_TICKERS_URL, createFilingFacts, frameUrl, isFilingFacts, latestFiledQuarter, parseFrame, parseTickers } from '../src/filing-facts'
+import { SEC_TICKERS_URL, accountsOf, createFilingFacts, frameUrl, isFilingFacts, latestFiledQuarter, parseFrame, parseTickers, quarterTo, yearTo, type Fact, type Flow } from '../src/filing-facts'
 
 const DAY = 86_400_000
 const start = Date.parse('2026-12-30T06:00:00Z')
 assert.deepEqual(latestFiledQuarter(start), { year: 2026, quarter: 3 })
 assert.deepEqual(latestFiledQuarter(Date.parse('2026-11-10T00:00:00Z')), { year: 2026, quarter: 2 }, 'six weeks after a quarter ends most filers are not in yet')
 assert.deepEqual(latestFiledQuarter(Date.parse('2027-01-20T00:00:00Z')), { year: 2026, quarter: 3 })
-assert.match(frameUrl('order_book', { year: 2026, quarter: 3 }), /us-gaap\/RevenueRemainingPerformanceObligation\/USD\/CY2026Q3I\.json$/)
+assert.match(frameUrl('Revenues', 'CY2026Q3'), /us-gaap\/Revenues\/USD\/CY2026Q3\.json$/)
 
-const TAG = { order_book: 'RevenueRemainingPerformanceObligation', plant: 'PropertyPlantAndEquipmentNet' }
-const frame = (line: keyof typeof TAG, ccp: string, rows: [number, number][]) => ({ taxonomy: 'us-gaap', tag: TAG[line], ccp, uom: 'USD', data: rows.map(([cik, val]) => ({ cik, val, end: `${ccp.slice(2, 6)}-0${Number(ccp[7]) * 3}-30`, accn: '0000000001-26-000001' })) })
-const facts = parseFrame(frame('plant', 'CY2026Q3I', [[1, 50], [2, 0], [3, -4]]), 'plant', { year: 2026, quarter: 3 })
-assert.deepEqual([...facts.keys()], [1, 2], 'a reported zero is a figure, a negative balance is not')
-assert.throws(() => parseFrame(frame('plant', 'CY2026Q2I', []), 'plant', { year: 2026, quarter: 3 }), /unexpected form/)
-assert.throws(() => parseTickers({}), /empty/)
+// Two companies as they filed (sales, in millions of dollars). Caterpillar closes its year in December. Apple closes
+// it in September, so its newest quarter exists only as the year less the other three.
+const facts = (rows: [string, string, number][]): Fact[] => rows.map(([from, to, val]) => ({ start: from, end: to, val: val * 1e6, accn: '0000018230-26-000057' }))
+const caterpillar: Flow = {
+  quarters: facts([['2024-10-01', '2024-12-31', 16215], ['2025-01-01', '2025-03-31', 14249], ['2025-04-01', '2025-06-30', 16569], ['2025-07-01', '2025-09-30', 17638],
+    ['2026-01-01', '2026-03-31', 17415], ['2026-04-01', '2026-06-30', 20543], ['2026-07-01', '2026-09-30', 20682]]),
+  years: facts([['2024-01-01', '2024-12-31', 64809], ['2025-01-01', '2025-12-31', 67589]]) }
+const apple: Flow = {
+  quarters: facts([['2024-09-29', '2024-12-28', 124300], ['2024-12-29', '2025-03-29', 95359], ['2025-03-30', '2025-06-28', 94036],
+    ['2025-09-28', '2025-12-27', 143756], ['2025-12-28', '2026-03-28', 111184], ['2026-03-29', '2026-06-27', 109417]]),
+  years: facts([['2023-10-01', '2024-09-28', 391035], ['2024-09-29', '2025-09-27', 416161], ['2025-09-28', '2026-09-26', 478834]]) }
+const on = (day: string) => Date.parse(day)
+assert.equal(quarterTo(caterpillar, on('2026-09-30')), 20682e6)
+assert.equal(yearTo(caterpillar, on('2026-09-30')), (67589 + 17415 + 20543 + 20682 - 14249 - 16569 - 17638) * 1e6, 'the last year, with its new quarters in and the old ones out')
+assert.equal(quarterTo(caterpillar, on('2025-12-31')), (67589 - 14249 - 16569 - 17638) * 1e6, 'the last quarter of a year is what the other three leave')
+assert.equal(quarterTo(apple, on('2026-09-26')), (478834 - 143756 - 111184 - 109417) * 1e6)
+assert.equal(quarterTo(apple, on('2025-09-27')), (416161 - 124300 - 95359 - 94036) * 1e6)
+assert.equal(yearTo(apple, on('2026-09-26')), 478834e6)
+assert.equal(yearTo(apple, on('2026-06-27')), (416161 + 143756 + 111184 + 109417 - 124300 - 95359 - 94036) * 1e6)
+// Where the filings do not add up there is no figure.
+assert.equal(quarterTo({ ...apple, quarters: apple.quarters.slice(0, 5) }, on('2026-09-26')), null, 'one of the three quarters is missing')
+assert.equal(yearTo({ ...caterpillar, quarters: caterpillar.quarters.filter((q) => q.end !== '2026-06-30') }, on('2026-09-30')), null, 'a hole in the new year')
+assert.equal(yearTo({ ...caterpillar, quarters: caterpillar.quarters.filter((q) => q.end !== '2025-06-30') }, on('2026-09-30')), null, 'nothing to take out')
+
+const none: Flow = { quarters: [], years: [] }
+const empty = { sales: [none], gross_profit: none, net_income: none, shares: none, equity: [], debt: [] }
+const part = (flow: Flow, share: number): Flow => ({ quarters: flow.quarters.map((f) => ({ ...f, val: f.val * share })), years: flow.years.map((f) => ({ ...f, val: f.val * share })) })
+const book = accountsOf(18230, { ...empty, sales: [part(caterpillar, 0.95), caterpillar], net_income: part(caterpillar, 0.1), equity: facts([['', '2026-06-30', 1], ['', '2026-09-30', 21000]]), debt: [[], facts([['', '2026-09-30', 30000]])] })!
+assert.equal(book.end, '2026-09-30'); assert.equal(book.url, 'https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/')
+assert.deepEqual(book.quarter_sales, { now: 20682e6, prior: 17638e6 }, 'the widest line is the total'); assert.equal(book.sales, 77773e6)
+assert.deepEqual([Math.round(book.net_income! / 1e6), book.equity, book.long_term_debt, book.gross_profit], [7777, 21000e6, 30000e6, undefined], 'all at one day, under the name the company uses')
+const later = accountsOf(1, { ...empty, sales: [{ ...caterpillar, quarters: caterpillar.quarters.slice(0, -1) }], net_income: part(caterpillar, 0.1) })!
+assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', undefined, undefined], 'sales of an older quarter never stand beside the profit of a newer one')
+assert.equal(accountsOf(1, empty), null)
+
+const frame = (tag: string, ccp: string, rows: [number, number][], uom = 'USD') => ({ taxonomy: 'us-gaap', tag, ccp, uom, data: rows.map(([cik, val]) => {
+  const year = ccp.slice(2, 6); const q = Number(ccp[7]); const end = q ? `${year}-${['03-31', '06-30', '09-30', '12-31'][q - 1]}` : `${year}-12-31`
+  return { cik, val, end, accn: '0000000001-26-000001', ...(ccp.endsWith('I') ? {} : { start: q ? `${year}-${['01-01', '04-01', '07-01', '10-01'][q - 1]}` : `${year}-01-01` }) }
+}) })
+const PLANT = 'PropertyPlantAndEquipmentNet'; const ORDERS = 'RevenueRemainingPerformanceObligation'
+assert.equal(parseFrame(frame(PLANT, 'CY2026Q3I', [[1, 50], [2, 0]]), PLANT, 'CY2026Q3I').size, 2)
+assert.throws(() => parseFrame(frame(PLANT, 'CY2026Q2I', []), PLANT, 'CY2026Q3I'), /unexpected form/)
+assert.throws(() => parseFrame(frame('NetIncomeLoss', 'CY2026Q3', [], 'EUR'), 'NetIncomeLoss', 'CY2026Q3'), /unexpected form/)
+assert.throws(() => parseTickers({}), /unexpected form/); assert.throws(() => parseTickers({ fields: ['cik', 'name', 'ticker', 'exchange'], data: [] }), /empty/)
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'filing-facts-'))
 try {
   const file = path.join(dir, 'state', 'filing-facts.json')
   let clock = start
-  let broken = false
+  let broken = false; let thin = false; let stumble = 0
   const asked: string[] = []
   const table: Record<string, [number, number][]> = {
-    'order_book CY2026Q3I': [[10, 150], [40, 0], [50, 9]], 'order_book CY2025Q3I': [[10, 100], [20, 80], [40, 60], [50, 0]], // 20 last gave its order book in June
-    'order_book CY2026Q2I': [[10, 999], [20, 120], [40, 90]], 'order_book CY2025Q2I': [[10, 1], [20, 100], [40, 30]],
-    'plant CY2026Q3I': [[10, 70], [30, 5]], 'plant CY2025Q3I': [[10, 50]], // 30 is new: nothing to compare with
+    [`${ORDERS} CY2026Q3I`]: [[10, 150], [40, 0], [50, 9], [60, -4]], [`${ORDERS} CY2025Q3I`]: [[10, 100], [20, 80], [40, 60], [50, 0], [60, 5]], // 20 last gave its order book in June
+    [`${ORDERS} CY2026Q2I`]: [[10, 999], [20, 120], [40, 90]], [`${ORDERS} CY2025Q2I`]: [[10, 1], [20, 100], [40, 30]],
+    [`${PLANT} CY2026Q3I`]: [[10, 70], [30, 5]], [`${PLANT} CY2025Q3I`]: [[10, 50]], // 30 is new: nothing to compare with
+    'Revenues CY2026Q3': [[10, 30], [30, 7]], 'Revenues CY2025Q3': [[10, 20]], 'Revenues CY2025': [[30, 25]],
+    'NetIncomeLoss CY2026Q3': [[10, 3]], 'StockholdersEquity CY2026Q3I': [[10, 40]], 'WeightedAverageNumberOfDilutedSharesOutstanding CY2026Q3': [[10, 5]],
   }
   const deps = { now: () => clock, wait: async () => {}, fetchJson: async (url: string) => {
     asked.push(url)
-    if (broken) throw new Error('HTTP 503')
-    if (url === SEC_TICKERS_URL) return { 0: { cik_str: 10, ticker: 'AAA', title: 'A' }, 1: { cik_str: 10, ticker: 'AAA-B', title: 'A' }, 2: { cik_str: 20, ticker: 'BBB', title: 'B' }, 3: { cik_str: 30, ticker: 'CCC', title: 'C' }, 4: { cik_str: 40, ticker: 'DDD', title: 'D' }, 5: { cik_str: 50, ticker: 'EEE', title: 'E' } }
-    const [, tag, ccp] = /us-gaap\/(\w+)\/USD\/(CY\d{4}Q\dI)\.json$/.exec(url)!
-    const line = tag === TAG.plant ? 'plant' : 'order_book'
-    return frame(line, ccp, table[`${line} ${ccp}`] ?? [])
+    if (broken || stumble-- > 0) throw new Error('HTTP 503')
+    if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[10, 'A', 'AAA', 'NYSE'], [10, 'A', 'AAA-B', 'NYSE'], [20, 'B', 'BBB', 'Nasdaq'], [30, 'C', 'CCC', null], [40, 'D', 'DDD', 'NYSE'], [50, 'E', 'EEE', 'NYSE'], [60, 'F', 'FFF', 'NYSE'], [70, 'bad', null, 'OTC']] }
+    const [, tag, unit, ccp] = /us-gaap\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
+    const rows = table[`${tag} ${ccp}`]
+    return rows && !(thin && !ccp.endsWith('I')) ? frame(tag, ccp, rows, unit) : null // the SEC has no file for a period nobody filed
   } }
   const reader = createFilingFacts(file, deps)
+  stumble = 1
   assert.equal(await reader.read(), null, 'the first reader is not held up by the download')
   await reader.settled()
   const value = (await reader.read())!
-  assert.ok(isFilingFacts(value)); assert.equal(value.newest_end, '2026-09-30')
+  assert.ok(isFilingFacts(value), 'one bad moment in a hundred requests is asked again'); assert.equal(value.newest_end, '2026-09-30')
   assert.deepEqual([value.companies.AAA.order_book!.now, value.companies.AAA.order_book!.prior], [150, 100], 'the newest quarter, against the same quarter a year before')
   assert.deepEqual([value.companies.DDD.order_book!.now, value.companies.DDD.order_book!.prior], [0, 60], 'an order book that fell to nothing is never replaced by an older, better quarter')
-  assert.equal(value.companies.EEE, undefined, 'growth from nothing has no percentage')
+  assert.equal(value.companies.EEE, undefined, 'growth from nothing has no percentage'); assert.equal(value.companies.FFF, undefined, 'a negative balance is no order book')
   assert.deepEqual(value.companies['AAA-B'], value.companies.AAA, 'both share classes')
-  assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end], [120, '2026-06-30'], 'an older quarter where the newest has none, with its own date')
-  assert.equal(value.companies.CCC, undefined)
+  assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end, value.companies.BBB.exchange], [120, '2026-06-30', 'Nasdaq'], 'an older quarter where the newest has none, with its own date')
   assert.equal(value.companies.AAA.plant!.url, 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/')
+  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
+  assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
   const first = asked.length
-  assert.ok(first <= 17, `a whole market for ${first} requests`)
+  assert.ok(first <= 110, `a whole market for ${first} requests`)
 
   clock += DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'not asked again within the day')
   broken = true; clock += 2000; await reader.read(); await reader.settled()
-  assert.equal(asked.length, first + 1); assert.deepEqual(await reader.read(), value, 'a failed read keeps the last good numbers')
-  clock += 30 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 1, 'and waits an hour before trying again')
-  broken = false; clock += 31 * 60_000; await reader.read(); await reader.settled(); assert.ok(asked.length > first + 2)
+  assert.equal(asked.length, first + 2); assert.deepEqual(await reader.read(), value, 'a failed read keeps the last good numbers')
+  clock += 30 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 2, 'and waits an hour before trying again')
+  broken = false; thin = true; clock += 31 * 60_000; await reader.read(); await reader.settled(); assert.ok(asked.length > first + 50); assert.deepEqual(await reader.read(), value, 'a read that lost most companies does not replace a full one')
+  thin = false; clock += 61 * 60_000; await reader.read(); await reader.settled(); assert.notEqual((await reader.read())!.retrieved_at, value.retrieved_at)
   await reader.close()
 
   const count = asked.length
   const next = createFilingFacts(file, deps)
   assert.equal((await next.read())!.newest_end, '2026-09-30', 'a restart reads the saved file'); await next.settled(); assert.equal(asked.length, count)
   await next.close()
-  fs.writeFileSync(file, '{"companies":')
-  const damaged = createFilingFacts(file, deps)
-  assert.equal(await damaged.read(), null); await damaged.settled(); assert.ok(isFilingFacts(await damaged.read()), 'a damaged file is read again from the filings')
-  await damaged.close(); await damaged.read(); await damaged.settled()
+  for (const damage of ['{"companies":', JSON.stringify({ ...value, version: 1 })]) {
+    fs.writeFileSync(file, damage)
+    const damaged = createFilingFacts(file, deps)
+    assert.equal(await damaged.read(), null); await damaged.settled(); assert.ok(isFilingFacts(await damaged.read()), 'a damaged or older file is read again from the filings')
+    await damaged.close(); await damaged.read(); await damaged.settled()
+  }
   // Closing in the middle of a download ends at once and saves nothing.
   const cut = path.join(dir, 'cut', 'filing-facts.json')
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })
-  await slow.read(); await slow.close(); assert.equal(fs.existsSync(cut), false)
+  await slow.read(); await new Promise(setImmediate); await slow.close(); assert.equal(fs.existsSync(cut), false)
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['filing-facts.json'], 'no half-written file is left behind')
 } finally { fs.rmSync(dir, { recursive: true, force: true }) }
-console.log('filing-facts: a year apart, newest first, last good file kept, one read a day')
+console.log('filing-facts: real quarters and years, figures that add up, last good file kept, one read a day')
