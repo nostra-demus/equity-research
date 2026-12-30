@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T23:42:27Z",
+  "generated_at": "2026-12-30T23:52:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-897",
@@ -928,6 +928,55 @@
           "name": "Lufax",
           "ticker": "06623",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-930",
+      "headline": "Lendlease takes $100m hit to exit Italy development stake",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/infrastructure/lendlease-takes-100m-hit-to-exit-italy-development-stake-20261231-p61ph6?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T23:47:05Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Lendlease announced a $100 million impairment charge related to exiting its Italian development stake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lendlease announced a $100 million impairment charge related to exiting its Italian development stake.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lendlease",
+          "ticker": null,
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "mid",
@@ -1912,55 +1961,6 @@
         "recency": 5,
         "materiality_label_floor": 10,
         "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Snap Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-783",
-      "headline": "Snap reaches $350M settlement with dozens of states over social media addiction claims",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/technology/6307808-snap-snapchat-social-media-addiction-young-users/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T15:58:06Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Snap reached a $350M settlement with dozens of states regarding social media addiction claims.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Snap reached a $350M settlement with dozens of states regarding social media addiction claims.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -373453,9 +373453,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27527,
-    "news_picked_today": 1987,
-    "news_dropped_today": 16869
+    "news_seen_today": 27558,
+    "news_picked_today": 1993,
+    "news_dropped_today": 16894
   },
   "book_momentum": {
     "live_count": 8,
