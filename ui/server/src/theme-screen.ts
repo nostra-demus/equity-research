@@ -87,6 +87,13 @@ export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map
         .map((e) => ({ headline: e.headline, url: e.url, source: e.source, reported_at: e.reported_at, direction: e.direction }))
     const both = (a: ScreenNews[] | null, b: ScreenNews[] | null) => a === null || b === null ? null
       : [...new Map([...a, ...b].map((e) => [e.url, e])).values()].sort((x, y) => y.reported_at.localeCompare(x.reported_at)).slice(0, NEWS_PER_POINT)
+    // A report nobody could read a direction from is not a clean record: with no red flag beside it, the answer is
+    // "not known", never "no red flag".
+    const flags = () => {
+      const bad = both(news('governance', 'negative'), news('legal', 'negative'))
+      const unread = [...row.signals?.governance ?? [], ...row.signals?.legal ?? []].some((e) => e.direction === 'unknown')
+      return bad?.length === 0 && unread ? null : bad
+    }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'), covered: true, market_cap_musd: cap,
       return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
@@ -98,7 +105,7 @@ export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map
       order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
       contracts: news('contracts'), guidance: both(news('guidance'), news('results')),
-      red_flags: both(news('governance', 'negative'), news('legal', 'negative')), capacity: news('capacity'),
+      red_flags: flags(), capacity: news('capacity'),
       debt_to_equity: n('debtEq'), net_margin_pct: n('netMargin'), price_to_sales: ps,
     }
     return { tickers, industry, sales: cap !== null && ps !== null && ps > 0 ? cap / ps : null, facts }
@@ -137,7 +144,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   if (!mapped) return null
   const groups: (ScreenGroup & { members?: MapMembers; ai?: boolean })[] = theme.sectors.map((row) => {
     const m = mapped.rows.find((r) => r.side === row.side && r.sub_sector === row.sub_sector)
-    return { side: row.side as ScreenSide, sector: row.sector, label: row.sub_sector, industries: m?.industries ?? [], ...(m?.none_listed ? { none_listed: m.none_listed } : {}), members: m, ai: m?.ai_undercuts === true }
+    return { side: row.side as ScreenSide, sector: row.sector, label: row.sub_sector, industries: m?.industries ?? [], ...(!m ? { none_listed: 'Companies not mapped yet' } : m.none_listed ? { none_listed: m.none_listed } : {}), members: m, ai: m?.ai_undercuts === true }
   })
   for (const s of mapped.suppliers) groups.push({ side: 'supplier', sector: null, label: s.label, feeds: s.feeds, industries: s.industries ?? [], members: s })
 
@@ -218,7 +225,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     if (file.kind === 'error') return { state: 'invalid', errors: [file.message] } satisfies ThemeScreenRead
     const parsed = parseScreenMap(file.value)
     if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
-    if (!kept || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
+    if (!kept?.facts.size || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
     if (!kept?.facts.size) return { state: 'loading' } satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead

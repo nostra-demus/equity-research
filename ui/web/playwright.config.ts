@@ -6,7 +6,7 @@ const fixtureDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'e
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: /(?:dashboard-startup|private-memos|provider-lifecycle|ideas-workspace|workspace-layout|universe-model|themes-desk|commodity-themes|pulse-tiles|event-check|runs-list)\.spec\.ts/,
+  testMatch: /(?:dashboard-startup|private-memos|provider-lifecycle|ideas-workspace|workspace-layout|universe-model|themes-desk|theme-screen|commodity-themes|pulse-tiles|event-check|runs-list)\.spec\.ts/,
   fullyParallel: false,
   // Two files at a time. Only provider-lifecycle uses the shared fixture server, and one file never splits.
   workers: 2,

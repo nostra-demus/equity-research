@@ -355,7 +355,7 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
     <div className="screen__detail">
       <ul className="screen__where">{c.groups.map((i) => <li key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}><span aria-hidden>{SIDE_GLYPH[data.groups[i].side]}</span> {data.groups[i].label}</li>)}</ul>
       <dl className="screen__answers">
-        {answersFor(c, settings).map((a) => (
+        {answersFor(c, settings, data.news_days).map((a) => (
           <div key={a.point}>
             <dt><i className={`screen__sign screen__sign--${a.verdict}`} aria-label={MARK[a.verdict].word}>{MARK[a.verdict].glyph}</i>{a.label}</dt>
             <dd>

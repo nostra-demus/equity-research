@@ -171,3 +171,16 @@ What the Themes tab of the Commodities screen opens. It answers the same questio
 - **Leading listed companies worldwide**, each with proof of its size (section 5).
 - **Users as well as producers.** A price that helps the miner hurts the cable maker. Name both sides.
 - It is separate from the commodity swarm's own runs. A run ends in the engine's own `Action:` verdict, with its own evidence rules. Nothing on this board may be cited there as evidence of a price, a balance or a stock level: a house view is a lead to check, never a substitute for the primary data (`.claude/agents/commodity/SWARM.md`).
+
+## 11. The company screen
+
+The Screening panel beside an open Screener theme filters every listed company of that theme through the investor's framework (`ui/web/DESIGN.md` §10b). The board names sectors, not all their companies, so `screener/themes/screen_map.json` says which listed companies sit in each sector row. `scripts/validate_screen_map.py` checks it against the board.
+
+- **It is our own filing, not a source's words.** It adds nothing to the board, and no company is on the board because the map has it.
+- **Every sector row is mapped**, on both sides, by its `side` and its own words, letter for letter. A row that changes on the board changes here in the same commit. A row left out is a group of companies nobody will see.
+- **Take whole industries** (`industries`, in the data provider's names) wherever the row means one. Name single companies (`companies`, ticker and name) only where the row is narrower than any industry. `where` narrows an industry by country, debt, margin or price to sales, when that is what the row is about.
+- **`none_listed`** says in a few words why a row has nobody ("Mostly private companies"). Never fill such a row with a company that is only near it.
+- **`suppliers`** are the second-order names: who sells to the companies that gain. `feeds` says to whom. Leave the list empty rather than stretch it.
+- **`ai_undercuts`** marks a row only where the sources themselves say AI undercuts that kind of business.
+- The numbers are not in the map. The engine joins them from data it already collects: US-listed companies above $2bn, 90 days of news, and the order book and plant figures companies file with the SEC. A missing number is shown as missing and drops nobody.
+- A company passing every step is a name to look at, not a recommendation.

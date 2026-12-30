@@ -189,7 +189,7 @@ try {
   assert.equal(JSON.parse(await fs.readFile(closingFile, 'utf8')).rows[0].price, 99, 'an old collector cannot overwrite its replacement after shutdown settles')
 
   const app = Fastify()
-  registerUniverseModel(app, dir, dir, '')
+  const { companies } = registerUniverseModel(app, dir, dir, '')
   try {
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.rows[0].finviz, undefined)
@@ -202,6 +202,9 @@ try {
     assert.equal(Object.keys(data.rows[0].views).length, 8)
     assert.equal((await app.inject('/api/screener/universe-model/data?ticker=CO&company=Other')).json().rows.length, 0)
     assert.equal((await app.inject('/api/screener/universe-model/data')).json().rows.length, 1)
+    const inside = await companies()
+    assert.deepEqual(inside.rows.map((r) => [r.ticker, Object.keys(r.finviz!).length]), [['CO', 8]], 'a reader inside the engine gets the same numbers')
+    assert.equal(inside.news_days, null, 'no news archive here, so no claim about how many days were read')
   } finally { await app.close() }
 } finally { await fs.rm(dir, { recursive: true, force: true }) }
 console.log('finviz-data: raw units, missingness, free-only scope, incremental refresh, identity, backoff, restart and API passed')

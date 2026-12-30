@@ -1,0 +1,158 @@
+// The company screen of a theme (theme-screen.ts): which companies are in it, and the measured facts beside them.
+//
+// What this proves, and why each part can fail:
+//   1. membership follows the map: whole industries, named companies, narrowed rows, supplier groups;
+//   2. a number that is missing stays missing (null) and is never a zero, and a loss is an answer of its own;
+//   3. rank, share and the peers' middle P/E are taken over companies, not share classes;
+//   4. a reused ticker never brings in another company, and a source's named company is kept without numbers;
+//   5. the route says loading / unmapped / invalid / ok honestly, and is closed where no manifest declares it.
+// Run: npx tsx test/theme-screen.test.ts
+process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import Fastify from 'fastify'
+import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutTickers, type ScreenMap } from '../src/theme-screen'
+import { isThemeScreenRead } from '../../shared/theme-screen'
+import type { ModelRow } from '../../shared/universe-model'
+import type { InvestorTheme } from '../../shared/theme-board'
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+const AT = '2026-12-30T05:00:00.000Z'
+type Numbers = Record<string, number | null>
+const company = (ticker: string, name: string, industry: string, numbers: Numbers = {}, more: { sector?: string; country?: string; signals?: unknown } = {}): ModelRow => ({
+  ticker, company: name, price: 10, currency: 'USD', retrieved_at: AT, signals: (more.signals === undefined ? {} : more.signals) as ModelRow['signals'],
+  finviz: { overview: { source_url: 'https://finviz.com/', retrieved_at: AT, text: { industry, sector: more.sector ?? 'Technology', country: more.country ?? 'USA' }, numbers: { averageVolume: 1, ...numbers } } },
+})
+const news = (headline: string, direction: string, day = '2026-12-20') => ({ id: headline, headline, url: `https://example.com/${encodeURIComponent(headline)}`, source: 'Reuters', reported_at: `${day}T00:00:00.000Z`, direction, source_tier: 'A' })
+const theme = (extra: Partial<InvestorTheme> = {}): InvestorTheme => ({
+  theme_id: 'grid', title: 'Grid', sectors: [
+    { side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' },
+    { side: 'harmed', sector: 'Materials', sub_sector: 'Power users' },
+    { side: 'beneficiary', sector: 'Industrials', sub_sector: 'Start-ups' },
+  ], companies: [], ...extra } as unknown as InvestorTheme)
+const map = (rows: object[], suppliers: object[] = []): ScreenMap => {
+  const parsed = parseScreenMap({ schema_version: 'theme-screen-map/v1', as_of: '2026-12-30', themes: [{ theme_id: 'grid', rows, suppliers }] })
+  assert.ok(parsed.ok, JSON.stringify(parsed)); return parsed.map
+}
+const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => built!.companies.filter((c) => c.groups.includes(group)).map((c) => c.ticker).sort()
+
+{ // 1. Membership.
+  const facts = companyFacts([
+    company('ETN', 'Eaton Corp plc', 'Electrical Equipment & Parts'), company('ABBN', 'Abb Ltd', 'Electrical Equipment & Parts', {}, { country: 'Switzerland' }),
+    company('AA', 'Alcoa Corp', 'Aluminum', { debtEq: 1.4 }), company('KALU', 'Kaiser Aluminum', 'Aluminum', { debtEq: 0.2 }), company('CENX', 'Century Aluminum', 'Aluminum'),
+    company('FCX', 'Freeport-McMoRan Inc', 'Copper'), company('MSFT', 'Microsoft Corporation', 'Software - Infrastructure'),
+  ], null)
+  const m = map([
+    { side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electrical Equipment & Parts'], where: { countries: ['USA'] }, companies: [{ ticker: 'MSFT', name: 'Microsoft' }] },
+    { side: 'harmed', sub_sector: 'Power users', industries: ['Aluminum'], where: { min_debt_to_equity: 1 } },
+    { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' },
+  ], [{ label: 'Copper', feeds: 'grid makers', companies: [{ ticker: 'FCX', name: 'Freeport' }] }])
+  const built = buildThemeScreen(theme(), m, facts)
+  assert.deepEqual(tickers(built, 0), ['ETN', 'MSFT'], 'an industry narrowed by country, plus a named company')
+  assert.deepEqual(tickers(built, 1), ['AA'], 'a company whose debt is unknown is not taken for an indebted one')
+  assert.deepEqual(tickers(built, 2), [])
+  assert.equal(built!.groups[2].none_listed, 'Private companies')
+  assert.deepEqual(built!.groups[3], { side: 'supplier', sector: null, label: 'Copper', feeds: 'grid makers', industries: [] })
+  assert.deepEqual(tickers(built, 3), ['FCX'])
+  assert.equal(buildThemeScreen(theme({ theme_id: 'other' }), m, facts), null, 'a theme nobody mapped has no screen')
+  const partial = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Copper'] }]), facts)
+  assert.equal(partial!.groups[1].none_listed, 'Companies not mapped yet', 'a row the map misses must not read as a row with no listed company')
+}
+
+{ // 2. Missing is missing; a loss is a loss; a bank is measured on equity; a property trust has no P/E.
+  const facts = companyFacts([
+    company('AAA', 'Alpha Inc', 'Semiconductors', { roi: 22, roe: 40, forwardPE: 18.44, salesQoQ: 12, eps: 2 }),
+    company('LOS', 'Loser Inc', 'Semiconductors', { eps: -3, forwardPE: null }), company('UNK', 'Unknown Inc', 'Semiconductors', {}, { signals: null }),
+    company('JPM', 'JPMorgan', 'Banks - Diversified', { roi: 3, roe: 16 }, { sector: 'Financial' }), company('PLD', 'Prologis', 'REIT - Industrial', { forwardPE: 44, eps: 3 }),
+    company('NEW', 'News Inc', 'Semiconductors', {}, { signals: { results: [news('Results up', 'positive', '2026-11-01')], guidance: [news('Outlook cut', 'negative', '2026-12-01')], legal: [news('Sued', 'negative'), news('Case closed', 'positive')], governance: [news('CFO leaves', 'negative', '2026-12-22')] } }),
+    company('DIM', 'Dim Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown')] } }), company('DIR', 'Dire Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown'), news('Fined', 'negative')] } }),
+  ], { retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { order_book: { now: 120, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/x' } } } })
+  const get = (t: string) => facts.get(t)!
+  assert.equal(get('AAA').return_pct, 22); assert.equal(get('AAA').return_basis, 'capital'); assert.equal(get('AAA').loss_making, false); assert.equal(get('AAA').order_book!.now, 120)
+  assert.equal(get('LOS').forward_pe, null); assert.equal(get('LOS').loss_making, true)
+  assert.deepEqual([get('UNK').return_pct, get('UNK').forward_pe, get('UNK').sales_growth_pct, get('UNK').loss_making, get('UNK').red_flags, get('UNK').guidance], [null, null, null, false, null, null])
+  assert.equal(get('JPM').return_pct, 16); assert.equal(get('JPM').return_basis, 'equity')
+  assert.equal(get('PLD').forward_pe, null); assert.equal(get('PLD').loss_making, false)
+  assert.deepEqual(get('NEW').red_flags!.map((n) => n.headline), ['CFO leaves', 'Sued'], 'only bad news is a red flag, newest first')
+  assert.deepEqual(get('NEW').guidance!.map((n) => n.headline), ['Outlook cut', 'Results up'])
+  assert.equal(get('DIM').red_flags, null, 'a report whose direction nobody read is not a clean record')
+  assert.deepEqual(get('DIR').red_flags!.map((n) => n.headline), ['Fined'])
+  assert.deepEqual(get('AAA').red_flags, [], 'news that was read and holds nothing is an answer')
+}
+
+{ // 3. Rank and peers over companies, not share classes. Fewer than five peers is no comparison.
+  const rows = [company('GOOG', 'Alphabet Inc', 'Internet Content & Information', { marketCap: 1000, PS: 5, forwardPE: 20, averageVolume: 2 }), company('GOOGL', 'Alphabet Inc', 'Internet Content & Information', { marketCap: 1000, PS: 5, forwardPE: 20, averageVolume: 9 }),
+    ...[10, 12, 14, 16, 18].map((pe, i) => company(`P${i}`, `Peer ${i}`, 'Internet Content & Information', { marketCap: 100, PS: 2 + i, forwardPE: pe }))]
+  const facts = companyFacts(rows, null)
+  assert.equal(facts.get('GOOG'), facts.get('GOOGL')); assert.equal(facts.get('GOOG')!.ticker, 'GOOGL', 'the more traded line stands for both')
+  assert.equal(facts.get('GOOGL')!.sales_rank, 1); assert.equal(facts.get('GOOGL')!.industry_size, 6)
+  assert.equal(facts.get('GOOGL')!.peer_pe, 14); assert.equal(facts.get('GOOGL')!.pe_vs_peers_pct, 42.9)
+  assert.equal(companyFacts(rows.slice(0, 6), null).get('GOOGL')!.pe_vs_peers_pct, null, 'four peers are too few')
+  const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Internet Content & Information'], companies: [{ ticker: 'GOOG', name: 'Alphabet' }] }]), facts)
+  assert.equal(built!.companies.filter((c) => c.name === 'Alphabet Inc').length, 1)
+}
+
+{ // 4. Names. A ticker alone never proves the company; a named company without numbers is kept and says so.
+  assert.ok(sameCompany('Eaton', 'Eaton Corp plc')); assert.ok(!sameCompany('Ford', 'Eaton Corp plc')); assert.ok(!sameCompany('', 'Eaton'))
+  const facts = companyFacts([company('ETN', 'Eaton Corp plc', 'Copper'), company('RIL', 'Rill Holdings', 'Copper')], null)
+  const m = map([{ side: 'beneficiary', sub_sector: 'Grid makers', companies: [{ ticker: 'ETN', name: 'Ethan Allen' }] }])
+  assert.deepEqual(buildThemeScreen(theme(), m, facts)!.companies, [], 'the ticker now belongs to someone else')
+  const named = buildThemeScreen(theme({ companies: [
+    { name: 'Eaton', ticker: 'ETN', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' },
+    { name: 'Reliance Industries', ticker: 'RIL', exchange: 'NSE', side: 'beneficiary', sector: 'Industrials' }, { name: 'Private Co', ticker: null, side: 'beneficiary', sector: 'Industrials' },
+  ] as InvestorTheme['companies'] }), m, facts)!
+  assert.deepEqual(named.companies.map((c) => [c.ticker, c.name, c.named, c.covered, c.groups]), [['ETN', 'Eaton Corp plc', true, true, [0]], ['RIL', 'Reliance Industries', true, false, [0]]])
+  assert.equal(named.companies[1].return_pct, null)
+}
+
+{ // The AI mark: set by a row the sources say AI undercuts, and lifted for a company that also gains from the theme.
+  const facts = companyFacts([company('DXC', 'DXC Technology', 'Information Technology Services'), company('IBM', 'IBM', 'Information Technology Services')], null)
+  const m = map([{ side: 'harmed', sub_sector: 'Power users', industries: ['Information Technology Services'], ai_undercuts: true }, { side: 'beneficiary', sub_sector: 'Grid makers', companies: [{ ticker: 'IBM', name: 'IBM' }] }])
+  assert.deepEqual([...undercutTickers({ themes: [theme()] }, m, facts)], ['DXC'])
+}
+
+{ // The map's shape: the join never trips on a damaged file.
+  assert.equal(parseScreenMap(null).ok, false); assert.equal(parseScreenMap({ schema_version: 'x', themes: [] }).ok, false)
+  for (const rows of [[{ side: 'up', sub_sector: 'x' }], [{ side: 'harmed', sub_sector: 'x', industries: 'Copper' }], [{ side: 'harmed', sub_sector: 'x', companies: [{ ticker: 'A' }] }], [{ side: 'harmed', sub_sector: 'x', where: { min_debt_to_equity: '1' } }]]) {
+    assert.equal(parseScreenMap({ schema_version: 'theme-screen-map/v1', themes: [{ theme_id: 'grid', rows, suppliers: [] }] }).ok, false, JSON.stringify(rows))
+  }
+}
+
+// 5. The route, on a repository of its own so a refreshed board never changes this test.
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-screen-'))
+try {
+  const board = JSON.parse(fs.readFileSync(path.join(repoRoot, 'frameworks/screener/fixtures/theme_board.json'), 'utf8'))
+  const put = (rel: string, value: unknown) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), typeof value === 'string' ? value : JSON.stringify(value)) }
+  put('screener/themes/board.json', board)
+  fs.mkdirSync(path.join(root, 'frameworks/screener'), { recursive: true })
+  fs.copyFileSync(path.join(repoRoot, 'frameworks/screener/theme_sources.json'), path.join(root, 'frameworks/screener/theme_sources.json'))
+  const first = board.themes[0]
+  const good = { schema_version: 'theme-screen-map/v1', as_of: '2026-12-30', themes: [{ theme_id: first.theme_id, rows: first.sectors.map((s: any) => ({ side: s.side, sub_sector: s.sub_sector, industries: ['Copper'] })), suppliers: [] }] }
+  let rows: ModelRow[] = []
+  let reads = 0
+  const app = Fastify()
+  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news_days: 90 } }, filings: async () => null })
+  const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
+  const here = `swarm=screener&theme=${first.theme_id}`
+  assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
+  assert.equal((await ask('swarm=screener&theme=no-such-theme')).status, 404)
+  assert.deepEqual((await ask(here)).body, { state: 'unmapped' })
+  put('screener/themes/screen_map.json', '{ not json')
+  assert.equal((await ask(here)).body.state, 'invalid')
+  put('screener/themes/screen_map.json', good)
+  assert.deepEqual((await ask(here)).body, { state: 'loading' }, 'no company collected yet is not an empty theme')
+  rows = [company('FCX', 'Freeport-McMoRan Inc', 'Copper', { marketCap: 60_000, PS: 2 })]
+  const before = reads
+  const [ok, again] = await Promise.all([ask(here), ask(here)])
+  assert.equal(ok.body.state, 'ok'); assert.ok(isThemeScreenRead(ok.body)); assert.deepEqual(again.body, ok.body)
+  assert.equal(reads, before + 1, 'readers at the same moment share one join')
+  assert.equal(ok.body.scope.newest, AT); assert.equal(ok.body.news_days, 90); assert.equal(ok.body.companies.find((c: any) => c.ticker === 'FCX').groups.length, first.sectors.length)
+  // The browser refuses a shape it does not know.
+  const bent = structuredClone(ok.body); bent.companies[0].groups = [99]; assert.equal(isThemeScreenRead(bent), false)
+  const text = structuredClone(ok.body); text.companies[0].forward_pe = '18'; assert.equal(isThemeScreenRead(text), false)
+  await app.close()
+} finally { fs.rmSync(root, { recursive: true, force: true }) }
+console.log('theme-screen: membership, honest gaps, companies not share classes, names, route')

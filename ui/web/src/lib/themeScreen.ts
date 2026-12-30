@@ -57,7 +57,7 @@ export const STEPS: Step[] = [
     test: (c, level) => atLeast(c.sales_growth_pct, level), show: (c) => (c.sales_growth_pct === null ? null : signed(c.sales_growth_pct)) },
   { id: 'orders', point: 8, label: 'Order book', measure: 'Signed orders, past year', choices: rises([0, 10, 25], 'Growing'), usual: 10, on: false,
     test: (c, level) => (level === 0 && growth(c.order_book) === 0 ? 'fail' : atLeast(growth(c.order_book), level)), show: (c) => { const g = growth(c.order_book); return g === null ? null : signed(g) } },
-  { id: 'governance', point: 9, label: 'Governance', measure: 'Red flags in the news, 90 days', choices: [{ value: 0, label: 'No red flags' }], short: 'No flags', usual: 0, on: true,
+  { id: 'governance', point: 9, label: 'Governance', measure: 'Red flags in recent news', choices: [{ value: 0, label: 'No red flags' }], short: 'No flags', usual: 0, on: true,
     test: (c) => (c.red_flags === null ? 'unknown' : c.red_flags.length ? 'fail' : 'pass'), show: (c) => (c.red_flags === null ? null : c.red_flags.length ? `${c.red_flags.length} flag${c.red_flags.length === 1 ? '' : 's'}` : 'None') },
   { id: 'guidance', point: 10, label: 'Guidance', measure: 'Latest results or outlook news', choices: [{ value: 0, label: 'Good news' }], usual: 0, on: false,
     test: (c) => { const n = newestSided(c.guidance); return n === null ? 'unknown' : n.direction === 'positive' ? 'pass' : 'fail' }, show: (c) => { const n = newestSided(c.guidance); return n === null ? null : n.direction === 'positive' ? 'Good' : 'Bad' } },
@@ -170,7 +170,7 @@ const dollars = (v: number) => (v < 1_000_000_000 ? `$${Math.round(v / 1_000_000
 
 /** One company in full: every point, what was measured, and where the number came from. */
 export interface Answer { point: number; label: string; verdict: Verdict; text: string; news?: ScreenNews[]; link?: { url: string; label: string } }
-export function answersFor(c: ScreenCompany, settings: Settings): Answer[] {
+export function answersFor(c: ScreenCompany, settings: Settings, newsDays: number | null = null): Answer[] {
   const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   const filing = (f: ScreenFiling) => `${dollars(f.now)}, ${signed(growth(f)!)} in a year (${day(f.end)})`
   return STEPS.map((step): Answer => {
@@ -180,11 +180,11 @@ export function answersFor(c: ScreenCompany, settings: Settings): Answer[] {
       case 'moat': return c.return_pct === null ? none : { ...base, text: `${percent(c.return_pct)} return on ${c.return_basis}${c.gross_margin_pct === null ? '' : `, ${percent(c.gross_margin_pct)} gross margin`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}` }
       case 'monopoly': return c.sales_rank === null ? none : { ...base, text: `#${c.sales_rank} of ${c.industry_size} by sales, ${percent(c.sales_share_pct ?? 0)} of the group` }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : c.forward_pe === null ? none : { ...base, text: `${step.show(c)} next year’s earnings` }
-      case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, text: `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct <= 0 ? 'cheaper' : 'dearer'} than its industry’s ${c.peer_pe}×` }
+      case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, text: `${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×` }
       case 'scale': return c.sales_growth_pct === null ? none : { ...base, text: `Sales ${signed(c.sales_growth_pct)} in a year${c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five`}` }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, text: c.order_book ? `Signed orders ${filing(c.order_book)}` : 'Contract news only', news: c.contracts ?? [], ...(c.order_book ? { link: { url: c.order_book.url, label: 'Filing' } } : {}) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
-        return c.red_flags === null ? { ...none, text: own || none.text } : { ...base, text: `${c.red_flags.length ? 'Red flag in the news' : 'No red flag in 90 days of news'}${own ? `. ${own}` : ''}`, news: c.red_flags } }
+        return c.red_flags === null ? { ...none, text: own || none.text } : { ...base, text: `${c.red_flags.length ? 'Red flag in the news' : `No red flag in ${newsDays ? `${newsDays} days of news` : 'the news'}`}${own ? `. ${own}` : ''}`, news: c.red_flags } }
       case 'guidance': return !c.guidance?.length ? none : { ...base, text: newestSided(c.guidance) ? (base.verdict === 'pass' ? 'Latest news is good' : 'Latest news is bad') : 'News takes no side', news: c.guidance }
       case 'discovered': return c.price_change_1y_pct === null ? none : { ...base, text: `Shares ${signed(c.price_change_1y_pct)} in a year${c.institutions_own_pct === null ? '' : `, institutions own ${percent(c.institutions_own_pct)}`}${c.named ? '. Named by the sources' : ''}` }
       case 'capacity': return !c.plant && !c.capacity?.length ? none : { ...base, text: c.plant ? `Plant and equipment ${filing(c.plant)}` : 'Expansion news only', news: c.capacity ?? [], ...(c.plant ? { link: { url: c.plant.url, label: 'Filing' } } : {}) }
@@ -197,7 +197,7 @@ export function answersFor(c: ScreenCompany, settings: Settings): Answer[] {
 export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E vs industry %',
-    'Sales growth %', 'Signed orders growth %', 'Red flags, 90 days', 'Latest results or outlook news', 'Share price 1y %', 'Plant and equipment growth %']
+    'Sales growth %', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Plant and equipment growth %']
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newestSided(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n?.direction ?? null, c.price_change_1y_pct, growth(c.plant)] })
