@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T18:34:58Z",
+  "generated_at": "2026-12-30T18:49:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-820",
@@ -833,6 +833,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-857",
+      "headline": "J&J Will Start Paying $3 Billion in Talc Claims in Early 2027",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/30/jj-will-start-paying-3-billion-in-talc-claims-in-early-2027/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T18:32:52Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Johnson & Johnson will start paying $3 billion in talc claims in early 2027, a quantified liability cash outflow for a mega-cap company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Johnson & Johnson will start paying $3 billion in talc claims in early 2027, a quantified liability cash outflow for a mega-cap company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 17,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1929,61 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-737",
-      "headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T14:21:27Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "CSN is unlocking $1.2 billion ahead of a cement sale to China's Huaxin, a large disposal that would raise cash and cut debt, though the headline gives no deal value for the sale itself.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CSN is unlocking $1.2 billion ahead of a cement sale to China's Huaxin, a large disposal that would raise cash and cut debt, though the headline gives no deal value for the sale itself.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Companhia Siderúrgica Nacional (CSN)",
-          "ticker": "CSNA3",
-          "listing_country": "BR"
-        },
-        {
-          "name": "Huaxin Cement",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373453,9 +373447,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 22764,
-    "news_picked_today": 1645,
-    "news_dropped_today": 13621
+    "news_seen_today": 22925,
+    "news_picked_today": 1655,
+    "news_dropped_today": 13748
   },
   "book_momentum": {
     "live_count": 8,
