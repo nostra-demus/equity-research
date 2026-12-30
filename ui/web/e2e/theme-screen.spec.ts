@@ -22,7 +22,7 @@ const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales:
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, trailing_pe: null, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
-  insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
+  insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18, dividend: 1 } }, in_news: true, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
 const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
   state: 'ok', theme_id: theme.theme_id, scope: { total: 7, home: ['Taiwan'], oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news_days: 90,
@@ -49,79 +49,82 @@ const listed = (page: Page) => panel(page).locator('.screen__coname')
 
 test('the funnel counts each step from the one before, and a missing number drops nobody', async ({ page, context }) => {
   await open(page, context)
-  // The market, the sector, then his own points in his own order.
-  await expect(panel(page).locator('.screen__point')).toHaveText(['', '', ...Array.from({ length: 12 }, (_, i) => String(i + 1))])
-  await expect(row(page, 'Market')).toHaveAccessibleName('Market, All: 7 left')
-  await expect(row(page, 'Sector')).toHaveAccessibleName(/6 left, 1 dropped/)
-  await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 5 left, 1 dropped, 1 without a number')
-  await expect(row(page, 'Valuation')).toHaveAccessibleName(/4 left, 1 dropped/)
-  await expect(row(page, 'Governance')).toHaveAccessibleName(/3 left, 1 dropped/)
-  await expect(row(page, 'Order book')).toHaveAccessibleName(/^Order book, off/)
+  // Who is looked at, then the tests, each named after its number with his own word and the period under it.
+  await expect(panel(page).getByRole('list', { name: 'Which companies' }).locator('.screen__name')).toHaveText([/^Marketby home country$/, /^Sector\d+ of \d+ subsectors$/, /^Supplierssell to the likely winners$/])
+  await expect(panel(page).getByRole('list', { name: 'Filters', exact: true }).locator('.screen__name')).toHaveText(['Return on capitalMoat · past 12 months', 'Sales rank in industryMonopoly · past 12 months', 'Price to earningsValuation · next year’s forecast', 'P/E against industryPeers · same or cheaper', 'Sales growthScale · latest quarter on a year ago',
+    'Order book growthOrder book · on a year ago', 'Bad governance newsGovernance · past 90 days', 'Results and outlook newsGuidance · past 90 days', 'Share price changeDiscovered · past 12 months', 'Plant and equipmentCapacity · growth on a year ago'])
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, All: 7 left')
+  await expect(row(page, 'Sector')).toHaveAccessibleName(/6 left, 1 removed, incl\. 1 supplier$/)
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName('Return on capital, Moat · past 12 months, 15% or more: 5 left, 1 removed, incl. 1 not known')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/4 left, 1 removed/)
+  await expect(row(page, 'Bad governance news')).toHaveAccessibleName(/3 left, 1 removed/)
+  await expect(row(page, 'Order book growth')).toHaveAccessibleName(/, off: /)
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('3 companies')
   await expect(listed(page)).toHaveText(['BEST Works', 'MINE Works', 'GAPS Works'])
 
   // A step opens on its levels, with who is left there and who fell out there.
-  await row(page, 'Moat').click()
-  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('5 companies left after Moat')
-  await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
+  await row(page, 'Return on capital').click()
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('5 companies left after Return on capital')
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
   await expect(listed(page)).toHaveText(['LOWR Works'])
-  const none = step(page, 'Moat').getByRole('button', { name: 'Not known' })
+  const none = step(page, 'Return on capital').getByRole('button', { name: /^\d+ Not known$/ })
   await expect(none).toHaveAttribute('aria-pressed', 'true')
   await none.click()
-  await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 4 left, 2 dropped')
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName('Return on capital, Moat · past 12 months, 15% or more: 4 left, 2 removed, 1 not known left out')
   await none.click()
-  await expect(row(page, 'Moat')).toHaveAccessibleName(/5 left, 1 dropped, 1 without/)
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName(/5 left, 1 removed, incl. 1 not known/)
 })
 
 test('a level is set in its row, on the picture or by keyboard, and the switch remembers it', async ({ page, context }) => {
   await open(page, context)
   // Typed: the funnel follows every key, and Escape puts back what was there.
-  await level(page, 'Valuation').click()
+  await level(page, 'Price to earnings').click()
   await page.keyboard.type('6')
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 6×: 0 left, 5 dropped')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 6× or less: 0 left, 5 removed')
   await page.keyboard.type('0')
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 60×: 5 left')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 60× or less: 5 left')
   await page.keyboard.press('Escape')
-  await expect(level(page, 'Valuation')).toHaveValue('30')
-  await level(page, 'Valuation').fill('60')
+  await expect(level(page, 'Price to earnings')).toHaveValue('30')
+  await level(page, 'Price to earnings').fill('60')
   await page.keyboard.press('Enter')
 
   // Dragged: the handle is where the level is, and the bars it passes leave.
-  const slider = step(page, 'Valuation').getByRole('slider')
+  const slider = step(page, 'Price to earnings').getByRole('slider')
   await expect(slider).toHaveValue('60')
-  const plot = (await step(page, 'Valuation').locator('.screen__plot').boundingBox())!
+  const plot = (await step(page, 'Price to earnings').locator('.screen__plot').boundingBox())!
   const place = (times: number) => plot.x + plot.width * (times / 3) / 21 // twenty bars of 3× and one for what is over 60×
   await page.mouse.move(place(60), plot.y + 40)
   await page.mouse.down()
   await page.mouse.move(place(33), plot.y + 30, { steps: 5 })
-  await expect(level(page, 'Valuation')).toHaveValue('33')
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 33×: 4 left, 1 dropped')
+  await expect(level(page, 'Price to earnings')).toHaveValue('33')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 33× or less: 4 left, 1 removed')
   await page.mouse.move(place(15), plot.y + 30, { steps: 5 })
   await page.mouse.up()
-  await expect(level(page, 'Valuation')).toHaveValue('15')
-  await expect(slider).toHaveAttribute('aria-valuetext', 'Under 15×')
+  await expect(level(page, 'Price to earnings')).toHaveValue('15')
+  await expect(slider).toHaveAttribute('aria-valuetext', '15× or less')
   await page.keyboard.press('ArrowRight')
-  await expect(level(page, 'Valuation')).toHaveValue('16')
+  await expect(level(page, 'Price to earnings')).toHaveValue('16')
   // The bar under the pointer says what it holds.
   await page.mouse.move(place(16.5), plot.y + 60)
-  await expect(step(page, 'Valuation').locator('.screen__measure')).toContainText('15× to 18×4')
+  await expect(step(page, 'Price to earnings').locator('.screen__measure')).toContainText('15× to 18×4')
 
   // Off drops nobody and keeps the level; a move of the level switches the step on again.
-  const onOff = step(page, 'Valuation').getByRole('switch')
+  const onOff = step(page, 'Price to earnings').getByRole('switch')
   await onOff.click()
-  await expect(row(page, 'Valuation')).toHaveAccessibleName(/^Valuation, off: 5 left$/)
-  await expect(level(page, 'Valuation')).toHaveValue('16')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/, off: 5 left$/)
+  await expect(level(page, 'Price to earnings')).toHaveCount(0) // a row that is off is its name alone
+  await expect(slider).toHaveValue('16')
   await onOff.click()
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 16×: 0 left, 5 dropped')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 16× or less: 0 left, 5 removed')
   await onOff.click()
-  await level(page, 'Valuation').fill('20')
+  await slider.fill('20')
   await expect(onOff).toHaveAttribute('aria-checked', 'true')
 
   // Kept over a reload and in the next theme; Reset puts the framework back.
   await page.reload()
-  await expect(row(page, 'Valuation')).toHaveAccessibleName(/^Valuation, Under 20×: 4 left/)
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/, 20× or less: 4 left/)
   await panel(page).getByRole('button', { name: 'Reset' }).click()
-  await expect(level(page, 'Valuation')).toHaveValue('30')
+  await expect(level(page, 'Price to earnings')).toHaveValue('30')
   await expect(panel(page).getByRole('button', { name: 'Reset' })).toHaveCount(0)
 })
 
@@ -135,10 +138,10 @@ test('one market is picked in one click, and kept for the next theme', async ({ 
   await expect(markets).toHaveText(['All markets7', 'US4', 'Canada1', 'Europe1', 'Taiwan1'])
   await expect(markets.first()).toHaveAttribute('aria-pressed', 'true')
   await markets.nth(1).click()
-  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 4 left, 3 dropped')
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, US: 4 left, 3 removed')
   await expect(markets.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(markets.first()).toHaveAttribute('aria-pressed', 'false')
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('4 companies in the US')
-  await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('3 companies in the other markets')
   // The steps below count that market only.
   await row(page, 'Suppliers').click()
@@ -146,10 +149,10 @@ test('one market is picked in one click, and kept for the next theme', async ({ 
 
   // Kept over a reload. Where nobody is in it the page says so, and does not show other markets in its place.
   await page.reload()
-  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 4 left, 3 dropped')
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, US: 4 left, 3 removed')
   companies = companies.map((c) => ({ ...c, country: 'Taiwan', index: null }))
   await page.reload()
-  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 0 left, 7 dropped')
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, US: 0 left, 7 removed')
   await expect(panel(page).getByText('No company in the US for this theme.')).toBeVisible()
   const data = panel(page).getByRole('button', { name: /^Data/ })
   await data.click()
@@ -159,28 +162,106 @@ test('one market is picked in one click, and kept for the next theme', async ({ 
   await row(page, 'Market').click()
   await expect(markets).toHaveText(['All markets7', 'Taiwan7', 'US0'])
   await markets.first().click()
-  await expect(row(page, 'Market')).toHaveAccessibleName('Market, All: 7 left')
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, All: 7 left')
   await expect(panel(page).getByRole('button', { name: 'Reset' })).toHaveCount(0)
 })
 
 test('a step with no scale is picked by its groups, and adoption shows the curve', async ({ page, context }) => {
   await open(page, context)
-  await row(page, 'Governance').click()
-  const flagged = step(page, 'Governance').getByRole('button', { name: /Red flag/ })
+  await row(page, 'Bad governance news').click()
+  const flagged = step(page, 'Bad governance news').getByRole('button', { name: /Bad report/ })
   await expect(flagged).toHaveAttribute('aria-pressed', 'false')
   await flagged.click()
-  await expect(step(page, 'Governance').getByRole('switch')).toHaveAttribute('aria-checked', 'false')
-  await expect(row(page, 'Governance')).toHaveAccessibleName('Governance, off: 4 left')
+  await expect(step(page, 'Bad governance news').getByRole('switch')).toHaveAttribute('aria-checked', 'false')
+  await expect(row(page, 'Bad governance news')).toHaveAccessibleName(/, off: 4 left$/)
   await expect(listed(page)).toContainText(['FLAG Works'])
-  await row(page, 'Adoption').click()
-  await expect(step(page, 'Adoption').locator('svg')).toBeVisible()
-  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('4 companies')
+  // Adoption is about the theme. It stands apart from the filters, and opening it leaves the list as it is.
+  const about = panel(page).locator('.screen__about')
+  await expect(about).toContainText('not a filter')
+  await about.getByRole('button', { name: /^Adoption/ }).click()
+  await expect(about.locator('svg')).toBeVisible()
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('4 companies left after Bad governance news')
+})
+
+test('no news is not a clean record, and an open filter says what it measures and from where', async ({ page, context }) => {
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, co('HUSH', { in_news: false })] } }))
+  await expect(row(page, 'Bad governance news')).toHaveAccessibleName('Bad governance news, Governance · past 90 days, None: 4 left, 1 removed, incl. 1 not known')
+  await expect(panel(page).getByText('2 pass every filter, 2 not fully known')).toBeVisible()
+  await row(page, 'Bad governance news').click()
+  await expect(step(page, 'Bad governance news').locator('.screen__tile')).toHaveText(['✓3News, none bad', '1Bad report', '✓1Not known'])
+  await expect(step(page, 'Bad governance news').locator('.screen__facts')).toContainText('No important news on the company at all')
+  await panel(page).getByRole('button', { name: /^HUSH Works/ }).click()
+  await expect(panel(page).locator('.screen__answers')).toContainText('No important news in 90 days')
+  await row(page, 'Return on capital').click()
+  const facts = step(page, 'Return on capital').locator('.screen__facts')
+  await expect(facts.locator('dt')).toHaveText(['Measures', 'Keeps', 'Source', 'Not known'])
+  await expect(facts).toContainText('15% or more'); await expect(facts).toContainText('Filing 6')
+})
+
+test('subsectors are ticked inside their sector, alone or together, and kept', async ({ page, context }) => {
+  const industry: Record<string, string> = { DEAR: 'Building Products & Equipment', FLAG: 'Building Products & Equipment' }
+  // One of them is listed only in Taiwan: a subsector is the same choice in every market.
+  const hon = co('2317.TW', { name: 'Hon Hai (Foxconn)', country: 'Taiwan', exchange: 'TWSE', industry: 'Electronic Components' })
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies.map((c) => ({ ...c, industry: industry[c.ticker] ?? c.industry })), hon] } }))
+  const label = theme.sectors[gains].sub_sector
+  await row(page, 'Sector').click()
+  const sector = step(page, 'Sector')
+  const whole = sector.getByRole('button', { name: label, exact: false }).and(page.locator('.screen__group')).first()
+  const inside = sector.getByRole('list', { name: `Subsectors of ${label}` })
+  await sector.getByRole('button', { name: `Subsectors of ${label}` }).click()
+  await expect(inside.locator('.screen__group')).toHaveText(['✓Electrical Equipment & Parts3', '✓Building Products & Equipment2', '✓Electronic Components1'])
+  await inside.getByRole('button', { name: /^✓?\s*Building Products/ }).click()
+  await expect(whole).toHaveAttribute('aria-pressed', 'mixed')
+  await expect(row(page, 'Sector')).toHaveAccessibleName(/^Sector, 2 of \d subsectors.*: 5 left, 3 removed, incl\. 1 supplier$/)
+  await expect(listed(page)).not.toContainText(['DEAR Works'])
+
+  // Kept over a reload, by name.
+  await page.reload()
+  await expect(row(page, 'Sector')).toHaveAccessibleName(/: 5 left, 3 removed/)
+  await row(page, 'Sector').click()
+  await expect(sector.getByRole('button', { name: `Subsectors of ${label}` })).toHaveText('2 of 3 subsectors ▸')
+  await sector.getByRole('button', { name: `Subsectors of ${label}` }).click()
+
+  // "Only" is that subsector alone, and takes the suppliers out with the rest.
+  await inside.getByRole('button', { name: 'Only Electronic Components' }).click()
+  await expect(listed(page)).toHaveText(['Hon Hai (Foxconn)'])
+  await expect(row(page, 'Suppliers')).toHaveAccessibleName('Suppliers, sell to the likely winners, Left out: 1 left')
+  // The whole row again, then its last subsector out: the row is off.
+  await whole.click()
+  await expect(whole).toHaveAttribute('aria-pressed', 'true')
+  for (const name of [/Electrical/, /Building/, /Electronic/]) await inside.locator('.screen__group').filter({ hasText: name }).click()
+  await expect(whole).toHaveAttribute('aria-pressed', 'false')
+  await panel(page).getByRole('button', { name: 'Reset' }).click()
+  await expect(row(page, 'Sector')).toHaveAccessibleName(/7 left, 1 removed/)
+})
+
+test('a filter is added, turned round and removed again', async ({ page, context }) => {
+  await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => (c.ticker === 'BEST' ? { ...c, market_cap_musd: 60_000 } : c)) } }))
+  await panel(page).getByRole('button', { name: 'Add a filter' }).click()
+  await panel(page).getByRole('button', { name: 'Market value', exact: true }).click()
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, today, $10bn or more: 1 left, 2 removed')
+  await expect(listed(page)).toHaveText(['BEST Works'])
+  // Its scale runs over several powers of ten, so the slider goes from stop to stop.
+  const slider = step(page, 'Market value').getByRole('slider')
+  await slider.focus(); await page.keyboard.press('ArrowRight')
+  await expect(level(page, 'Market value')).toHaveValue('20')
+  await step(page, 'Market value').getByRole('button', { name: 'Market value: at least' }).click()
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, today, $20bn or less: 2 left, 1 removed')
+  // Kept over a reload, and one more answer on the card.
+  await page.reload()
+  await expect(row(page, 'Market value')).toHaveAccessibleName(/\$20bn or less/)
+  await panel(page).getByRole('button', { name: /^MINE Works/ }).click()
+  await expect(panel(page).locator('.screen__answers dt')).toHaveCount(11)
+  await panel(page).getByRole('button', { name: 'Remove the filter Market value' }).click()
+  await expect(row(page, 'Market value')).toHaveCount(0)
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('3 companies')
+  await expect(panel(page).getByRole('button', { name: 'Reset' })).toHaveCount(0)
 })
 
 test('sectors and second-order suppliers are switched by group', async ({ page, context }) => {
   await open(page, context)
   await row(page, 'Sector').click()
-  const losing = step(page, 'Sector').getByRole('button', { name: theme.sectors[loses].sub_sector })
+  const losing = step(page, 'Sector').locator('.screen__group').filter({ hasText: theme.sectors[loses].sub_sector })
   await expect(losing).toHaveAttribute('aria-pressed', 'false')
   await losing.click()
   await expect(row(page, 'Sector')).toHaveAccessibleName(/7 left/)
@@ -220,8 +301,8 @@ test('a company opens on every point, with its number and its source', async ({ 
   await expect(answers).toContainText('Signed orders $3.0bn, +50% in a year (30 Sept 2026)')
   await expect(answers.getByRole('link', { name: 'Filing ↗' }).last()).toHaveAttribute('href', /^https:\/\/www\.sec\.gov\//)
   await expect(answers).toContainText('No number yet') // capacity: no filing and no news
-  await row(page, 'Governance').click()
-  await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
+  await row(page, 'Bad governance news').click()
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
   await panel(page).getByRole('button', { name: /^FLAG Works/ }).click()
   await expect(answers.getByRole('link', { name: /Auditor resigns/ })).toHaveAttribute('href', flag.url)
 })
@@ -230,29 +311,49 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
   await page.clock.setFixedTime('2026-12-30T12:00:00Z')
   const twse = (at: string) => ({ from: 'twse' as const, at })
   const hon = co('2317.TW', { name: 'Hon Hai (Foxconn)', country: 'Taiwan', exchange: 'TWSE', industry: 'Electronic Components', filing: null, market_cap_musd: 97_560, sales_musd: null, return_pct: 19.3, gross_margin_pct: 6.1, sales_rank: null, sales_share_pct: null, industry_size: null,
-    forward_pe: null, trailing_pe: 13.49, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 41.4, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
+    forward_pe: null, trailing_pe: 13.49, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 41.4, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, contracts: null, guidance: null, red_flags: null, capacity: null,
     sources: { size: twse('2026-12-29'), return: twse('2026-09-30'), margin: twse('2026-09-30'), earnings: twse('2026-12-28'), growth: twse('2026-11-30') } })
   await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, hon] } }))
-  await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn, US-listed and Taiwan')
+  await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn')
   await row(page, 'Market').click()
+  await expect(step(page, 'Market').locator('.screen__facts')).toContainText('US-listed, Taiwan')
   await step(page, 'Market').getByRole('button', { name: /^Taiwan/ }).click()
   await panel(page).getByRole('button', { name: /^Hon Hai/ }).click()
   const answers = panel(page).locator('.screen__answers > div')
   await expect(answers.first()).toContainText('19% return on capital, 6.1% gross margin Taiwan Stock Exchange, 30 Sept')
   await expect(answers.nth(2)).toContainText('13.5× last year’s earnings Taiwan Stock Exchange, 28 Dec')
   await expect(answers.nth(4)).toContainText('Sales January to November 2026 +41% on a year ago Taiwan Stock Exchange, 30 Nov')
-  await expect(answers.nth(6)).toContainText('No number yet')
+  await expect(answers.nth(5)).toContainText('No number yet'); await expect(answers.nth(6)).toContainText('News not read for it')
   await expect(panel(page).getByRole('link', { name: /Google Finance/ })).toHaveAttribute('href', 'https://www.google.com/finance/quote/2317:TPE')
   await panel(page).getByRole('button', { name: /^Data/ }).click()
   await panel(page).getByRole('button', { name: /^Size:/ }).click()
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Hon Hai (Foxconn) 2317.TW$98bn Taiwan Stock Exchange, 29 Dec'])
 })
 
+test('a European company shows its yearly report and opens it', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z')
+  const annual = { from: 'annual' as const, at: '2025-12-31' }; const url = 'https://filings.xbrl.org/969500A1YF1XUYYXS284/2025-12-31/ESEF/FR/0/viewer.html'
+  const su = co('SU.PA', { name: 'Schneider Electric', country: 'France', exchange: 'Euronext Paris', industry: 'Specialty Industrial Machinery', filing: { end: '2025-12-31', url }, market_cap_musd: 151_250, sales_musd: 44_000, return_pct: 10, gross_margin_pct: 42.5, forward_pe: null, trailing_pe: 28.65,
+    pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 5.3, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
+    sources: { size: { from: 'closes' as const, at: '2026-12-14' }, sales: annual, return: annual, margin: annual, earnings: annual, growth: annual } })
+  await open(page, context, () => ({ json: { ...screen, scope: { ...screen.scope, home: ['Taiwan', 'Europe'] }, companies: [...screen.companies, su] } }))
+  await row(page, 'Market').click()
+  await step(page, 'Market').getByRole('button', { name: /^Europe/ }).click()
+  await panel(page).getByRole('button', { name: /^Schneider/ }).click()
+  const answers = panel(page).locator('.screen__answers > div')
+  await expect(answers.nth(4)).toContainText('Yearly sales +5.3% on a year ago')
+  await expect(answers.nth(4).getByRole('link', { name: /Yearly report/ })).toHaveAttribute('href', url)
+  await expect(panel(page).getByRole('link', { name: /Google Finance/ })).toHaveAttribute('href', 'https://www.google.com/finance/quote/SU:EPA')
+  await panel(page).getByRole('button', { name: /^Data/ }).click()
+  await panel(page).getByRole('button', { name: /^Size:/ }).click()
+  await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
+})
+
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
   await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
   const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8, other_at: '2026-12-30' } } })
   await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, apart] } }))
-  await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 6 left, 1 dropped, 2 without a number')
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName('Return on capital, Moat · past 12 months, 15% or more: 6 left, 1 removed, incl. 2 not known')
   await panel(page).getByRole('button', { name: /^SPLT Works/ }).click()
   const moat = panel(page).locator('.screen__answers > div').first()
   await expect(moat).toContainText('22% return on capital (to 30 Sept 2026, Finviz says 8%), 40% gross margin')
@@ -275,7 +376,7 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(rows.first()).toHaveText(/\+20% Finviz, 30 Dec · \+21% SEC prices, 30 Dec$/)
   await panel(page).getByRole('button', { name: /^Return:/ }).click()
   await data.click()
-  await expect(row(page, 'Moat')).toBeVisible()
+  await expect(row(page, 'Return on capital')).toBeVisible()
 })
 
 test('full screen: a table to sort, search and download; Escape goes back', async ({ page, context }) => {
@@ -286,8 +387,8 @@ test('full screen: a table to sort, search and download; Escape goes back', asyn
   await row(page, 'Market').click()
   const names = panel(page).locator('tbody th button')
   await expect(names).toHaveCount(7)
-  await panel(page).getByRole('button', { name: 'Valuation', exact: true }).click()
-  await expect(panel(page).getByRole('columnheader', { name: /Valuation/ })).toHaveAttribute('aria-sort', 'ascending')
+  await panel(page).getByRole('button', { name: 'Price to earnings', exact: true }).click()
+  await expect(panel(page).getByRole('columnheader', { name: /Price to earnings/ })).toHaveAttribute('aria-sort', 'ascending')
   await expect(names.last()).toHaveText('DEAR Works')
   await panel(page).getByRole('searchbox').fill('mine')
   await expect(names).toHaveText(['MINE Works'])
@@ -329,7 +430,7 @@ test('loading, failed, not mapped and an older engine are told apart', async ({ 
   await expect(panel(page).getByRole('alert')).toContainText('The companies could not be loaded.')
   answer = { json: screen }
   await panel(page).getByRole('button', { name: 'Try again' }).click()
-  await expect(row(page, 'Moat')).toBeVisible()
+  await expect(row(page, 'Return on capital')).toBeVisible()
   for (const absent of [{ json: { state: 'unmapped' } }, { status: 404, json: { error: 'x' } }, { json: { state: 'ok', companies: 'x' } }]) {
     answer = absent
     await page.reload()
@@ -360,6 +461,6 @@ test('an open panel picks up numbers that arrive later, and says when a failed c
   await context.route('**/api/swarm/theme-screen?*', (route) => { asked++; return route.fulfill({ status: 500, json: { error: 'x' } }) })
   await page.clock.fastForward(5 * 60_000)
   await expect.poll(() => asked).toBeGreaterThan(settled)
-  await expect(row(page, 'Moat')).toBeVisible()
+  await expect(row(page, 'Return on capital')).toBeVisible()
   await expect(panel(page).getByRole('alert')).toHaveCount(0)
 })

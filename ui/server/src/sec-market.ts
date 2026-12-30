@@ -54,19 +54,19 @@ export function secDate(text: string): string | null {
   const day = d ? `${y}-${String(MONTHS.indexOf(m.toLowerCase()) + 1).padStart(2, '0')}-${d.padStart(2, '0')}` : text.trim()
   return /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) ? day : null
 }
-const links = (html: string, page: string) => [...html.matchAll(/href="([^"]+\.zip)"/gi)].flatMap(([, href]) => {
+export const zipLinks = (html: string, page: string) => [...html.matchAll(/href="([^"]+\.zip)"/gi)].flatMap(([, href]) => {
   try { const url = new URL(href, page); return url.protocol === 'https:' && url.hostname.replace(/^www\./, '') === 'sec.gov' ? [url.href] : [] } catch { return [] }
 })
 /** The half-month files that reach from a year ago to now, oldest first. */
 export function closeFiles(html: string, now: number): string[] {
   const from = new Date(now - PRICE_YEAR_MS - YEAR_AGO_FROM * DAY_MS)
   const first = `${from.toISOString().slice(0, 7).replace('-', '')}${from.getUTCDate() < 16 ? 'a' : 'b'}`
-  const files = new Map(links(html, CLOSES_PAGE).flatMap((url) => { const half = /cnsfails(\d{6}[ab])\.zip$/i.exec(url)?.[1].toLowerCase(); return half && half >= first ? [[half, url] as const] : [] }))
+  const files = new Map(zipLinks(html, CLOSES_PAGE).flatMap((url) => { const half = /cnsfails(\d{6}[ab])\.zip$/i.exec(url)?.[1].toLowerCase(); return half && half >= first ? [[half, url] as const] : [] }))
   return [...files].sort(([a], [b]) => a.localeCompare(b)).map(([, url]) => url)
 }
 /** The newest set of fund reports, by the last day its reports came in. */
 export function fundsFile(html: string): string | null {
-  const sets = links(html, FUNDS_PAGE).flatMap((url) => { const end = secDate(/-(\d{2}[a-z]{3}\d{4})_form13f\.zip$/i.exec(url)?.[1].replace(/^(\d{2})([a-z]{3})/i, '$1-$2-') ?? ''); return end ? [{ end, url }] : [] })
+  const sets = zipLinks(html, FUNDS_PAGE).flatMap((url) => { const end = secDate(/-(\d{2}[a-z]{3}\d{4})_form13f\.zip$/i.exec(url)?.[1].replace(/^(\d{2})([a-z]{3})/i, '$1-$2-') ?? ''); return end ? [{ end, url }] : [] })
   return sets.sort((a, b) => b.end.localeCompare(a.end))[0]?.url ?? null
 }
 
@@ -78,9 +78,9 @@ export function splitIn(before: number, after: number): number {
   return ratio < 1.35 || Math.abs(ratio / whole - 1) > 0.12 ? 1 : before > after ? whole : 1 / whole
 }
 
-interface Share { symbol: string; name: string; seen: number; days: number[]; prices: number[] }
+export interface Share { symbol: string; name: string; seen: number; days: number[]; prices: number[] }
 /** One half-month file, added to the shares found so far. */
-async function readCloses(file: string, shares: Map<string, Share>, check: () => void): Promise<void> {
+export async function readCloses(file: string, shares: Map<string, Share>, check: () => void): Promise<void> {
   await zipTable(file, /fails|\.txt$/i, '|', ['SETTLEMENT DATE', 'CUSIP', 'SYMBOL', 'DESCRIPTION', 'PRICE'], (date, cusip, ticker, name, price) => {
     if (!/^\d{8}$/.test(date) || !/^[0-9A-Z]{9}$/.test(cusip)) return
     // A number that was replaced, or is not in use yet, has its ticker with four letters more.

@@ -1,7 +1,7 @@
 /* The Screening panel (ui/web/DESIGN.md §10b): a third column beside an open theme, or the whole stage in full
    screen. Tokens only; motion is transform and opacity only. */
 
-.screen { position: relative; width: 408px; flex-shrink: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface-1); border-left: 1px solid var(--hairline); outline: none; }
+.screen { position: relative; width: 432px; flex-shrink: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface-1); border-left: 1px solid var(--hairline); outline: none; }
 .screentab {
   flex-shrink: 0; width: 38px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; writing-mode: vertical-rl; padding: 0; border: 0; border-left: 1px solid var(--hairline);
   background: var(--surface-1); color: var(--text-muted); font: 600 12.5px/1 var(--font-sans); letter-spacing: 0.3px; cursor: pointer;
@@ -20,48 +20,85 @@
 .screen__datebtn[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-wash); }
 .screen__body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 
+/* ---------- the theme itself, which filters nothing ---------- */
+.screen__about { margin: 0 10px 8px 12px; border: 1px dashed var(--hairline-strong); border-radius: var(--r-md); }
+.screen__about > button { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 30px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-muted); font: 12px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
+.screen__about b { font-weight: 550; color: var(--text); }
+.screen__about small { margin-left: auto; font-size: var(--type-xs); color: var(--text-faint); white-space: nowrap; }
+.screen__curve { display: grid; justify-items: center; padding: 4px 14px 12px; }
+
 /* ---------- the funnel ---------- */
-.screen__funnel { list-style: none; margin: 0; padding: 0 6px 12px 8px; }
+.screen__funnel { list-style: none; margin: 0; padding: 0 6px 0 8px; }
+.screen__funnel--tests { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--hairline); }
 .screen__step { border-radius: var(--r-md); }
 .screen__step--open { margin: 4px 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
-.screen__row { position: relative; display: grid; grid-template-columns: 24px 14px 78px 66px minmax(0, 1fr) 36px; align-items: center; column-gap: 6px; min-height: 31px; padding: 0 6px 0 4px; border-radius: var(--r-md); cursor: pointer; }
-.screen__point { font: 500 var(--type-xs)/1 var(--font-mono); text-align: right; color: var(--text-faint); }
-.screen__name { min-width: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: 550 12.5px/1.2 var(--font-sans); text-align: left; white-space: nowrap; cursor: inherit; }
-.screen__name small { margin-left: 4px; font-size: var(--type-sm); font-weight: 400; color: var(--text-muted); }
+.screen__cols, .screen__row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 70px 92px 46px; column-gap: 6px; }
+.screen__cols { padding: 2px 12px 4px; font-size: var(--type-xs); color: var(--text-faint); }
+.screen__cols span:first-child { grid-column: 2; }
+.screen__cols span:nth-child(3) { text-align: center; }
+.screen__cols span:last-child { text-align: right; }
+/* Two lines: the number that is tested with its level and its count, and under them its period and who is not known. */
+.screen__row { position: relative; grid-template-rows: 25px 17px; align-items: center; padding: 3px 6px 2px 4px; border-radius: var(--r-md); cursor: pointer; }
+.screen__name { grid-area: 1 / 2 / 3 / 4; display: grid; grid-template-rows: 25px 17px; align-items: center; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: 550 12.5px/1.2 var(--font-sans); text-align: left; white-space: nowrap; cursor: inherit; }
+.screen__name small, .screen__kept { overflow: hidden; text-overflow: ellipsis; align-self: start; font: 400 var(--type-sm)/1.3 var(--font-sans); color: var(--text-muted); white-space: nowrap; }
+.screen__kept { grid-area: 2 / 4 / 3 / 6; }
+.screen__level, .screen__value { grid-area: 1 / 3; }
+.screen__track { grid-area: 1 / 4; }
+.screen__drop { grid-area: 1 / 5; }
 /* The name is the row's button and covers the row. The controls of the row lie above it. */
 button.screen__name { outline: none; }
 button.screen__name::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-md); }
-.screen__switch, .screen__level { position: relative; z-index: 1; }
-.screen__switch { width: 24px; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.screen__switch, .screen__cross, .screen__level { position: relative; z-index: 1; }
+.screen__switch, .screen__cross { grid-area: 1 / 1 / 3 / 2; width: 24px; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.screen__cross { border-radius: var(--r-sm); color: var(--text-muted); font: 400 17px/1 var(--font-sans); }
 .screen__switch::before { content: ''; display: block; height: 14px; border-radius: 7px; background: var(--accent); }
 .screen__switch::after { content: ''; position: absolute; left: 2px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--accent-ink); transform: translateX(10px); transition: transform var(--dur-fast) var(--ease-out); }
 .screen__switch[aria-checked='false']::before { background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
 .screen__switch[aria-checked='false']::after { background: var(--text-muted); transform: none; }
-.screen__value { min-width: 0; padding-left: 8px; font-size: 12px; white-space: nowrap; color: var(--text-muted); }
-.screen__level { display: flex; align-items: center; gap: 1px; height: 23px; padding-left: 7px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: var(--bg-2); color: var(--text-muted); font: 500 12px/1 var(--font-sans); cursor: text; }
+.screen__value { min-width: 0; font-size: 12px; white-space: nowrap; color: var(--text); }
+.screen__level { display: flex; align-items: center; height: 23px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: var(--bg-2); color: var(--text-muted); font: 500 12px/1 var(--font-sans); }
+.screen__level label { flex: 1; display: flex; align-items: center; gap: 1px; min-width: 0; height: 100%; padding-left: 5px; cursor: text; }
+.screen__level i, .screen__level button { flex: none; width: 18px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-style: normal; line-height: 21px; text-align: center; }
+.screen__level i + label, .screen__level button + label { padding-left: 0; }
+.screen__level button { border-radius: var(--r-sm); color: var(--accent-bright); cursor: pointer; }
 .screen__level input { box-sizing: content-box; min-width: 0; height: 100%; margin-left: 2px; padding: 0; border: 0; outline: none; background: transparent; color: var(--text); font: 600 12px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
 .screen__level:focus-within { border-color: var(--accent-bright); box-shadow: 0 0 0 1px var(--accent-bright); }
-.screen__track { position: relative; display: grid; place-items: center; height: 27px; }
+.screen__track { position: relative; display: grid; place-items: center; height: 23px; }
 /* The bar is centred, so the rows together draw the funnel. Its hatched ends are the companies with no number. */
 .screen__bar {
   position: absolute; top: 1px; bottom: 1px; left: 50%; width: max(40px, calc(var(--share) * 100%)); transform: translateX(-50%); border-radius: 5px;
   background: linear-gradient(90deg, transparent calc(var(--gap) * 50%), color-mix(in srgb, var(--accent) 36%, var(--surface-1)) calc(var(--gap) * 50%), color-mix(in srgb, var(--accent) 36%, var(--surface-1)) calc(100% - var(--gap) * 50%), transparent calc(100% - var(--gap) * 50%)),
     repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 36%, var(--surface-1)) 0 1.5px, color-mix(in srgb, var(--accent) 8%, var(--surface-1)) 1.5px 5px);
 }
-.screen__step--off .screen__bar { top: 12px; bottom: 12px; border-radius: 2px; background: var(--hairline-strong); }
-.screen__step--off .screen__name { color: var(--text-muted); font-weight: 450; }
-.screen__step--off .screen__level { border-color: var(--hairline); background: transparent; }
-.screen__step--off .screen__level:not(:focus-within), .screen__step--off .screen__level:not(:focus-within) input, .screen__step--off .screen__value { color: var(--text-faint); }
+.screen__step--off .screen__row { grid-template-rows: 28px; padding-block: 0; }
+.screen__step--off .screen__name { grid-area: 1 / 2 / 2 / 5; display: flex; gap: 7px; color: var(--text-muted); font-weight: 450; overflow: hidden; }
+.screen__step--off .screen__name small { align-self: center; color: var(--text-faint); }
+.screen__step--off .screen__switch { grid-row: 1 / 2; }
+.screen__step--off .screen__value { grid-area: 1 / 5; text-align: right; color: var(--text-faint); }
 .screen__track b { position: relative; font: 600 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .screen__drop { text-align: right; font: 500 var(--type-sm)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-muted); }
-.screen__fact { grid-column: 4 / -1; padding-left: 8px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+.screen__add { padding: 6px 10px 14px 12px; }
+.screen__addbtn { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 10px 0 4px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--accent-bright); font: 550 12.5px/1 var(--font-sans); cursor: pointer; }
+.screen__addbtn span { width: 16px; font-size: 16px; text-align: center; }
+.screen__add dl { display: grid; gap: 8px; margin: 4px 0 0; padding: 10px; border: 1px solid var(--hairline-strong); border-radius: var(--r-md); background: var(--surface-2); }
+.screen__add dl > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; }
+.screen__add dt { font-size: var(--type-sm); line-height: 24px; color: var(--text-muted); }
+.screen__add dd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin: 0; }
+.screen__add dd button { min-height: 24px; padding: 0 9px; border: 1px solid var(--hairline-strong); border-radius: var(--r-pill); background: var(--surface-1); color: var(--text); font: 500 12px/1 var(--font-sans); cursor: pointer; }
 
 /* ---------- an open step: the choice is made on the picture ---------- */
 .screen__choices { padding: 4px 14px 14px; display: grid; gap: 12px; }
-.screen__choices--curve { justify-items: center; }
 .screen__measure { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 10px; margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
 .screen__measure span { white-space: nowrap; }
 .screen__measure b { margin-left: 8px; font: 600 12px/1 var(--font-mono); color: var(--text); }
+
+/* What the number is and where it comes from, one fact a line. */
+.screen__facts { display: grid; gap: 4px; margin: 0; padding-top: 10px; border-top: 1px solid var(--hairline); font-size: 12px; line-height: 1.45; }
+.screen__facts > div { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 8px; }
+.screen__facts dt { color: var(--text-faint); }
+.screen__facts dd { margin: 0; color: var(--text-muted); }
+.screen__facts small { display: block; font-size: var(--type-sm); color: var(--text-faint); }
 
 /* One bar for each stretch of the scale: teal stays, grey goes. What is not on the scale stands beside it. */
 .screen__dial { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-columns: 54px; grid-template-rows: auto 84px 18px; column-gap: 10px; row-gap: 6px; }
@@ -101,22 +138,30 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 
 .screen__groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .screen__group { display: grid; grid-template-columns: 16px minmax(0, 1fr) 84px 30px; align-items: start; gap: 8px; width: 100%; padding: 5px 4px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); font: 12.5px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
-.screen__group[aria-pressed='true'] { color: var(--text); }
+.screen__group:is([aria-pressed='true'], [aria-pressed='mixed']) { color: var(--text); }
 .screen__group--all { grid-template-columns: 16px minmax(0, 1fr); color: var(--text); font-weight: var(--type-weight-semibold); }
 .screen__group small { display: block; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__group em { font-style: normal; font-size: 10px; color: var(--good); }
 .screen__side--harmed em { color: var(--bad); }
 .screen__size { height: 10px; margin-top: 3px; }
 .screen__size i { display: block; height: 100%; min-width: 2px; border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--text-faint) 55%, var(--surface-1)); }
-.screen__group[aria-pressed='true'] .screen__size i { background: color-mix(in srgb, var(--accent) 72%, var(--surface-1)); }
+.screen__group:is([aria-pressed='true'], [aria-pressed='mixed']) .screen__size i { background: color-mix(in srgb, var(--accent) 72%, var(--surface-1)); }
 .screen__group b { text-align: right; font: 500 12px/17px var(--font-mono); }
 .screen__group:disabled { cursor: default; color: var(--text-faint); }
 .screen__group:disabled .screen__size { visibility: hidden; }
+.screen__more-in { margin: 0 0 3px 28px; padding: 1px 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--accent-bright); font: 500 var(--type-sm)/1.4 var(--font-sans); cursor: pointer; }
+.screen__groups--in { margin: 0 0 6px 16px; padding-left: 8px; border-left: 1px solid var(--hairline-strong); }
+/* "Only" lies over the end of the row's bar while the row is pointed at. */
+.screen__pick { position: relative; }
+.screen__only { position: absolute; right: 38px; top: 3px; min-height: 21px; padding: 0 8px; border: 1px solid var(--hairline-strong); border-radius: var(--r-pill); background: var(--surface-1); color: var(--text); font: 500 var(--type-sm)/1 var(--font-sans); cursor: pointer; opacity: 0; }
+.screen__pick:hover .screen__only, .screen__only:focus-visible { opacity: 1; }
+@media (hover: none) { .screen__only { opacity: 1; } }
 
 /* ---------- the companies ---------- */
 .screen__listhead { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px 0 16px; background: var(--surface-1); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 .screen__listhead h3 { margin: 0 auto 0 0; font-size: 13px; font-weight: var(--type-weight-semibold); }
 .screen__listhead h3 span { font-weight: 400; color: var(--text-muted); }
+.screen__listhead p { margin: 0; font-size: var(--type-sm); color: var(--text-muted); text-align: right; }
 .screen__seg { display: inline-flex; border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); }
 .screen__seg button { min-height: 24px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-muted); font: 500 12px/1 var(--font-sans); cursor: pointer; }
 .screen__seg button[aria-pressed='true'] { background: var(--surface-3); color: var(--text); }
@@ -145,7 +190,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__tag > span { color: var(--good); font-size: 9px; }
 .screen__tag--harmed > span { color: var(--bad); }
 .screen__answers { width: 100%; margin: 0; display: grid; gap: 7px; }
-.screen__answers > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
+.screen__answers > div { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 8px; }
 .screen__answers dt { display: flex; align-items: baseline; gap: 6px; font-size: 12px; line-height: 1.45; color: var(--text-muted); }
 .screen__answers dd { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--text); }
 .screen__sign { flex: none; width: 11px; font: 700 11px/1 var(--font-sans); font-style: normal; text-align: center; color: var(--text-faint); }
@@ -196,7 +241,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen--full .screen__head { padding: 16px 18px 12px 20px; border-bottom: 1px solid var(--hairline); }
 .screen--full .screen__head h2 { font-size: 17px; }
 .screen--full .screen__body { display: flex; overflow: hidden; }
-.screen--full .screen__left { width: 420px; flex-shrink: 0; overflow-y: auto; padding-top: 12px; border-right: 1px solid var(--hairline); scrollbar-gutter: stable; }
+.screen--full .screen__left { width: 444px; flex-shrink: 0; overflow-y: auto; padding-top: 12px; border-right: 1px solid var(--hairline); scrollbar-gutter: stable; }
 .screen--full .screen__right { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
 .screen--full .screen__sources { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 20px; }
 .screen--full .screen__sources li { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; }
@@ -206,7 +251,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .screen__table th, .screen__table td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
 .screen__table thead th { position: sticky; top: 0; z-index: 2; padding: 0; background: var(--surface-2); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); color: var(--text-muted); }
-.screen__table thead button { width: 100%; padding: 9px 8px; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; cursor: pointer; }
+.screen__table thead button { width: 100%; max-width: 104px; margin-left: auto; padding: 7px 8px; white-space: normal; line-height: 1.25; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; cursor: pointer; }
 .screen__table thead th[aria-sort] { color: var(--text); }
 .screen__table th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 18px; text-align: left; }
 .screen__table thead th:first-child { z-index: 3; padding: 9px 8px 9px 18px; }
@@ -225,11 +270,14 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__trmore .screen__answers { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 8px 28px; }
 
 .screen__icon:active, button.screen__tile:active { transform: scale(0.97); }
-.screentab:focus-visible, .screen__icon:focus-visible, .screen__reset:focus-visible, .screen__datebtn:focus-visible, .screen__check:focus-visible, .screen__sources a:focus-visible, button.screen__name:focus-visible::after, .screen__switch:focus-visible, button.screen__tile:focus-visible, .screen__tickline:focus-visible, .screen__group:focus-visible,
+.screentab:focus-visible, .screen__icon:focus-visible, .screen__reset:focus-visible, .screen__about button:focus-visible, .screen__cross:focus-visible, .screen__addbtn:focus-visible, .screen__add dd button:focus-visible, .screen__level button:focus-visible, .screen__more-in:focus-visible, .screen__only:focus-visible, .screen__datebtn:focus-visible, .screen__check:focus-visible, .screen__sources a:focus-visible, button.screen__name:focus-visible::after, .screen__switch:focus-visible, button.screen__tile:focus-visible, .screen__tickline:focus-visible, .screen__group:focus-visible,
 .screen__seg button:focus-visible, .screen__cobtn:focus-visible, .screen__search:focus-visible, .screen__table button:focus-visible, .screen__answers a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -1px; }
 @media (hover: hover) and (pointer: fine) {
   .screen__step:not(.screen__step--open) .screen__row:hover, .screen__cobtn:hover, .screen__check:hover, .screen__datebtn:not([aria-pressed='true']):hover, .screen__group:not(:disabled):hover, .screentab:hover { background: var(--surface-2); }
-  .screen__level:hover, button.screen__tile:hover { border-color: var(--text-faint); }
+  .screen__about > button:hover { background: var(--surface-2); }
+  .screen__cross:hover, .screen__addbtn:hover, .screen__level button:hover { background: var(--surface-3); }
+  .screen__more-in:hover { text-decoration: underline; }
+  .screen__level:hover, button.screen__tile:hover, .screen__add dd button:hover, .screen__only:hover { border-color: var(--text-faint); }
   .screen__tickline:hover { background: var(--surface-3); }
   .screen__icon:hover, .screen__reset:hover { background: var(--btn-hover-bg); color: var(--text); }
   .screen__table tbody tr:not(.screen__trmore):hover > *, .screen__table thead button:hover { background: var(--surface-2); }

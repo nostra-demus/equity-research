@@ -1,3 +1,4 @@
+import { dayRates } from './fed-rates'
 import { createSourceStore, type SourceDeps } from './source-store'
 import { TAIWAN_COMPANIES } from './taiwan-companies'
 import type { HomeCompany } from './theme-screen'
@@ -66,15 +67,11 @@ const day = (text: string): string => {
 }
 const monthEnd = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10)
 
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
-const DAY_RATE = new RegExp(`(\\d{1,2})-(${MONTHS.join('|')})-(\\d{2})\\s+(\\d+\\.\\d+)`, 'gi')
 /** Taiwan dollars for one US dollar: the newest day for what is worth something today, the past year's middle for
  *  sales made over a year. */
 export function parseDollars(html: string, now: number): { latest: number; year: number } {
-  const text = html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
-  const days = [...text.matchAll(DAY_RATE)].map(([, d, m, y, rate]) => ({ at: Date.UTC(2000 + Number(y), MONTHS.indexOf(m.toUpperCase()), Number(d)), rate: Number(rate) })).sort((a, b) => a.at - b.at)
-  const last = days.at(-1)
-  if (!last || now - last.at > 45 * DAY_MS || !(last.rate > 0)) throw new Error('The Federal Reserve page has no recent exchange rate.')
+  const days = dayRates(html, now)
+  const last = days.at(-1)!
   const past = days.filter((r) => r.at > last.at - 365 * DAY_MS)
   return { latest: last.rate, year: past.reduce((sum, r) => sum + r.rate, 0) / past.length }
 }
@@ -159,11 +156,11 @@ export function taiwanCompanies(text: Record<Name, string>, dollars: { latest: n
 
 /** The exchange writes some files in UTF-8 and has written others in the older Taiwanese encoding. */
 export function decode(bytes: Uint8Array): string { try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes) } catch { return new TextDecoder('big5').decode(bytes) } }
-export async function fetchText(url: string, closing: AbortSignal): Promise<string> {
+export async function fetchText(url: string, closing: AbortSignal, max = MAX_BYTES): Promise<string> {
   const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'company-data-reader/1.0' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`${new URL(url).hostname} answered HTTP ${response.status}.`) }
   const parts: Uint8Array[] = []; let bytes = 0
-  for await (const part of response.body!) { if ((bytes += part.length) > MAX_BYTES) throw new Error(`The file from ${new URL(url).hostname} is larger than expected.`); parts.push(part) }
+  for await (const part of response.body!) { if ((bytes += part.length) > max) throw new Error(`The file from ${new URL(url).hostname} is larger than expected.`); parts.push(part) }
   return decode(Buffer.concat(parts))
 }
 

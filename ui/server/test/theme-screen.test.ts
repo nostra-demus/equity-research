@@ -94,6 +94,19 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual(old.get('OLD')!.red_flags!.map((n) => n.headline), ['Fined in October'], 'three newer reports never hide an older red flag')
 }
 
+{ // 2b. The numbers for the filters a reader can add, and whether there is any news on a company at all.
+  const rows = [
+    company('ADD', 'Added Inc', 'Semiconductors', { operMargin: 21.34, epsYoY1: 18, debtEq: 0.456, PFCF: 25, dividendYield: 1.2, shortInterestShare: 3.1, price: 10, targetPrice: 12, high52w: -8.4 }),
+    company('RED', 'Red Inc', 'Semiconductors', { debtEq: -2, PFCF: -9, high52w: 0.3 }, { signals: { contracts: [news('Order won', 'positive')] } }),
+    company('BNK', 'Bank Inc', 'Banks - Diversified', { debtEq: 3, PFCF: 12, dividendYield: 4 }, { sector: 'Financial', signals: null }), company('NIL', 'Nil Inc', 'Semiconductors')]
+  const facts = companyFacts(rows, null)
+  assert.deepEqual(facts.get('ADD')!.more, { from: 'finviz', at: AT.slice(0, 10), values: { operating_margin: 21.3, profit_forecast: 18, dividend: 1.2, short: 3.1, debt: 0.46, cash_yield: 4, target: 20, below_high: 8.4 } })
+  assert.deepEqual(facts.get('RED')!.more!.values, { below_high: 0 }, 'debt against equity below zero says nothing, and cash that goes out is no yield')
+  assert.deepEqual(facts.get('BNK')!.more!.values, { dividend: 4 }, 'a bank has neither a debt nor a cash flow to test')
+  assert.equal(facts.get('NIL')!.more, null)
+  assert.deepEqual(['ADD', 'RED', 'BNK'].map((t) => [facts.get(t)!.in_news, facts.get(t)!.red_flags]), [[false, []], [true, []], [false, null]], 'no news, news that is not bad, and news that could not be read are three answers')
+}
+
 { // 3. Rank and peers over companies, not share classes. Fewer than five peers is no comparison.
   const rows = [company('GOOG', 'Alphabet Inc', 'Internet Content & Information', { marketCap: 1000, PS: 5, forwardPE: 20, averageVolume: 2 }), company('GOOGL', 'Alphabet Inc', 'Internet Content & Information', { marketCap: 1000, PS: 5, forwardPE: 20, averageVolume: 9 }),
     ...[10, 12, 14, 16, 18].map((pe, i) => company(`P${i}`, `Peer ${i}`, 'Internet Content & Information', { marketCap: 100, PS: 2 + i, forwardPE: pe }))]
