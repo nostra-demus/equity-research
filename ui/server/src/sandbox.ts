@@ -76,7 +76,7 @@ export function resolveInsideScreener(reqPath: string): string {
 
 // Validation patterns — launch params must also match the discovered roster (closed allow-list).
 // A ticker needs at least one letter or digit: ".." would otherwise pass as a folder name and climb out of data/.
-export const TICKER_RE = /^(?=.*[A-Z0-9])[A-Z0-9.\-]{1,15}$/
+export const TICKER_RE = /^(?=.{0,14}[A-Z0-9])[A-Z0-9.\-]{1,15}$/
 export const MODULE_RE = /^[a-z0-9-]{1,40}$/
 export const AGENT_RE = /^[a-z0-9-]{1,60}$/
 // Screener subject/record ids (shape-validated before any path is built from them).
