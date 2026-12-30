@@ -60,8 +60,8 @@ export function parseTickers(raw: unknown): Map<number, string[]> {
 }
 const filingUrl = (cik: number, accn: string) => `https://www.sec.gov/Archives/edgar/data/${cik}/${accn.replace(/-/g, '')}/`
 
-async function fetchSecJson(url: string): Promise<unknown> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(60_000), headers: { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)', Accept: 'application/json' } })
+async function fetchSecJson(url: string, closing: AbortSignal): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)', Accept: 'application/json' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`The SEC answered HTTP ${response.status}.`) }
   const body = await response.text()
   if (body.length > MAX_BYTES) throw new Error('The SEC file is larger than expected.')
@@ -77,7 +77,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
 }
 
 export function createFilingFacts(file: string, deps: {
-  fetchJson?: (url: string) => Promise<unknown>
+  fetchJson?: (url: string, closing: AbortSignal) => Promise<unknown>
   wait?: (ms: number) => Promise<void>
   now?: () => number
 } = {}) {
@@ -88,6 +88,8 @@ export function createFilingFacts(file: string, deps: {
   let loaded: Promise<void> | null = null
   let pending: Promise<void> | null = null
   let nextAt = 0
+  // A restart must not wait for a download: closing cuts it off, and the next start asks again.
+  const closing = new AbortController()
   let closed = false
   let timer: ReturnType<typeof setInterval> | null = null
   const load = () => loaded ??= (async () => {
@@ -99,7 +101,7 @@ export function createFilingFacts(file: string, deps: {
   const stopped = () => closed || providerDeployPending(path.dirname(file))
   const refresh = async () => {
     try {
-      const tickers = parseTickers(await fetchJson(SEC_TICKERS_URL))
+      const tickers = parseTickers(await fetchJson(SEC_TICKERS_URL, closing.signal))
       const companies: FilingFacts['companies'] = {}
       let newest: string | null = null
       for (const line of Object.keys(TAGS) as Line[]) {
@@ -109,7 +111,7 @@ export function createFilingFacts(file: string, deps: {
         const frames = new Map<string, Map<number, Fact>>()
         const frame = async (q: Quarter) => {
           const name = frameName(q)
-          if (!frames.has(name)) { await wait(GAP_MS); if (stopped()) throw new Error('stopped'); frames.set(name, parseFrame(await fetchJson(frameUrl(line, q)), line, q)) }
+          if (!frames.has(name)) { await wait(GAP_MS); if (stopped()) throw new Error('stopped'); frames.set(name, parseFrame(await fetchJson(frameUrl(line, q), closing.signal), line, q)) }
           return frames.get(name)!
         }
         for (let back = 0; back < QUARTERS_BACK; back++) {
@@ -145,6 +147,6 @@ export function createFilingFacts(file: string, deps: {
     /** Read once a minute whether the daily refresh is due, so the first person to open the screen has numbers. */
     start() { if (!timer && !closed) { void read(); timer = setInterval(() => void read(), 60_000); timer.unref() } },
     async settled() { await pending },
-    async close() { closed = true; if (timer) clearInterval(timer); timer = null; await pending },
+    async close() { closed = true; closing.abort(); if (timer) clearInterval(timer); timer = null; await pending },
   }
 }

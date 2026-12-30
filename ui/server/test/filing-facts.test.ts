@@ -71,6 +71,10 @@ try {
   const damaged = createFilingFacts(file, deps)
   assert.equal(await damaged.read(), null); await damaged.settled(); assert.ok(isFilingFacts(await damaged.read()), 'a damaged file is read again from the filings')
   await damaged.close(); await damaged.read(); await damaged.settled()
+  // Closing in the middle of a download ends at once and saves nothing.
+  const cut = path.join(dir, 'cut', 'filing-facts.json')
+  const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })
+  await slow.read(); await slow.close(); assert.equal(fs.existsSync(cut), false)
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['filing-facts.json'], 'no half-written file is left behind')
 } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 console.log('filing-facts: a year apart, newest first, last good file kept, one read a day')
