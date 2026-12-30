@@ -378,8 +378,9 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
         else accounts[lei] = { json: filing.json, page: filing.page, added: filing.added, book }
         if (++read % 25 === 0) await keep(facts())
       } catch (error) {
-        source.check(); failed.push(EUROPE.find((c) => held.shares[c.isin]?.lei === lei)!.ticker)
-        if (++away >= AWAY) throw new Error(`${error instanceof Error ? error.message : String(error)} ${read} of ${due.length} read.`)
+        source.check(); const why = error instanceof Error ? error.message : String(error)
+        failed.push(`${EUROPE.find((c) => held.shares[c.isin]?.lei === lei)!.ticker} (${why})`) // the store waits longer after a refusal, so it must hear of one
+        if (++away >= AWAY) throw new Error(`${why} ${read} of ${due.length} read.`)
       }
     }
     if (failed.length) source.missed(`${failed.length} of ${due.length} yearly reports not read: ${failed.join(', ')}.`)

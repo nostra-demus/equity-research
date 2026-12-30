@@ -139,7 +139,7 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
 // ---- once a day ----
 try {
   const file = path.join(dir, 'state', 'europe-facts.json')
-  let clock = now; const asked: string[] = []; let down: RegExp | null = null; let gone = ''
+  let clock = now; const asked: string[] = []; let down: RegExp | null = null; let fault = 'HTTP 503'; let gone = ''
   const link = (at: string) => `<a href="${at}">x</a>`
   const set = (q: string) => `https://www.sec.gov/files/dera/data/form-n-port-data-sets/${q}_nport.zip`; const fails = (h: string) => `https://www.sec.gov/files/data/fails-deliver-data/cnsfails${h}.zip`
   let sets = ['2025q4', '2026q1', '2026q2', '2026q3']; let halves = ['202605b', '202606b', '202612a']
@@ -153,7 +153,7 @@ try {
     [`https://filings.xbrl.org/${SU_LEI}/2025-12-31/ESEF/XX/0/report.json`]: report(SU_LEI, 'EUR', schneider),
     [`https://filings.xbrl.org/${RR_LEI}/2025-12-31/ESEF/XX/0/report.json`]: report(RR_LEI, 'GBP', [['Revenue', Y25, '20000000000', -6], ['ProfitLoss', Y25, '3400000000', -6], [EACH, Y25, '0.4000', 4, PER('GBP')]]),
   }
-  const ask = <R>(url: string, answer: R | undefined): R => { asked.push(url); if (down?.test(url)) throw new Error('HTTP 503'); if (url === gone) throw new Error('filings.xbrl.org answered HTTP 404.'); if (answer === undefined) throw new Error(`not expected: ${url}`); return answer }
+  const ask = <R>(url: string, answer: R | undefined): R => { asked.push(url); if (down?.test(url)) throw new Error(fault); if (url === gone) throw new Error('filings.xbrl.org answered HTTP 404.'); if (answer === undefined) throw new Error(`not expected: ${url}`); return answer }
   const deps = { now: () => clock, wait: async () => {},
     fetchText: async (url: string) => ask(url, json[url] ? JSON.stringify(json[url]) : url === FUND_HOLDINGS_PAGE ? sets.map((q) => link(set(q))).join('') : url === CLOSES_PAGE ? halves.map((h) => link(fails(h))).join('') : url === RATE_PAGES.GBP ? ratePage('U.S. dollars per Great British Pound', () => 1.3) : url === RATE_PAGES.EUR ? ratePage('U.S. dollars per EU euro', () => 1.2) : ratePage('kronor per U.S. dollar', () => 10)),
     fetchJson: async (url: string) => ask(url, json[url]),
@@ -179,12 +179,12 @@ try {
   assert.deepEqual([status.holds!.companies, status.holds!.of, status.holds!.left_out['no price'], status.holds!.days], [2, EUROPE.length, EUROPE.length - 2, { prices: ['2026-06-30', '2026-09-30'], reports: ['2025-12-31', '2025-12-31'] }])
   const cut = createEuropeFacts(file, deps); await cut.read()
   assert.deepEqual([cut.status().state, cut.status().read_at, cut.status().whole], ['reading', second.retrieved_at, false], 'tried again after a restart: the earlier full read does not hide what is missing now'); await cut.close()
-  // One report that cannot be read costs its own company only, and is named.
+  // One report that cannot be read costs its own company only, and is named. One that is refused makes the reader wait longer.
   const newer = (lei: string) => `https://filings.xbrl.org/${lei}/2026-06-30/ESEF/XX/0/report.json`
-  json[filingsIndex(2026)] = { data: [filing(SU_LEI, '2026-06-30', '2026-09-20'), filing(RR_LEI, '2026-06-30', '2026-09-20')] }; json[newer(RR_LEI)] = json[newer(SU_LEI)] = { facts: {} }; down = new RegExp(`${SU_LEI}/2026`); asked.length = 0
+  json[filingsIndex(2026)] = { data: [filing(SU_LEI, '2026-06-30', '2026-09-20'), filing(RR_LEI, '2026-06-30', '2026-09-20')] }; json[newer(RR_LEI)] = json[newer(SU_LEI)] = { facts: {} }; down = new RegExp(`${SU_LEI}/2026`); fault = 'HTTP 429'; asked.length = 0
   const fourth = (await run())!
-  assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA.', second.retrieved_at])
-  down = null; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
+  assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, status.retry_at, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA (HTTP 429).', new Date(clock + 6 * 3_600_000).toISOString(), second.retrieved_at])
+  down = null; fault = 'HTTP 503'; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
   const fifth = (await run())!; assert.deepEqual([status.state, status.whole, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', true, null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
   console.warn = warn
   fs.writeFileSync(file, '{"version":1}'); down = /h10/; console.warn = () => {}
