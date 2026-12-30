@@ -333,6 +333,8 @@ assert.deepEqual(sourcesOf(stepOf('moat'), [co('A', { return_pct: 1, sources: { 
   // "At most" ends a bar on its level, and a loss is neither a number nor a gap.
   const priced = spread(stepOf('valuation'), [co('A', { forward_pe: 30 }), co('B', { forward_pe: 30.1 }), co('C', { forward_pe: 90 }), co('L', { loss_making: true }), co('N')], setStep(off(), 'valuation', true, 30))
   assert.deepEqual(priced.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('valuation'), b), b.stay, b.go]), [['27× to 30×', 1, 0], ['30× to 33×', 0, 1], ['Over 60×', 0, 1]]); assert.deepEqual([priced.losses, priced.unknown], [1, 1])
+  const burns = spread(stepOf('cash_yield'), [co('A', { more: { from: 'filing', at: '2025-12-31', values: { cash_yield: -8 } } }), co('B', { more: { from: 'filing', at: '2025-12-31', values: { cash_yield: 0.5 } } })], addStep(off(), stepOf('cash_yield')))
+  assert.deepEqual(burns.bars.slice(0, 2).map((b) => [b.to, b.go]), [[0, 1], [1, 1]], 'more cash out than in stands under zero, not at it')
   const ranks = spread(stepOf('monopoly'), [co('A', { sales_rank: 1 }), co('B', { sales_rank: 5 }), co('C', { sales_rank: 21 })], setStep(off(), 'monopoly', true, 5))
   assert.deepEqual(ranks.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('monopoly'), b), b.stay, b.go]), [['#1', 1, 0], ['#5', 1, 0], ['Over #20', 0, 1]])
   // Every step's picture holds everyone who reaches it, and agrees with the funnel on who goes, at any level.
