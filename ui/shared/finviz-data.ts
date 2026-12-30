@@ -25,8 +25,8 @@ export interface FinvizSnapshot {
 export type FinvizData = Partial<Record<FinvizViewId, FinvizSnapshot>>
 /** What the engine still says of a company from the last copy: who it is, never a number or a headline of Finviz's. */
 const IDENTITY = ['ticker', 'company', 'sector', 'industry', 'country', 'exchange', 'index']
-export const identityOnly = (finviz: FinvizData | undefined): FinvizData => Object.fromEntries(Object.entries(finviz ?? {}).map(([id, view]) => [id, {
-  source_url: view.source_url, retrieved_at: view.retrieved_at, text: Object.fromEntries(Object.entries(view.text).filter(([key]) => IDENTITY.includes(key))), numbers: {} }]))
+export const identityOnly = (finviz: FinvizData | undefined): FinvizData => Object.fromEntries(Object.entries(finviz ?? {}).flatMap(([id, view]) => (!view ? [] : [[id, {
+  source_url: view.source_url, retrieved_at: view.retrieved_at, text: Object.fromEntries(Object.entries(view.text).filter(([key]) => IDENTITY.includes(key))), numbers: {} }]])))
 export interface FinvizDataRead {
   source_url: string
   refreshing: boolean

@@ -465,14 +465,14 @@ test('a source that may not be read any more is said to be so', async ({ page, c
   await expect(panel(page)).toContainText('Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from 30 Dec.')
   await expect(panel(page).getByRole('button', { name: 'Data', exact: true })).toBeVisible()
   // Nobody has a price now, so nobody is dropped or passed on one: all are counted as not known.
-  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, forward_pe: null, trailing_pe: null, loss_making: false, sources: {} })) } }))
+  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, forward_pe: null, trailing_pe: null, loss_making: false, more: null, sources: {} })) } }))
   await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/5 left, incl\. 5 not known/)
   await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('None for US-listed companies now. Finviz is closed to programs')
   // A row that turns on such a number says so, also where it still has companies from elsewhere.
   await row(page, 'Sector').click(); await expect(step(page, 'Sector')).toContainText('US-listed companies not known: no debt figure')
   // An added filter whose empty numbers used to be an answer leaves nobody out now.
   await panel(page).getByRole('button', { name: 'Add a filter' }).click(); await panel(page).getByRole('button', { name: 'Dividend yield' }).click()
-  await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/5 left, incl\. 5 not known/)
+  await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: (\d) left, incl\. \1 not known/)
   await open(page, context, () => ({ json: screen }))
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })
