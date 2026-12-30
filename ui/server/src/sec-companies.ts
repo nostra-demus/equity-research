@@ -101,11 +101,13 @@ export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarke
     const filer = sec.filers[cik]
     // What the last list said, unless the ticker is another company's now.
     const lastOf = (ticker: string) => { const said = known.get(ticker); return said && (!filer || namesMatch(said.company, filer.name)) ? said : undefined }
-    // The share is a line on either list, or else the one the funds hold most of: right after a jump in its price nobody can
-    // count what they hold, and the company's notes would come first. A second class of it (GOOG, BF-A) is one on either list, or one with a
-    // class letter at about the same price: the same company's notes can trade there too, under tickers like any other.
-    const listed = (s: { ticker: string }) => Number(OURS.has(s.ticker) || !!lastOf(s.ticker))
-    const [main, ...others] = shares.sort((a, b) => listed(b) - listed(a) || b.held - a.held || a.ticker.length - b.ticker.length || a.ticker.localeCompare(b.ticker))
+    // The share is the line the funds hold most of. Right after a jump in its price nobody can count what they hold, and the
+    // company's notes would come first, so a line on either list without a count goes before them. A second class of it (GOOG,
+    // BF-A) is one on either list, or one with a class letter at about the same price: the same company's notes can trade
+    // there too, under tickers like any other.
+    const listed = (s: { ticker: string }) => OURS.has(s.ticker) || !!lastOf(s.ticker)
+    const uncounted = (s: { ticker: string; line: MarketLine }) => Number(s.line.funds === undefined && listed(s))
+    const [main, ...others] = shares.sort((a, b) => uncounted(b) - uncounted(a) || b.held - a.held || a.ticker.length - b.ticker.length || a.ticker.localeCompare(b.ticker))
     const last = lastOf(main.ticker)
     if (!filer && !last) continue // a fund, or a company that files no accounts
     const sic = filer?.sic ?? null; const ours = OURS.has(main.ticker)
