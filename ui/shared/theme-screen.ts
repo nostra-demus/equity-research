@@ -54,9 +54,9 @@ export type SourceId = typeof SOURCE_IDS[number]
 /** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
  *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
 export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; other?: number; other_at?: string }
-export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
+export const SOURCED = ['size', 'sales', 'growth', 'growth5', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]
-export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' ? 'closes' : 'filing')
+export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' || key === 'size' ? 'closes' : 'filing')
 /** Numbers for the filters a reader can add to the framework's own. */
 export const MORE_IDS = ['operating_margin', 'profit_forecast', 'debt', 'cash_yield', 'dividend', 'short', 'target', 'below_high'] as const
 export type MoreId = typeof MORE_IDS[number]

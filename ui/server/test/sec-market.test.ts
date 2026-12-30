@@ -34,6 +34,7 @@ try {
     const now = Date.parse('2026-12-30T08:00:00Z')
     const page = ['202512a', '202512b', '202601a', '202611b', '202611a'].map((h) => `<a href="/files/data/fails-deliver-data/cnsfails${h}.zip">x</a>`).join('') + '<a href="https://elsewhere.example/cnsfails202610a.zip">x</a>'
     assert.deepEqual(closeFiles(page, now).map((u) => u.slice(-11, -4)), ['202512b', '202601a', '202611a', '202611b'], 'from the half month that holds the day a year ago')
+    assert.deepEqual(closeFiles(page, now, 46).map((u) => u.slice(-11, -4))[0], '202512a', 'and further back for the close a year before one that is late itself')
     assert.match(closeFiles(page, now)[0], /^https:\/\/www\.sec\.gov\/files\/data\/fails-deliver-data\//)
     assert.equal(fundsFile('<a href="/files/structureddata/01mar2026-31may2026_form13f.zip">x</a><a href="/files/datastandardsinnovation/01sep2026-30nov2026_form13f.zip">x</a><a href="/files/2023q4_form13f.zip">x</a>'), 'https://www.sec.gov/files/datastandardsinnovation/01sep2026-30nov2026_form13f.zip')
     assert.equal(fundsFile('<p>'), null)
@@ -44,10 +45,10 @@ try {
   // 3. A year of files. Every half month has a day of every share, as the real ones nearly do.
   const file = path.join(dir, 'state', 'sec-market.json')
   let clock = Date.parse('2026-12-30T08:00:00Z')
-  const halves = [...Array.from({ length: 23 }, (_, i) => { const m = 11 + (i + 1 >> 1); return `${2025 + Math.floor(m / 12)}${String(m % 12 + 1).padStart(2, '0')}${i % 2 ? 'a' : 'b'}` })]
-  assert.deepEqual([halves[0], halves[1], halves[22]], ['202512b', '202601a', '202611b'])
+  const halves = ['202511b', '202512a', ...Array.from({ length: 23 }, (_, i) => { const m = 11 + (i + 1 >> 1); return `${2025 + Math.floor(m / 12)}${String(m % 12 + 1).padStart(2, '0')}${i % 2 ? 'a' : 'b'}` })]
+  assert.deepEqual([halves[2], halves[3], halves[24]], ['202512b', '202601a', '202611b'])
   const rows = (half: string) => {
-    const month = `${half.slice(0, 6)}`; const day = half.endsWith('a') ? '08' : '29'; const n = halves.indexOf(half)
+    const month = `${half.slice(0, 6)}`; const day = half.endsWith('a') ? '08' : '29'; const n = halves.indexOf(half) - 2
     const late = n > 12 // from the second half of June
     return ['SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE',
       `${month}${day}|037833100|AAPL|69|APPLE INC;COM NPV|${200 + n}`,
@@ -81,13 +82,13 @@ try {
     download: async (url: string, to: string) => { asked.push(url); if (broken && url.includes(broken)) throw new Error('HTTP 503')
       const half = /cnsfails(\w+)\.zip/.exec(url)?.[1]
       if (half === '202603a') return false // one that is missing does not cost the year
-      fs.writeFileSync(to, half ? zip({ [`cnsfails${half}${half.endsWith('a') ? '.txt' : ''}`]: (half === '202512b' ? '\u00ef\u00bb\u00bf' : '') + rows(half) }) : funds); return true } }
+      fs.writeFileSync(to, half ? zip({ [`cnsfails${half}${half.endsWith('a') ? '.txt' : ''}`]: (half === '202511b' ? '\u00ef\u00bb\u00bf' : '') + rows(half) }) : funds); return true } }
   const reader = createSecMarket(file, deps)
   assert.equal(await reader.read(), null, 'nobody waits for the download'); await reader.settled()
   const value = (await reader.read())!
   assert.ok(isSecMarket(value)); assert.ok(isSecMarket(JSON.parse(fs.readFileSync(file, 'utf8'))))
   const { AAPL, BRKB, XOM, NVDA, DUP, HALF } = value.lines
-  assert.deepEqual(AAPL, { last: ['2026-11-27', 222], year_ago: [['2025-12-26', 200], ['2026-01-07', 201]], split: 1, funds: 155 }, '100 corrected, 40, 5 added, and 10 whose value is in thousands; the price is the close of the weekday before')
+  assert.deepEqual(AAPL, { last: ['2026-11-27', 222], year_ago: [['2025-12-26', 200], ['2026-01-07', 201]], split: 1, funds: 155, before: ['2025-11-28', 198] }, '100 corrected, 40, 5 added, and 10 whose value is in thousands; the price is the close of the weekday before')
   assert.equal(value.funds!.end, '2026-09-30', 'the quarter most managers report on')
   assert.equal(BRKB.funds, 1, 'a number that lost its first nought'); assert.equal(value.lines['BRK-B'], undefined)
   assert.deepEqual([XOM.year_ago[0], XOM.last[1], XOM.funds, XOM.split], [['2025-12-26', 100], 110, 13, 1], 'one company under two numbers, and both are held')
@@ -95,6 +96,8 @@ try {
   assert.deepEqual([DUP.year_ago, DUP.last[1]], [[], 30], 'the past of another company is not its own')
   assert.deepEqual([HALF.split, HALF.funds], [2, undefined], 'shares counted before a split are not today’s shares')
   assert.equal(value.lines.NOPX, undefined)
+  // The change over a year from these files alone: only where nothing in between looks like a split.
+  assert.deepEqual([XOM.before, XOM.jump, NVDA.before, HALF.before, HALF.jump, DUP.before], [['2025-11-28', 100], undefined, undefined, undefined, '2026-11-06', undefined])
   assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((d) => /^sec-[A-Za-z0-9]{6}$/.test(d)), [], 'the downloads are gone')
 
   // The next week: the closes again, and the fund reports only when a new set is out.

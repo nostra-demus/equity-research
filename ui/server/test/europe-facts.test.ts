@@ -131,7 +131,7 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
   assert.match(europeCompanies({ ...parts(), accounts: {} }, rates, now, su).left_out['SU.PA'], /no yearly report/)
   const as = (industry: string, over = {}) => europeCompanies(parts({ account: { book: { ...book, ...over } } }), rates, now, [{ ...su[0], industry }]).companies[0]
   const bank = as('Banks - Regional'); assert.deepEqual([bank.sales_musd, bank.sales_growth_pct, bank.return_pct, bank.return_basis, bank.gross_margin_pct], [null, null, 14.7, 'equity', null]); assert.deepEqual(bank.more!.values, { dividend: 1.7 }, 'a bank’s debt is its stock in trade')
-  assert.equal(as('Conglomerates', { cash: { now: 1e9 } }).more!.values.cash_yield, undefined, 'more cash out than in')
+  assert.equal(as('Conglomerates', { cash: { now: 1e9 } }).more!.values.cash_yield, -0.4, 'more cash out than in')
   const trust = as('REIT - Office', { profit: { now: -1e9 } }); assert.deepEqual([trust.trailing_pe, trust.loss_making], [null, false], 'a property trust’s profit is a revaluation')
   const loss = as('Conglomerates', { profit: { now: -1e9 } }); assert.deepEqual([loss.trailing_pe, loss.loss_making], [null, true])
 }

@@ -116,6 +116,8 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   /** The longest wait after a failed read, and the wait at once where the source refuses us. */
   retry: number
   valid: (value: unknown) => value is T
+  /** A file from before a change of what is read: it stays in use, and the next read is due at once. */
+  outdated?: (value: T) => boolean
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
   holds?: (value: T) => SourceHolds
@@ -147,7 +149,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   const load = () => loaded ??= (async () => {
     try {
       const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); nextAt = Date.parse(value.retrieved_at) + spec.every }
+      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
     } catch { /* First use, or a damaged file: read it again from the SEC. */ }
   })()
   const time = (ms: number) => new Date(ms).toISOString()
