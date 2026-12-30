@@ -3087,7 +3087,6 @@
           "sub_sector": "Highly indebted communications companies",
           "industries": [
             "Telecom Services",
-            "Broadcasting",
             "Entertainment"
           ],
           "where": {
@@ -3715,8 +3714,15 @@
         {
           "side": "harmed",
           "sub_sector": "Traditional television",
-          "industries": [
-            "Broadcasting"
+          "companies": [
+            {
+              "ticker": "FOXA",
+              "name": "Fox"
+            },
+            {
+              "ticker": "NXST",
+              "name": "Nexstar"
+            }
           ]
         },
         {
