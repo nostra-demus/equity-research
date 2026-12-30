@@ -86,6 +86,14 @@ test('Current prices refresh independently, preserve source/time and degrade wit
   body.data!.error = 'Finviz restricted free access (HTTP 429). Refresh paused for 30 minutes.'
   await page.clock.fastForward(15_100)
   await expect(page.getByRole('alert')).toContainText('429')
+  // Closed to programs: the last copy is called that, and there is nothing to retry or to wait for.
+  Object.assign(body, { closed: true, stale: true, next_refresh_at: null, error: 'Finviz does not let programs read its screener pages.' })
+  await page.clock.fastForward(15_100)
+  await expect(page.getByText('Universe last read')).toBeVisible()
+  await expect(page.getByText('does not let programs')).toBeVisible(); await expect(page.getByRole('alert')).toHaveCount(0)
+  // A failure of something else is still told, beside it.
+  Object.assign(body, { events: { checked_at: now, from: old, to: now, archive_days: 90, reports_scanned: 1000, latest_report_at: now, refreshing: false, error: 'The news archive is incomplete.' } }); await page.clock.fastForward(15_100)
+  await expect(page.getByRole('alert')).toContainText('The news archive is incomplete.'); await expect(page.getByText('does not let programs')).toBeVisible()
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(page.locator('tbody tr').locator('td').last()).toHaveText('—Unassessed')
   expect(writes).toEqual([])

@@ -223,7 +223,7 @@ export function storyFloor(i: StoryFloorInput): StoryFloorResult {
     if (snippet) {
       const sn = cleanEntity(stripCoverLetter(stripRepeatedCompany(snippet, who))).replace(/\s+/g, ' ').trim()
       const snLc = sn.toLowerCase()
-      const adds = sn.length >= 40 && hasLetters(sn) && snLc !== subjLc && !subjLc.includes(snLc.slice(0, 24)) && !snLc.includes(subjLc.slice(0, 24)) && !/^(?:has |informed|submitted|the exchange)/i.test(sn)
+      const adds = sn.length >= 40 && hasLetters(sn) && snLc !== subjLc && !subjLc.includes(snLc.slice(0, 24)) && !(subjLc && snLc.includes(subjLc.slice(0, 24))) && !/^(?:has |informed|submitted|the exchange)/i.test(sn)
       if (adds) parts.push(sn.slice(0, 360))
     }
     parts.push(attachmentHint(i.url))

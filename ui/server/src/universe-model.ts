@@ -13,12 +13,20 @@ import { getQuotes } from './news/equity-quote'
 import { providerDeployPending } from './deploy-barrier'
 import { FINVIZ_VIEWS, FINVIZ_DETAIL_VIEWS, FINVIZ_PRICE_VIEWS, FINVIZ_DATA_REFRESH_MS, finvizField, isFinvizData, type FinvizViewId, type FinvizSnapshot, type FinvizDataRead } from '../../shared/finviz-data'
 
-// Standard public screener views, never an Elite export/API. No credentials, paid providers,
-// browser challenges, proxies or per-company quote fan-out. One paced collector shared by all readers.
+// Finviz is not read. Its robots.txt closes /screener/stocks?* to every program, and that is the only address this
+// collector ever asked, so the code that sent the requests is gone (the owner, 2026-12-30). What was read before stays,
+// each number with its own day, and nothing calls it current. A test hands in `fetchPage`; the app never does.
+export const FINVIZ_CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. These are the last numbers read, each with its own date. They are not updated.'
 const PAGE_GAP_MS = 2_000
 const MAX_ROWS = 10_000
-const MAX_HTML_BYTES = 2_000_000
 const ERROR_BACKOFF_MS = 30 * 60_000
+/** A company that Finviz did not return as asked waits this long before it is asked for again. It would otherwise stand
+ *  first in line every time, and nothing behind it would ever be read. */
+const ASIDE_MS = 6 * 60 * 60_000
+/** And this long where no company of the page could be read. */
+const PAGE_ASIDE_MS = 60 * 60_000
+/** A reader waits this long for the news. A re-read takes about a second; the first one after a start can take longer. */
+const NEWS_WAIT_MS = 5_000
 
 async function writeJson(file: string, value: unknown) {
   const tmp = `${file}.${randomUUID()}.tmp`
@@ -75,7 +83,7 @@ export function parseFinvizSectors(html: string): string[] {
   return sectors
 }
 
-export function parseFinvizPage(html: string, firstRow: number, retrievedAt: string, tickers?: string[], sector?: string): { rows: ModelRow[]; total: number; pageSize: number } {
+export function parseFinvizPage(html: string, firstRow: number, retrievedAt: string, tickers?: string[], sector?: string, skipOdd = false): { rows: ModelRow[]; total: number; pageSize: number } {
   const props = screenerProps(html)
   const data = props?.data
   const sourceUrl = typeof props?.url === 'string' ? new URL(props.url, 'https://finviz.com') : null
@@ -90,7 +98,7 @@ export function parseFinvizPage(html: string, firstRow: number, retrievedAt: str
     throw new Error('Finviz did not return the expected free screener page. The layout or access may have changed.')
   }
   if (view.id === 'news' && (!props.blocks?.news || typeof props.blocks.news !== 'object' || Array.isArray(props.blocks.news))) throw new Error('Finviz free headlines are unavailable.')
-  const rows = data.rows.map((raw: any, i: number): ModelRow => {
+  const read = (raw: any, i: number): ModelRow => {
     const { text, numbers } = raw ?? {}
     if (!text || !/^[A-Z0-9.^-]{1,20}$/.test(text.ticker) || typeof text.company !== 'string' || !text.company.trim()
       || !numbers || numbers.order !== firstRow + i || (tickers && !tickers.includes(text.ticker))) throw new Error('Finviz returned an invalid company row.')
@@ -105,35 +113,11 @@ export function parseFinvizPage(html: string, firstRow: number, retrievedAt: str
     if (!isFinvizData(finviz, text.ticker, text.company.trim())) throw new Error('Finviz returned invalid structured data.')
     return { ticker: text.ticker, company: text.company.trim(), currency: 'USD', retrieved_at: retrievedAt, finviz,
       price: typeof numbers.price === 'number' && Number.isFinite(numbers.price) && numbers.price > 0 ? numbers.price : null, signals: null }
-  })
-  return { rows, total: data.totalCount, pageSize: data.pageSize }
-}
-
-async function fetchPublicPage(url: string): Promise<string> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: {
-    'User-Agent': 'Nostra-Universe/1.0 (personal free screener)', Accept: 'text/html',
-  } })
-  if (!response.ok) {
-    await response.body?.cancel()
-    throw new Error(response.status === 403 || response.status === 429
-      ? `Finviz restricted free access (HTTP ${response.status}). Refresh paused for 30 minutes.`
-      : `Finviz free page failed (HTTP ${response.status}).`)
   }
-  if (!response.headers.get('content-type')?.includes('text/html')) { await response.body?.cancel(); throw new Error('Finviz returned an unexpected response type.') }
-  const reader = response.body?.getReader()
-  if (!reader) throw new Error('Finviz returned an empty response.')
-  const chunks: Uint8Array[] = []
-  let size = 0
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      size += value.byteLength
-      if (size > MAX_HTML_BYTES) throw new Error('Finviz page exceeded the expected size.')
-      chunks.push(value)
-    }
-  } finally { await reader.cancel().catch(() => {}) }
-  return Buffer.concat(chunks).toString('utf8')
+  // `skipOdd`: a row that cannot be read is left out, and the caller sees which company is missing. A whole sweep may not
+  // do that, because it decides who is on the list.
+  const rows = data.rows.flatMap((raw: any, i: number): ModelRow[] => { try { return [read(raw, i)] } catch (e) { if (!skipOdd) throw e; return [] } })
+  return { rows, total: data.totalCount, pageSize: data.pageSize }
 }
 
 export function createUniverseModel(file: string, deps: {
@@ -143,7 +127,8 @@ export function createUniverseModel(file: string, deps: {
   schedule?: (tick: () => Promise<void>) => () => void
 } = {}) {
   const now = deps.now ?? Date.now
-  const fetchPage = deps.fetchPage ?? fetchPublicPage
+  const unread = !deps.fetchPage
+  const fetchPage = deps.fetchPage ?? (async (): Promise<string> => { throw new Error(FINVIZ_CLOSED) })
   const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms) }))
   let saved: ModelRead | null = null
   let loaded: Promise<void> | null = null
@@ -160,6 +145,10 @@ export function createUniverseModel(file: string, deps: {
   let lastReadAt = 0
   let detailNextAt = 0
   let detailError: string | null = null
+  /** `view|ticker` → when it may be asked for again. */
+  const aside = new Map<string, { until: number; odd: boolean }>()
+  /** Under the name it was asked by: a company that Finviz renames is asked for again at once. */
+  const asideKey = (view: string, row: ModelRow) => `${view}|${row.ticker}|${row.company}`
   let phase: 'membership' | 'prices' | null = null
   let background = false
   const stopped = () => closed || providerDeployPending(path.dirname(file))
@@ -320,18 +309,19 @@ export function createUniverseModel(file: string, deps: {
     // Missing views first, then oldest retrieval. A restart resumes from persisted per-company data;
     // a new member or renamed issuer never inherits another company's metrics or news.
     let selected: { view: typeof FINVIZ_DETAIL_VIEWS[number]; time: number } | null = null
+    const waits = (view: string, row: ModelRow) => (aside.get(asideKey(view, row))?.until ?? 0) > now()
     // The 10-company News and TA views cannot share a 20-company price request. Collect their
     // missing batches first; the regular quote lane will fill most standard tables along the way.
     const views = [...FINVIZ_DETAIL_VIEWS].sort((a, b) => Number(b.id === 'news') - Number(a.id === 'news') || a.size - b.size)
     for (const row of saved?.rows ?? []) for (const view of views) {
       const stamp = row.finviz?.[view.id]?.retrieved_at
       const time = stamp ? Date.parse(stamp) : 0
-      if (time && now() - time < FINVIZ_DATA_REFRESH_MS) continue
+      if (time && now() - time < FINVIZ_DATA_REFRESH_MS || waits(view.id, row)) continue
       if (!selected || time < selected.time || time === selected.time && view.size < selected.view.size) selected = { view, time }
     }
     if (!selected) return null
     const { view } = selected
-    const rows = saved!.rows.map((row) => ({ row, time: Date.parse(row.finviz?.[view.id]?.retrieved_at ?? '') || 0 }))
+    const rows = saved!.rows.filter((row) => !waits(view.id, row)).map((row) => ({ row, time: Date.parse(row.finviz?.[view.id]?.retrieved_at ?? '') || 0 }))
       .filter((entry) => selected!.time === 0 ? entry.time === 0 : entry.time && now() - entry.time >= FINVIZ_DATA_REFRESH_MS)
       .sort((a, b) => a.time - b.time || a.row.ticker.localeCompare(b.row.ticker))
       .slice(0, view.size).map((entry) => entry.row)
@@ -344,6 +334,7 @@ export function createUniverseModel(file: string, deps: {
     enriching = true
     let dirty = false
     let persistedAt = now()
+    let asked: { view: string; rows: ModelRow[] } | null = null
     try {
       // Background ticks and readers share one writer. Prices take the next slot when due;
       // neither path creates a premium fallback or an analysis run.
@@ -353,11 +344,23 @@ export function createUniverseModel(file: string, deps: {
         await wait(PAGE_GAP_MS)
         if (stopped() || now() >= nextAt || !background && now() - lastReadAt >= 45_000) break
         const tickers = task.rows.map((row) => row.ticker)
-        const page = parseFinvizPage(await fetchPage(finvizPageUrl(0, tickers, task.view.id)), 0, new Date(now()).toISOString(), tickers)
+        asked = null
+        const html = await fetchPage(finvizPageUrl(0, tickers, task.view.id))
+        asked = { view: task.view.id, rows: task.rows }
+        const page = parseFinvizPage(html, 0, new Date(now()).toISOString(), tickers, undefined, true)
         if (stopped()) break
-        const quotes = new Map(page.rows.map((row) => [row.ticker, row]))
-        if (quotes.size !== tickers.length || task.rows.some((row) => quotes.get(row.ticker)?.company !== row.company || !quotes.get(row.ticker)?.finviz?.[task.view.id])) {
-          throw new Error('Finviz data batch did not match every requested company. Last successful data retained.')
+        // Exact identity, one company at a time: what matches is kept, and a company that does not keeps its last good data.
+        const wanted = new Map(task.rows.map((row) => [row.ticker, row.company]))
+        const quotes = new Map(page.rows.filter((row) => row.company === wanted.get(row.ticker) && row.finviz?.[task.view.id]).map((row) => [row.ticker, row]))
+        const missed = task.rows.filter((row) => !quotes.has(row.ticker))
+        // Not one row of a full batch can be read: that is the page's fault, and no company's. A smaller batch can be made
+        // of odd companies only, and those would stop the others every time they come round.
+        if (!page.rows.length && task.rows.length === task.view.size) throw new Error('Finviz returned no company row that can be read. Last successful data retained.')
+        if (missed.length) {
+          for (const row of missed) aside.set(asideKey(task.view.id, row), { until: now() + ASIDE_MS, odd: true })
+          asked = null
+          const returned = new Map(page.rows.map((row) => [row.ticker, row.company]))
+          console.warn(`[finviz] ${task.view.label}: no match for ${missed.map(({ ticker }) => `${ticker} (${returned.has(ticker) ? `returned as ${JSON.stringify(returned.get(ticker))}` : 'no row that can be read'})`).join(', ')}`)
         }
         saved = { ...saved, rows: saved.rows.map((row) => quotes.has(row.ticker)
           ? { ...row, finviz: { ...row.finviz, [task.view.id]: quotes.get(row.ticker)!.finviz![task.view.id] } } : row) }
@@ -366,6 +369,9 @@ export function createUniverseModel(file: string, deps: {
       }
     } catch (e) {
       detailError = e instanceof Error ? e.message : 'Finviz additional data unavailable.'
+      // It answered, and nothing in the answer could be used: the next attempt starts with other companies, so a page
+      // that cannot be read never holds up the rest. These come back soon, because the page may be at fault and not they.
+      if (asked) for (const row of asked.rows) aside.set(asideKey(asked.view, row), { until: now() + PAGE_ASIDE_MS, odd: false })
       detailNextAt = now() + ERROR_BACKOFF_MS
       // A provider restriction stops both lanes. Do not continue requesting other views around it.
       if (/403|429|restricted/i.test(detailError)) {
@@ -377,22 +383,29 @@ export function createUniverseModel(file: string, deps: {
       enriching = false
     }
   }
+  /** The companies whose newest answer from Finviz was not about them. */
+  const missing = () => {
+    const odd = (row: ModelRow) => FINVIZ_DETAIL_VIEWS.some((view) => { const wait = aside.get(asideKey(view.id, row)); return !!wait?.odd && wait.until > now() })
+    const tickers = (saved?.rows ?? []).filter(odd).map((row) => row.ticker).sort()
+    return tickers.length ? `Finviz did not return ${tickers.length === 1 ? 'one company' : `${tickers.length} companies`} as asked: ${tickers.slice(0, 10).join(', ')}${tickers.length > 10 ? ' and more' : ''}. Their last good data is kept.` : null
+  }
   const read = async (): Promise<ModelRead> => {
       await load()
       lastReadAt = now()
-      if (!stopped() && !pending && (now() >= nextAt || saved && now() >= detailNextAt && nextDetail())) pending = work().finally(() => { pending = null })
+      if (!unread && !stopped() && !pending && (now() >= nextAt || saved && now() >= detailNextAt && nextDetail())) pending = work().finally(() => { pending = null })
       const completeAt = saved?.completed_at ?? null
       return { schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: saved?.rows ?? progress,
         total: saved?.total ?? total, refresh_total: total, refresh_phase: phase, complete: !!saved, refreshing: quoteRefreshing, fetched,
         started_at: startedAt ?? saved?.started_at ?? null, completed_at: completeAt,
-        next_refresh_at: nextAt ? new Date(nextAt).toISOString() : null,
-        stale: !completeAt || now() - Date.parse(completeAt) >= MODEL_REFRESH_MS || !!error, error, events: null,
+        next_refresh_at: nextAt && !unread ? new Date(nextAt).toISOString() : null, ...(unread ? { closed: true as const } : {}),
+        stale: unread || !completeAt || now() - Date.parse(completeAt) >= MODEL_REFRESH_MS || !!error, error: unread ? FINVIZ_CLOSED : error, events: null,
         data: { captured: (saved?.rows ?? []).reduce((sum, row) => sum + Object.keys(row.finviz ?? {}).length, 0),
-          expected: (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: detailError } }
+          expected: (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: unread ? FINVIZ_CLOSED : detailError ?? missing() } }
     }
   return {
     read,
     async start() {
+      if (unread) { await load(); return }
       if (closed || background) return
       background = true
       const tick = async () => { try { await read() } catch { error = 'Finviz background refresh unavailable.' } }
@@ -479,7 +492,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       .map((row) => ({ ticker: row.ticker, company: row.company, views: row.finviz ?? {} }))
     const keys = new Set(rows.flatMap((row) => Object.values(row.views).flatMap((view) => view
       ? [...Object.keys(view.text), ...Object.keys(view.numbers), ...(view.range52w ? ['range52w.low', 'range52w.high'] : [])] : [])))
-    return { source_url: UNIVERSE_URL, refreshing: read.refreshing || !!read.data?.refreshing, error: read.error || read.data?.error || null,
+    return { source_url: UNIVERSE_URL, refreshing: read.refreshing || !!read.data?.refreshing, error: read.error || read.data?.error || null, ...(read.closed ? { closed: true as const } : {}),
       fields: Object.fromEntries([...keys].map((key) => [key, finvizField(key)])), rows }
   })
   app.addHook('onClose', async () => { await engine.close(); await model.close() })
@@ -493,10 +506,11 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
     async companies(): Promise<ScreenUniverse> {
       const read = await model.read()
       // Before the first full sweep the rows are a part of the list, and a rank or a count over a part is wrong.
-      if (!read.complete) return { rows: [], news_days: null, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
-      const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
-      const data = new Map(read.rows.map((row) => [row.ticker, row.finviz]))
-      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker), window: observed.window(row) })), news_days: observed.events?.archive_days || null, failed: null }
+      if (!read.complete) return { rows: [], news: { state: 'reading', days: 0, reports: 0, newest: null }, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
+      await events.ready(NEWS_WAIT_MS)
+      // With their data: the news under a foreign name is read by the company's own country.
+      const observed = events(read.rows)
+      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null, ...(read.closed ? { closed: true as const } : {}) }
     },
   }
 }

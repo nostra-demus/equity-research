@@ -11,6 +11,7 @@
 .screen__head { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 14px 10px 10px 16px; }
 .screen__head h2 { margin: 0; font-size: 15px; font-weight: var(--type-weight-metric); letter-spacing: -0.1px; white-space: nowrap; }
 .screen__head h2 span { margin-left: 8px; font-weight: 400; color: var(--text-muted); }
+.screen__stopped { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--hairline); font-size: var(--type-sm); color: var(--text-muted); }
 .screen__scope { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__tools { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .screen__icon { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }
@@ -129,6 +130,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 /* The same hatching as the ends of the funnel's bars: here without a number. */
 .screen__tile--none:not(.screen__tile--out) { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface-1)) 0 1.5px, var(--surface-1) 1.5px 5px); }
 .screen__tile--out { background: transparent; color: var(--text-muted); }
+.screen__tile--fixed { border-color: transparent; }
 .screen__dial .screen__tile { grid-row: 2 / -1; }
 .screen__kinds { display: flex; gap: 6px; }
 .screen__kinds .screen__tile { flex: 1 1 84px; min-height: 76px; }
@@ -173,6 +175,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__cometa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__score { justify-self: end; font: 500 12px/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
 .screen__score b { font-weight: 700; font-size: 13px; color: var(--text); }
+.screen__score small { margin-left: 6px; font: 400 var(--type-sm)/1 var(--font-sans); color: var(--text-faint); }
 /* One mark per point, in the framework's order: filled passes, a low outline fails, a dot is not known. Shape
    says it as well as colour. */
 .screen__marks { display: inline-flex; align-items: flex-end; justify-self: end; gap: 2px; height: 11px; }
@@ -204,6 +207,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__dir--positive { color: var(--good); }
 .screen__dir--negative { color: var(--bad); }
 .screen__dir--mixed { color: var(--warn-ink); }
+.screen__apart { display: block; margin-top: 6px; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__news span { color: var(--text-faint); white-space: nowrap; }
 .screen__none, .screen__notice { padding: 20px 16px; margin: 0; font-size: 13px; color: var(--text-muted); }
 .screen__notice p { margin: 0 0 12px; }

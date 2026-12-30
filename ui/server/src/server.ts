@@ -5,6 +5,7 @@ import { createSecMarket } from './sec-market'
 import { createTaiwanFacts } from './taiwan-facts'
 import { createEuropeFacts } from './europe-facts'
 import { registerThemeScreen } from './theme-screen'
+import { registerFilingLinks } from './company-filings'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
@@ -122,6 +123,7 @@ import { selectCallMemories } from './call-learning'
 import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, readScreenerBoardAsync, screenerRunManifest, screenerSubjectLabels } from './screener'
 import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
 import { readThemeBoard, themeBoardRefreshCommand } from './theme-board'
+import { logExchangeRequests } from './news/exchange-requests'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
 import { claimManualCheck, startConvictionLoop, type ManualCheckRefusal } from './conviction-dispatch'
@@ -394,6 +396,8 @@ app.get('/api/health', async (_req, reply) => {
   return {
     ok: true,
     repoRoot: REPO_ROOT,
+    // When this process started, so that a page that failed for a moment can be held against a restart.
+    startedAt: new Date(nodePerformance.timeOrigin).toISOString(),
     deploymentPending: providerDeployPending(STATE_DIR),
     deployment: await readDeploymentStatus(STATE_DIR),
     // Sealed publications the startup recovery pass could not publish (count only: no run identity).
@@ -666,8 +670,8 @@ app.get('/api/swarm/pulse', { config: { rateLimit: { max: 600, timeWindow: '1 mi
   return snap
 })
 
-// The forward EVENTS CALENDAR (news/events-calendar.ts): date-sorted upcoming earnings (Nasdaq US + NSE
-// India) + macro releases (investing.com). Lazy + TTL-cached; 404 when disabled. Never throws — a total
+// The forward EVENTS CALENDAR (news/events-calendar.ts): date-sorted upcoming earnings (Nasdaq, US) +
+// macro releases (investing.com). Lazy + TTL-cached; 404 when disabled. Never throws — a total
 // source outage returns an empty, all-unhealthy, stale snapshot so the UI can say "the calendar is down".
 app.get('/api/calendar', { config: { rateLimit: { max: 300, timeWindow: '1 minute' } } }, async (_req, reply) => {
   if (!NEWS.calendarEnabled) return reply.code(404).send({ error: 'events calendar disabled' })
@@ -6930,6 +6934,7 @@ const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
 const dailyReaders = [filingFacts, foreignFilings, secMarket, taiwanFacts, europeFacts]
+registerFilingLinks(app)
 registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts.read, Europe: async () => { const read = await europeFacts.read(); return read?.companies.length ? read : null } } })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })
@@ -8441,6 +8446,7 @@ async function start() {
     // Readiness means the first workspace request is warm. Graph discovery/parsing is synchronous, so if
     // it ran after listen() it could block the event loop while the browser waited on its startup graph.
     const graphs = warmSwarmGraphs()
+    logExchangeRequests(STATE_DIR) // before the readers start, which is part of listen()
     await app.listen({ host: HOST, port: PORT })
     return graphs
   })

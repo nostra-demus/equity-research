@@ -32,9 +32,9 @@ You DO NOT:
 1. Read the repo root `CLAUDE.md`, then `.claude/agents/screener/SWARM.md` (note the `sources.thesis_structure.fallback_search_order`, `specialist_blogs`, and `social_corroboration` blocks), then `.claude/agents/screener/thesis-structure/MODULE_RULES.md`, and apply all three.
 2. Read the upstream payload and intake. Identify the primary source (and supporting sources) for the event's facts.
 3. **Source confirmation gate (do this FIRST).**
-   1. For a sourced signal, re-open `source_url` (WebFetch). Classify the result as `primary_read_quality`: `full` (clean article body, real prose), `partial` (some body but thin/ambiguous), `paywalled` (access error, subscribe/sign-in wall, a JS shell, or a body with no extractable substantive prose), or `fetch_error` (a non-paywall failure — timeout, 404, DNS). For a `human_prompt`, treat it as `not_attempted` and go straight to step ii. Set `paywall_detected = true` iff the result is `paywalled`.
+   1. For a sourced signal, re-open `source_url` (WebFetch), unless it is on an exchange site closed to programs (`CLAUDE.md` §4): never open that one, record `not_attempted` with the reason "closed to programs", and go to step ii with the headline and `body_text` you hold. Classify the result as `primary_read_quality`: `full` (clean article body, real prose), `partial` (some body but thin/ambiguous), `paywalled` (access error, subscribe/sign-in wall, a JS shell, or a body with no extractable substantive prose), or `fetch_error` (a non-paywall failure — timeout, 404, DNS). For a `human_prompt`, treat it as `not_attempted` and go straight to step ii. Set `paywall_detected = true` iff the result is `paywalled`.
    2. **If `primary_read_quality` is anything other than `full`** (or the input is `human_prompt`), run a fallback search IN THIS EXACT PRIORITY ORDER — `sources.thesis_structure.fallback_search_order` — stopping early only once a tier-1 or tier-2 source fully confirms the core facts:
-      1. **Official company/IR/exchange** — company press release, investor-relations page, exchange filing/announcement (on `signal_gate.allowed`, e.g. `Company Investor Relations Page`, `ASX (Australia Exchange Filing)`, `BSE/NSE Exchange Filing`).
+      1. **Official company/IR/exchange** — company press release, investor-relations page, or the exchange filing as the company republishes it on its own site or a wire (on `signal_gate.allowed`, e.g. `Company Investor Relations Page`). The sites of NSE, BSE, HKEX and ASX are closed to programs (`CLAUDE.md` §4).
       2. **Regulator/filing** (SEC EDGAR, SEBI, FCA, etc. — on `signal_gate.allowed`).
       3. **Tier 1/2 media** — the rest of `signal_gate.allowed` (Reuters, Bloomberg, AFR, etc.).
       4. **Specialist finance blogs** — `sources.thesis_structure.specialist_blogs` (e.g. Simply Wall St).
@@ -111,7 +111,7 @@ Verdict: M0.1 complete / watchlist_no_source
 
 - [ ] The statement contains zero causal verbs — re-grep it after writing, before saving.
 - [ ] Every number in the statement appears in a cited source row.
-- [ ] If the primary source was paywalled/unreadable, the fallback search ran in the documented priority order (official/IR/exchange → regulator/filing → Tier 1/2 media → specialist blogs → X/Twitter) before giving up — not an ad hoc grab-bag of searches.
+- [ ] If the primary source was paywalled/unreadable, the fallback search ran in the documented priority order (official/IR → regulator/filing → Tier 1/2 media → specialist blogs → X/Twitter) before giving up — not an ad hoc grab-bag of searches.
 - [ ] `confirmation_status`, `extraction_confidence`, and `gate_pass` were copied verbatim from `scripts/screener_confirmation_score.py` — never hand-estimated.
 - [ ] No fact in the event statement is sourced from content that was never actually opened/read (no hallucinated confirmation of paywalled body text).
 - [ ] `fallback_search_log` is fully populated but does not leak into the Abstract, the Routing Decision, `status_reason`, or any other human-facing prose.

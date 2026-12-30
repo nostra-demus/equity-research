@@ -11,7 +11,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { parseFeed } from '../ui/server/src/news/sources/rss'
+import { fetchFeed, parseFeed } from '../ui/server/src/news/sources/rss'
 
 interface Candidate {
   source_name: string
@@ -78,9 +78,8 @@ async function fetchWithRetry(url: string, timeoutMs = 14_000): Promise<{ status
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), timeoutMs)
     try {
-      const res = await fetch(url, {
+      const res = await fetchFeed(url, {
         signal: ctrl.signal,
-        redirect: 'follow',
         headers: {
           'user-agent': uaFor(url),
           accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*',
