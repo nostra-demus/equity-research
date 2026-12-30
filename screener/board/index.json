@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:53:38Z",
+  "generated_at": "2026-12-30T05:04:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-190",
+      "headline": "Once worth $6b, battery tech hopeful Novonix on brink of collapse",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/energy/once-worth-6b-battery-tech-hopeful-novonix-on-brink-of-collapse-20261230-p61pdq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Novonix is reported to be on the brink of collapse, representing a potential total loss of equity value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Novonix is reported to be on the brink of collapse, representing a potential total loss of equity value.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Novonix",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1365,6 +1414,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-196",
+      "headline": "Kingdom Holding sells foreign stakes valued at SAR 7.7bn",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21595642/Kingdom-Holding-sells-foreign-stakes-valued-at-SAR-7-7bn",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:26:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Holding",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-132",
       "headline": "Watchdog rejects Naver Financial-Dunamu merger over competition concerns",
       "headline_en": null,
@@ -1867,120 +1965,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-154",
-      "headline": "Yes Bank shares in focus ahead of likely fundraising announcement. Is a change in ownership on the cards?",
+      "inbox_id": "INB-20261230-181",
+      "headline": "Vinati Organics shares fall after Kotak downgrades to 'sell', cuts price target",
       "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/yes-bank-shares-in-focus-ahead-of-likely-fundraising-announcement-is-a-change-in-ownership-on-the-cards/articleshow/137157671.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:54:35Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Yes Bank is in focus due to potential fundraising and ownership change speculation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Yes Bank is in focus due to potential fundraising and ownership change speculation.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-178",
-      "headline": "Dixon Tech shares crash 10% after JV termination with China's HKC; firm set to go solo",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/dixon-tech-shares-in-focus-after-terminating-jv-with-hkc-firm-set-to-go-solo/articleshow/137157330.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:32:54Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Dixon Technologies shares fell 10% following the termination of its joint venture with HKC, forcing the company to pursue operations solo.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Dixon Technologies shares fell 10% following the termination of its joint venture with HKC, forcing the company to pursue operations solo.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-136",
-      "headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-banks-it-dixon-yes-bank-sagar-defence-lenskart-groww-cupid-waaree-share-price-liveblog-20062414.htm",
+      "url": "https://www.cnbctv18.com/market/vinati-organics-share-price-kotak-downgrades-to-sell-cuts-target-downside-ptbp-benefits-marginal-buy-sell-20062502.htm",
       "source_name": "CNBC-TV18",
       "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:11:43Z",
+      "found_at": "2026-12-30T04:42:07Z",
       "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
+      "prelim_note": "Kotak downgraded Vinati Organics to 'sell' and cut its price target, impacting investor sentiment.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
+      "triage_reason": "Kotak downgraded Vinati Organics to 'sell' and cut its price target, impacting investor sentiment.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 55,
@@ -373973,9 +373971,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2310,
-    "news_picked_today": 278,
-    "news_dropped_today": 2011
+    "news_seen_today": 2380,
+    "news_picked_today": 295,
+    "news_dropped_today": 2064
   },
   "book_momentum": {
     "live_count": 8,
