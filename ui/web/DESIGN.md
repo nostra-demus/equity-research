@@ -35,7 +35,7 @@ drifting apart. "It feels right" is part of done, next to "it works".
   the derived blocks
   `.app[data-swarm]:not([data-swarm='research']):not([data-swarm='screener'])` (`tokens.css`
   lines 196–215 dark, 322–340 light) `color-mix()` the family from it.
-- Mixes stay `in srgb`. The three tokens the WebGL globe reads (`--accent`, `--accent-bright`,
+- Mixes stay `in srgb`. The three accent tokens the WebGL globe reads (`--accent`, `--accent-bright`,
   `--accent-deep`) are `@property`-registered (`tokens.css` lines 30–57) so a mix resolves to a
   concrete `color(srgb r g b)` at computed-value time — the one form
   `useGlobeColors.parseCssColor` handles. An oklab/oklch mix would serialize in a space the
@@ -175,8 +175,8 @@ and chat-first; the rules that keep it that way:
 - **Budget: ≤ 100 KB gzip JS on the boot path.** Review check is one command:
   `grep -o 'modulepreload[^>]*' ui/dist/m/index.html` — the page may preload the runtime, the react
   chunk and the shared api slice, and nothing else. `react-markdown` stays behind a lazy import.
-  (The react chunk pin in `vite.config.ts` is load-bearing for BOTH pages: without it rolldown hoists
-  React into the three.js chunk and every desktop boot downloads 971 KB of 3-D engine again.)
+  (The react chunk pin in `vite.config.ts` is load-bearing: without it rolldown can hoist React into a
+  chunk of the desktop page, and the phone then downloads that chunk too.)
 - **Touch contract** (each the deliberate opposite of the desktop drawer): a visible Stop while
   streaming + a "Stopped. Ask again" chip after (Esc has no finger; the rolled-back question must not
   vanish); Copy always visible (hover-revealed = invisible on touch); the send button sends and Enter
@@ -599,3 +599,24 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
   one fact as its best small picture, with a label and at most a line of words: a bar of the counts, the
   curve with one dot. Sentences belong in the section the card points to. (`AgreementBar`,
   `HypeMiniCurve`.)
+
+## 13. The globe (How it ran, Globe)
+
+The map of checks on a sphere: `GlobeStage` (what a person does with it), `globe/globeRenderer.ts` (the
+drawing), `lib/globe-layout.ts` and `lib/globeView.ts` (where things are; tested).
+
+- **Nothing to download on the click.** It is WebGL 2 written by hand and ships in the main bundle, about 12 KB
+  compressed. It used to be a 3D library in a chunk of its own, 216 KB compressed, asked for on the first click:
+  when that stalled, "Spinning up the globe…" stayed for good, and when it failed the whole page went blank. Do
+  not bring back a 3D library or a loading screen here. (`e2e/globe.spec.ts` blocks every script and opens it.)
+- **It always ends in a picture.** No WebGL 2: the Globe switch is off. Drawing fails, or the graphics card
+  drops the picture more than three times: the flat map takes over (`globeFailed`).
+- **Light means what the run did.** A check that finished lights its own land, a failed one turns it `--bad`, and
+  one that never ran stays dark. The lights come on once, in the order the modules feed each other. Light runs
+  along a line only while a run is live or while the line is pointed at. During a run the globe turns to the
+  module at work.
+- **Drawn on the graphics card, named on the page.** Module names, check names, verdicts and the Memo are page
+  elements the drawing loop moves with `transform`, so they can be read, focused and clicked. One small texture
+  holds the state of every check. A slow machine gets fewer pixels, never fewer frames (`sharpness`).
+- **A live run replaces the graph object all the time.** The drawing is rebuilt only when `shapeOf` changes.
+- **Reduced motion:** no wrap, no turn, no running light; the camera jumps. The keyboard always jumps (§3).

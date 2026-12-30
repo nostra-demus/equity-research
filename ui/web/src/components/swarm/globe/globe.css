@@ -1,0 +1,45 @@
+/* The globe (GlobeStage.tsx). The canvas fills the stage; names and the Memo are page elements that the
+   drawing loop moves with `transform`, so nothing here may set a transform on them. */
+.globe { position: absolute; inset: 0; z-index: 1; overflow: hidden; outline: none; cursor: grab; touch-action: none; user-select: none; }
+.globe:focus-visible { box-shadow: inset 0 0 0 1px var(--accent-deep); }
+.globe[data-over] { cursor: pointer; }
+.globe[data-dragging] { cursor: grabbing; }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.globe .globelabel { left: 0; top: 0; gap: 2px; cursor: default; opacity: 0; will-change: transform, opacity; }
+.globelabel:hover { background: none; }
+.globelabel button { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
+.globelabel button.cluster__name { font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; color: var(--text); }
+.globelabel button:focus-visible { outline: 1px solid var(--accent-bright); outline-offset: 3px; border-radius: var(--r-sm); }
+.globelabel .cluster__run { margin-top: 0; opacity: 1; }
+.globelabel__verdict { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--accent-bright); text-shadow: 0 0 5px var(--bg), 0 0 9px var(--bg); }
+
+/* Inside a module the names stand among its lines, so they carry their own ground. */
+.globe .globelabel.is-open, .globename { background: color-mix(in srgb, var(--bg) 74%, transparent); border-radius: var(--r-sm); }
+.globelabel.is-open .globelabel__verdict { max-width: 420px; }
+
+.globename {
+  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 1px; max-width: 200px; padding: 2px 4px;
+  border: 0; font: inherit; font-size: 11.5px; line-height: 1.25; color: var(--text); text-align: left; cursor: pointer;
+  text-shadow: 0 0 5px var(--bg), 0 0 5px var(--bg), 0 0 9px var(--bg); will-change: transform, opacity;
+}
+.globename--left { text-align: right; }
+.globename--hub { text-align: center; color: var(--text-secondary); }
+.globename span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.globename__verdict { font-size: 10.5px; color: var(--text-secondary); }
+.globename:focus-visible { outline: 1px solid var(--accent-bright); border-radius: var(--r-sm); }
+
+/* The lines end under the Memo, not across its name. */
+.globe .core__ring { background: radial-gradient(circle at 50% 40%, var(--accent-wash), transparent 70%), var(--bg); border-color: var(--accent-deep); }
+.globe__core { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+
+.globebar { position: absolute; right: 18px; bottom: 18px; z-index: 2; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface-1); box-shadow: var(--shadow-1); cursor: default; }
+.globebar button { display: grid; place-items: center; width: 30px; height: 28px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-muted); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
+.globebar button:active { transform: scale(0.94); }
+.globebar button[aria-pressed='true'] { background: var(--accent-wash); color: var(--accent-bright); }
+.globebar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .globebar button:hover { color: var(--text); }
+  .globelabel button.cluster__name:hover, .globename:hover .globename__check { color: var(--accent-bright); }
+}
+@media (prefers-reduced-motion: reduce) { .globebar button:active { transform: none; } }

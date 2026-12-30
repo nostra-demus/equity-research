@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react'
 import type { AgentNode } from '../../lib/types'
 import { useStore } from '../../lib/store'
 
-// The click/decision logic shared by BOTH research renderers (flat SwarmField + the 3D globe), so a node
+// The click/decision logic shared by BOTH research renderers (flat SwarmField + the globe), so a node
 // click behaves identically no matter which view it came from — no drift. The only per-view difference is
-// WHERE the module-tier popup anchors (flat uses the orb's DOM rect; the globe projects its 3D position),
+// WHERE the module-tier popup anchors (flat uses the orb's DOM rect; the globe works out where the check is on the stage),
 // so onNodeClick takes an `anchor` callback that returns the popup's screen coords for this node.
 export interface ModulePop { module: string; cx: number; top: number }
 

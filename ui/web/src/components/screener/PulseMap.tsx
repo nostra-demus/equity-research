@@ -2,8 +2,8 @@
 // an equirectangular world at its country/region; blooms cluster per geography and glow by how SERIOUS and how
 // RECENT the news there is (brightness + size = quick-score × recency-decay), so a hot geography reads in one
 // glance — "catching a pulse". Click a bloom to open the same event reader the rest of the screener uses.
-// Deliberately SVG, not a second 3D globe: lighter (three.js stays out of the screener bundle), and the glow-
-// heat IS the substance. Animates opacity only (GPU-cheap) and honours prefers-reduced-motion via CSS.
+// Deliberately flat SVG, not a second globe: every place is in sight at once, and the glow-heat IS the
+// substance. Animates opacity only (GPU-cheap) and honours prefers-reduced-motion via CSS.
 
 import { useMemo, useState } from 'react'
 import type { FeedItem } from '../../lib/types'

@@ -1,229 +1,167 @@
 import type { AgentNode, SwarmGraph } from './types'
-import { GLOBE, GOLDEN_ANGLE, add, cross, dot, normalize, onSphere, scale, v, type V3 } from '../components/swarm/globe/globe-consts'
 
-// Unified research layout for the WebGL scene. Every node/edge/label carries BOTH a FLAT position (the
-// constellation's columnar arrangement, in the z=0 plane) and a SPHERE position (the globe). GlobeScene
-// lerps between them by a single morph value, so the flat constellation and the globe are two states of the
-// SAME elements — wrapping/unwrapping is one continuous animation, no renderer swap, no breaks.
+// Where everything sits on the globe: pure geometry, no WebGL, so it can be tested.
 //
-// Flat = the 3D analog of computeLayout() (modules in two rows of columns, agents stacked by layer,
-// synthesis at the column foot, Memo at the bottom). Sphere = modules as Fibonacci-distributed regions,
-// agents arc'd around each synthesis hub on the shell, Memo just below the south pole.
+// The globe has radius 1 and +y is north. Modules go round it from west to east in the order they feed each
+// other, alternating between a northern and a southern row, so turning the globe one way reads the run from
+// first to last. A module is a piece of land with its summary in the middle and its checks round the coast,
+// first check at the top and then clockwise. Every dot of land belongs to the check nearest to it, so land
+// lights up check by check. The Memo hangs below the south pole, where every module's line ends.
+
+export type V3 = readonly [number, number, number]
 
 export interface GlobeNode extends AgentNode {
-  pos: V3 // sphere position (morph = 1)
-  flatPos: V3 // constellation position in the z=0 plane (morph = 0)
-  r: number // orb radius (world units)
+  index: number
+  pos: V3
+  side: 'left' | 'right' | 'hub' // which side its name goes on
+}
+export interface GlobeModule {
+  module: string
+  order: number // 0 = first to run
+  dir: V3 // unit vector to the middle of its land
+  spread: number // angular radius of its land
+  label: V3
+  nodes: GlobeNode[]
 }
 export interface GlobeEdge {
   id: string
   kind: 'feeds' | 'dep' | 'core'
   from: V3
   to: V3
-  flatFrom: V3
-  flatTo: V3
+  lift: number // how far the line rises above a straight path along the surface
   fromKey: string
   toKey: string
   fromModule: string
   toModule: string
 }
-export interface ModuleAnchor {
-  module: string
-  center: V3 // sphere patch center (label anchor at morph = 1)
-  flatLabel: V3 // label anchor at morph = 0 (above the column)
-  normal: V3
-  synthKey: string | null
-  synthPos: V3
-  dependsOn: string[]
-}
 export interface GlobeLayout {
   nodes: GlobeNode[]
+  modules: GlobeModule[]
   edges: GlobeEdge[]
-  moduleAnchors: ModuleAnchor[]
-  core: { pos: V3; flatPos: V3; r: number }
+  core: V3
 }
 
-const WORLD_UP: V3 = { x: 0, y: 1, z: 0 }
-const WORLD_X: V3 = { x: 1, y: 0, z: 0 }
+const ROW_NORTH = 0.5
+const ROW_SOUTH = -0.36
+const CORE: V3 = [0, -1.26, 0]
+const ON_LAND = 1.012 // checks stand just off the surface
+const HUB_LIFT = 1.03
 
-// East/North tangent frame at a surface point with outward normal n: u = east (along the parallel),
-// v = north (up the meridian toward the +Y pole). Laying every module's column along v makes them all read
-// upright and tidy at any longitude — "with respect to true north". Degenerate only at the actual poles.
-function northBasis(n: V3): { u: V3; v: V3 } {
-  const ref = Math.abs(dot(n, WORLD_UP)) > 0.985 ? WORLD_X : WORLD_UP
-  let u = normalize(cross(ref, n))
-  let vv = normalize(cross(n, u))
-  if (dot(vv, WORLD_UP) < 0) { vv = scale(vv, -1); u = scale(u, -1) } // keep "up" pointing to true north
-  return { u, v: vv }
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+export const angleBetween = (a: V3, b: V3) => Math.acos(Math.max(-1, Math.min(1, dot(a, b) / (Math.hypot(...a) * Math.hypot(...b)))))
+const at = (lon: number, lat: number): V3 => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]
+
+/** Step `east` and `north` (radians along the surface) from the middle of a module's land. */
+function step(dir: V3, east: number, north: number, radius: number): V3 {
+  const reach = Math.hypot(east, north)
+  const flat = Math.hypot(dir[0], dir[2])
+  const e: V3 = [dir[2] / flat, 0, -dir[0] / flat]
+  const n: V3 = [-dir[1] * dir[0] / flat, flat, -dir[1] * dir[2] / flat]
+  const s = reach ? Math.sin(reach) / reach : 0
+  const c = Math.cos(reach)
+  return [0, 1, 2].map((i) => radius * (dir[i] * c + (e[i] * east + n[i] * north) * s)) as unknown as V3
 }
 
-// flat (constellation) layout dims, in world units, centered on the origin in the z=0 plane
-const FW = 34 // overall width
-const FH = 22 // overall height
-const FCOL = 1.7 // horizontal gap between agents in a layer
-const FROW = 2.0 // vertical gap between layers
-
-// Optional flat-position override: when the host (GlobeStage) knows the REAL constellation layout, it passes
-// world positions (one per node key, per module label, and the core) obtained by un-projecting the
-// constellation's on-screen positions onto the flat camera's z=0 plane. The morph then starts from the EXACT
-// constellation, so wrapping into the globe is seamless — no intermediate "globe-flat" layout is ever shown.
-export interface FlatOverride {
-  node: (key: string) => V3 | undefined
-  label: (module: string) => V3 | undefined
-  core?: V3
-}
-
-export function computeGlobeLayout(graph: SwarmGraph, flat?: FlatOverride): GlobeLayout {
-  const { R } = GLOBE
-  const modules = graph.modules
-  const N = Math.max(1, modules.length)
-
-  // ---------- FLAT layout (constellation columns in the z=0 plane) ----------
-  const topCount = N > 3 ? Math.floor(N / 2) : N
-  const flatRows = [
-    { mods: modules.slice(0, topCount), topY: FH * 0.34, padX: 0.18 },
-    { mods: modules.slice(topCount), topY: -FH * 0.02, padX: 0.12 },
-  ]
-  const flatPosByKey = new Map<string, V3>()
-  const flatAnchorByModule = new Map<string, { x: number; topY: number }>()
-  for (const row of flatRows) {
-    const k = row.mods.length
-    row.mods.forEach((m, i) => {
-      const t = k === 1 ? 0.5 : i / (k - 1)
-      const anchorX = -FW / 2 + (row.padX + t * (1 - 2 * row.padX)) * FW
-      flatAnchorByModule.set(m.name, { x: anchorX, topY: row.topY })
-      const layerKeys = Object.keys(m.layers).map(Number).sort((a, b) => a - b)
-      layerKeys.forEach((lk, li) => {
-        const agents = m.layers[String(lk)] || []
-        const yy = row.topY - li * FROW
-        const nn = agents.length
-        agents.forEach((a, j) => {
-          flatPosByKey.set(a.key, { x: anchorX + (j - (nn - 1) / 2) * FCOL, y: yy, z: 0 })
-        })
-      })
-    })
+/** Modules in the order they feed each other. Ties, and anything in a loop, keep the graph's own order. */
+export function feedOrder(modules: { name: string; dependsOn?: string[] }[]): string[] {
+  const known = new Set(modules.map((m) => m.name))
+  const out: string[] = []
+  const placed = new Set<string>()
+  while (out.length < modules.length) {
+    const ready = modules.filter((m) => !placed.has(m.name) && (m.dependsOn ?? []).every((d) => placed.has(d) || !known.has(d)))
+    for (const m of ready.length ? ready : modules.filter((m) => !placed.has(m.name)).slice(0, 1)) { out.push(m.name); placed.add(m.name) }
   }
-  // override the column fallback with the REAL constellation positions when provided → seamless wrap
-  if (flat) for (const key of [...flatPosByKey.keys()]) { const o = flat.node(key); if (o) flatPosByKey.set(key, o) }
-  const flatCore: V3 = flat?.core ?? { x: 0, y: -FH * 0.5, z: 0 }
+  return out
+}
 
-  // ---------- SPHERE layout (Fibonacci module regions) + attach flat positions ----------
-  const core = { pos: v(0, -(R + GLOBE.CORE_BUMP), 0), flatPos: flatCore, r: GLOBE.R_CORE }
+/** Unit vectors for `n` modules, west to east in two rows. */
+export function moduleSpots(n: number): V3[] {
+  const north = Math.ceil(n / 2)
+  const south = n - north
+  return Array.from({ length: n }, (_, i) => {
+    const row = i >> 1
+    return i % 2 === 0
+      ? at((row / north) * 2 * Math.PI, ROW_NORTH)
+      : at(((row + 0.5) / south) * 2 * Math.PI, ROW_SOUTH)
+  })
+}
+
+export function computeGlobeLayout(graph: SwarmGraph): GlobeLayout {
+  const byName = new Map(graph.modules.map((m) => [m.name, m]))
+  const order = feedOrder(graph.modules)
+  const spots = moduleSpots(order.length)
+  let closest = Math.PI
+  spots.forEach((a, i) => spots.slice(i + 1).forEach((b) => { closest = Math.min(closest, angleBetween(a, b)) }))
+
   const nodes: GlobeNode[] = []
-  const edges: GlobeEdge[] = []
-  const anchors: ModuleAnchor[] = []
-
-  modules.forEach((m, i) => {
-    let y = 1 - ((i + 0.5) / N) * (1 + GLOBE.POLE_BIAS)
-    y = Math.max(GLOBE.Y_CLAMP_BOTTOM, Math.min(GLOBE.Y_CLAMP_TOP, y))
-    const rAtY = Math.sqrt(Math.max(0, 1 - y * y))
-    const theta = GOLDEN_ANGLE * i
-    const center = scale({ x: Math.cos(theta) * rAtY, y, z: Math.sin(theta) * rAtY }, R)
-    const normal = normalize(center)
-    const { u: tU, v: tV } = northBasis(normal)
-
-    // North-aligned COLUMN (mirrors the constellation): layers stack down the meridian — the first layer
-    // (gate) sits highest/north, the synthesis layer lands at the foot/south (nearest the Memo at the pole);
-    // agents within a layer spread east-west, centered. The tangent-plane grid is then projected onto the
-    // shell so it curves cleanly onto the surface.
-    const layerKeys = Object.keys(m.layers).map(Number).sort((a, b) => a - b)
-    const L = layerKeys.length
-    let synthKey: string | null = null
-    let synthPos: V3 = onSphere(center, R + GLOBE.BUMP_SYNTH)
-
-    layerKeys.forEach((lk, li) => {
-      const agents = m.layers[String(lk)] || []
-      const yOff = ((L - 1) / 2 - li) * GLOBE.ROW_GAP // li=0 (gate) → north/top; last layer (synth) → south/foot
-      const nn = agents.length
-      agents.forEach((a: AgentNode, j) => {
-        const flatPos = flatPosByKey.get(a.key) || { x: 0, y: 0, z: 0 }
-        const xOff = (nn === 1 ? 0 : j - (nn - 1) / 2) * GLOBE.COL_GAP
-        const local = add(scale(tU, xOff), scale(tV, yOff))
-        const bump = a.isSynthesis ? GLOBE.BUMP_SYNTH : GLOBE.BUMP_SURFACE
-        const pos = onSphere(add(center, local), R + bump)
-        if (a.isSynthesis) { synthKey = a.key; synthPos = pos }
-        nodes.push({ ...a, pos, flatPos, r: a.isSynthesis ? GLOBE.R_SYNTH : GLOBE.R_AGENT })
-      })
+  const modules = order.map<GlobeModule>((name, i) => {
+    const agents = Object.entries(byName.get(name)!.layers).sort(([a], [b]) => Number(a) - Number(b)).flatMap(([, list]) => list)
+    const spread = Math.min(0.27 + 0.013 * agents.length, 0.45 * closest)
+    const dir = spots[i]
+    const coast = agents.filter((a) => !a.isSynthesis)
+    const right = Math.ceil(coast.length / 2)
+    const own: GlobeNode[] = []
+    const add = (a: AgentNode, pos: V3, side: GlobeNode['side']) => {
+      const node = { ...a, index: nodes.length, pos, side }
+      nodes.push(node); own.push(node)
+    }
+    coast.forEach((a, j) => {
+      // Even steps in height, so names beside the checks never run into each other.
+      const onRight = j < right
+      const [k, of] = onRight ? [j, right] : [coast.length - 1 - j, coast.length - right]
+      const height = of === 1 ? 0 : 1 - (2 * k) / (of - 1)
+      const width = Math.sqrt(1 - (0.86 * height) ** 2)
+      add(a, step(dir, (onRight ? 1 : -1) * 0.72 * spread * width, 0.72 * spread * height, ON_LAND), onRight ? 'right' : 'left')
     })
-
-    const fa = flatAnchorByModule.get(m.name) || { x: 0, topY: 0 }
-    anchors.push({
-      module: m.name,
-      center,
-      flatLabel: flat?.label(m.name) ?? { x: fa.x, y: fa.topY + 1.7, z: 0 },
-      normal,
-      synthKey,
-      synthPos,
-      dependsOn: m.dependsOn || [],
-    })
+    agents.filter((a) => a.isSynthesis).forEach((a) => add(a, step(dir, 0, 0, HUB_LIFT), 'hub'))
+    return { module: name, order: i, dir, spread, label: step(dir, 0, 1.12 * spread, 1.02), nodes: own }
   })
 
-  const anchorByModule = new Map(anchors.map((a) => [a.module, a]))
-  const flatSynth = (module: string): V3 => {
-    const a = anchorByModule.get(module)
-    return (a?.synthKey && flatPosByKey.get(a.synthKey)) || flatCore
-  }
-  const flatAnchorV = (module: string): V3 => {
-    const o = flat?.label(module)
-    if (o) return o
-    const fa = flatAnchorByModule.get(module) || { x: 0, topY: 0 }
-    return { x: fa.x, y: fa.topY, z: 0 }
-  }
-
-  for (const a of anchors) {
-    // feeds: each non-synthesis agent → this module's synthesis hub (hidden until hover, like flat)
-    for (const node of nodes) {
-      if (node.module !== a.module || node.isSynthesis) continue
-      edges.push({
-        id: `feeds:${node.key}`,
-        kind: 'feeds',
-        from: node.pos,
-        to: a.synthPos,
-        flatFrom: node.flatPos,
-        flatTo: a.synthKey ? flatPosByKey.get(a.synthKey) || flatAnchorV(a.module) : flatAnchorV(a.module),
-        fromKey: node.key,
-        toKey: a.synthKey || a.module,
-        fromModule: a.module,
-        toModule: a.module,
-      })
+  const hub = new Map(modules.map((m) => {
+    const node = m.nodes.find((n) => n.isSynthesis)
+    return [m.module, { key: node?.key ?? m.module, pos: node?.pos ?? m.dir }]
+  }))
+  const edges: GlobeEdge[] = []
+  for (const m of modules) {
+    const to = hub.get(m.module)!
+    for (const n of m.nodes) {
+      if (n.isSynthesis) continue
+      edges.push({ id: `feeds:${n.key}`, kind: 'feeds', from: n.pos, to: to.pos, lift: 0.02, fromKey: n.key, toKey: to.key, fromModule: m.module, toModule: m.module })
     }
-    // dep: upstream module synthesis → this module (arcs across the globe; flat curves between columns).
-    // On the SPHERE the arc lands on this module's synthesis hub — the same orb `feeds` converge into and
-    // `core` departs from — so every inter-module comet visibly TERMINATES on a real orb. Targeting the bare
-    // region `center` (radius R, below the bumped-out orbs and in the gap between them) made the comet fade
-    // into empty space at the module's location, reading as "not joining any orb". The FLAT endpoint stays the
-    // module header (flatAnchorV) so the morph-0 layout still overlays the constellation exactly (a seamless
-    // crossfade); the endpoint's slide from header to hub is absorbed by the overall wrap motion.
-    for (const dep of a.dependsOn) {
-      const src = anchorByModule.get(dep)
+    for (const dep of byName.get(m.module)!.dependsOn ?? []) {
+      const src = hub.get(dep)
       if (!src) continue
-      edges.push({
-        id: `dep:${dep}->${a.module}`,
-        kind: 'dep',
-        from: src.synthPos,
-        to: a.synthPos,
-        flatFrom: flatSynth(dep),
-        flatTo: flatAnchorV(a.module),
-        fromKey: src.synthKey || dep,
-        toKey: a.synthKey || a.module,
-        fromModule: dep,
-        toModule: a.module,
-      })
+      edges.push({ id: `dep:${dep}->${m.module}`, kind: 'dep', from: src.pos, to: to.pos, lift: 0.03 + 0.055 * angleBetween(src.pos, to.pos), fromKey: src.key, toKey: to.key, fromModule: dep, toModule: m.module })
     }
-    // core: this module's synthesis → the Memo node
-    edges.push({
-      id: `core:${a.module}`,
-      kind: 'core',
-      from: a.synthPos,
-      to: core.pos,
-      flatFrom: flatSynth(a.module),
-      flatTo: flatCore,
-      fromKey: a.synthKey || a.module,
-      toKey: 'core',
-      fromModule: a.module,
-      toModule: 'core',
-    })
+    edges.push({ id: `core:${m.module}`, kind: 'core', from: to.pos, to: CORE, lift: 0.02, fromKey: to.key, toKey: 'core', fromModule: m.module, toModule: 'core' })
   }
+  return { nodes, modules, edges, core: CORE }
+}
 
-  return { nodes, edges, moduleAnchors: anchors, core }
+/** Changes only when something has to be drawn elsewhere. A live run replaces the graph object all the time. */
+export const shapeOf = (graph: SwarmGraph) =>
+  JSON.stringify(graph.modules.map((m) => [m.name, m.dependsOn, Object.entries(m.layers).map(([l, list]) => [l, list.map((a) => [a.key, a.isSynthesis])])]))
+
+const GOLDEN = Math.PI * (3 - Math.sqrt(5))
+
+/** Evenly spread dots as [x, y, z, owner]: the index of the check whose land it is, or -1 for sea. */
+export function globeDots(layout: GlobeLayout, count: number): Float32Array {
+  const out = new Float32Array(count * 4)
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (2 * i + 1) / count
+    const r = Math.sqrt(1 - y * y)
+    const p: V3 = [r * Math.cos(GOLDEN * i), y, r * Math.sin(GOLDEN * i)]
+    let owner = -1
+    for (const m of layout.modules) {
+      const away = angleBetween(p, m.dir)
+      // A coast that is not a perfect circle, and differs from module to module.
+      const turn = Math.atan2(p[1] - m.dir[1], p[0] * m.dir[2] - p[2] * m.dir[0])
+      if (away > m.spread * (1 + 0.07 * Math.sin(3 * turn + m.order * 1.7) + 0.05 * Math.sin(7 * turn + m.order * 2.9))) continue
+      let best = -2
+      for (const n of m.nodes) { const near = dot(p, n.pos); if (near > best) { best = near; owner = n.index } }
+      break
+    }
+    out.set([p[0], p[1], p[2], owner], i * 4)
+  }
+  return out
 }
