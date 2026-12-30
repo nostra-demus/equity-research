@@ -230,7 +230,13 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   // 50m shares at the SEC's close of $19.50, and what follows from it. Each with its own source and day.
   assert.deepEqual([a.market_cap_musd, a.trailing_pe, a.price_to_sales, a.institutions_own_pct], [975, 16.25, 2.44, 70])
   assert.deepEqual([a.sources.size, a.sources.earnings, a.sources.owners], [{ from: 'closes', at: '2026-12-10' }, { from: 'filing', at: '2026-09-30' }, { from: 'funds', at: '2026-09-30' }])
-  assert.deepEqual([a.forward_pe, a.pe_vs_peers_pct, a.price_change_1y_pct, a.insider_own_pct, a.insider_change_pct, a.sales_growth_5y_pct, a.more, a.loss_making], [null, null, null, null, null, null, null, false], 'what no file gives is not known')
+  assert.deepEqual([a.forward_pe, a.pe_vs_peers_pct, a.price_change_1y_pct, a.insider_own_pct, a.insider_trades, a.sales_growth_5y_pct, a.more, a.loss_making], [null, null, null, null, null, null, null, false], 'what no file gives is not known')
+  { // Who inside it bought and sold, for a company whose insiders have to report to the SEC.
+    const people = new Map([['AAA', { bought: 0, sold: 4, end: '2026-09-30' }]])
+    const of = (country: string) => { const c = company('AAA', 'Alpha Inc', 'Semiconductors', {}, { country }); return companyFacts([{ ...c, price: null, finviz: identityOnly(c.finviz) }], null, NOW, null, [], people).get('AAA')! }
+    assert.deepEqual([of('USA').insider_trades, of('USA').sources.trades], [{ bought: 0, sold: 4 }, { from: 'insiders', at: '2026-09-30' }], 'nobody bought is an answer')
+    assert.deepEqual([of('Taiwan').insider_trades, of('Taiwan').sources.trades], [null, undefined], 'a foreign company’s insiders can report at home instead')
+  }
   const b = closed.get('BBB')!; assert.deepEqual([b.market_cap_musd, b.trailing_pe, b.price_to_sales, b.sources], [null, null, null, {}])
   { // The rest of a full filing: a year's cash and dividends stand against the size.
     const full = { ...year, debt: 150e6, operating_income: 80e6, year: { end: '2025-12-31', free_cash: 39e6, dividends: 19.5e6, sales: 380e6, sales_before: 200e6 } }

@@ -3,6 +3,7 @@ import { registerUniverseModel } from './universe-model'
 import { createFilingFacts, createForeignFilings, withForeign } from './filing-facts'
 import { createSecMarket } from './sec-market'
 import { createSecCompanies, usList } from './sec-companies'
+import { createSecInsiders } from './sec-insiders'
 import { createTaiwanFacts } from './taiwan-facts'
 import { createEuropeFacts } from './europe-facts'
 import { registerThemeScreen } from './theme-screen'
@@ -6934,11 +6935,12 @@ const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
 const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filings.json'))
 const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
 const secCompanies = createSecCompanies(path.join(STATE_DIR, 'sec-companies.json'))
+const secInsiders = createSecInsiders(path.join(STATE_DIR, 'sec-insiders.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
-const dailyReaders = [filingFacts, foreignFilings, secMarket, secCompanies, taiwanFacts, europeFacts]
+const dailyReaders = [filingFacts, foreignFilings, secMarket, secCompanies, secInsiders, taiwanFacts, europeFacts]
 registerFilingLinks(app)
-registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts, Europe: europeFacts }, sources: (listed) => dailyReaders.flatMap((reader) => reader.rows(listed)) })
+registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, insiders: secInsiders.read, home: { Taiwan: taiwanFacts, Europe: europeFacts }, sources: (listed) => dailyReaders.flatMap((reader) => reader.rows(listed)) })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })
 

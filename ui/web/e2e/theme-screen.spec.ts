@@ -19,11 +19,11 @@ const supplier = theme.sectors.length
 
 const FILED = { from: 'filing' as const, at: '2026-09-30', agrees: true }
 const READ = { from: 'finviz' as const, at: '2026-12-30' }
-const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: { ...READ, agrees: true, other: 66, other_at: '2026-09-30' }, price: { ...READ, agrees: true, other: 21, other_at: '2026-12-30' } }
+const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: { ...READ, agrees: true, other: 66, other_at: '2026-09-30' }, price: { ...READ, agrees: true, other: 21, other_at: '2026-12-30' }, trades: { from: 'insiders', at: '2026-09-30' } }
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, trailing_pe: null, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
-  insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18, dividend: 1 } }, in_news: true, ai_undercut: false, contracts: [], guidance: [], red_flags: [], legal: [], capacity: [], ...extra })
+  insider_own_pct: 2, insider_trades: { bought: 3, sold: 5 }, institutions_own_pct: 70, price_change_1y_pct: 20, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18, dividend: 1 } }, in_news: true, ai_undercut: false, contracts: [], guidance: [], red_flags: [], legal: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
 const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
   state: 'ok', theme_id: theme.theme_id, scope: { total: 7, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: null, reading: { step: 'fund reports, 2 of 3', failed: false, retry_at: null } }], oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news: { state: 'read', days: 90, reports: 51_200, newest: '2026-12-30T04:40:00Z' }, undercut_by: [{ theme: 'AI disrupts software', rows: ['Application software', 'IT outsourcing'] }],
@@ -367,6 +367,17 @@ test('a filter is added, turned round and removed again', async ({ page, context
   await expect(panel(page).getByRole('button', { name: 'Reset', exact: true })).toHaveCount(0)
 })
 
+test('insiders who bought: a zero is an answer, no report is not', async ({ page, context }) => {
+  const trades = { BEST: { bought: 0, sold: 2 }, MINE: null } as Record<string, ScreenCompany['insider_trades']>
+  await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => (c.ticker in trades ? { ...c, insider_trades: trades[c.ticker], ...(trades[c.ticker] ? {} : { sources: { ...c.sources, trades: undefined } }) } : c)) } }))
+  await panel(page).getByRole('button', { name: 'Add a filter' }).click()
+  await panel(page).getByRole('button', { name: 'Insiders who bought', exact: true }).click()
+  await expect(row(page, 'Insiders who bought')).toHaveAccessibleName('Insiders who bought, in a year, 1 or more: 2 left, 1 removed, incl. 1 not known')
+  await expect(step(page, 'Insiders who bought').locator('.screen__facts')).toContainText('the year to 30 Sept 2026'); await expect(step(page, 'Insiders who bought').getByRole('button', { name: 'Insiders who bought: at least' })).toHaveCount(0)
+  await panel(page).getByRole('button', { name: /^MINE Works/ }).click()
+  await expect(panel(page).locator('.screen__answers > div').last()).toContainText('No number yet')
+})
+
 test('sectors and second-order suppliers are switched by group', async ({ page, context }) => {
   await open(page, context)
   await row(page, 'Sector').click()
@@ -420,7 +431,7 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
   await page.clock.setFixedTime('2026-12-30T12:00:00Z')
   const twse = (at: string) => ({ from: 'twse' as const, at })
   const hon = co('2317.TW', { name: 'Hon Hai (Foxconn)', country: 'Taiwan', exchange: 'TWSE', industry: 'Electronic Components', filing: null, market_cap_musd: 97_560, sales_musd: null, return_pct: 19.3, gross_margin_pct: 6.1, sales_rank: null, sales_share_pct: null, industry_size: null,
-    forward_pe: null, trailing_pe: 13.49, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 41.4, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null,
+    forward_pe: null, trailing_pe: 13.49, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 41.4, sales_growth_5y_pct: null, insider_own_pct: null, insider_trades: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null,
     sources: { size: twse('2026-12-29'), return: twse('2026-09-30'), margin: twse('2026-09-30'), earnings: twse('2026-12-28'), growth: twse('2026-11-30') } })
   await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, hon] } }))
   await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn')
@@ -445,7 +456,7 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   await page.clock.setFixedTime('2026-12-30T12:00:00Z')
   const annual = { from: 'annual' as const, at: '2025-12-31' }; const url = 'https://filings.xbrl.org/969500A1YF1XUYYXS284/2025-12-31/ESEF/FR/0/viewer.html'
   const su = co('SU.PA', { name: 'Schneider Electric', country: 'France', exchange: 'Euronext Paris', industry: 'Specialty Industrial Machinery', filing: { end: '2025-12-31', url }, market_cap_musd: 151_250, sales_musd: 44_000, return_pct: 10, gross_margin_pct: 42.5, forward_pe: null, trailing_pe: 28.65,
-    pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 5.3, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
+    pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 5.3, sales_growth_5y_pct: null, insider_own_pct: null, insider_trades: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
     sources: { size: { from: 'closes' as const, at: '2026-12-14' }, sales: annual, return: annual, margin: annual, earnings: annual, growth: annual } })
   await open(page, context, () => ({ json: { ...screen, scope: { ...screen.scope, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: 301, reading: { step: null, failed: true, retry_at: '2026-12-30T18:40:00Z' } }] }, companies: [...screen.companies, su] } }))
   await row(page, 'Market').click()
@@ -519,7 +530,7 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
 
   const data = panel(page).getByRole('button', { name: /^Data/ })
   await data.click()
-  await expect(panel(page).locator('.screen__check')).toHaveCount(8)
+  await expect(panel(page).locator('.screen__check')).toHaveCount(9)
   await expect(panel(page).getByRole('button', { name: 'Return: Two agree 6, Differ 1, No number 1' })).toHaveAttribute('aria-pressed', 'true')
   const rows = panel(page).locator('.screen__sources li')
   await expect(rows).toHaveText(['SPLT Works SPLT22% Filing ↗, 30 Sept · 8% Finviz, 30 Dec'])
@@ -531,6 +542,8 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(rows.first()).toHaveText(/70% Finviz, 30 Dec · 66% Fund reports, 30 Sept$/)
   await panel(page).getByRole('button', { name: 'Price, 1 year: Two agree 8' }).click()
   await expect(rows.first()).toHaveText(/\+20% Finviz, 30 Dec · \+21% SEC prices, 30 Dec$/)
+  await panel(page).getByRole('button', { name: 'Insider buying: One source 8' }).click()
+  await expect(rows.first()).toHaveText(/3 bought Insider reports, 30 Sept$/)
   await panel(page).getByRole('button', { name: /^Return:/ }).click()
   await data.click()
   await expect(row(page, 'Return on capital')).toBeVisible()
