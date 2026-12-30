@@ -157,7 +157,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
-  const waiting = data.scope.home.filter((h) => h.companies === null)
+  const missing = data.scope.home.flatMap((h) => missingMarket(h) ?? [])
   const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
   const [picks, setPicksState] = useState<Picks>(() => readPicks(store.read(picksKey), data.groups))
   const [at, setAt] = useState<StepId | null>(null)
@@ -236,8 +236,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       <FunnelStep key={s.id} stage={s} kept={kept(s)} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings} onRemove={tested?.group ? () => { setSettings(removeStep(settings, tested)); setAt(null) } : undefined}>
         {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'],
             ['Listed', tradesIn(reached).map((t) => `${t.home ? `only in ${t.home}` : 'in the US'} ${count(t.n)}`).join(' · ')],
-            ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}${h.reading?.step ? ' so far' : ''}`]))].join(' · ')}`],
-            ...waiting.map((h): [string, string] => ['Missing', `${missingMarket(h)}. Nobody listed only there is in the funnel`])]} /></>
+            ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}${h.reading ? ' so far' : ''}`]))].join(' · ')}`],
+            ...missing.map((text): [string, string] => ['Missing', text])]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
           : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}

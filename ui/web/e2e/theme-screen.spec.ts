@@ -446,8 +446,9 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   const su = co('SU.PA', { name: 'Schneider Electric', country: 'France', exchange: 'Euronext Paris', industry: 'Specialty Industrial Machinery', filing: { end: '2025-12-31', url }, market_cap_musd: 151_250, sales_musd: 44_000, return_pct: 10, gross_margin_pct: 42.5, forward_pe: null, trailing_pe: 28.65,
     pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 5.3, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
     sources: { size: { from: 'closes' as const, at: '2026-12-14' }, sales: annual, return: annual, margin: annual, earnings: annual, growth: annual } })
-  await open(page, context, () => ({ json: { ...screen, scope: { ...screen.scope, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: 301 }] }, companies: [...screen.companies, su] } }))
+  await open(page, context, () => ({ json: { ...screen, scope: { ...screen.scope, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: 301, reading: { step: null, failed: true, retry_at: '2026-12-30T18:40:00Z' } }] }, companies: [...screen.companies, su] } }))
   await row(page, 'Market').click()
+  await expect(step(page, 'Market').locator('.screen__facts')).toContainText(/Europe 301 so farMissingEurope could not be read in full, next try at \d/)
   await step(page, 'Market').getByRole('button', { name: /^Europe/ }).click()
   await panel(page).getByRole('button', { name: /^Schneider/ }).click()
   const answers = panel(page).locator('.screen__answers > div')

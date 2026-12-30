@@ -351,11 +351,14 @@ try {
     registerThemeScreen(whole, { repoRoot: root, universe: async () => ({ rows, news: archive, failed: null }), filings: async () => null, home: { Europe: { read: async () => read, status: () => status } } })
     const see = async () => (await whole.inject({ url: `/api/swarm/theme-screen?${here}` })).json()
     const without = await see(); assert.deepEqual([without.scope.home, without.companies.filter((c: any) => c.ticker === 'SU.PA')], [[{ market: 'Europe', companies: null, reading: { step: null, failed: true, retry_at: AT } }], []], 'nobody from a market that is not read yet')
-    assert.ok(isThemeScreenRead(without)); read = { companies }; status = { ...status, state: 'read', error: null, retry_at: AT }; const real = Date.now; Date.now = () => real() + 120_000
+    assert.ok(isThemeScreenRead(without)); read = { companies }; status = { ...status, state: 'partly' }; const real = Date.now; Date.now = () => real() + 120_000
     try {
       const body = await see(); const su = body.companies.find((c: any) => c.ticker === 'SU.PA')
-      assert.ok(isThemeScreenRead(body)); assert.deepEqual(body.scope.home, [{ market: 'Europe', companies: 1 }])
+      assert.ok(isThemeScreenRead(body)); assert.deepEqual(body.scope.home, [{ market: 'Europe', companies: 1, reading: { step: null, failed: true, retry_at: AT } }], 'some companies are not the whole market')
       assert.deepEqual([su.country, su.exchange, su.gross_margin_pct, su.sources.margin, su.more.values.operating_margin, su.more.from, su.more.at, su.filing.url], ['France', 'Euronext Paris', 42.5, { from: 'annual', at: '2025-12-31' }, 16.3, 'annual', '2025-12-31', 'https://filings.xbrl.org/su'])
+      // Read again a day later: what is there is the whole market, so nothing is missing meanwhile.
+      status = { ...status, state: 'reading', step: 'exchange rates', read_at: AT, error: null }; Date.now = () => real() + 240_000
+      assert.deepEqual((await see()).scope.home, [{ market: 'Europe', companies: 1 }])
     } finally { Date.now = real; await whole.close(); put('screener/themes/screen_map.json', good) }
   }
   // The browser refuses a shape it does not know.

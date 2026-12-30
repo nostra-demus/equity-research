@@ -137,7 +137,7 @@ export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
       /** What the numbers cover, and how old they are. `total`: the US-listed companies. `home`: the other markets that are
        *  read, with how many companies each gave. null: not read yet, so nobody from there is here. `reading`: only while
-       *  a market is not read in full, with what is being read now, or that the last try failed and when the next one is. */
+       *  a market was never read in full or its last read fell short, with what is being read now or when the next try is. */
       /** `stopped`: Finviz bars programs, so its numbers are the last ones read and stay as they are. */
       scope: { total: number; home: { market: string; companies: number | null; reading?: { step: string | null; failed: boolean; retry_at: string | null } }[]; oldest: string | null; newest: string | null; stopped?: true }
       filings_end: string | null

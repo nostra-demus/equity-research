@@ -223,10 +223,12 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
     ['The company’s SEC filing, else Finviz. Taiwan: its exchange', 'The company’s SEC filing, else Finviz. Taiwan: its exchange. Europe: its yearly report', 'Finviz only'])
   const listed = (ticker: string, from: 'finviz' | 'closes' | 'twse', country: string) => co(ticker, { country, market_cap_musd: 9000, sources: { size: { from, at: '2026-11-30' } } })
   assert.deepEqual(tradesIn([listed('ASML', 'finviz', 'Netherlands'), listed('SU.PA', 'closes', 'France'), listed('2317.TW', 'twse', 'Taiwan'), listed('CAT', 'finviz', 'USA')]), [{ home: null, n: 2 }, { home: 'Europe', n: 1 }, { home: 'Taiwan', n: 1 }])
-  const europe = (reading?: { step: string | null; failed: boolean; retry_at: string | null }) => missingMarket({ market: 'Europe', companies: null, reading })
-  assert.deepEqual([europe(), europe({ step: null, failed: false, retry_at: null }), europe({ step: 'yearly reports, 12 of 300', failed: false, retry_at: null }), europe({ step: null, failed: true, retry_at: null })],
-    ['Europe, not read yet', 'Europe, not read yet', 'Europe is being read now: yearly reports, 12 of 300', 'Europe could not be read'])
-  assert.match(europe({ step: null, failed: true, retry_at: '2026-12-30T18:40:00Z' }), /^Europe could not be read, next try at \d/)
+  const europe = (companies: number | null, reading?: { step: string | null; failed: boolean; retry_at: string | null }) => missingMarket({ market: 'Europe', companies, reading })
+  const none = '. Nobody listed only there is in the funnel'
+  const reading = { step: 'yearly reports, 12 of 300', failed: false, retry_at: null }; const failed = { step: null, failed: true, retry_at: null }
+  assert.deepEqual([europe(null), europe(null, { ...reading, step: null }), europe(null, reading), europe(null, failed)], [`Europe, not read yet${none}`, `Europe, not read yet${none}`, `Europe is being read now: yearly reports, 12 of 300${none}`, `Europe could not be read${none}`])
+  assert.deepEqual([europe(301), europe(25, reading), europe(25, failed)], [null, 'Europe is being read now: yearly reports, 12 of 300', 'Europe could not be read in full'], 'some companies are not the whole market')
+  assert.match(europe(25, { ...failed, retry_at: '2026-12-30T18:40:00Z' })!, /^Europe could not be read in full, next try at \d/)
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
 }
