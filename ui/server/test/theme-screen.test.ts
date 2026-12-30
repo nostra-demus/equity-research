@@ -70,7 +70,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 { // 2. Missing is missing; a loss is a loss; a bank is measured on equity; a property trust has no P/E.
   const facts = companyFacts([
     company('AAA', 'Alpha Inc', 'Semiconductors', { roi: 22, roe: 40, forwardPE: 18.44, salesQoQ: 12, eps: 2 }),
-    company('LOS', 'Loser Inc', 'Semiconductors', { eps: -3, forwardPE: null }), company('DIP', 'Dipping Inc', 'Semiconductors', { eps: 2, forwardPE: -14 }), company('DIM', 'Dim Inc', 'Semiconductors', { forwardPE: -14 }), company('TRN', 'Turning Inc', 'Semiconductors', { eps: -3, forwardPE: 25 }), company('UNK', 'Unknown Inc', 'Semiconductors', {}, { signals: null }),
+    company('LOS', 'Loser Inc', 'Semiconductors', { eps: -3, forwardPE: null }), company('DIP', 'Dipping Inc', 'Semiconductors', { eps: 2, forwardPE: -14 }), company('FCL', 'Forecast Loss Inc', 'Semiconductors', { forwardPE: -14 }), company('TRN', 'Turning Inc', 'Semiconductors', { eps: -3, forwardPE: 25 }), company('UNK', 'Unknown Inc', 'Semiconductors', {}, { signals: null }),
     company('JPM', 'JPMorgan', 'Banks - Diversified', { roi: 3, roe: 16 }, { sector: 'Financial' }), company('PLD', 'Prologis', 'REIT - Industrial', { forwardPE: 44, eps: 3 }),
     company('NEW', 'News Inc', 'Semiconductors', {}, { signals: { results: [news('Results up', 'positive', '2026-11-01')], guidance: [news('Outlook cut', 'negative', '2026-12-01')], legal: [news('Sued', 'negative'), news('Case closed', 'positive')], governance: [news('CFO leaves', 'negative', '2026-12-22')] } }),
     company('DIM', 'Dim Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown')] } }), company('DIR', 'Dire Inc', 'Semiconductors', {}, { signals: { legal: [news('Court date set', 'unknown'), news('Fined', 'negative')] } }),
@@ -78,7 +78,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const get = (t: string) => facts.get(t)!
   assert.equal(get('AAA').return_pct, 22); assert.equal(get('AAA').return_basis, 'capital'); assert.equal(get('AAA').loss_making, false); assert.equal(get('AAA').order_book!.now, 120)
   assert.equal(get('LOS').forward_pe, null); assert.equal(get('LOS').loss_making, true)
-  assert.deepEqual(['DIP', 'DIM', 'TRN'].map((t) => [get(t).forward_pe, get(t).loss_making]), [[null, true], [null, true], [25, false]], 'the forecast decides before last year does')
+  assert.deepEqual(['DIP', 'FCL', 'TRN'].map((t) => [get(t).forward_pe, get(t).loss_making]), [[null, true], [null, true], [25, false]], 'the forecast decides before last year does')
   assert.deepEqual([get('UNK').return_pct, get('UNK').forward_pe, get('UNK').sales_growth_pct, get('UNK').loss_making, get('UNK').red_flags, get('UNK').guidance], [null, null, null, false, null, null])
   assert.equal(get('JPM').return_pct, 16); assert.equal(get('JPM').return_basis, 'equity')
   assert.equal(get('PLD').forward_pe, null); assert.equal(get('PLD').loss_making, false)
