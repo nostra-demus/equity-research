@@ -517,7 +517,7 @@ export interface CalendarEvent {
   importance: 'high' | 'medium' | 'low' | null // macro
   source: string // nasdaq | nse | bea
 }
-export interface CalendarHealth { source: string; ok: boolean; at: string | null; count: number; note?: string }
+export interface CalendarHealth { source: string; ok: boolean; at: string | null; count: number; note?: string; not_read?: true }
 export interface CalendarSnapshot {
   as_of: string
   stale: boolean
@@ -822,7 +822,7 @@ export const api = {
     return get(`/api/news/diagnostics/trend/events?${query.toString()}`, 15_000)
   },
   newsSources: async (): Promise<SourcesReport> => {
-    if ((await ensureMode()) === 'static') return { updated_at: new Date().toISOString(), counts: { total: 0, healthy: 0, quiet: 0, failing: 0, idle: 0 }, sources: [] }
+    if ((await ensureMode()) === 'static') return { updated_at: new Date().toISOString(), counts: { total: 0, healthy: 0, quiet: 0, failing: 0, idle: 0, barred: 0 }, sources: [] }
     return get(`/api/news/sources`)
   },
   // Optional filters (the same ArchiveQuery keys /search takes) apply server-side at the read site, so a

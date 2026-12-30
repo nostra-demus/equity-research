@@ -673,130 +673,29 @@ function tinyPdf(lines: string[]): Buffer {
   )
 }
 
-const ASX_EVENT_ID = 'EVT-test-ton-asx'
-const ASX_URL = 'https://www.asx.com.au/markets/trade-our-cash-market/announcements.TON?key=2924-03106938-6A1332187'
-const ASX_DOC_URL = 'https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03106938-6A1332187'
-const ANNOUNCEMENT_TEXT =
-  'Triton Minerals said completion of the sale of its Mozambique graphite assets did not occur on 1 July 2026 ' +
-  'because NQM failed to take the steps required of it, and Triton has issued a default notice requiring completion by Thursday 9 July 2026.'
 const INTERSTITIAL_HTML =
   '<html><head><meta property="article:published_time" content="2025-08-22T09:30:00Z"></head><body>' +
   '<p>An email containing a verification link has been sent to {{verificationEmail}}. All company announcements are also available to view via brokers and news agencies.</p>' +
   '<p>The access to and use of information made available on the ASX website, including Market Announcements, is subject to the terms of use. Market data is provided and copyrighted by LSEG Data and Analytics and Morningstar. Click for restrictions.</p>' +
   '<p>By clicking agree and proceed below, you acknowledge that you have read this notice and the Terms of Use and agree to be bound by them.</p>' +
   '</body></html>'
-const TON_BRIEF: ArticleBrief = {
-  gist: ['NQM failed to complete the Mozambique graphite asset sale by 1 July 2026; Triton issued a default notice requiring completion by 9 July 2026.'],
-  companies: [{ name: 'Triton Minerals', ticker: 'TON', role: 'subject', listing_status: 'public', listing_country: 'Australia', exchange: 'ASX' }],
-  beneficiaries: [], exposed: [], theme: 'deals_takeovers',
-}
 
-await check('INCIDENT 1 e2e: an ASX filing reads the PDF document itself — the interstitial can never become THE STORY', async () => {
+// The letterhead-suppression is scoped to the letterhead-prone BSE/NSE HOST, NOT to every direct PDF. A
+// DIRECT-PDF filing elsewhere opens with the REAL announcement, not a cover page (story-floor.ts / CLAUDE.md §27).
+// When its PDF READS (so it is not bodyless) but the LLM MISSES, the fallback must keep that real body: flooring
+// it for a generic headline would DISCARD the primary source (§4). The assertion keys on body-only tokens that
+// never appear in the headline floor.
+await check('a direct-PDF regulatory filing whose PDF read but the LLM missed keeps its real body, not the generic floor', async () => {
+  const PDF_URL = 'https://www.sebi.gov.in/filings/2026/0708/byd-announcement.pdf'
+  const PDF_EVENT_ID = 'EVT-test-direct-pdf'
   const { repoRoot, stateDir } = tmpRepoItems([{
-    event_id: ASX_EVENT_ID,
-    headline: 'TON: Completion delay and issue of default notice [price-sensitive]',
-    url: ASX_URL, source_name: 'ASX (Australia Exchange Filing)', region: 'OTHER',
-    input_nature: 'exchange_announcement', companies: [{ name: 'Triton Minerals', ticker: 'TON' }], event_types: ['forecast_changed'],
-  }])
-  const calls: string[] = []
-  const llmBodies: string[] = []
-  const fetchFn = (async (input: any, init?: any) => {
-    const url = String(input?.url || input)
-    calls.push(url)
-    if (url.includes('/chat/completions')) {
-      llmBodies.push(String(init?.body || ''))
-      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(TON_BRIEF) }, finish_reason: 'stop' }], usage: { total_tokens: 200 } }), { status: 200, headers: { 'content-type': 'application/json' } })
-    }
-    if (url.startsWith(ASX_DOC_URL)) return new Response(tinyPdf(['For personal use only', ANNOUNCEMENT_TEXT]), { status: 200, headers: { 'content-type': 'application/pdf' } })
-    // the viewer page — MUST never be fetched, but if it were, this is what it serves
-    return new Response(INTERSTITIAL_HTML, { status: 200, headers: { 'content-type': 'text/html' } })
-  }) as typeof fetch
-  const r = await enrichEvent({ event_id: ASX_EVENT_ID }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
-  assert.ok(r.gist && r.gist.length, 'the filing read produced a real gist')
-  assert.deepEqual(r.read_from, { kind: 'filing_doc', url: ASX_DOC_URL }, 'provenance says: read from the filing document')
-  assert.ok(!calls.some((u) => u.includes('asx.com.au/markets')), 'the interstitial viewer page is never fetched')
-  assert.equal(r.published, undefined, 'no stale meta date leaks in as Published')
-  assert.ok(llmBodies.length === 1 && llmBodies[0].includes('Mozambique graphite'), 'the LLM read the PDF text, not page chrome')
-  assert.ok(!/verification link|terms of use/i.test(JSON.stringify([r.summary, r.gist])), 'no interstitial text anywhere in the story')
-  assert.equal(r.complete, true, 'a documented read is complete')
-})
-
-await check('INCIDENT 1 floor: when the filing PDF is unreadable, the story falls to the honest floor — never the interstitial', async () => {
-  const { repoRoot, stateDir } = tmpRepoItems([{
-    event_id: ASX_EVENT_ID,
-    headline: 'TON: Completion delay and issue of default notice [price-sensitive]',
-    url: ASX_URL, source_name: 'ASX (Australia Exchange Filing)', region: 'OTHER',
-    input_nature: 'exchange_announcement', companies: [{ name: 'Triton Minerals', ticker: 'TON' }], event_types: ['forecast_changed'],
-  }])
-  const fetchFn = (async (input: any) => {
-    const url = String(input?.url || input)
-    if (url.startsWith(ASX_DOC_URL)) return new Response('x', { status: 503 })
-    return new Response(INTERSTITIAL_HTML, { status: 200, headers: { 'content-type': 'text/html' } })
-  }) as typeof fetch
-  const r = await enrichEvent({ event_id: ASX_EVENT_ID }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
-  assert.ok(r.summary && /completion delay|default notice/i.test(r.summary), `floor restates the disclosure, got: ${r.summary}`)
-  assert.ok(!/verification link|agree and proceed|terms of use/i.test(r.summary || ''), 'interstitial text never leaks into the floor')
-  assert.equal(r.published, undefined, 'no stale meta date')
-})
-
-// The Adani-QIP defect, end-to-end: a BSE exchange filing whose PDF document READS (so it is NOT bodyless —
-// the old `if (bodylessFiling) return floor` early-out does not fire) but the LLM body read MISSES (returns
-// no usable brief). The document opening we hold is the cover-page letterhead (registered address, CIN,
-// phone/fax, scrip codes) FOLLOWED BY the real disclosure after a colonless "Sub " line (PDF extraction drops
-// the ":"). The letterhead is stripped and the real "Sub" body — the filing's own words (§4) — becomes THE
-// STORY (it outranks the terse headline floor), while none of the letterhead boilerplate leaks.
-await check('INCIDENT 1 / Adani-QIP e2e: a filing whose PDF read but the LLM missed surfaces the real colonless-"Sub" body, never the letterhead', async () => {
-  const PDF_URL = 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/adani-qip.pdf'
-  const ADANI_EVENT_ID = 'EVT-test-adani-qip'
-  const { repoRoot, stateDir } = tmpRepoItems([{
-    event_id: ADANI_EVENT_ID,
-    headline: 'Adani Enterprises Ltd: Allotment of Equity Share to Eligible Qualified Institutional Investors',
-    url: PDF_URL, source_name: 'BSE / NSE Exchange Filing', region: 'IN',
-    input_nature: 'exchange_announcement',
-    companies: [{ name: 'Adani Enterprises Ltd', ticker: 'ADANIENT' }], event_types: ['capital_actions'],
-  }])
-  // the PDF's own opening — pure cover-page letterhead, exactly what leaked in the reported screenshot
-  const LETTERHEAD = [
-    'Adani Enterprises Limited Am Shantigram, Near Vaishno Devi Circle, S. G. Highway, Khodiyar Ahmedabad 382421 Gujarat India',
-    'Tel +91 79 2656 5555 Fax +91 79 2555 5500 investor.ael@adani.com www.adanienterprises.com CIN L51100GJ1993PLC019067',
-    'Registered Office BSE Limited P J Towers, Dalal Street, Mumbai 400001 Scrip Code 512599 Scrip Code ADANIENT',
-    'Sub Qualified institutions placement of equity shares of face value 1 each by Adani Enterprises Limited',
-  ]
-  const MISS_BRIEF: ArticleBrief = { gist: [], companies: [], beneficiaries: [], exposed: [], theme: 'capital_actions' } // the LLM read produced nothing usable
-  const fetchFn = (async (input: any, init?: any) => {
-    const url = String(input?.url || input)
-    if (url.includes('/chat/completions')) {
-      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(MISS_BRIEF) }, finish_reason: 'stop' }], usage: { total_tokens: 120 } }), { status: 200, headers: { 'content-type': 'application/json' } })
-    }
-    if (url.startsWith(PDF_URL)) return new Response(tinyPdf(LETTERHEAD), { status: 200, headers: { 'content-type': 'application/pdf' } })
-    return new Response('should not be fetched', { status: 404 })
-  }) as typeof fetch
-  const r = await enrichEvent({ event_id: ADANI_EVENT_ID }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
-  assert.ok(!r.gist?.length, 'no fabricated gist from a letterhead-only read')
-  assert.ok(r.summary && /Adani Enterprises/i.test(r.summary), `names the issuer, got: ${r.summary}`)
-  assert.ok(r.summary && /Qualified institutions placement/i.test(r.summary), `carries the real "Sub" disclosure body — the strip path ran, not the floor, got: ${r.summary}`)
-  assert.ok(!/CIN|Dalal Street|Vaishno Devi|Fax|2656 5555/i.test(r.summary || ''), `letterhead leaked as THE STORY: ${r.summary}`)
-})
-
-// ---- HKEX regression (Codex review on #189): the letterhead-suppression must be scoped to the letterhead-
-// prone BSE/NSE HOST, NOT to every direct PDF. A DIRECT-PDF filing on ANOTHER exchange (HKEXnews) opens with
-// the REAL announcement, not a cover page (story-floor.ts / CLAUDE.md §27). When its PDF READS (so it is not
-// bodyless) but the LLM MISSES, the fallback must keep that real body — flooring it for a generic headline
-// would DISCARD the primary source (§4). Passing `bodylessFiling` (= BSE/NSE host OR any .pdf) as the
-// attachment signal wrongly caught this HKEX .pdf; the fix passes a host-scoped signal so it does not.
-// Expected value pinned to §4 (the filing document IS the primary source, floor is a last resort), NOT to
-// current code behaviour: the assertion keys on body-only tokens that never appear in the headline floor.
-await check('INCIDENT 1 / HKEX regression: a direct-PDF HKEX filing whose PDF read but the LLM missed keeps its real body, not the generic floor', async () => {
-  const HKEX_URL = 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070800123.pdf'
-  const HKEX_EVENT_ID = 'EVT-test-hkex-pdf'
-  const { repoRoot, stateDir } = tmpRepoItems([{
-    event_id: HKEX_EVENT_ID,
+    event_id: PDF_EVENT_ID,
     headline: 'BYD Company Limited: Voluntary Announcement',
-    url: HKEX_URL, source_name: 'HKEXnews (HK Exchange Filing)', region: 'CN',
+    url: PDF_URL, source_name: 'Securities and Exchange Board of India (SEBI)', region: 'IN',
     input_nature: 'exchange_announcement',
     companies: [{ name: 'BYD Company Limited', ticker: '1211' }], event_types: ['operational_update'],
   }])
-  // the PDF's own opening — a REAL HKEX announcement body (NOT cover-page letterhead). tinyPdf forbids parens.
+  // the PDF's own opening — a REAL announcement body (NOT cover-page letterhead). tinyPdf forbids parens.
   const ANNOUNCEMENT = [
     'BYD Company Limited announced that its new energy vehicle sales reached 500000 units in June 2026',
     'a year on year increase of 35 percent driven by strong demand for its Dynasty and Ocean series overseas',
@@ -807,13 +706,13 @@ await check('INCIDENT 1 / HKEX regression: a direct-PDF HKEX filing whose PDF re
     if (url.includes('/chat/completions')) {
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(MISS_BRIEF) }, finish_reason: 'stop' }], usage: { total_tokens: 120 } }), { status: 200, headers: { 'content-type': 'application/json' } })
     }
-    if (url.startsWith(HKEX_URL)) return new Response(tinyPdf(ANNOUNCEMENT), { status: 200, headers: { 'content-type': 'application/pdf' } })
+    if (url.startsWith(PDF_URL)) return new Response(tinyPdf(ANNOUNCEMENT), { status: 200, headers: { 'content-type': 'application/pdf' } })
     return new Response('should not be fetched', { status: 404 })
   }) as typeof fetch
-  const r = await enrichEvent({ event_id: HKEX_EVENT_ID }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
+  const r = await enrichEvent({ event_id: PDF_EVENT_ID }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
   // tokens that appear ONLY in the document body, never in the headline-derived floor — so a regression that
-  // floored this real HKEX body FAILS here (the floor's "Subject — Voluntary Announcement" carries none of them).
-  assert.ok(r.summary && /new energy vehicle sales|500000 units|35 percent/i.test(r.summary), `the real HKEX announcement body should lead, got: ${r.summary}`)
+  // floored this real body FAILS here (the floor's "Subject — Voluntary Announcement" carries none of them).
+  assert.ok(r.summary && /new energy vehicle sales|500000 units|35 percent/i.test(r.summary), `the real announcement body should lead, got: ${r.summary}`)
 })
 
 await check('INCIDENT 1 non-filing page: a consent interstitial on ANY site yields the floor + an honest note, no junk, no stale date', async () => {

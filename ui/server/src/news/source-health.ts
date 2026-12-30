@@ -5,10 +5,12 @@
 //   2. LAST DATA — derived from the firehose on disk: when an item from each source last arrived, and
 //      how many in the last 24h / 7d.
 // Combined into a health verdict (healthy / quiet / failing / idle) per source. Read-only + never throws.
+// Sources that forbid programs are listed too, as 'barred': nothing reads them, and the gap stays in sight.
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { readFeed } from './feed'
+import { barsPrograms } from './sources/approved-domains'
 
 const HEALTH_FILE = 'news-source-health.json'
 
@@ -78,14 +80,15 @@ export function recordRssHealth(stateDir: string, outcomes: Map<string, {
   }
 }
 
-export type Health = 'healthy' | 'quiet' | 'failing' | 'idle'
+export type Health = 'healthy' | 'quiet' | 'failing' | 'idle' | 'barred'
 export interface SourceRow {
   id?: string // stable per connection; RSS uses the configured primary URL, so duplicate publishers stay separate
   name: string
   url?: string | null
   region: string
   feed_type: string // 'news' | 'filing' | 'recall' (RSS: inferred from source_name; adapters: fixed)
-  via: string // rss | gdelt | nse | hkex | asx | gov
+  via: string // rss | gdelt | gov | reddit | none (barred)
+  terms_url?: string // barred only: the page with the terms that forbid it
   health: Health
   last_data_at: string | null // when an item from this source last arrived (firehose)
   items_24h: number
@@ -110,7 +113,7 @@ export interface SourceCoverageGroup {
 }
 export interface SourcesReport {
   updated_at: string
-  counts: { total: number; healthy: number; quiet: number; failing: number; idle: number }
+  counts: { total: number; healthy: number; quiet: number; failing: number; idle: number; barred: number }
   coverage?: {
     connection_coverage_pct: number
     groups: SourceCoverageGroup[]
@@ -121,6 +124,13 @@ export interface SourcesReport {
 }
 
 const MS_H = 3_600_000
+// What nothing here reads, because the terms of the site forbid programs. No approved feed covers the same filings.
+const BARRED = [
+  { name: 'Hong Kong company filings (HKEXnews)', region: 'HK', host: 'hkexnews.hk' },
+  { name: 'Australian company filings (ASX)', region: 'AU', host: 'asx.com.au' },
+  { name: 'Text of Indian company filings (NSE). Headlines come from its own feeds', region: 'IN', host: 'nseindia.com' },
+  { name: 'Text of Indian company filings (BSE). Headlines come from its own feeds', region: 'IN', host: 'bseindia.com' },
+]
 // "Failing" must mean a SUSTAINED problem, not one unlucky cycle. undici raises a generic "fetch failed"
 // for transient host-level network blips (a momentary DNS/connectivity hiccup, the laptop waking), and
 // when one lands it tends to hit ~every feed in the same cycle — then the next cycle recovers. So a feed
@@ -145,7 +155,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
   const nowMs = now.getTime()
   const empty: SourcesReport = {
     updated_at: now.toISOString(),
-    counts: { total: 0, healthy: 0, quiet: 0, failing: 0, idle: 0 },
+    counts: { total: 0, healthy: 0, quiet: 0, failing: 0, idle: 0, barred: 0 },
     coverage: { connection_coverage_pct: 0, groups: [], critical_gaps: [], repair_active: 0 },
     sources: [],
   }
@@ -162,9 +172,6 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
     }
     const ADAPTERS: { name: string; via: string; feed_type: string; region: string }[] = [
       { name: 'GDELT — global press index', via: 'gdelt', feed_type: 'news', region: 'GLOBAL' },
-      { name: 'BSE / NSE Exchange Filing', via: 'nse', feed_type: 'filing', region: 'IN' },
-      { name: 'HKEXnews (HK Exchange Filing)', via: 'hkex', feed_type: 'filing', region: 'HK' },
-      { name: 'ASX (Australia Exchange Filing)', via: 'asx', feed_type: 'filing', region: 'AU' },
       { name: 'openFDA — drug/device recalls + clearances', via: 'gov', feed_type: 'recall', region: 'US' },
       { name: 'Reddit — social discovery (capped)', via: 'reddit', feed_type: 'social', region: 'GLOBAL' },
     ]
@@ -256,6 +263,13 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
       })
     }
 
+    // 5. the gaps, in the same list: last_data_at is null even where older items are still on file, because none will come
+    for (const b of BARRED) {
+      const terms = barsPrograms(b.host)
+      if (terms) rows.push({ id: `barred:${b.host}`, name: b.name, url: null, region: b.region, feed_type: 'filing', via: 'none', terms_url: terms, health: 'barred',
+        last_data_at: null, items_24h: 0, items_7d: 0, fetch_status: null, last_error: null, last_ok_at: null, repair: { state: 'none', fallback_covered: false, action: null } })
+    }
+
     // Redundancy is judged by function + region, not publisher name. It does not claim the source set is
     // complete; it answers the narrower operational question: if one connection is down, is another live
     // connection still covering the same class of data?
@@ -294,12 +308,12 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
       }
     }
 
-    // sort: failing first (the problems, pinned at the very top), then the healthy bulk, then quiet,
+    // sort: failing first (the problems, pinned at the very top), then the barred gaps, the healthy bulk, quiet,
     // then idle; within a tier, freshest data first.
-    const order: Record<Health, number> = { failing: 0, healthy: 1, quiet: 2, idle: 3 }
+    const order: Record<Health, number> = { failing: 0, barred: 1, healthy: 2, quiet: 3, idle: 4 }
     rows.sort((a, b) => order[a.health] - order[b.health] || (Date.parse(b.last_data_at || '0') || 0) - (Date.parse(a.last_data_at || '0') || 0) || a.name.localeCompare(b.name))
 
-    const counts = { total: rows.length, healthy: 0, quiet: 0, failing: 0, idle: 0 }
+    const counts = { total: rows.length, healthy: 0, quiet: 0, failing: 0, idle: 0, barred: 0 }
     for (const r of rows) counts[r.health]++
     const workingConnections = counts.healthy + counts.quiet
     return {
