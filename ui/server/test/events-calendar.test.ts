@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import {
   parseNasdaqEarnings, parseBeaIcs,
-  buildNasdaqEarningsUrl, getCalendar, _resetCalendarCache,
+  buildNasdaqEarningsUrl, getCalendar, _resetCalendarCache, INDIA_FEED, meetingDay, noteIndiaResults,
 } from '../src/news/events-calendar'
 
 let passed = 0
@@ -92,18 +92,89 @@ function mockFetch(opts: { failMacro?: boolean; failUs?: boolean } = {}): typeof
   }) as unknown as typeof fetch
 }
 
+// India's half costs no request: a news cycle leaves what NSE's feed of board meetings said, and how the feed answered.
+const notice = (title: string, snippet: string, seendate = '2026-07-10T06:00:00Z') => ({ title, snippet, seendate, url: 'https://nsearchives.nseindia.com/corporate/X.pdf', domain: 'nsearchives.nseindia.com', via: 'rss' as const, source_name: 'NSE India — Board Meetings (RSS)' })
+const feedRead = (dir: string, lastOkAt: string) => fs.writeFileSync(path.join(dir, 'news-source-health.json'), JSON.stringify({ [INDIA_FEED]: { status: 'unchanged', at: lastOkAt, lastOkAt } }))
+const india = (dir: string) => { _resetCalendarCache(); return getCalendar({ fetchFn: mockFetch(), now: NOW, stateDir: dir }).then((snap) => ({ snap: snap!, dates: snap!.events.filter((e) => e.source === 'nse').map((e) => [e.title, e.date]), health: snap!.health.find((h) => h.source === 'nse')! })) }
+
 await check('getCalendar: all sources good → merged, forward, date-sorted, all-healthy', async () => {
-  _resetCalendarCache()
-  const snap = (await getCalendar({ fetchFn: mockFetch(), now: NOW, stateDir: fs.mkdtempSync(path.join(tmp, 'a')) }))!
-  assert.ok(snap, 'enabled by default')
+  const dir = fs.mkdtempSync(path.join(tmp, 'a'))
+  noteIndiaResults(dir, [notice('Acme Limited: board meeting 15-Jul-2026, Financial Results', 'Financial Results |Meeting Date: 15-Jul-2026')], NOW()); feedRead(dir, '2026-07-13T11:55:00Z')
+  const { snap, health } = await india(dir)
   assert.equal(snap.stale, false, 'all fresh')
-  assert.ok(snap.events.length >= 2)
+  assert.ok(snap.events.length >= 3)
   // sorted soonest-first, and the macro release first within a day
   assert.ok(snap.events[0].date <= snap.events[snap.events.length - 1].date)
   assert.equal(snap.events[0].date, '2026-07-13'); assert.equal(snap.events[0].kind, 'macro')
-  assert.ok(snap.health.filter((h) => !h.not_read).every((h) => h.ok), 'every source healthy')
-  const india = snap.health.find((h) => h.source === 'nse')!
-  assert.ok(india.not_read && !india.ok && india.at === null && /NSE does not let programs/.test(india.note!), 'India is named as not read, and does not make the rest look stale')
+  assert.ok(snap.health.every((h) => h.ok), 'every source healthy')
+  assert.deepEqual(snap.events.find((e) => e.source === 'nse'), { id: 'earnings|in|2026-07-15|acme limited|', kind: 'earnings', date: '2026-07-15', time: null, region: 'IN', title: 'Acme Limited', ticker: null, detail: 'Board meets on results', importance: null, source: 'nse' })
+  assert.equal(health.note, 'Read since 2026-07-13. Can be missing: a meeting announced earlier, while the app was off, or without its purpose')
+})
+
+await check('India: only meetings on results, the newest notice of a company, and nothing past or beyond the window', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'in'))
+  assert.deepEqual([meetingDay('Financial Results/Dividend |Meeting Date: 08-Aug-2026'), meetingDay('X LIMITED has informed the Exchange about Board Meeting to be held on 21-Jul-2026 to consider financial results'), meetingDay('Meeting Date: 8-Aug-2026'), meetingDay('Meeting Date: 45-Foo-2026'), meetingDay('Meeting Date: 31-Feb-2026'), meetingDay('AS ON DATE : 31-MAR-2026'),
+    meetingDay('X LIMITED has informed the Exchange that the Board Meeting to be held on 07-Aug-2026 has been rescheduled |Meeting Date: 12-Aug-2026')], ['2026-08-08', '2026-07-21', '2026-08-08', null, null, null, '2026-08-12'])
+  noteIndiaResults(dir, [
+    notice('Beta Limited', 'Financial Results/Dividend |Meeting Date: 16-Jul-2026'), notice('Cash Limited', 'Fund Raising |Meeting Date: 16-Jul-2026'), notice('Done Limited', 'Financial Results |Meeting Date: 10-Jul-2026'),
+    notice('Far Limited', 'Financial Results |Meeting Date: 20-Aug-2026'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026'), notice('Strange Limited', 'Board meeting Rescheduled |Meeting Date: 18-Jul-2026')], NOW())
+  feedRead(dir, '2026-07-13T11:55:00Z')
+  assert.deepEqual((await india(dir)).dates, [['Beta Limited', '2026-07-16'], ['Moved Limited', '2026-07-17']])
+  // The feed keeps old notices, in any order: the one filed last counts, and a cycle without the feed changes nothing.
+  noteIndiaResults(dir, [notice('Moved Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-12T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026')], NOW()); noteIndiaResults(dir, [], NOW())
+  assert.deepEqual((await india(dir)).dates, [['Beta Limited', '2026-07-16'], ['Moved Limited', '2026-07-20']])
+  // The notice that moves a meeting can come before the one that announced it, in the first batch ever read.
+  const first = fs.mkdtempSync(path.join(tmp, 'in1'))
+  noteIndiaResults(first, [notice('Moved Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-12T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 7-Jul-2026', '2026-07-01T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026')], NOW())
+  assert.deepEqual((await india(first)).dates, [['Moved Limited', '2026-07-20']])
+  // The wordings of NSE's own notices of August 2026. A moved meeting with another purpose is another meeting; one that is
+  // called off repeats the old day, and goes when that is the day held.
+  const other = fs.mkdtempSync(path.join(tmp, 'in4')), at = '2026-07-12T06:00:00Z'
+  const off = (day: string, field: string) => `Off Limited has informed the Exchange that the meeting of the Board of Directors of the Company scheduled to be held on ${day} To consider and approve the Quarterly Unaudited Financial results has been deferred |Meeting Date: ${field}`
+  const results = (...names: string[]) => names.map((name) => notice(name, 'Financial Results |Meeting Date: 17-Jul-2026'))
+  noteIndiaResults(other, [...results('Other Limited', 'Off Limited', 'Later Limited', 'Again Limited', 'Bare Limited'),
+    notice('Other Limited', 'OTHER : 14-Jul-2026 : The Company has informed the Exchange that a Board meeting to be held on July 13, 2026 has been re-scheduled. Further, the meeting of the Board of Directors of the Company will be held on July 14, 2026, To consider Fund Raising and other business matters |Meeting Date: 14-Jul-2026', at),
+    notice('Off Limited', off('July 17, 2026', '17-Jul-2026'), at), notice('Unknown Limited', off('July 17, 2026', '17-Jul-2026'), at), notice('Later Limited', off('July 17, 2026', '21-Jul-2026'), at),
+    notice('Again Limited', off('July 15, 2026', '15-Jul-2026'), at), notice('Bare Limited', 'Board meeting Cancelled |Meeting Date: 17-Jul-2026', at)], NOW())
+  assert.deepEqual((await india(other)).dates, [['Again Limited', '2026-07-17'], ['Other Limited', '2026-07-17'], ['Later Limited', '2026-07-21']])
+  // An older notice that is read again changes nothing.
+  noteIndiaResults(other, results('Later Limited'), NOW())
+  assert.deepEqual((await india(other)).dates.at(-1), ['Later Limited', '2026-07-21'])
+  // A meeting is moved after its day has come: the notice names no results, so the line it moves must still be there.
+  const late = fs.mkdtempSync(path.join(tmp, 'in2'))
+  noteIndiaResults(late, [notice('Late Limited', 'Financial Results |Meeting Date: 12-Jul-2026')], new Date('2026-07-11T12:00:00Z'))
+  noteIndiaResults(late, [notice('Late Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-13T06:00:00Z')], NOW())
+  assert.deepEqual((await india(late)).dates, [['Late Limited', '2026-07-20']])
+  feedRead(dir, '2026-07-12T06:00:00Z')
+  const { snap, dates, health } = await india(dir)
+  assert.deepEqual([snap.stale, dates.length, health.ok, health.note], [true, 2, false, 'NSE’s feed of board meetings was not read for a day'], 'the dates stay, and the silence is said')
+})
+
+await check('India: a feed that answers with nothing new on a first start is read, not down', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'in0'))
+  feedRead(dir, '2026-07-13T11:55:00Z')
+  const { snap, dates, health } = await india(dir)
+  assert.deepEqual([snap.stale, dates, health.ok, health.note], [false, [], true, 'No notice yet. Can be missing: a meeting announced earlier, while the app was off, or without its purpose'])
+})
+
+await check('India: saved dates that cannot be read for a moment are not written over, and unusable ones begin anew', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'in3')), file = path.join(dir, 'india-results-dates.json')
+  const beta = [notice('Beta Limited', 'Financial Results |Meeting Date: 16-Jul-2026')], acme = [notice('Acme Limited', 'Financial Results |Meeting Date: 15-Jul-2026')]
+  assert.equal(noteIndiaResults(dir, beta, NOW()), true); feedRead(dir, '2026-07-13T11:55:00Z')
+  const read = fs.readFileSync
+  ;(fs as any).readFileSync = (at: any, ...rest: any[]) => { if (at === file) throw Object.assign(new Error('too many open files'), { code: 'EMFILE' }); return (read as any)(at, ...rest) }
+  try {
+    assert.equal(noteIndiaResults(dir, acme, NOW()), false, 'the feed has to be sent again')
+    const { snap, health } = await india(dir)
+    assert.deepEqual([snap.stale, health.ok, health.note], [true, false, 'The saved dates could not be read'])
+  } finally { fs.readFileSync = read }
+  assert.equal(noteIndiaResults(dir, acme, NOW()), true)
+  assert.deepEqual((await india(dir)).dates, [['Acme Limited', '2026-07-15'], ['Beta Limited', '2026-07-16']])
+  for (const bad of ['{', 'null', '{"since":"2026-07-13","companies":{"X":null}}']) {
+    fs.writeFileSync(file, bad)
+    assert.equal(noteIndiaResults(dir, acme, NOW()), true, bad)
+    assert.deepEqual((await india(dir)).dates, [['Acme Limited', '2026-07-15']], bad)
+  }
 })
 
 await check('getCalendar: a failing macro source keeps the others + marks itself unhealthy + stale', async () => {
