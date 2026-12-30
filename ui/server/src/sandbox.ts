@@ -75,7 +75,8 @@ export function resolveInsideScreener(reqPath: string): string {
 }
 
 // Validation patterns — launch params must also match the discovered roster (closed allow-list).
-export const TICKER_RE = /^[A-Z0-9.\-]{1,15}$/
+// A ticker needs at least one letter or digit: ".." would otherwise pass as a folder name and climb out of data/.
+export const TICKER_RE = /^(?=.*[A-Z0-9])[A-Z0-9.\-]{1,15}$/
 export const MODULE_RE = /^[a-z0-9-]{1,40}$/
 export const AGENT_RE = /^[a-z0-9-]{1,60}$/
 // Screener subject/record ids (shape-validated before any path is built from them).
@@ -87,17 +88,14 @@ export const EVENT_ID_RE = /^EVT-[0-9a-f]{12}$/
 export const FEEDBACK_ID_RE = /^FDB-[0-9]{8}-[a-f0-9]{8}$/
 
 export function isValidTicker(name: string): boolean {
-  // a real symbol needs at least one letter/digit — reject all-punctuation names like ".", "..", "---"
-  // (which would otherwise create junk / path-segment-like folders in Drive).
-  return TICKER_RE.test(name) && /[A-Z0-9]/.test(name)
+  return TICKER_RE.test(name)
 }
 
 /**
  * A subject id that is safe to use as a SINGLE path segment.
  *
- * `isValidTicker` alone is not a path barrier: TICKER_RE admits `.` and `-`, so names like `.` or `..`
- * only fail on the "needs a letter/digit" clause, and a reader (or a taint analyser) has to reason about
- * two regexes to see that. Anything that becomes a path segment goes through here instead:
+ * TICKER_RE admits `.` and `-`, so names like `.` or `..` only fail on its "needs a letter/digit" clause,
+ * which a reader (or a taint analyser) can miss. Anything that becomes a path segment goes through here:
  * `path.basename` strips every separator and traversal component, and the equality check proves nothing
  * WAS stripped — so the returned value is provably the caller's own name and provably one segment.
  *
