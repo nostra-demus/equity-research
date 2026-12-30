@@ -39,13 +39,13 @@ const warn = console.warn; console.warn = () => {}
 // Cut off twice in one start (a file is asked for twice), then once more after a restart: every try goes on.
 limit = 100_000
 const first = await run()
-assert.equal(first.state, 'failed'); assert.ok(first.error); assert.equal(first.holds, null)
+assert.equal(first.state, 'failed'); assert.ok(first.error)
 assert.equal(asked[0].range, undefined)
 assert.equal(asked[1].range, 'bytes=100000-', 'the second try goes on')
 limit = Infinity; asked.length = 0
 const second = await run()
 assert.deepEqual(asked.map((a) => a.sent), [200_000], 'one request, for the rest only')
-assert.deepEqual([second.state, second.step, second.error, second.holds?.companies], ['read', null, null, data.length])
+assert.deepEqual([second.state, second.step, second.error], ['read', null, null])
 assert.equal(parts(), 0, 'nothing is left behind')
 
 // Another file under the same address starts from the beginning, and so does one from a server that sends no parts.
@@ -96,14 +96,44 @@ fs.rmSync(file, { force: true })
 let clock = Date.now(); let fails = false
 const slow = () => createSourceStore<Facts>(file, {
   every: 86_400_000, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: (f) => f.bytes,
-  collect: async (_source, now, _last, keep) => { await keep({ retrieved_at: '', bytes: 80 }); if (fails) throw new Error('HTTP 503'); return { retrieved_at: new Date(now).toISOString(), bytes: 100 } },
+  parts: { prices: { name: 'Prices', url: 'https://a.test', of: 120, days: (f) => [...Array.from({ length: f.bytes }, (_, i) => [`S${i}`, '2026-12-11'] as const), ['NEW', '2026-12-14'], ['NEW', '2026-12-11'], ['NONE', undefined]], left_out: () => ['no price', 'under $2bn', 'no price'] }, funds: { name: 'Funds', url: 'https://b.test', days: () => [['S1', undefined]] } },
+  collect: async (source, now, _last, keep) => { source.step('the large file'); await keep({ retrieved_at: '', bytes: 80 }); if (fails) throw new Error('HTTP 503'); return { retrieved_at: new Date(now).toISOString(), bytes: 100 } },
 }, { wait: async () => {}, now: () => clock })
-const long = slow(); await long.read(); await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
+const long = slow()
+const said = () => long.rows().map((r) => [r.state, r.reason, r.companies, r.data_as_of])
+assert.deepEqual(long.rows()[0], { id: 'facts:prices', name: 'Prices', url: 'https://a.test', of: 120, state: 'not_tried' }, 'nobody has asked yet')
+await long.read(); assert.deepEqual(said(), [['running', 'The large file.', undefined, undefined], ['running', 'The large file.', undefined, undefined]])
+await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
+const began = new Date(clock).toISOString()
+assert.deepEqual(long.rows()[0], { id: 'facts:prices', name: 'Prices', url: 'https://a.test', companies: 101, of: 120, state: 'current', reason: 'Not in the screen: no price 2, under $2bn 1.', last_try: began, last_success: began, data_as_of: '2026-12-14', next_run: new Date(clock + 86_400_000).toISOString() })
+assert.deepEqual([said()[1], long.rows()[1].of], [['nothing_recent', undefined, 0, undefined], undefined], 'read, and nobody has the number: not up to date')
 fails = true; clock += 25 * 3_600_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', true], 'a day later, with all there')
-await long.settled(); assert.deepEqual([long.status().state, long.status().holds?.companies, long.status().whole], ['failed', 80, false])
+await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['failed', false])
+assert.deepEqual(said(), [['stale', 'HTTP 503. Not in the screen: no price 2, under $2bn 1.', 81, '2026-12-14'], ['failed', 'HTTP 503.', undefined, undefined]], 'what is there stays, with its own day and why it is not newer')
+assert.deepEqual([long.rows()[0].last_try, long.rows()[0].last_success], [new Date(clock).toISOString(), began], 'the last try is not the last that worked')
 clock += 11 * 60_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', false]); await long.close()
 const held = slow(); await held.close(); await held.read() // a start that may not read yet, as while an update waits
 assert.deepEqual([held.status().state, held.status().whole, !!held.status().read_at], ['waiting', false, true])
+assert.deepEqual([held.rows()[0].state, held.rows()[0].reason], ['part', 'Not read to the end yet. Not in the screen: no price 2, under $2bn 1.'])
+
+// One source of two fails: the other one was read, and that day stays said through a failed read and a restart.
+fs.rmSync(file, { force: true }); let trouble: 'part' | 'all' | null = null
+const two = () => createSourceStore<Facts>(file, {
+  every: 86_400_000, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: () => 1,
+  parts: { prices: { name: 'Prices', url: 'https://a.test', screened: 'all', days: () => [['A-B', '2026-12-14'], ['AB', '2026-12-14'], ['ELSE', '2026-12-29'], ['GONE', undefined]] }, funds: { name: 'Funds', url: 'https://b.test', screened: 'some', days: () => [['A-B', '2026-09-30']] } },
+  collect: async (source, now) => { if (trouble === 'all') throw new Error('HTTP 503'); if (trouble) source.missed('funds not read.', 'funds'); return { retrieved_at: new Date(now).toISOString(), bytes: 1 } },
+}, { wait: async () => {}, now: () => clock })
+const again = async (s: ReturnType<typeof two>, hours: number) => { clock += hours * 3_600_000; await s.read(); await s.settled(); return s.rows().map((r) => [r.state, r.last_success]) }
+const at = () => new Date(clock).toISOString()
+let pair = two(); await again(pair, 0); const both = at()
+trouble = 'part'; assert.deepEqual(await again(pair, 25), [['current', at()], ['part', both]]); const half = at()
+trouble = 'all'; assert.deepEqual(await again(pair, 1), [['stale', half], ['stale', both]])
+await pair.close(); pair = two(); assert.deepEqual(await again(pair, 0), [['stale', half], ['stale', both]], 'after a restart too')
+trouble = null; assert.deepEqual(await again(pair, 2), [['current', at()], ['current', at()]])
+// A source that knows every share is counted by the companies of the screen's list, each once. Before there is one the count is unknown.
+const company = {}; const listed = { of: 3, company: (ticker: string) => (/^A-?B$/.test(ticker) ? company : undefined) }
+assert.deepEqual(pair.rows().map((r) => [r.companies, r.of]), [[undefined, undefined], [undefined, undefined]])
+assert.deepEqual(pair.rows(listed).map((r) => [r.companies, r.of]), [[1, 3], [1, undefined]]); await pair.close()
 console.warn = warn
 server.close(); fs.rmSync(dir, { recursive: true, force: true })
 console.log('source-store.test.ts: all checks passed')

@@ -332,7 +332,7 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
         ) : pane.kind === 'companies' ? (
           <LeadingCompanies board={board} onOpenTheme={openTheme} />
         ) : pane.kind === 'sources' ? (
-          <ThemeSourcesView board={board} groups={groups} counts={counts} refreshCommand={refreshCommand} />
+          <ThemeSourcesView swarmId={swarmId} board={board} groups={groups} counts={counts} refreshCommand={refreshCommand} />
         ) : theme ? (
           <ThemeReader
             key={theme.theme_id} board={board} theme={theme} number={themeIndex + 1} tally={tallies.get(theme.theme_id)!} numbers={numbers} tallies={tallies}

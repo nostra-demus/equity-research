@@ -156,6 +156,7 @@ try {
   clock += 19 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 4, 'then twice as long')
   broken = false; thin = true; clock += 2 * 60_000; await reader.read(); await reader.settled(); assert.ok(asked.length > first + 50); assert.deepEqual(await reader.read(), value, 'a read that lost most companies does not replace a full one')
   thin = false; clock += 61 * 60_000; await reader.read(); await reader.settled(); assert.notEqual((await reader.read())!.retrieved_at, value.retrieved_at); assert.deepEqual([reader.status().state, reader.status().error, reader.status().every_hours], ['read', null, 24])
+  const one = {}; const [row] = reader.rows({ of: 9, company: (ticker) => (/^AAA(-B)?$/.test(ticker) ? one : undefined) }); assert.deepEqual([row.id, row.state, row.companies, row.of, row.data_as_of], ['filing-facts:accounts', 'current', 1, 9, '2026-09-30'], 'two share classes are one company')
   await reader.close()
 
   const count = asked.length

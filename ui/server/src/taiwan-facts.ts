@@ -173,7 +173,7 @@ const valid = (value: unknown): value is TaiwanFacts => {
 
 export const createTaiwanFacts = (file: string, deps: Pick<SourceDeps, 'fetchText' | 'wait' | 'now'> = {}) => createSourceStore<TaiwanFacts>(file, {
   every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length,
-  holds: ({ companies }) => { const days = companies.flatMap((c) => c.sources.size?.at ?? []).sort(); return { companies: companies.length, of: null, left_out: {}, days: { prices: [days[0], days.at(-1)!] } } },
+  parts: { companies: { name: 'Taiwan: prices, sales and accounts (Taiwan Stock Exchange)', url: 'https://www.twse.com.tw/en/', days: (f) => f.companies.map((c) => [c.ticker, c.sources.size?.at]) } },
   async collect(source, now, last) {
     const text = {} as Record<Name, string>
     for (const name of NAMES) text[name] = await source.text(TAIWAN_FILES[name])

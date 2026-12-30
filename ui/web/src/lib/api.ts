@@ -3,6 +3,7 @@ import { isDiscoveryPage, isDiscoveryCard } from '../../../shared/ideas-workspac
 import type { DiscoveryCard, DiscoveryPage, IdeaLane } from '../../../shared/ideas-workspace'
 import { staticPromptPath } from './prompts'
 import type { ThemeBoardRead } from '../../../shared/theme-board'
+import { isSourceStatusRow, type SourceStatusRow } from '../../../shared/source-status'
 import { isThemeScreenRead, type ThemeScreenRead } from '../../../shared/theme-screen'
 import { checkThemeBoardRead } from './themeDesk'
 import type {
@@ -735,6 +736,12 @@ export const api = {
       if ((e as { status?: number } | null)?.status === 404) return null
       throw e
     }
+  },
+  // Every source behind those companies, and how it does. Empty: this engine has none for it, or did not say.
+  themeScreenSources: async (swarmId: string): Promise<SourceStatusRow[]> => {
+    if ((await ensureMode()) === 'static') return []
+    const raw = await get<{ rows?: unknown }>(`/api/swarm/theme-screen/sources?swarm=${encodeURIComponent(swarmId)}`, 20_000).catch(() => null)
+    return Array.isArray(raw?.rows) ? raw.rows.filter(isSourceStatusRow) : []
   },
   // Subjects of a non-research constellation swarm (e.g. commodity) for its subject picker. Research
   // uses tickers(). Returns both the plain name list (used for the wire's subject grouping) AND the

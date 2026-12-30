@@ -113,7 +113,7 @@ try {
   assert.equal(await reader.read(), null)
   await reader.settled()
   assert.equal((await reader.read())!.companies.length, 5)
-  assert.equal(asked.length, 7)
+  assert.equal(asked.length, 7); assert.deepEqual(reader.rows().map((r) => [r.state, r.companies, r.of]), [['current', 5, undefined]])
   await reader.close()
   down = true; clock += 25 * 3_600_000
   const next = createTaiwanFacts(file, deps)

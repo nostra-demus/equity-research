@@ -19,6 +19,9 @@ export interface SourceStatusRow {
   last_try?: string
   last_success?: string
   data_as_of?: string
+  /** How many companies it has a number for, and of how many that were looked for where that is known. */
+  companies?: number
+  of?: number
   next_run?: string
 }
 
@@ -33,4 +36,12 @@ export const SOURCE_STATE_LABEL: Record<SourceState, string> = {
   failed: 'Could not be read',
   not_used: 'Looked at, not used',
   not_tried: 'Not tried yet',
+}
+
+/** The browser draws only rows it understands: a newer engine can have states this page does not know. */
+export function isSourceStatusRow(value: unknown): value is SourceStatusRow {
+  const r = value as SourceStatusRow | null
+  return !!r && typeof r === 'object' && typeof r.id === 'string' && typeof r.name === 'string' && SOURCE_STATES.includes(r.state)
+    && [r.url, r.reason, r.last_try, r.last_success, r.data_as_of, r.next_run].every((v) => v === undefined || typeof v === 'string')
+    && [r.companies, r.of].every((v) => v === undefined || Number.isInteger(v)) && (r.url === undefined || /^https:\/\//.test(r.url))
 }

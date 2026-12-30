@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseTrustedSources } from '../../shared/theme-board'
 import { isThemeScreenRead, type ScreenCompany, type ThemeScreenRead } from '../../shared/theme-screen'
+import type { SourceStatusRow } from '../../shared/source-status'
 
 // The Screening panel in a real browser, against the frozen board fixture and companies made up here. No engine
 // and no network: both answers are served by this file, and nothing in the panel can start a run.
@@ -625,4 +626,37 @@ test('an open panel picks up numbers that arrive later, and says when a failed c
   await expect.poll(() => asked).toBeGreaterThan(settled)
   await expect(row(page, 'Return on capital')).toBeVisible()
   await expect(panel(page).getByRole('alert')).toHaveCount(0)
+})
+
+test('the sources of the numbers stand in the Data view, and in its place while there are no companies', async ({ page, context }) => {
+  const day = { last_try: '2026-12-30T06:00:00Z', last_success: '2026-12-30T06:00:00Z' }
+  const rows: SourceStatusRow[] = [
+    { id: 'filing-facts:accounts', name: 'US quarterly and yearly reports (SEC)', url: 'https://www.sec.gov/a', state: 'current', companies: 5412, data_as_of: '2026-11-30', next_run: '2026-12-31T06:00:00Z', ...day },
+    { id: 'sec-market:prices', name: 'US share prices (SEC)', url: 'https://www.sec.gov/b', state: 'current', companies: 6120, data_as_of: '2026-12-14', next_run: '2027-01-06T06:00:00Z', ...day },
+    { id: 'sec-companies:list', name: 'US company list, countries and industries (SEC)', url: 'https://www.sec.gov/c', state: 'running', reason: 'Filers, file 2 of 5.', last_try: '2026-12-30T06:00:00Z' },
+    { id: 'europe-facts:reports', name: 'Europe: yearly reports (filings.xbrl.org)', url: 'https://filings.xbrl.org', state: 'part', reason: '3 of 87 yearly reports not read. Not in the screen: no price 10, no yearly report 6.', companies: 71, of: 87, data_as_of: '2026-06-30', next_run: '2026-12-30T12:10:00Z', ...day },
+    { id: 'finviz', name: 'Finviz', state: 'not_used', reason: 'Its rules bar programs.' },
+  ]
+  let sent: unknown[] = [...rows, { id: 'new', name: 'Newer', state: 'unheard of' }]
+  await context.route('**/api/swarm/theme-screen/sources?*', (route) => route.fulfill({ json: { rows: sent } }))
+  let answer: unknown = { state: 'loading' }
+  await open(page, context, () => ({ json: answer }))
+  // Nothing to filter yet: the list says who is being read. A state this page does not know is no row.
+  const table = panel(page).getByRole('table', { name: 'Where the company numbers come from' })
+  await expect(panel(page).locator('.hype__fold summary')).toHaveText('Sources (5), 1 being read, 1 not complete')
+  await expect(table.getByRole('row')).toHaveCount(6)
+  await expect(table.getByRole('row', { name: /company list/ })).toContainText('Reading now. Filers, file 2 of 5.')
+  answer = screen; await page.reload()
+  await expect(row(page, 'Return on capital')).toBeVisible(); await expect(table).toHaveCount(0)
+  await panel(page).getByRole('button', { name: /^Data/ }).click()
+  await expect(table).toBeHidden()
+  await panel(page).locator('.hype__fold summary').click()
+  await expect(table.getByRole('columnheader')).toHaveText(['Source', 'State', 'Companies', 'Data as of', 'Last tried', 'Last worked', 'Next run'])
+  await expect(table.getByRole('row', { name: /share prices/ }).getByRole('cell')).toHaveText(['Up to date', '6,120', '14 Dec 2026', /./, /./, '6 Jan 2027'])
+  await expect(table.getByRole('row', { name: /yearly reports \(filings/ })).toContainText('Read in part. 3 of 87 yearly reports not read. Not in the screen: no price 10, no yearly report 6.71 of 87')
+  await expect(table.getByRole('row', { name: /^Finviz/ })).toContainText('Looked at, not used. Its rules bar programs.–')
+  // The checks below it can still be reached.
+  await expect(panel(page).getByRole('list', { name: 'Where each number comes from' })).toBeInViewport()
+  sent = []; await page.reload(); await panel(page).getByRole('button', { name: /^Data/ }).click()
+  await expect(panel(page).getByRole('list', { name: 'Where each number comes from' })).toBeVisible(); await expect(panel(page).locator('.hype__fold')).toHaveCount(0)
 })

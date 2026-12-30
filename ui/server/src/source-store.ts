@@ -6,13 +6,15 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { setTimeout as pause } from 'node:timers/promises'
 import { providerDeployPending } from './deploy-barrier'
+import type { SourceStatusRow } from '../../shared/source-status'
 
 // One way to read the free files an official source publishes for a whole market: the SEC's (filing-facts.ts,
 // sec-market.ts), and those of other markets, which bring their own way to fetch (taiwan-facts.ts, europe-facts.ts). One
 // request at a time with a pause between them, and each one asked a second time after a bad moment. What was read is one
 // file on disk, and the next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the
 // last good file. A shutdown or a waiting deployment cuts a read off at once: the next start asks again, and goes on
-// with a large file where it was cut. status() says what is being read, what is missing and when it is tried again.
+// with a large file where it was cut. status() says what is being read, what is missing and when it is tried again, and
+// rows() says it for the list of sources, one row for each kind of number the store names in `parts`.
 
 export interface SourceDeps {
   /** null: the SEC has no such file, which is how it answers for a period nobody has filed yet. */
@@ -33,12 +35,25 @@ export interface Source {
   /** What is being read now, in a few words, for the status. */
   step(what: string): void
   /** A part that could not be read while the rest goes on. The read then does not count as a full one: what it brought
-   *  is used, the status says what is missing, and it is tried again soon. */
-  missed(what: string): void
+   *  is used, the status says what is missing, and it is tried again soon. `part`: the one of `parts` it belongs to, where
+   *  the others are whole. */
+  missed(what: string, part?: string): void
 }
-/** What a store holds, counted: companies it has, of how many it looks for, why the others are missing, and the oldest
- *  and newest day of each kind of number. */
-export interface SourceHolds { companies: number; of: number | null; left_out: Record<string, number>; days: Record<string, [oldest: string, newest: string]> }
+/** One kind of number a store holds. */
+export interface SourcePart<T> {
+  name: string
+  url: string
+  /** Who has the number, by ticker or by the company's number at the source, and its day. */
+  days: (value: T, now: number) => (readonly [who: string, day: string | undefined])[]
+  /** The source knows far more shares than the screen looks at, by ticker. Only companies on the screen's US list are
+   *  counted then. `all`: each of them should have the number. */
+  screened?: 'all' | 'some'
+  /** How many companies are looked for, where that is a list of our own, and why some of them are not in the screen. */
+  of?: number
+  left_out?: (value: T) => string[]
+}
+/** The companies of the screen's US list: how many, and which one a ticker belongs to. */
+export interface Listed { of: number; company: (ticker: string) => object | undefined }
 export interface SourceStatus {
   /** waiting: not read yet, or cut off before the end. partly: in use, but a part is missing. failed: the last read brought nothing, and an earlier
    *  one stays in use where there is one. read: all there. */
@@ -54,7 +69,6 @@ export interface SourceStatus {
   /** When it is read next, and how many hours lie between two full reads. */
   retry_at: string | null
   every_hours: number
-  holds: SourceHolds | null
 }
 
 const GAP_MS = 500 // The SEC allows ten requests a second. Two is plenty for a job nobody waits for.
@@ -67,6 +81,7 @@ const SOON_MS = 10 * 60_000
 const UNFINISHED = new Date(0).toISOString()
 /** A read with far fewer companies than the last one is a fault at the source, not news about the companies. */
 const THIN = 0.7
+const sentence = (text: string) => `${text[0].toUpperCase()}${text.slice(1).replace(/\.$/, '')}.`
 const headers = { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)' }
 
 async function ask(url: string, closing: AbortSignal, seconds: number, accept: string, max: number, more: Record<string, string> = {}): Promise<Response | null> {
@@ -111,7 +126,7 @@ async function downloadSec(url: string, to: string, closing: AbortSignal): Promi
   return true
 }
 
-export function createSourceStore<T extends { retrieved_at: string; full_at?: string }>(file: string, spec: {
+export function createSourceStore<T extends { retrieved_at: string; full_at?: string; parts_at?: Record<string, string> }>(file: string, spec: {
   every: number
   /** The longest wait after a failed read, and the wait at once where the source refuses us. */
   retry: number
@@ -120,7 +135,8 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   outdated?: (value: T) => boolean
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
-  holds?: (value: T) => SourceHolds
+  /** What it holds, one row each in the list of sources. */
+  parts?: Record<string, SourcePart<T>>
   /** `keep` saves what a long read has so far, dated 1970: it is in use at once, and a start after a cut goes on from it. */
   collect: (sec: Source, now: number, last: T | null, keep: (part: T) => Promise<void>) => Promise<T>
 }, deps: SourceDeps = {}) {
@@ -131,11 +147,13 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   let pending: Promise<void> | null = null
   let nextAt = 0
   let fullAt: string | null = null
+  /** The parts that were read since then, while another one was missing. */
+  let partsAt: Record<string, string> = {}
   let since: string | null = null
   let step: string | null = null
   let asked = 0
   let error: string | null = null
-  let missing: string[] = []
+  let missing: { what: string; part?: string }[] = []
   /** The source said no to a request of this read (HTTP 403 or 429), whatever the reader made of it. */
   let refused = false
   /** Large files this read asked for and has not finished. */
@@ -149,7 +167,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   const load = () => loaded ??= (async () => {
     try {
       const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
+      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); partsAt = value.parts_at ?? {}; nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
     } catch { /* First use, or a damaged file: read it again from the SEC. */ }
   })()
   const time = (ms: number) => new Date(ms).toISOString()
@@ -181,7 +199,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     },
     check,
     step: (what) => { step = what },
-    missed: (what) => { missing.push(what); console.warn(`[${name}] ${what}`) },
+    missed: (what, part) => { missing.push({ what, part }); console.warn(`[${name}] ${what}`) },
   }
   const save = async (value: T) => {
     const tmp = `${file}.${randomUUID()}.tmp`
@@ -190,7 +208,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     saved = value
   }
   /** What was read so far, or without a part of it: in use, and due again at the next start. */
-  const unfinished = (value: T) => save({ ...value, retrieved_at: UNFINISHED, ...(fullAt ? { full_at: fullAt } : {}) })
+  const unfinished = (value: T) => save({ ...value, retrieved_at: UNFINISHED, ...(fullAt ? { full_at: fullAt } : {}), ...(Object.keys(partsAt).length ? { parts_at: partsAt } : {}) })
   const again = (why: string) => { error = why; nextAt = now() + (refused ? spec.retry : Math.min(spec.retry, SOON_MS * 2 ** failures++)) }
   const refresh = async () => {
     since = time(now()); step = null; asked = 0; missing = []; refused = false; open.clear()
@@ -199,14 +217,17 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     try {
       const value = await spec.collect(sec, now(), saved, unfinished)
       if (before && spec.size(value) < before.size * THIN) { if (saved !== before.value) await unfinished(before.value); throw new Error('far fewer companies than the last time.') }
-      if (missing.length) { await unfinished(value); again(missing.join(' ')); return }
+      if (missing.length) {
+        for (const id of Object.keys(spec.parts ?? {})) if (missing.every((m) => m.part && m.part !== id)) partsAt = { ...partsAt, [id]: value.retrieved_at }
+        await unfinished(value); again(missing.map((m) => m.what).join(' ')); return
+      }
       await save(value)
-      fullAt = value.retrieved_at; error = null; failures = 0
+      fullAt = value.retrieved_at; partsAt = {}; error = null; failures = 0
       nextAt = now() + spec.every
       for (const left of await fs.readdir(path.dirname(file)).catch(() => [])) if (left.startsWith(`${path.basename(file)}.`) && left.endsWith('.part') && !open.has(left)) await drop(path.join(path.dirname(file), left))
     } catch (e) {
       if (stopped()) return // a shutdown or a deployment, no fault of the source
-      const why = [...missing, e instanceof Error ? e.message : String(e)].join(' '); missing = []; again(why) // the last good file stays in use, with its own dates on every figure
+      const why = [...missing.map((m) => m.what), e instanceof Error ? e.message : String(e)].join(' '); missing = []; again(why) // the last good file stays in use, with its own dates on every figure
       console.warn(`[${name}] not read: ${error}`)
     } finally { step = null }
   }
@@ -215,14 +236,36 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     if (!stopped() && !pending && now() >= nextAt) pending = refresh().finally(() => { pending = null })
     return saved
   }
+  /** Where the reading stands, for a screen that says so. */
+  const status = (): SourceStatus => {
+    const whole = !!saved && saved.retrieved_at !== UNFINISHED
+    return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : whole ? 'read' : 'waiting',
+      step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000 }
+  }
   return {
     read,
-    /** Where the reading stands, for a screen that says so. */
-    status(): SourceStatus {
-      const whole = !!saved && saved.retrieved_at !== UNFINISHED
-      return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : whole ? 'read' : 'waiting',
-        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
-        holds: saved && (spec.holds?.(saved) ?? { companies: spec.size(saved), of: null, left_out: {}, days: {} }) }
+    status,
+    rows(listed?: Listed): SourceStatusRow[] {
+      const { step, since, retry_at, ...all } = status()
+      return Object.entries(spec.parts ?? {}).map(([id, part]) => {
+        // Where a read missed something, its other parts are as new as in a full one.
+        const mine = missing.filter((m) => !m.part || m.part === id)
+        const { state, error } = all.state !== 'partly' ? all : mine.length ? { state: all.state, error: mine.map((m) => m.what).join(' ') } : { state: 'read', error: null }
+        const read_at = partsAt[id] ?? all.read_at
+        const found = (saved ? part.days(saved, now()) : []).flatMap(([who, day]) => (day ? [{ who, day }] : []))
+        // Nobody read, or nobody to count them by yet, is unknown and never zero.
+        const counted = !found.length && state !== 'read' || part.screened && !listed ? null : new Set(found.flatMap(({ who }) => (part.screened ? listed!.company(who) ?? [] : who))).size
+        const of = part.of ?? (part.screened === 'all' ? listed?.of : undefined)
+        const out: Record<string, number> = {}
+        for (const why of saved && part.left_out?.(saved) || []) out[why] = (out[why] ?? 0) + 1
+        const left = Object.entries(out).sort(([, a], [, b]) => b - a).map(([why, n]) => `${why} ${n}`).join(', ')
+        // A read that failed leaves what was read before in use, with the days of then.
+        const has = found.length > 0
+        const reason = [state === 'reading' ? step && sentence(step) : error ? sentence(error) : state === 'waiting' && has ? 'Not read to the end yet.' : '', left && `Not in the screen: ${left}.`].filter(Boolean).join(' ')
+        return { id: `${name}:${id}`, name: part.name, url: part.url, ...(counted === null ? {} : { companies: counted }), ...(of ? { of } : {}),
+          state: state === 'reading' ? 'running' : !has ? (error ? 'failed' : state === 'read' ? 'nothing_recent' : 'not_tried') : state === 'read' ? 'current' : state === 'failed' ? 'stale' : 'part',
+          ...(reason ? { reason } : {}), ...(since ? { last_try: since } : {}), ...(read_at ? { last_success: read_at } : {}), ...(has ? { data_as_of: found.reduce((newest, { day }) => (day > newest ? day : newest), '') } : {}), ...(retry_at ? { next_run: retry_at } : {}) }
+      })
     },
     /** Look once a minute whether the next read is due, so the first person to open the screen has numbers. */
     start() { if (!timer && !closed) { void read(); timer = setInterval(() => void read(), 60_000); timer.unref() } },
