@@ -160,7 +160,9 @@ class Checker:
             if fmt in ("date", "date-time"):
                 try:
                     if fmt == "date":
-                        datetime.date.fromisoformat(doc)
+                        # Python 3.11 also reads 20270104 and 2027-W01-1; RFC 3339 and the cockpit do not.
+                        if datetime.date.fromisoformat(doc).isoformat() != doc:
+                            raise ValueError(doc)
                     else:
                         _parse_rfc3339_datetime(doc)
                 except (ValueError, TypeError):

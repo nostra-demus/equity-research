@@ -1,7 +1,8 @@
 // How the sources read on a theme lean, as one stacked bar (ui/web/DESIGN.md "Themes desk").
 //
 // Always three parts in the same order, left to right: agree, in two minds, disagree. A part's length is
-// its share of the sources, each source counted once (`themeTally`). The order carries the meaning, so the
+// its share of the votes, each source counted once (`themeTally`). A view beside the theme's claim is no
+// vote, and nor is a venture firm's: neither is in the bar. The order carries the meaning, so the
 // bar reads without colour; the same counts are in words as its label and, on the theme page, printed
 // under it. A part with no source is not drawn. The label beside the bar is derived from these same counts
 // by the publish gate (THEME_BOARD.md §3), so the two cannot tell different stories.

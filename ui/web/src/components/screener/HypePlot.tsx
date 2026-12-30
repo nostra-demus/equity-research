@@ -23,6 +23,7 @@ import {
 import {
   HYPE_MAPPING_LABEL, isCombinedBoard, markerLook, placeBasisWords, rangeWords, readFrom, readingsBySlot, slotWords, themeReadings, themesByReading, type FirmReading,
 } from '../../lib/hypeReadings'
+import { voteWords } from '../../lib/themeDesk'
 import {
   CONSENSUS_LABEL, HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
   type HypeBoard, type HypePhase, type HypePlacement, type HypePosition, type HypeTheme, type ThemeTally,
@@ -125,7 +126,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
       `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
       placeBasisWords(t, board),
       ...(t.hype_cycle.range ? [`The middle half of the votes: ${rangeWords(t.hype_cycle.range)}`] : []),
-      `Views: ${CONSENSUS_LABEL[t.consensus].toLowerCase()} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
+      `Views: ${CONSENSUS_LABEL[t.consensus].toLowerCase()} · ${voteWords(tallies.get(t.theme_id) ?? { votes: 0, sources: 0 })}`,
     ])
   }
   const techTip = (el: Element, p: HypePlacement) => showTip(el, p.technology, [

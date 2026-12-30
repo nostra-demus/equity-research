@@ -37,7 +37,7 @@ test('the Themes tab opens the commodity board beside the news rail, under its o
   await expect(bar.getByRole('heading', { name: 'Commodity themes' })).toHaveAttribute('title', /^What agencies, banks and producers expect over the /)
   await expect(bar.getByText('What agencies, banks and producers expect', { exact: false })).toHaveCount(0)
   await expect(bar.locator('.tdesk__barhead p').first()).toHaveText(board.horizon.charAt(0).toUpperCase() + board.horizon.slice(1))
-  await expect(bar.locator('.tdesk__asof')).toContainText(/^As of .+ · \d+ of \d+ sources read$/)
+  await expect(bar.locator('.tdesk__asof')).toContainText(/^As of .+ · \d+ of \d+ sources read(, \d+ not in full)?$/)
   await expect(page.getByRole('button', { name: 'Resize or collapse the events rail' })).toBeVisible()
   // The views this board has, and not the one it lacks. No link to news themes while there are none.
   await expect(bar.locator('.tdesk__view')).toHaveText(['Where prices are heading', 'Leading companies worldwide', 'Sources we read'])
@@ -47,7 +47,7 @@ test('the Themes tab opens the commodity board beside the news rail, under its o
 
 test('one theme: who says what price, the leading companies with proof of size, and whose side is our inference', async ({ page, context }) => {
   const bar = await openDesk(page, context)
-  const theme = priced.find((t) => themeTally(t, board.sources).apart.industry_participant)!
+  const theme = priced.find((t) => themeTally(t, board.sources).cannotLift.includes('industry_participant'))!
   await bar.getByRole('button', { name: literal(theme.title) }).click()
   const reader = page.getByRole('article')
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)

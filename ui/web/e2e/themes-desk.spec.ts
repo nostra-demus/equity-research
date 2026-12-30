@@ -88,7 +88,7 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
     await views.getByRole('button', { name: /^Everyone/ }).click()
   }
   // Venture capital is its own group. What that does to the label is the heading's tooltip, never a box.
-  if (tally.apart.venture_capital) await expect(views.getByRole('heading', { name: /^Venture capital firms/ })).toHaveAttribute('title', 'Venture capital firms cannot lift a label.')
+  if (tally.apart.venture_capital) await expect(views.getByRole('heading', { name: /^Venture capital firms/ })).toHaveAttribute('title', 'Venture capital firms are not counted.')
 
   // No paragraph on the page explains how to read it (DESIGN.md §12): a section goes from its heading
   // straight to its content, and the footer is the one line that says what the page is.
@@ -176,6 +176,70 @@ test('the agreement label follows the balance of views, with a bar of the same c
       for (let a = 0; a < order.length; a++) for (let b = 0; b < order.length; b++) if (order[a] > order[b]) expect(widths[a]).toBeGreaterThan(widths[b])
     }
   }
+})
+
+test('a vote is told apart from context and from venture firms, and the page says what was not fully read', async ({ page, context }) => {
+  // The fixture as a refresh now writes it: a claim to vote on, related views, a fact, a gate, a missed run.
+  const raw = structuredClone(rawBoard)
+  const theme = raw.themes[1]
+  const supporters = theme.views.filter((v: { stance: string }) => v.stance === 'supports')
+  const [vote, other, venture] = [...new Map(supporters.map((v: { source_id: string }) => [v.source_id, v])).values()] as { source_id: string; doc_id: string }[]
+  raw.sources.find((s: { source_id: string }) => s.source_id === venture.source_id).kind = 'venture_capital'
+  theme.proposition = 'Spending on this is higher in 2027 than in 2026.'
+  Object.assign(other, { stance: 'related', said_as: 'risk', horizon: 'longer' })
+  const doc = raw.sources.find((s: { source_id: string }) => s.source_id === vote.source_id).documents.find((d: { doc_id: string }) => d.doc_id === vote.doc_id)
+  Object.assign(doc, { coverage: 'part', coverage_note: 'The first two pages.' })
+  const unread = raw.sources.find((s: { status: string }) => s.status !== 'read')
+  Object.assign(unread, { status: 'gated', status_note: 'Asks what kind of investor you are.', checked: '2026-12-28' })
+  raw.refresh = { last_run: '2026-12-28', next_run: '2026-12-29', last_search: '2026-12-28' }
+  raw.facts = [{ fact_id: 'fed', label: 'Fed policy rate', value: '3.75% to 4%', as_of: '2026-12-27', change: 'Fed rate rise', source_name: 'Federal Reserve', url: 'https://example.com/fed', checked: '2026-12-28', next_event: '2026-12-29', themes: [theme.theme_id] }]
+  raw.watch = {
+    sources: [{ name: 'Some House', url: 'https://example.com/s', checked: '2026-12-28', outcome: 'no_answer', reason: 'Its outlook answers none of the themes.' }],
+    claims: [{ claim: 'The dollar falls in 2027.', sources: ['Some House'], first_seen: '2026-12-28', checked: '2026-12-28', missing: 'Two more houses.' }],
+    retired: [],
+  }
+  const recut = parseThemeBoard(raw)
+  if (!recut.ok) throw new Error(`the re-cut board is invalid: ${recut.errors.join('; ')}`)
+  await page.clock.setFixedTime(new Date('2027-01-02T09:00:00Z'))
+  await serveBoard(context, () => ({ json: { ...okRead, board: raw } }))
+  await page.goto('/e2e/themes.html')
+  const bar = page.getByRole('navigation', { name: 'Investor themes' })
+  await expect(bar.locator('.tdesk__stale')).toContainText('The refresh due 29 Dec 2026 did not run.')
+  await expect(bar.locator('.tdesk__asof')).toContainText(/, \d+ not in full$/)
+
+  const at = recut.board.themes.findIndex((t) => t.theme_id === theme.theme_id)
+  const tally = themeTally(recut.board.themes[at], recut.board.sources)
+  const item = bar.getByRole('listitem').nth(at)
+  await expect(item.locator('.tdesk__itemmeta')).toContainText(`${tally.votes} votes, ${tally.sources} sources`)
+  await item.getByRole('button').click()
+  const reader = page.getByRole('article')
+  await expect(reader.locator('.treader__held')).toContainText(`The claim: ${theme.proposition}`)
+  await expect(reader.locator('.treader__apart')).toHaveText(/^Venture capital firms, not counted: \d+ agrees?/)
+  await expect(reader.locator('.treader__latest')).toContainText('Fed policy rate: 3.75% to 4%, 27 Dec 2026')
+  await expect(reader.locator('.treader__latest .treader__tag')).toHaveText('Due a check')
+
+  // Each filter shows exactly the sources it counts; the venture firms are in none of the vote filters.
+  const views = reader.locator('#treader-views')
+  for (const [name, n] of [[/^Agree/, tally.supports], [/^Related/, tally.related], [/^Venture capital firms/, tally.sources - tally.votes - tally.related]] as const) {
+    await views.getByRole('button', { name }).click()
+    await expect(views.locator('.treader__source')).toHaveCount(n)
+  }
+  await views.getByRole('button', { name: /^Related/ }).click()
+  await expect(views.locator('.treader__tag').filter({ hasText: 'A risk, not a forecast' })).toHaveCount(1)
+  await expect(views.locator('.treader__tag').filter({ hasText: 'Beyond 12 months' })).toHaveCount(1)
+  await views.getByRole('button', { name: /^Agree/ }).click()
+  await expect(views.getByText('Read in part', { exact: true }).first()).toHaveAttribute('title', 'The first two pages.')
+
+  // The sources view: a partial read and a gate are never a plain "Read", and what was not added is listed.
+  await bar.getByRole('button', { name: 'Sources we read' }).click()
+  const sources = page.getByRole('region', { name: 'Sources we read' })
+  await expect(sources.locator('.hype__facts')).toContainText('Next refresh29 Dec 2026')
+  await expect(sources.locator('.tsources__status--part').first()).toBeVisible()
+  await expect(sources.locator('.tsources__status--gated')).toContainText('Asks for terms or who you are')
+  await sources.getByText('Looked at, not added (1)').click()
+  await expect(sources.getByRole('table', { name: 'Sources looked at and not added' })).toContainText('Its outlook answers none of the themes.')
+  await sources.getByText('Possible new themes (1)').click()
+  await expect(sources.getByRole('table', { name: 'Claims that are not yet a theme' })).toContainText('Two more houses.')
 })
 
 test('the gain and lose map reads without colour, opens its reasons, and is tied both ways to the companies table', async ({ page, context }) => {
