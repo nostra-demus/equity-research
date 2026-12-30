@@ -195,6 +195,16 @@ function readResolvedShardText(row: { file: string; index: number }, archiveDir:
   }
 }
 
+/** Does this stored line name one of these events? Asked of the raw text: a lookup of a few events walks up to a month of
+ *  rows, and parsing and hydrating every one of them held the thread that answers every page for seconds. */
+function namesEvent(line: string, ids: ReadonlySet<string>): boolean {
+  for (const [, id] of line.matchAll(/"event_id"\s*:\s*("(?:[^"\\]|\\.)*")/g)) {
+    try { if (ids.has(id.includes('\\') ? JSON.parse(id) : id.slice(1, -1))) return true }
+    catch { return true } // a damaged line: whoever parses it whole decides, as for any other
+  }
+  return false
+}
+
 /** Walk a logical day newest physical row first, loading at most one bounded shard at a time. `next`
  * identifies the exact first unconsumed storage row, so archive search can stop at a hard line/page budget
  * and resume without rereading an uncapped logical day. The visitor returns false to stop before consuming
@@ -203,7 +213,7 @@ export function scanDayItems(
   repoRoot: string,
   date: string,
   archiveDir: string,
-  options: { maxLines?: number; start?: DayScanPosition | null; strict?: boolean } = {},
+  options: { maxLines?: number; start?: DayScanPosition | null; strict?: boolean; eventIds?: ReadonlySet<string> } = {},
   visit: (item: FeedItem) => boolean = () => true,
 ): DayItemScan {
   let files: ReturnType<typeof resolvedFirehoseFiles>
@@ -234,6 +244,7 @@ export function scanDayItems(
       if (!raw) continue
       if (lines >= maxLines) return { status: 'read', lines, complete: false, next: { shard, line } }
       lines++
+      if (options.eventIds && !namesEvent(raw, options.eventIds)) continue
       let parsed: any
       try { parsed = JSON.parse(raw) } catch {
         if (options.strict) return { status: 'unreadable', lines, complete: true, next: null }
@@ -734,6 +745,8 @@ export interface ReadFeedOptions {
   /** Worker callers carry the authoritative process's current weights across the thread boundary. */
   rankWeights?: ReturnType<typeof getRankWeights>
   predicate?: (it: FeedItem) => boolean
+  /** Only the rows of these events, and no cycle summaries. Far cheaper than a predicate, which sees every row dressed. */
+  eventIds?: ReadonlySet<string>
   dedupMaxScan?: number
   /** Sparse identity lookups must keep the ingest-time canonical group. Re-clustering only the filtered
    * subset can replace that group with a different representative and split one story into two. */
@@ -766,7 +779,7 @@ export function readFeed(repoRoot: string, days = 2, opts: ReadFeedOptions = {})
     for (const text of texts) {
       for (const ln of text.split('\n')) {
         const t = ln.trim()
-        if (!t) continue
+        if (!t || (opts.eventIds && !namesEvent(t, opts.eventIds))) continue
         try {
           const o = JSON.parse(t)
           if (o?.kind === 'item') {
@@ -774,8 +787,8 @@ export function readFeed(repoRoot: string, days = 2, opts: ReadFeedOptions = {})
             // filter (e.g. one commodity) still fills its window instead of stopping at maxItems raw lines
             const h = hydrate(o as FeedItem)
             if (weightsForPredicate) applyActiveWeightsTo(h, weightsForPredicate, bodiesForPredicate)
-            if (!opts.predicate || opts.predicate(h)) items.push(h)
-          } else if (o?.kind === 'cycle_summary') cycles.push(o as CycleSummary)
+            if ((!opts.eventIds || opts.eventIds.has(h.event_id)) && (!opts.predicate || opts.predicate(h))) items.push(h)
+          } else if (o?.kind === 'cycle_summary' && !opts.eventIds) cycles.push(o as CycleSummary)
         } catch {
           // corrupt line — skip, never break the wire
         }
@@ -827,6 +840,7 @@ export interface SearchOpts {
   toDate?: string // YYYY-MM-DD inclusive newer bound; omit = today
   cursor?: SearchCursor | null // resume after this page; new cursors also carry an exact storage position
   applyActiveWeights?: boolean // re-score the returned page under current weights (default on, like readFeed)
+  rankWeights?: ReturnType<typeof getRankWeights> // the current weights, from a caller on another thread
 }
 export interface SearchSnapshot {
   items: FeedItem[]
@@ -886,7 +900,7 @@ export function searchFeed(repoRoot: string, opts: SearchOpts): SearchSnapshot {
   // rows that are now in the selected band (or admit rows that no longer are). Skipped only when a caller
   // opts out of active weights (applyActiveWeights === false) — then the predicate sees the persisted band,
   // consistent with a non-re-scored view. The final page re-apply below is then a no-op (idempotent).
-  const weightsForPredicate = opts.applyActiveWeights !== false ? getRankWeights() : null
+  const weightsForPredicate = opts.applyActiveWeights !== false ? opts.rankWeights || getRankWeights() : null
   // Must include the BODY floor too — see the matching comment in readFeed (Codex review, PR #350).
   const bodiesForPredicate = weightsForPredicate ? bodyVerdicts(STATE_DIR) : undefined
 
@@ -927,7 +941,7 @@ export function searchFeed(repoRoot: string, opts: SearchOpts): SearchSnapshot {
   // newest-first, ties broken by idKey desc — the same total order the cursor encodes
   matches.sort((a, b) => (a.ts !== b.ts ? (a.ts < b.ts ? 1 : -1) : idKey(a) < idKey(b) ? 1 : -1))
   const page = matches.slice(0, limit)
-  if (opts.applyActiveWeights !== false) withActiveWeights(page)
+  if (opts.applyActiveWeights !== false) withActiveWeights(page, opts.rankWeights)
   withDedup(page)
 
   const hasMore = storageStop !== null || (budgetStop && !reachedFloor)
@@ -972,17 +986,13 @@ const FIND_DAYS_BACK = 14
 const FIND_MAX_LINES = 150_000
 
 /**
- * The stored firehose record for ONE event_id, or null. Reuses searchFeed (same hydrate, same archive
- * fallback, same corrupt-line tolerance) rather than re-walking the inbox by hand.
+ * The stored firehose record for ONE event_id, or null: the newest one, with its persisted fields and its
+ * `dedup_group` exactly as the ingester wrote it, which is what lets a caller find the other outlets
+ * carrying the same story. Same hydrate, archive fallback and corrupt-line tolerance as the wire.
  *
  * With `tsHint` the walk is pinned to that calendar day plus the day before (a UTC-boundary / clock-skew
  * guard), so the cost is one or two day-files no matter how deep the archive goes. Without one it walks
- * back `daysBack` days under a line budget.
- *
- * `applyActiveWeights: false` on purpose — the caller wants the item's PERSISTED fields, not a re-scored
- * display row, and skipping the re-score keeps the lookup cheap. Because searchFeed's withDedup no-ops on
- * a single-item page, the record's stored `dedup_group` is returned exactly as the ingester wrote it —
- * which is what lets a caller find the other outlets carrying the same story.
+ * back `daysBack` days, each under the line budget.
  */
 export function findFeedItemById(repoRoot: string, eventId: string, opts: FindFeedItemOpts = {}): FeedItem | null {
   const id = String(eventId || '').trim()
@@ -1004,22 +1014,15 @@ export function findFeedItemById(repoRoot: string, eventId: string, opts: FindFe
   // UTC-boundary / clock-skew guard). No hint → today walking back `daysBack` days.
   const span = hintDay ? (hasNextDay ? 2 : 1) : Math.max(0, opts.daysBack ?? FIND_DAYS_BACK)
 
-  // ONE day per searchFeed call so we can stop at the first hit. searchFeed's own multi-day walk cannot:
-  // it only breaks early once matches EXCEED the limit, and an event_id matches at most once, so a single
-  // wide call would always pay for the full window even when the record is on the first day it opens.
   for (let d = 0; d <= span; d++) {
     const date = new Date(new Date(`${anchor}T00:00:00Z`).getTime() - d * 86_400_000).toISOString().slice(0, 10)
-    const r = searchFeed(repoRoot, {
-      predicate: (it) => it.event_id === id,
-      now,
-      archiveDir: opts.archiveDir || '',
-      limit: 1,
-      toDate: date,
-      fromDate: date,
-      maxLinesScan: opts.maxLinesScan ?? FIND_MAX_LINES,
-      applyActiveWeights: false,
+    let found: FeedItem | null = null
+    scanDayItems(repoRoot, date, opts.archiveDir || '', { maxLines: opts.maxLinesScan ?? FIND_MAX_LINES, eventIds: new Set([id]) }, (it) => {
+      if (it.event_id !== id) return true
+      found = it
+      return false
     })
-    if (r.items[0]) return r.items[0]
+    if (found) return found
   }
   return null
 }

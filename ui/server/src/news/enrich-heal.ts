@@ -24,7 +24,7 @@
 
 import { NEWS, REPO_ROOT, STATE_DIR } from '../config'
 import { ARTICLE_READ_PROVIDERS, FILING_READ_PROVIDERS } from '../config'
-import { readFeed } from './feed'
+import { readWindow } from './archive-reads'
 import { enrichEvent, isEnrichmentComplete, type EventEnrichment } from './enrich'
 import { isFilingEvent } from './story-floor'
 import { sourceTierRank } from './rank'
@@ -207,7 +207,7 @@ export async function healEnrichCache(deps: HealDeps = {}): Promise<HealSummary>
   let scoreById = new Map<string, number>()
   let wire: any[] = []
   try {
-    const feed = readFeed(repoRoot, 2, { now, maxItems: 2000, archiveDir: NEWS.newsArchiveDir })
+    const feed = await readWindow(2, {}, 2000, repoRoot, now())
     wire = feed.items as any[]
     for (const it of wire) scoreById.set(it.event_id, Number(it.triage_score) || 0)
   } catch {}
