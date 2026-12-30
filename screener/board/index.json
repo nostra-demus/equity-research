@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:16:48Z",
+  "generated_at": "2026-12-30T20:25:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-858",
@@ -882,6 +882,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-890",
+      "headline": "Fujitsu plans $1.8bn quantum computing build-up in Japan",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T20:22:01Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Fujitsu announced a significant $1.8 billion investment in quantum computing infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fujitsu announced a significant $1.8 billion investment in quantum computing infrastructure.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fujitsu",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1918,60 +1967,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-769",
-      "headline": "Japan's Sumitomo Mitsui to take control of India's Yes Bank in $5.7bn deal",
-      "headline_en": null,
-      "url": "https://www.gulf-times.com/article/741182/business/japans-sumitomo-mitsui-to-take-control-of-indias-yes-bank-in-57bn-deal",
-      "source_name": "Gulf Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T15:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Sumitomo Mitsui is set to take control of Yes Bank in a $5.7 billion deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sumitomo Mitsui is set to take control of Yes Bank in a $5.7 billion deal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 88,
-      "rank_factors": {
-        "materiality": 88,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": "YESBANK",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Sumitomo Mitsui Financial Group",
-          "ticker": "SMFG",
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373441,9 +373436,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 25038,
-    "news_picked_today": 1724,
-    "news_dropped_today": 15090
+    "news_seen_today": 25098,
+    "news_picked_today": 1730,
+    "news_dropped_today": 15144
   },
   "book_momentum": {
     "live_count": 8,
