@@ -190,7 +190,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true, other: 21, other_at: READ }, 'what agrees is told too: it can still lie on the other side of a level'); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true, other: 12.4, other_at: READ })
   assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000, other_at: '2026-09-30' }, '50m shares at $20 is $1.0bn: within reach')
   assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true, other: 400, other_at: '2026-09-30' }, 'an industry is ranked on one measure')
-  assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL })
+  assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL, return_of: { income: 60e6, equity: 200e6, debt: 100e6 } })
   assert.deepEqual([both.sources.owners, both.sources.price], [{ from: 'finviz', at: '2026-12-30' }, { from: 'finviz', at: '2026-12-30' }])
 
   const apart = only({ ...nv, roi: 9, salesQoQ: 2, marketCap: 3000 }, year)
@@ -207,8 +207,12 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual([only(nv, old).return_pct, only(nv, old).sources.return], [21, { from: 'finviz', at: '2026-12-30' }], 'a filing with a newer quarter due is not held against a newer number')
   assert.deepEqual([only({}, old).return_pct, only({}, old).sources.return], [20, { from: 'filing', at: '2026-06-30' }], 'an old filing still beats a gap, with its date')
 
+  // The sum behind a filing's return goes with it, so that a reader can check it. Newmont, year to 30 Sep 2026.
+  const newmont = only({ roi: 21 }, { ...year, net_income: 9240e6, equity: 35675e6, long_term_debt: 5087e6 })
+  assert.deepEqual([newmont.return_pct, newmont.filing!.return_of], [22.7, { income: 9240e6, equity: 35675e6, debt: 5087e6 }])
+  assert.equal(only(nv, old).filing!.return_of, undefined, 'the number shown is Finviz\u2019s, so the filing\u2019s sum is not behind it')
   // Banks are measured on equity, whoever says it.
-  const bank = only({ ...nv, roe: 31 }, year, { sector: 'Financial' }); assert.deepEqual([bank.return_pct, bank.return_basis, bank.sources.return!.agrees], [30, 'equity', true])
+  const bank = only({ ...nv, roe: 31 }, year, { sector: 'Financial' }); assert.deepEqual([bank.return_pct, bank.return_basis, bank.sources.return!.agrees], [30, 'equity', true]); assert.equal('debt' in bank.filing!.return_of!, false)
   // Debt that is not filed is not nought.
   const { long_term_debt: _d, ...debtless } = year; assert.deepEqual([only(nv, debtless).return_pct, only(nv, debtless).sources.return!.from], [21, 'finviz'])
 
@@ -309,6 +313,14 @@ try {
     }
     assert.deepEqual(said, ['[theme-screen] the companies could not be put together: disk'], 'a failure leaves a trace')
     await new Promise((resolve) => { setTimeout(resolve, 450) })
+    // Its numbers stand with their own dates. Its news does not: after five minutes it cannot say that nothing bad came out.
+    for (const [what, minutes, state] of [['slow', 10, 'reading'], ['fails', 20, 'failed']] as const) {
+      trouble = what; Date.now = () => clock() + minutes * 60_000
+      const { body } = await ask(here); assert.ok(isThemeScreenRead(body)); assert.equal(body.news.state, state, what)
+      assert.ok(body.companies.length && body.companies.every((c: any) => !c.in_news && [c.red_flags, c.legal, c.guidance, c.contracts, c.capacity].every((v) => v === null)), what)
+      assert.deepEqual(body.companies.map((c: any) => c.market_cap_musd), ok.body.companies.map((c: any) => c.market_cap_musd))
+      await new Promise((resolve) => { setTimeout(resolve, 450) })
+    }
     // With no list at all yet a failure is told, not shown as loading for ever, and the next reader tries again.
     const cold = Fastify(); let ill = true
     registerThemeScreen(cold, { repoRoot: root, universe: async () => { if (ill) throw new Error('disk'); return { rows, news: archive, failed: null } }, filings: async () => null })

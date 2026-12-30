@@ -22,6 +22,8 @@ const ERROR_BACKOFF_MS = 30 * 60_000
 /** A company that Finviz did not return as asked waits this long before it is asked for again. It would otherwise stand
  *  first in line every time, and nothing behind it would ever be read. */
 const ASIDE_MS = 6 * 60 * 60_000
+/** And this long where no company of the page could be read. */
+const PAGE_ASIDE_MS = 60 * 60_000
 /** A reader waits this long for the news. A re-read takes about a second; the first one after a start can take longer. */
 const NEWS_WAIT_MS = 5_000
 
@@ -80,7 +82,7 @@ export function parseFinvizSectors(html: string): string[] {
   return sectors
 }
 
-export function parseFinvizPage(html: string, firstRow: number, retrievedAt: string, tickers?: string[], sector?: string): { rows: ModelRow[]; total: number; pageSize: number } {
+export function parseFinvizPage(html: string, firstRow: number, retrievedAt: string, tickers?: string[], sector?: string, skipOdd = false): { rows: ModelRow[]; total: number; pageSize: number } {
   const props = screenerProps(html)
   const data = props?.data
   const sourceUrl = typeof props?.url === 'string' ? new URL(props.url, 'https://finviz.com') : null
@@ -95,7 +97,7 @@ export function parseFinvizPage(html: string, firstRow: number, retrievedAt: str
     throw new Error('Finviz did not return the expected free screener page. The layout or access may have changed.')
   }
   if (view.id === 'news' && (!props.blocks?.news || typeof props.blocks.news !== 'object' || Array.isArray(props.blocks.news))) throw new Error('Finviz free headlines are unavailable.')
-  const rows = data.rows.map((raw: any, i: number): ModelRow => {
+  const read = (raw: any, i: number): ModelRow => {
     const { text, numbers } = raw ?? {}
     if (!text || !/^[A-Z0-9.^-]{1,20}$/.test(text.ticker) || typeof text.company !== 'string' || !text.company.trim()
       || !numbers || numbers.order !== firstRow + i || (tickers && !tickers.includes(text.ticker))) throw new Error('Finviz returned an invalid company row.')
@@ -110,7 +112,10 @@ export function parseFinvizPage(html: string, firstRow: number, retrievedAt: str
     if (!isFinvizData(finviz, text.ticker, text.company.trim())) throw new Error('Finviz returned invalid structured data.')
     return { ticker: text.ticker, company: text.company.trim(), currency: 'USD', retrieved_at: retrievedAt, finviz,
       price: typeof numbers.price === 'number' && Number.isFinite(numbers.price) && numbers.price > 0 ? numbers.price : null, signals: null }
-  })
+  }
+  // `skipOdd`: a row that cannot be read is left out, and the caller sees which company is missing. A whole sweep may not
+  // do that, because it decides who is on the list.
+  const rows = data.rows.flatMap((raw: any, i: number): ModelRow[] => { try { return [read(raw, i)] } catch (e) { if (!skipOdd) throw e; return [] } })
   return { rows, total: data.totalCount, pageSize: data.pageSize }
 }
 
@@ -166,7 +171,9 @@ export function createUniverseModel(file: string, deps: {
   let detailNextAt = 0
   let detailError: string | null = null
   /** `view|ticker` → when it may be asked for again. */
-  const aside = new Map<string, number>()
+  const aside = new Map<string, { until: number; odd: boolean }>()
+  /** Under the name it was asked by: a company that Finviz renames is asked for again at once. */
+  const asideKey = (view: string, row: ModelRow) => `${view}|${row.ticker}|${row.company}`
   let phase: 'membership' | 'prices' | null = null
   let background = false
   const stopped = () => closed || providerDeployPending(path.dirname(file))
@@ -327,19 +334,19 @@ export function createUniverseModel(file: string, deps: {
     // Missing views first, then oldest retrieval. A restart resumes from persisted per-company data;
     // a new member or renamed issuer never inherits another company's metrics or news.
     let selected: { view: typeof FINVIZ_DETAIL_VIEWS[number]; time: number } | null = null
-    const waits = (view: string, ticker: string) => (aside.get(`${view}|${ticker}`) ?? 0) > now()
+    const waits = (view: string, row: ModelRow) => (aside.get(asideKey(view, row))?.until ?? 0) > now()
     // The 10-company News and TA views cannot share a 20-company price request. Collect their
     // missing batches first; the regular quote lane will fill most standard tables along the way.
     const views = [...FINVIZ_DETAIL_VIEWS].sort((a, b) => Number(b.id === 'news') - Number(a.id === 'news') || a.size - b.size)
     for (const row of saved?.rows ?? []) for (const view of views) {
       const stamp = row.finviz?.[view.id]?.retrieved_at
       const time = stamp ? Date.parse(stamp) : 0
-      if (time && now() - time < FINVIZ_DATA_REFRESH_MS || waits(view.id, row.ticker)) continue
+      if (time && now() - time < FINVIZ_DATA_REFRESH_MS || waits(view.id, row)) continue
       if (!selected || time < selected.time || time === selected.time && view.size < selected.view.size) selected = { view, time }
     }
     if (!selected) return null
     const { view } = selected
-    const rows = saved!.rows.filter((row) => !waits(view.id, row.ticker)).map((row) => ({ row, time: Date.parse(row.finviz?.[view.id]?.retrieved_at ?? '') || 0 }))
+    const rows = saved!.rows.filter((row) => !waits(view.id, row)).map((row) => ({ row, time: Date.parse(row.finviz?.[view.id]?.retrieved_at ?? '') || 0 }))
       .filter((entry) => selected!.time === 0 ? entry.time === 0 : entry.time && now() - entry.time >= FINVIZ_DATA_REFRESH_MS)
       .sort((a, b) => a.time - b.time || a.row.ticker.localeCompare(b.row.ticker))
       .slice(0, view.size).map((entry) => entry.row)
@@ -352,7 +359,7 @@ export function createUniverseModel(file: string, deps: {
     enriching = true
     let dirty = false
     let persistedAt = now()
-    let asked: { view: string; tickers: string[] } | null = null
+    let asked: { view: string; rows: ModelRow[] } | null = null
     try {
       // Background ticks and readers share one writer. Prices take the next slot when due;
       // neither path creates a premium fallback or an analysis run.
@@ -364,19 +371,19 @@ export function createUniverseModel(file: string, deps: {
         const tickers = task.rows.map((row) => row.ticker)
         asked = null
         const html = await fetchPage(finvizPageUrl(0, tickers, task.view.id))
-        asked = { view: task.view.id, tickers }
-        const page = parseFinvizPage(html, 0, new Date(now()).toISOString(), tickers)
+        asked = { view: task.view.id, rows: task.rows }
+        const page = parseFinvizPage(html, 0, new Date(now()).toISOString(), tickers, undefined, true)
         if (stopped()) break
         // Exact identity, one company at a time: what matches is kept, and a company that does not keeps its last good data.
         const wanted = new Map(task.rows.map((row) => [row.ticker, row.company]))
         const quotes = new Map(page.rows.filter((row) => row.company === wanted.get(row.ticker) && row.finviz?.[task.view.id]).map((row) => [row.ticker, row]))
-        const missed = tickers.filter((ticker) => !quotes.has(ticker))
+        const missed = task.rows.filter((row) => !quotes.has(row.ticker))
         if (missed.length) {
-          asked.tickers = missed
+          for (const row of missed) aside.set(asideKey(task.view.id, row), { until: now() + ASIDE_MS, odd: true })
+          asked = null
           const returned = new Map(page.rows.map((row) => [row.ticker, row.company]))
-          console.warn(`[finviz] ${task.view.label}: no match for ${missed.map((ticker) => `${ticker} (${returned.has(ticker) ? `returned as ${JSON.stringify(returned.get(ticker))}` : 'not returned'})`).join(', ')}`)
+          console.warn(`[finviz] ${task.view.label}: no match for ${missed.map(({ ticker }) => `${ticker} (${returned.has(ticker) ? `returned as ${JSON.stringify(returned.get(ticker))}` : 'no row that can be read'})`).join(', ')}`)
           if (!quotes.size) throw new Error('Finviz data batch did not match every requested company. Last successful data retained.')
-          for (const ticker of missed) aside.set(`${task.view.id}|${ticker}`, now() + ASIDE_MS)
         }
         saved = { ...saved, rows: saved.rows.map((row) => quotes.has(row.ticker)
           ? { ...row, finviz: { ...row.finviz, [task.view.id]: quotes.get(row.ticker)!.finviz![task.view.id] } } : row) }
@@ -385,9 +392,9 @@ export function createUniverseModel(file: string, deps: {
       }
     } catch (e) {
       detailError = e instanceof Error ? e.message : 'Finviz additional data unavailable.'
-      // It answered, and the answer could not be used: the next attempt starts with other companies, so one that cannot
-      // be read never holds up the rest.
-      for (const ticker of asked?.tickers ?? []) aside.set(`${asked!.view}|${ticker}`, now() + ASIDE_MS)
+      // It answered, and nothing in the answer could be used: the next attempt starts with other companies, so a page
+      // that cannot be read never holds up the rest. These come back soon, because the page may be at fault and not they.
+      if (asked) for (const row of asked.rows) aside.set(asideKey(asked.view, row), { until: now() + PAGE_ASIDE_MS, odd: false })
       detailNextAt = now() + ERROR_BACKOFF_MS
       // A provider restriction stops both lanes. Do not continue requesting other views around it.
       if (/403|429|restricted/i.test(detailError)) {
@@ -401,8 +408,8 @@ export function createUniverseModel(file: string, deps: {
   }
   /** The companies whose newest answer from Finviz was not about them. */
   const missing = () => {
-    const known = new Set(saved?.rows.map((row) => row.ticker))
-    const tickers = [...new Set([...aside].filter(([, until]) => until > now()).map(([key]) => key.split('|')[1]))].filter((ticker) => known.has(ticker)).sort()
+    const odd = (row: ModelRow) => FINVIZ_DETAIL_VIEWS.some((view) => { const wait = aside.get(asideKey(view.id, row)); return !!wait?.odd && wait.until > now() })
+    const tickers = (saved?.rows ?? []).filter(odd).map((row) => row.ticker).sort()
     return tickers.length ? `Finviz did not return ${tickers.length === 1 ? 'one company' : `${tickers.length} companies`} as asked: ${tickers.slice(0, 10).join(', ')}${tickers.length > 10 ? ' and more' : ''}. Their last good data is kept.` : null
   }
   const read = async (): Promise<ModelRead> => {

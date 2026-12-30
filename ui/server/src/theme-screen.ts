@@ -152,7 +152,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const fresh = !!book && now - Date.parse(book.end) < FRESH_FILING_MS
     const own = (value: number | null | undefined): Read | null => (book && value !== null && value !== undefined && Number.isFinite(value) ? { value, at: book.end } : null)
     const of = (part: number | undefined, whole: number | undefined) => (part !== undefined && whole !== undefined && whole > 0 ? part / whole * 100 : null)
-    // The same two sums Finviz makes: a year's profit on equity, or on equity and long-term debt together.
+    // A year's income on equity, or on equity and long-term debt together, both on the year's last day. Income and equity are
+    // the shareholders' own: neither has the part of a subsidiary that belongs to others. Finviz makes the same two sums.
     const invested = financial ? book?.equity : book?.equity !== undefined && book.long_term_debt !== undefined ? book.equity + book.long_term_debt : undefined
     const sources: Facts['sources'] = {}
     const take = (key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, lead?: 'finviz', current = fresh) => {
@@ -165,6 +166,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const size = take('size', own(t('country') === 'USA' && price !== null && book?.shares ? price * book.shares / 1e6 : null), r('marketCap'), 'finviz')
     // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const line = market?.lines[marketSymbol(row.ticker)]
+    const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
     const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', true)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
@@ -221,8 +223,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
-      exchange: t('exchange') ?? filed?.exchange ?? null, index: t('index'), covered: true, sources, filing: book ? { end: book.end, url: book.url } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
-      return_pct: take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi')), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
+      exchange: t('exchange') ?? filed?.exchange ?? null, index: t('index'), covered: true, sources,
+      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }) } } : {}) } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
+      return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
       // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides.
@@ -356,10 +359,12 @@ export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenM
   return out
 }
 
-/** A reader waits this long for a new list of companies while there is an older one. Taking longer than `SLOW_MS` is a
- *  fault, and is written to the log. */
-const PATIENCE_MS = 4_000
+/** A reader waits this long for a new list of companies while there is an older one: longer than the list itself waits for
+ *  the news. Taking longer than `SLOW_MS` is a fault, and is written to the log. */
+const PATIENCE_MS = 8_000
 const SLOW_MS = 10_000
+/** Older than this, a list cannot say that nothing bad was reported. Its numbers carry their own dates and stand. */
+const NEWS_GOOD_MS = 5 * 60_000
 
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
@@ -415,6 +420,9 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)
     for (const c of built.companies) c.ai_undercut ||= undercut.has(c.ticker)
-    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news: kept.news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
+    const aged = kept.news.state === 'read' && Date.now() - kept.at > NEWS_GOOD_MS
+    if (aged) for (const c of built.companies) Object.assign(c, { in_news: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null })
+    const news: ScreenNewsRead = aged ? { ...kept.news, state: broken ? 'failed' : 'reading' } : kept.news
+    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
   })
 }

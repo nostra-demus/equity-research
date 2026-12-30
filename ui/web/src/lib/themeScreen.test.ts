@@ -156,6 +156,12 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   // Close enough to agree, and still two answers at this level. Two that read the same on the page are one.
   const close = (value: number, other: number, level = 15) => { const c = two(value, other); c.sources.return!.agrees = true; return { v: at(c, level), a: answersFor(c, setStep(off(), 'moat', true, level))[0] } }
   assert.deepEqual([close(16, 14).v, close(14, 16).v, close(15.2, 14.7).v, close(16, 14, 10).v], ['unknown', 'unknown', 'pass', 'pass'])
+  // The filing's own sum stands behind its return: Newmont, year to 30 Sep 2026, as it reported.
+  const newmont = two(22.7, 21); newmont.sources.return!.agrees = true; newmont.filing = { ...newmont.filing!, return_of: { income: 9240e6, equity: 35675e6, debt: 5087e6 } }
+  const sum = () => answersFor(newmont, setStep(off(), 'moat', true, 15))[0].text
+  assert.equal(sum(), '23% return on capital (to 30 Sept 2026): net income $9.2bn ÷ (equity $35.7bn + long-term debt $5.1bn)')
+  newmont.return_basis = 'equity'; newmont.filing.return_of = { income: -400e6, equity: 35675e6 }; assert.match(sum(), /: net income −\$400m ÷ equity \$35\.7bn$/)
+  for (const [id, label, not] of [['profit_forecast', 'EPS growth forecast', /Not total profit/], ['trades', 'Change in insider holdings', /Not proof of buying/]] as const) { assert.equal(stepOf(id).label, label); assert.match(stepOf(id).rule.how!, not); assert.doesNotMatch(noteOf(stepOf(id), freshSettings()), /months|this year/) }
   assert.deepEqual([close(16, 14).a.text, close(16, 14, 10).a.text], ['16% return on capital (to 30 Sept 2026, Finviz says 14%)', '16% return on capital (to 30 Sept 2026)'])
   const settings = setStep(off(), 'moat', true, 15)
   const moat = stage(runFunnel([two(20, 9), two(30, 20), two(9, 2)], groups, freshPicks(groups), settings), 'moat')

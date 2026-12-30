@@ -43,8 +43,8 @@ const store = {
 }
 /** Sector choices are kept by the row's own words: a refreshed board may put the same row in another place. */
 const rowName = (g: ScreenGroup) => `${g.side}:${g.label}`
-function savedPicks(key: string, groups: ScreenGroup[]): Picks {
-  const v = store.read(key) as { off?: unknown; on?: unknown; out?: unknown; chain?: unknown } | null
+function readPicks(kept: unknown, groups: ScreenGroup[]): Picks {
+  const v = kept as { off?: unknown; on?: unknown; out?: unknown; chain?: unknown } | null
   const fresh = freshPicks(groups)
   if (!v) return fresh
   const has = (list: unknown, g: ScreenGroup) => Array.isArray(list) && list.includes(rowName(g))
@@ -52,9 +52,9 @@ function savedPicks(key: string, groups: ScreenGroup[]): Picks {
   const on = groups.flatMap((g, i) => (has(v.on, g) || !has(v.off, g) && fresh.groups.includes(i) ? [i] : []))
   return { groups: on, out: Object.fromEntries(on.flatMap((i) => (left(groups[i]).length ? [[i, left(groups[i])]] : []))), chain: v.chain === 'direct' || v.chain === 'suppliers' ? v.chain : 'all' }
 }
-const keepPicks = (key: string, groups: ScreenGroup[], picks: Picks) => {
+const namedPicks = (groups: ScreenGroup[], picks: Picks) => {
   const names = (on: boolean) => groups.flatMap((g, i) => (picks.groups.includes(i) === on ? [rowName(g)] : []))
-  store.write(key, { on: names(true), off: names(false), out: Object.fromEntries(Object.entries(picks.out).map(([i, list]) => [rowName(groups[Number(i)]), list])), chain: picks.chain })
+  return { on: names(true), off: names(false), out: Object.fromEntries(Object.entries(picks.out).map(([i, list]) => [rowName(groups[Number(i)]), list])), chain: picks.chain }
 }
 
 const MARK: Record<Verdict | 'mixed', { glyph: string; word: string }> = { mixed: { glyph: '◆', word: 'mixed' }, pass: { glyph: '✓', word: 'passes' }, fail: { glyph: '✕', word: 'fails' }, unknown: { glyph: '–', word: 'not known' } }
@@ -155,11 +155,11 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 }) {
   const settingsKey = `screening.framework.${swarmId}`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
-  const undoKey = `screening.undo.${swarmId}.${theme.theme_id}`
+  const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const waiting = data.scope.home.flatMap((h) => (h.companies === null ? [h.market] : []))
   const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
-  const [picks, setPicksState] = useState<Picks>(() => savedPicks(picksKey, data.groups))
+  const [picks, setPicksState] = useState<Picks>(() => readPicks(store.read(picksKey), data.groups))
   const [at, setAt] = useState<StepId | null>(null)
   /** What the theme itself is, and the filters to add: both open apart from the steps. */
   const [curve, setCurve] = useState(false)
@@ -172,13 +172,18 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const [query, setQuery] = useState('')
   const panel = useRef<HTMLElement>(null)
 
-  const setSettings = (next: Settings) => { setSettingsState(next); store.write(settingsKey, next) }
-  const setPicks = (next: Picks) => { setPicksState(next); keepPicks(picksKey, data.groups, next) }
-  // A reset can be taken back, exactly, until something else is changed. What it cleared is kept over a reload.
-  const [undo, setUndo] = useState(() => store.read(`${undoKey}.settings`) !== null)
+  // A reset can be taken back, exactly, until something else is changed. What it cleared is kept over a reload. The
+  // filters are the same for every theme, so there is one of these, for the theme where the reset was made.
+  const [undo, setUndoState] = useState<{ settings: Settings; picks: Picks } | null>(() => {
+    const was = store.read(undoKey) as { theme?: unknown; settings?: unknown; picks?: unknown } | null
+    return was?.theme === theme.theme_id ? { settings: readSettings(was.settings), picks: readPicks(was.picks, data.groups) } : null
+  })
+  const setUndo = (next: typeof undo) => { setUndoState(next); store.write(undoKey, next && { theme: theme.theme_id, settings: next.settings, picks: namedPicks(data.groups, next.picks) }) }
+  const setSettings = (next: Settings) => { setUndo(null); setSettingsState(next); store.write(settingsKey, next) }
+  const setPicks = (next: Picks) => { setUndo(null); setPicksState(next); store.write(picksKey, namedPicks(data.groups, next)) }
   const back = () => { setAt(null); setAdding(false); setSide('left') }
-  const reset = () => { store.write(`${undoKey}.settings`, settings); keepPicks(`${undoKey}.sectors`, data.groups, picks); setUndo(true); setSettings(freshSettings()); setPicks(freshPicks(data.groups)); back() }
-  const takeBack = () => { setSettings(readSettings(store.read(`${undoKey}.settings`))); setPicks(savedPicks(`${undoKey}.sectors`, data.groups)); store.write(`${undoKey}.settings`, null); setUndo(false); back() }
+  const reset = () => { setSettings(freshSettings()); setPicks(freshPicks(data.groups)); setUndo({ settings, picks }); back() }
+  const takeBack = () => { if (undo) { setSettings(undo.settings); setPicks(undo.picks); back() } }
 
   const stages = useMemo(() => runFunnel(data.companies, data.groups, picks, settings, 'by home country'), [data, picks, settings])
   const last = stages[stages.length - 1]
@@ -392,7 +397,7 @@ function RuleFacts({ step, reached, settings, news, home }: { step: Step; reache
   const old = tooOld(step, reached)
   const gaps = old ? `Too old to use: ${count(old.n)}, read ${dayMonth(old.day)}` : newsGaps(step, reached, news)
   return <Facts rows={[
-    ['Measures', measure], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
+    ['Measures', <>{measure}{step.rule.how && <small>{step.rule.how}</small>}</>], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
     ['Source', <>{source}{from.map((f) => <small key={f.from}>{SOURCE_NAME[f.from]} {count(f.n)} · {spanWords(f, step)}</small>)}{NEWS_STEPS.has(step.id) && <small>{newsRead(news)}</small>}</>],
     ['Not known', <>{gap}{gaps && <small>{gaps}</small>}</>],
   ]} />

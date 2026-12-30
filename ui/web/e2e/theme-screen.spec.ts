@@ -197,6 +197,7 @@ test('no news is not a clean record, and an open filter says what it measures an
   await expect(panel(page).locator('.screen__answers')).toContainText('No important news in 90 days')
   await row(page, 'Return on capital').click()
   const facts = step(page, 'Return on capital').locator('.screen__facts')
+  await expect(facts).toContainText('not averaged. Other owners’ share of subsidiaries is in neither income nor equity')
   await expect(facts.locator('dt')).toHaveText(['Measures', 'Keeps', 'Source', 'Not known'])
   await expect(facts).toContainText('15% or more'); await expect(facts).toContainText('Filing 6 · periods ending 30 Sept 2026')
 })
@@ -319,6 +320,14 @@ test('subsectors are ticked inside their sector, alone or together, and kept', a
   await panel(page).getByRole('button', { name: 'Undo reset' }).click()
   await expect(row(page, 'Sector')).toHaveAttribute('aria-label', chosen!); expect(chosen).not.toMatch(/7 left, 1 removed/)
   await expect(panel(page).getByRole('button', { name: 'Undo reset' })).toHaveCount(0); await expect(panel(page).getByRole('button', { name: 'Reset', exact: true })).toHaveCount(1)
+  // It lasts until something else is changed, and works where the browser keeps nothing.
+  await panel(page).getByRole('button', { name: 'Reset', exact: true }).click()
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full') }; localStorage.clear() })
+  await panel(page).getByRole('button', { name: 'Undo reset' }).click()
+  await expect(row(page, 'Sector')).toHaveAttribute('aria-label', chosen!)
+  await panel(page).getByRole('button', { name: 'Reset', exact: true }).click()
+  await row(page, 'Return on capital').getByRole('switch').or(step(page, 'Return on capital').getByRole('switch')).first().click()
+  await expect(panel(page).getByRole('button', { name: 'Undo reset' })).toHaveCount(0)
 })
 
 test('a filter is added, turned round and removed again', async ({ page, context }) => {

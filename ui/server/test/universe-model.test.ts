@@ -128,11 +128,12 @@ const archived = (name: string, items: (typeof event)[]) => readUniverseEvents(`
 // One ticker under several names. Those that fit the company are its own; a US one that does not is no evidence, but
 // rules out a clean record; a foreign one that does not is another company.
 {
+  let home = 'USA'
   const tagged = async (...tags: [name: string, country: string, id: string, direction: string][]) => {
     const filed = await archived(tags.map((t) => t.join()).join(), tags.map(([name, listing_country, id, direction]) => ({ ...law(id, '18', direction), companies: [{ ticker: 'CO0', name, listing_country }] }) as typeof event))
     const read = createUniverseEventsReader('', '', async () => filed)
     await read.ready(1000, Date.parse(at))
-    const row = { ...page.rows[0], company: 'Company zero Holdings Ltd' }
+    const row = { ...page.rows[0], company: 'Company zero Holdings Ltd', finviz: { overview: { text: { country: home } } } } as unknown as (typeof page.rows)[0]
     const got = read([row], Date.parse(at))
     return { signals: got.rows[0].signals, window: got.window(got.rows[0]) }
   }
@@ -142,6 +143,8 @@ const archived = (name: string, items: (typeof event)[]) => readUniverseEvents(`
   assert.deepEqual([brand.signals!.legal!.map((r) => r.id), brand.window!.legal, brand.window!.governance.unclear], [['a'], { bad: [], unclear: true }, false])
   const abroad = await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Catapult Group', 'AU', 'b', 'negative'])
   assert.deepEqual([abroad.signals!.legal!.map((r) => r.id), abroad.window!.legal.unclear], [['a'], false], 'a foreign company with the same ticker takes nothing away')
+  home = 'Taiwan'; const adr = await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['CZHC', 'TW', 'b', 'negative']); home = 'USA'
+  assert.deepEqual([adr.signals!.legal!.map((r) => r.id), adr.window!.legal], [['a'], { bad: [], unclear: true }], 'for a company from abroad it can be its own short name, so the record is not clean')
   assert.equal((await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Company zero', 'IN', 'b', 'negative'])).signals, null, 'the same name under a foreign tag is uncertain')
   assert.equal((await tagged(['Different company', 'US', 'a', 'positive'])).signals, null)
 }

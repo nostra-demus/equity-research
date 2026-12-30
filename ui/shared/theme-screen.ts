@@ -72,7 +72,9 @@ export interface ScreenCompany {
   /** The source behind each number that has one. A number that is null has none. */
   sources: Partial<Record<Sourced, ScreenSource>>
   /** The company's newest accounts at the SEC, or its yearly report where Europe asks for one. */
-  filing: { end: string; url: string } | null
+  filing: { end: string; url: string
+    /** The dollars behind `return_pct`, where the filing gives it. No `debt` for banks and insurers. */
+    return_of?: { income: number; equity: number; debt?: number } } | null
   market_cap_musd: number | null
   /** A year's sales, the measure the industry is ranked on. */
   sales_musd: number | null
@@ -185,7 +187,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
-    && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url))
+    && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url) && (c.filing.return_of === undefined || !!c.filing.return_of && [c.filing.return_of.income, c.filing.return_of.equity, c.filing.return_of.debt ?? 0].every(Number.isFinite)))
     && (c.more === null || isMore(c.more)) && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
     && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
 }

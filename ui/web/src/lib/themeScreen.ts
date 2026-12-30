@@ -34,6 +34,8 @@ export interface Level {
 /** What the open step says about its number. `against` only where it is held against something else than the level. */
 export interface Rule {
   measure: string; against?: string; source: string; gap: string
+  /** What the number does and does not take in, where its name alone would mislead. */
+  how?: string
   /** Who gives the number, and what is measured, for companies listed only in another market. Said once it is read. */
   home?: Record<string, string>; measuredAt?: Record<string, string>
 }
@@ -112,7 +114,7 @@ const APART = 'No number, or two sources that fall on different sides of the lev
  *  and drops nobody: the panel shows it apart from the filters. */
 const FRAMEWORK: Step[] = [
   { id: 'moat', idea: 'Moat', label: 'Return on capital', basis: 'past 12 months', year: true, usual: 15, on: true, sourced: { key: 'return', field: 'return_pct' },
-    rule: { measure: 'Profit ÷ (equity + long-term debt). Banks and insurers: profit ÷ equity', source: FILED_FIRST, home: AT_HOME, gap: APART },
+    rule: { measure: 'Net income ÷ (equity + long-term debt). Banks and insurers: net income ÷ equity', how: 'From SEC filings: income of 12 months, balances on the last day, not averaged. Other owners’ share of subsidiaries is in neither income nor equity. Debt due within a year is left out where the filing shows it apart. Finviz gives no periods', source: FILED_FIRST, home: AT_HOME, gap: APART },
     level: level('≥', '%', (c) => c.return_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50])), show: shown((c) => c.return_pct, percent) },
   { id: 'monopoly', idea: 'Monopoly', label: 'Sales rank in industry', basis: 'past 12 months', year: true, from: 'sales', usual: 5, on: false,
     rule: { measure: 'Place by yearly sales. A rank, not a share of the market', against: 'Companies over $2bn in the same industry, in every market we read', source: 'Finviz, so all are measured the same way', home: AT_HOME, gap: 'No sales figure for a full year' },
@@ -163,11 +165,11 @@ const ADDED: Step[] = [
   added('Profit', 'cash_yield', 'Free cash flow yield', 'past 12 months', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5), { min: 0 }), percent,
     { measure: 'Cash left after investment ÷ market value', home: BY_REPORT, gap: 'None where more cash goes out than comes in. Not worked out for banks and insurers' }, { year: true, strict: true }),
   added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales over the past five years, as an average a year' }),
-  added('Growth', 'profit_forecast', 'Profit growth forecast', 'next year on this year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast earnings a share for next year', against: 'This year’s' }),
+  added('Growth', 'profit_forecast', 'EPS growth forecast', 'earnings per share, next year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast growth of earnings per share (EPS) in the next fiscal year: “EPS next Y” at Finviz', how: 'Not total profit, which grows at another pace when the number of shares changes. Finviz does not say whose forecast it is or when the year ends' }),
   added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity. Finviz appears to count leases as debt', home: BY_REPORT, gap: 'No number, or equity below zero. Not used for banks and insurers' }),
   added('Debt, payouts', 'dividend', 'Dividend yield', 'at today’s price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'A year’s dividend ÷ share price', home: BY_REPORT, gap: 'None where no dividend is paid' }, { strict: true }),
-  added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'What managers, directors and large insiders hold' }),
-  added('Owners', 'trades', 'Insider buying', 'past 6 months', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'The change in what insiders hold' }),
+  added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds: “Insider Own” at Finviz' }),
+  added('Owners', 'trades', 'Change in insider holdings', 'period not given', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'How much the shares its own management holds changed, in percent: “Insider Trans” at Finviz', how: 'Not proof of buying on the market, and 0% is no change. Finviz does not give the period, or say whether shares received as pay count' }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
     { measure: 'What funds and other institutions hold', source: 'Finviz, checked with the funds’ own reports to the SEC', gap: APART }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
   added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
@@ -588,8 +590,12 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
       return { text: noted(text, [...(own ? [`${s.from === 'annual' ? 'year ' : ''}to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] } } : { source: dated(s) }) }
     }
     const none = { ...base, text: 'No number yet' }
+    /** The filing's own sum, so that a reader can check it. */
+    const sum = c.filing?.return_of
+    const dollars = (v: number) => `${v < 0 ? '−' : ''}$${Math.abs(v) < 1e9 ? `${Math.round(Math.abs(v) / 1e6)}m` : `${(Math.abs(v) / 1e9).toFixed(1)}bn`}`
+    const summed = sum ? `: net income ${dollars(sum.income)} ÷ ${sum.debt === undefined ? `equity ${dollars(sum.equity)}` : `(equity ${dollars(sum.equity)} + long-term debt ${dollars(sum.debt)})`}` : ''
     switch (step.id) {
-      case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${c.gross_margin_pct === null ? '' : `, ${also(`${percent(c.gross_margin_pct)} gross margin`, 'margin', 'return', percent)}`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent) }
+      case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${summed}${c.gross_margin_pct === null ? '' : `, ${also(`${percent(c.gross_margin_pct)} gross margin`, 'margin', 'return', percent)}`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent) }
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }

@@ -150,9 +150,11 @@ try {
       const rows = asked.flatMap((ticker) => { const company = q.has('t') ? spoil(ticker, view) : `${ticker} Inc`; return company === null ? [] : [{ ...model, text: { ...model.text, ticker, company } }] })
       return html({ ...base, data: { ...base.data, totalCount: rows.length, rows: rows.map((row, order) => ({ ...row, numbers: { ...row.numbers, order } })) }, blocks: { news: {} } })
     }
-    let clock = at; let stage: 'fine' | 'odd' = 'fine'; const views: string[] = []
+    let clock = at; let stage: 'fine' | 'odd' | 'row' | 'page' = 'fine'; const views: string[] = []
     const lane = createUniverseModel(path.join(dir, 'lane.json'), { now: () => clock, wait: async () => { clock += 10 }, fetchPage: async (url) => {
       const q = new URL(url).searchParams; if (q.get('v') === '351') views.push(q.get('t')!)
+      if (stage === 'page' && q.get('v') === '351' && q.get('t')!.includes('C03')) return '<html>One moment</html>'
+      if (stage === 'row' && q.get('v') === '351') return fake(url, (ticker) => (ticker === 'C03' ? ' ' : `${ticker} Inc`))
       return fake(url, (ticker, view) => (stage === 'odd' && view === '351' ? ticker === 'C03' ? 'C03 Renamed Inc' : ticker === 'C17' ? null : `${ticker} Inc` : `${ticker} Inc`))
     } })
     const step = async () => { await lane.read(); await lane.settled(); return lane.read() }
@@ -169,6 +171,14 @@ try {
     stage = 'fine'; clock += 7 * 60 * 60_000
     for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
     assert.ok(read('C03').retrieved_at > before.get('C03')!, 'after its wait it is asked for again'); assert.equal(got.data!.error, null)
+    // One row that cannot be read costs only that company its turn, not the batch.
+    const again = async (next: typeof stage, turns = 6, gap = 60_000) => { stage = next; clock += FINVIZ_DATA_REFRESH_MS + 60_000; views.length = 0; const was = new Map(got.rows.map((r) => [r.ticker, r.finviz!.technical!.retrieved_at])); for (let i = 0; i < turns; i++) { got = await step(); await lane.settled(); clock += gap } return listed.filter((t) => read(t).retrieved_at === was.get(t)) }
+    assert.deepEqual(await again('row'), ['C03']); assert.match(got.data!.error!, /one company as asked: C03\./)
+    // A page nobody can read: the batches behind it get their turn, and its companies come back within the hour, not six.
+    clock += 7 * 60 * 60_000
+    const held = await again('page', 2, 31 * 60_000); assert.ok(held.includes('C03')); assert.equal(held.length, 10, 'only the batch of that page waits'); assert.doesNotMatch(got.data!.error ?? '', /as asked/)
+    stage = 'fine'; clock += 61 * 60_000; for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
+    assert.ok(listed.every((t) => clock - Date.parse(read(t).retrieved_at) < FINVIZ_DATA_REFRESH_MS)); assert.equal(got.data!.error, null)
     await lane.close()
   }
 

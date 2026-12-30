@@ -195,11 +195,13 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
   const about = (row: ModelRow): { signals: ModelSignals; window: WindowNews } | null => {
     const names = filed.get(normTicker(row.ticker)) ?? []
     const own = universeCompanyKey(row.ticker, row.company)
+    const abroad = Object.values(row.finviz ?? {}).some((v) => typeof v?.text.country === 'string' && v.text.country !== 'USA')
     const fits = names.filter((n) => n.key === own || namesMatch(n.name, row.company))
-    // A foreign company with the same ticker is another company, and says nothing here. This one under a foreign tag
-    // is uncertain identity, and so is a ticker whose reports all carry another name.
+    // This company under a foreign tag is uncertain identity, and so is a ticker whose reports all carry another name.
+    // A foreign company with a US company's ticker is another one, and says nothing here. For a company from abroad it
+    // can be its own short name ("TSMC"), so there it rules out "none bad" like any other name that does not fit.
     if (fits.some((n) => n.foreign) || !fits.length && names.some((n) => !n.foreign)) return null
-    return together(fits.map((n) => ({ signals: index!.companies[n.key], window: index!.window?.[n.key] })), names.filter((n) => !n.foreign && !fits.includes(n)).map((n) => index!.window?.[n.key]))
+    return together(fits.map((n) => ({ signals: index!.companies[n.key], window: index!.window?.[n.key] })), names.filter((n) => (!n.foreign || abroad) && !fits.includes(n)).map((n) => index!.window?.[n.key]))
   }
   const read = (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; news: ScreenNewsRead; window: (row: ModelRow) => WindowNews | null } => {
     start(now)
