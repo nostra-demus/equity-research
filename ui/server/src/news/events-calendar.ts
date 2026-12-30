@@ -235,10 +235,14 @@ const indiaFile = (stateDir: string) => path.join(stateDir, 'india-results-dates
 /** `filed`: when the company announced it. A later notice replaces an earlier one. */
 interface IndiaResults { since: string; companies: Record<string, { date: string; filed: string }> }
 
+/** Null: nothing saved yet, or nothing that can be used, and the list begins anew. Throws when a file that is there could
+ *  not be read this time, so that it is not taken for an empty one and written over. */
 function readIndia(stateDir: string): IndiaResults | null {
+  let text: string
+  try { text = fs.readFileSync(indiaFile(stateDir), 'utf8') } catch (e: any) { if (e?.code === 'ENOENT') return null; throw e }
   try {
-    const j = JSON.parse(fs.readFileSync(indiaFile(stateDir), 'utf8'))
-    return typeof j?.since === 'string' && j.companies && typeof j.companies === 'object' ? j : null
+    const j = JSON.parse(text)
+    return typeof j?.since === 'string' && Object.values(j.companies).every((line: any) => typeof line?.date === 'string' && typeof line.filed === 'string') ? j : null
   } catch { return null }
 }
 
@@ -249,8 +253,8 @@ export function meetingDay(text: string): string | null {
   return Number.isFinite(at) ? iso(new Date(at)) : null
 }
 
-/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. False: a
- *  notice could not be saved, so the cycle must keep the delivery, because an unchanged feed is not sent again. */
+/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. False: the
+ *  dates could not be read or saved, so the cycle must keep the delivery, because an unchanged feed is not sent again. */
 export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): boolean {
   // Oldest first: a notice that moves a meeting only counts after the one that announced it, and the feed keeps no order.
   const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet).sort((a, b) => a.seendate < b.seendate ? -1 : a.seendate > b.seendate ? 1 : 0)
@@ -279,16 +283,17 @@ export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Dat
 }
 
 function indiaResults(stateDir: string, now: Date, until: string): { events: CalendarEvent[]; health: CalendarSourceHealth } {
-  const held = readIndia(stateDir)
+  let held: IndiaResults | null = null, lost = false
+  try { held = readIndia(stateDir) } catch { lost = true }
   let at: string | null = null
   try { at = JSON.parse(fs.readFileSync(path.join(stateDir, 'news-source-health.json'), 'utf8'))?.[INDIA_FEED]?.lastOkAt ?? null } catch { /* no news cycle yet */ }
   const events = Object.entries(held?.companies ?? {}).filter(([, line]) => line.date >= iso(now) && line.date <= until).map(([title, line]): CalendarEvent => {
     const base = { kind: 'earnings' as const, date: line.date, time: null, region: 'IN', title, ticker: null, detail: 'Board meets on results', importance: null, source: 'nse' as const }
     return { id: mkId(base), ...base }
   })
-  const ok = !!at && now.getTime() - Date.parse(at) < DAY_MS
+  const ok = !lost && !!at && now.getTime() - Date.parse(at) < DAY_MS
   return { events, health: { source: 'nse', ok, at, count: events.length,
-    note: !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day'
+    note: lost ? 'The saved dates could not be read' : !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day'
       : held ? `Board meetings announced since ${held.since.slice(0, 10)}. One announced earlier is missing` : 'No board meeting announced since this list began. One announced earlier is missing' } }
 }
 

@@ -144,6 +144,26 @@ await check('India: a feed that answers with nothing new on a first start is rea
   assert.deepEqual([snap.stale, dates, health.ok, health.note], [false, [], true, 'No board meeting announced since this list began. One announced earlier is missing'])
 })
 
+await check('India: saved dates that cannot be read for a moment are not written over, and unusable ones begin anew', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'in3')), file = path.join(dir, 'india-results-dates.json')
+  const beta = [notice('Beta Limited', 'Financial Results |Meeting Date: 16-Jul-2026')], acme = [notice('Acme Limited', 'Financial Results |Meeting Date: 15-Jul-2026')]
+  assert.equal(noteIndiaResults(dir, beta, NOW()), true); feedRead(dir, '2026-07-13T11:55:00Z')
+  const read = fs.readFileSync
+  ;(fs as any).readFileSync = (at: any, ...rest: any[]) => { if (at === file) throw Object.assign(new Error('too many open files'), { code: 'EMFILE' }); return (read as any)(at, ...rest) }
+  try {
+    assert.equal(noteIndiaResults(dir, acme, NOW()), false, 'the round keeps the notice for the next one')
+    const { snap, health } = await india(dir)
+    assert.deepEqual([snap.stale, health.ok, health.note], [true, false, 'The saved dates could not be read'])
+  } finally { fs.readFileSync = read }
+  assert.equal(noteIndiaResults(dir, acme, NOW()), true)
+  assert.deepEqual((await india(dir)).dates, [['Acme Limited', '2026-07-15'], ['Beta Limited', '2026-07-16']])
+  for (const bad of ['{', 'null', '{"since":"2026-07-13","companies":{"X":null}}']) {
+    fs.writeFileSync(file, bad)
+    assert.equal(noteIndiaResults(dir, acme, NOW()), true, bad)
+    assert.deepEqual((await india(dir)).dates, [['Acme Limited', '2026-07-15']], bad)
+  }
+})
+
 await check('getCalendar: a failing macro source keeps the others + marks itself unhealthy + stale', async () => {
   _resetCalendarCache()
   const dir = fs.mkdtempSync(path.join(tmp, 'b'))
