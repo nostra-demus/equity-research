@@ -158,6 +158,11 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.deepEqual([said[2].text, said[2].source], ['13.5× last year’s earnings', 'Taiwan Stock Exchange, 28 Dec'])
   assert.deepEqual([said[4].text, said[4].source], ['Sales January to November 2026 +41% on a year ago', 'Taiwan Stock Exchange, 30 Nov'])
   assert.equal(marketOf(hon), 'Taiwan'); assert.equal(marketOf({ ...hon, country: null }), 'Taiwan', 'the exchange says it where no country does')
+  // A European company's yearly report is named, opened from the number, and called a year.
+  const annual = { from: 'annual' as const, at: '2025-12-31' }
+  const su = co('SU.PA', { exchange: 'Euronext Paris', country: 'France', return_pct: 10, trailing_pe: 28.65, sales_growth_pct: 5.3, filing: { end: '2025-12-31', url: 'https://filings.xbrl.org/su' }, sources: { return: annual, earnings: annual, growth: annual } })
+  const told = answersFor(su, off())
+  assert.deepEqual([told[4].text, told[4].link], ['Yearly sales +5.3% on a year ago (to 31 Dec 2025)', { url: 'https://filings.xbrl.org/su', label: 'Yearly report' }]); assert.equal(told[2].text, '28.7× last year’s earnings (to 31 Dec 2025)'); assert.equal(marketOf(su), 'Europe')
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
 }
@@ -180,6 +185,9 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   const home = (at: string) => dataState(co('2317.TW', { market_cap_musd: 97_000, sources: { size: { from: 'twse', at } } }), CHECKS[0], now)
   assert.deepEqual([home('2026-12-20'), home('2026-12-10')], ['one', 'old'])
   assert.equal(dataState(co('2317.TW', { return_pct: 9, sources: { return: { from: 'twse', at: '2026-09-30' } } }), CHECKS.find((c) => c.key === 'return')!, now), 'one')
+  // A yearly report stands until the next one is due, and its company's size goes by a close printed weeks later.
+  const yearly = (at: string) => dataState(co('SU.PA', { return_pct: 9, sources: { return: { from: 'annual', at } } }), CHECKS.find((c) => c.key === 'return')!, now); const closed = (at: string) => dataState(co('SU.PA', { market_cap_musd: 9_000, sources: { size: { from: 'closes', at } } }), CHECKS[0], now)
+  assert.deepEqual([yearly('2025-12-31'), yearly('2025-06-30'), closed('2026-11-30'), closed('2026-10-30')], ['one', 'old', 'one', 'old'])
   assert.deepEqual(worst(counted), { key: 'return', state: 'differ' }); assert.equal(worst(countData([list[1]], now)).state, 'missing')
 }
 
@@ -261,9 +269,9 @@ assert.equal(levelWords(STEPS.find((s) => s.id === 'valuation')!, 22), 'Under 22
 }
 
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
-assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
-  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE'])
-assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null])
+assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE'], ['SU.PA', 'Euronext Paris'], ['BT-A.L', 'LSE'], ['ATCO-A.ST', 'Nasdaq Stockholm']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
+  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE', 'SU:EPA', 'BT.A:LON', 'ATCO-A:STO'])
+assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null, null])
 
 // The spreadsheet.
 {

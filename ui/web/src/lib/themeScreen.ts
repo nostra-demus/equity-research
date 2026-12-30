@@ -292,21 +292,28 @@ export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_00
 const amount = (v: number, currency?: string) => { const text = v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000); return currency ? `${currency} ${text.slice(1)}` : text }
 
 /** What each source is called: as the name under a number, and in front of a second one. */
-export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz', twse: 'Taiwan Stock Exchange' }
-const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says', twse: 'its exchange says' }
+export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz', twse: 'Taiwan Stock Exchange', annual: 'Yearly report' }
+const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says', twse: 'its exchange says', annual: 'its yearly report says' }
+/** These say what they say to the end of a period, the others on a day. */
+const reported = (from: SourceId) => from === 'filing' || from === 'funds' || from === 'annual'
 
 /** "TSE" is Tokyo only with a Tokyo number: Toronto writes it too. */
 const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)
+/** Google's code for an exchange outside the US whose tickers carry their market ("SU.PA"). It lists none for Oslo, Dublin
+ *  and Athens. */
+const HOME_CODE: Record<string, string> = { TWSE: 'TPE', LSE: 'LON', 'EURONEXT PARIS': 'EPA', 'BORSA ITALIANA': 'BIT', BME: 'BME', 'EURONEXT AMSTERDAM': 'AMS', 'EURONEXT BRUSSELS': 'EBR', 'EURONEXT LISBON': 'ELI', 'NASDAQ STOCKHOLM': 'STO', 'NASDAQ COPENHAGEN': 'CPH', 'NASDAQ HELSINKI': 'HEL', VIENNA: 'VIE' }
 /** The company's page on Google Finance, under the exchange codes Google lists. No link where the exchange is not
  *  known for certain. */
 export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>): string | null {
   const on = (exchange ?? '').trim().toUpperCase()
-  const code = on === 'TWSE' ? 'TPE' : /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : isTokyo({ ticker, exchange }) ? 'TYO' : null
-  return code && `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace(/\.TW$/, '').replace('-', code === 'NSE' ? '-' : '.'))}:${code}`
+  const home = HOME_CODE[on]
+  if (home) return `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace(/\.[A-Z]+$/, '').replace('-', home === 'LON' ? '.' : '-'))}:${home}`
+  const code = /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : isTokyo({ ticker, exchange }) ? 'TYO' : null
+  return code && `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace('-', code === 'NSE' ? '-' : '.'))}:${code}`
 }
 
-/** The Taiwan exchange counts sales from January on. */
-const monthsTo = (at: string) => `Sales January to ${new Date(`${at}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`
+/** What stretch of time the sales growth is about. The Taiwan exchange counts sales from January on. */
+const salesOf = (s?: ScreenSource) => (s?.from === 'twse' ? `Sales January to ${new Date(`${s.at}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}` : s?.from === 'annual' ? 'Yearly sales' : 'Latest quarter’s sales')
 
 /** One company in full: every point, what was measured, and where the number came from. `mixed`: what stands behind it
  *  disagrees (news with news, news with a filing, one source with another), so it is not shown as a clean pass. */
@@ -320,7 +327,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
     return { text: `${what} ${amount(f.now, f.currency)}, ${signed(growth(f)!)} in a year (${day(f.end)})${doubt ? `. News since then is ${SAYS[since]}` : ''}`, mixed: doubt, link: { url: f.url, label: 'Filing' } }
   }
   /** A source with its day: the end of a quarter in full, the day of a read without the year. */
-  const named = ({ from, at }: Pick<ScreenSource, 'from' | 'at'>) => (from === 'filing' || from === 'funds' ? `${SOURCE_NAME[from].toLowerCase()} to ${day(at)}` : `${SOURCE_NAME[from]}, ${day(at).slice(0, -5)}`)
+  const named = ({ from, at }: Pick<ScreenSource, 'from' | 'at'>) => (reported(from) ? `${SOURCE_NAME[from].toLowerCase()} to ${day(at)}` : `${SOURCE_NAME[from]}, ${day(at).slice(0, -5)}`)
   /** The other source's number, where the two are apart. `told` asks for it anyway. */
   const versus = (key: Sourced, s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${SOURCE_SAYS[otherSource(key, s.from)]} ${say(s.other)}`] : [])
   const noted = (text: string, notes: string[]) => (notes.length ? `${text} (${notes.join(', ')})` : text)
@@ -337,8 +344,8 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
     const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String) => {
       const s = c.sources[key]
       if (!s) return { text: text + rest }
-      const own = s.from === 'filing'
-      return { text: noted(text, [...(own ? [`to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: c.filing.url, label: 'Filing' } } : { source: named(s) }) }
+      const own = s.from === 'filing' || s.from === 'annual'
+      return { text: noted(text, [...(own ? [`to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: c.filing.url, label: SOURCE_NAME[s.from] } } : { source: named(s) }) }
     }
     const none = { ...base, text: 'No number yet' }
     switch (step.id) {
@@ -346,7 +353,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${c.sources.growth?.from === 'twse' ? monthsTo(c.sources.growth.at) : 'Latest quarter’s sales'} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
+      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${salesOf(c.sources.growth)} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, news: c.contracts ?? [], ...(c.order_book ? filing('Signed orders', c.order_book, c.contracts) : { text: 'Contract news only' }) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const read = own && c.sources.owners?.from === 'finviz' ? { source: named(c.sources.owners) } : {}
@@ -365,7 +372,7 @@ export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Se
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E on last year', 'P/E vs industry %',
     'Sales growth % on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Institutions own %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
-  const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${s.from === 'filing' || s.from === 'funds' ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
+  const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${reported(s.from) ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), c.red_flags?.length ?? null, n, c.price_change_1y_pct, c.institutions_own_pct, growth(c.plant), ...SOURCED.map((key) => source(c.sources[key]))] })

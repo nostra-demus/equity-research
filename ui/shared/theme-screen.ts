@@ -31,9 +31,9 @@ export interface ScreenNews { headline: string; url: string; source: string; rep
 export interface ScreenFiling { now: number; prior: number; end: string; url: string; currency?: string }
 
 /** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes,
- *  Finviz, or the Taiwan Stock Exchange for a company listed only there. A US number has at most two: Finviz, and the
- *  official one for its kind (`officialFor`). A Taiwanese one has the exchange alone. */
-export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse'] as const
+ *  Finviz, the Taiwan Stock Exchange for a company listed only there, or a European company's yearly report. A US number
+ *  has at most two: Finviz, and the official one for its kind (`officialFor`). One from another market has one. */
+export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse', 'annual'] as const
 export type SourceId = typeof SOURCE_IDS[number]
 /** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
  *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
@@ -61,7 +61,7 @@ export interface ScreenCompany {
   covered: boolean
   /** The source behind each number that has one. A number that is null has none. */
   sources: Partial<Record<Sourced, ScreenSource>>
-  /** The company's newest accounts at the SEC. */
+  /** The company's newest accounts at the SEC, or its yearly report where Europe asks for one. */
   filing: { end: string; url: string } | null
   market_cap_musd: number | null
   /** A year's sales, the measure the industry is ranked on. */
@@ -83,7 +83,7 @@ export interface ScreenCompany {
   pe_vs_peers_pct: number | null
   peer_pe: number | null
   /** The latest quarter against the same quarter a year before; from the Taiwan exchange, the months of the year so far
-   *  against the same months. Not a full year's growth, and never called one. */
+   *  against the same months; from a yearly report, the year against the one before. The page says which. */
   sales_growth_pct: number | null
   sales_growth_5y_pct: number | null
   /** Contracted sales not yet delivered (remaining performance obligation). */
@@ -105,7 +105,7 @@ export interface ScreenCompany {
 
 export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
-      /** What the numbers cover, and how old they are. `home`: the markets whose own exchange is read too. */
+      /** What the numbers cover, and how old they are. `home`: the markets outside the US that are read too. */
       scope: { total: number; home: string[]; oldest: string | null; newest: string | null }
       filings_end: string | null
       news_days: number | null }
