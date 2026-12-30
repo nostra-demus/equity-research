@@ -210,7 +210,8 @@ check('exposure is measured at the market too — the risk is where it is today'
   // GOOG is the largest name now — on the statement it was the smaller of the two.
   assert.match(card('Largest single name'), /GOOG/)
   assert.match(card('Largest single name'), />69\.0%</, '2,000 of the 2,900 at risk')
-  assert.match(html, /how that risk is spread — priced at the last close 2026-09-16/)
+  // The Exposure heading carries the basis and nothing else (DESIGN.md §12, "No paragraph explains the page").
+  assert.match(html, /<strong>Exposure<\/strong><small>priced at the last close 2026-09-16/)
 })
 
 const heldFor = (o: Partial<PortfolioPosition> & { symbol: string }): PortfolioPosition => ({

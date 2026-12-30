@@ -82,7 +82,6 @@ export function PerformancePanel({ onClose }: { onClose: () => void }) {
         <div>
           <div className="perfpanel__eyebrow">Passive measurements</div>
           <h2>Cockpit speed</h2>
-          <p>Measures the interface while you use it. It never starts research work.</p>
         </div>
         <div className="perfpanel__tools">
           <button className="btn btn--ghost" onClick={() => void load()}>Refresh</button>
@@ -101,12 +100,12 @@ export function PerformancePanel({ onClose }: { onClose: () => void }) {
         {error && <div className="perfpanel__notice" role="status">Could not refresh speed history. {summary ? 'Showing the last loaded measurements.' : 'Measurements are temporarily unavailable.'} <button className="btn btn--ghost" onClick={() => void load()}>Retry</button></div>}
         {!!summary?.droppedSamples && (
           <div className="perfpanel__notice perfpanel__notice--warning">
-            Measurement loss: {summary.droppedSamples.toLocaleString()} timing sample{summary.droppedSamples === 1 ? '' : 's'} could not be retained in this {summary.windowHours}-hour window. Speed stays “Needs attention” while that loss remains inside the selected window.
+            Measurement loss: {summary.droppedSamples.toLocaleString()} timing sample{summary.droppedSamples === 1 ? '' : 's'} could not be kept in this {summary.windowHours}-hour window, so speed stays “Needs attention”.
           </div>
         )}
         {loading && !summary ? <div className="perfpanel__notice">Reading recent timings…</div> : null}
         {!loading && !error && budgeted.length === 0 ? (
-          <div className="perfpanel__notice">Learning from normal use. A budget is judged only after enough samples exist.</div>
+          <div className="perfpanel__notice">Not enough samples yet to judge a budget.</div>
         ) : null}
 
         {budgeted.length > 0 && (
@@ -147,8 +146,8 @@ export function PerformancePanel({ onClose }: { onClose: () => void }) {
           </section>
         )}
 
-        <footer className="perfpanel__privacy">
-          <strong>Local and privacy-safe.</strong> Only a fixed timing category, rounded duration, route family, outcome, and timestamp are kept. No ticker, run ID, question, research content, URL query, or response body is stored. History is capped and deleted after {summary?.retentionDays ?? 14} days.
+        <footer className="perfpanel__privacy" title="Only a fixed timing category, rounded duration, route family, outcome and timestamp are kept. No ticker, run ID, question, research content, URL query or response body is stored.">
+          <strong>Local and privacy-safe.</strong> History is deleted after {summary?.retentionDays ?? 14} days.
         </footer>
       </div>
     </motion.aside>

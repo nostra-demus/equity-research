@@ -189,7 +189,7 @@ export function FeedbackPanel() {
       <div className="feedback__head">
         <div style={{ minWidth: 0 }}>
           <div className="feedback__title">Feedback</div>
-          <div className="feedback__sub">Report a bug, share an idea, or drop a screenshot. The team sees everything here.</div>
+          <div className="feedback__sub">Seen by the whole team</div>
         </div>
         <div className="feedback__headbtns">
           <div className="feedback__tabs" role="tablist">
@@ -257,7 +257,7 @@ export function FeedbackPanel() {
               <div style={{ marginTop: 12 }}><button className="btn btn--ghost feedback__cardbtn" onClick={() => void loadList()}>Retry</button></div>
             </div>
           ) : !items || items.length === 0 ? (
-            <div className="feedback__empty">No feedback yet — you'll be the first. Anything you send shows up here for the whole team.</div>
+            <div className="feedback__empty">No feedback yet.</div>
           ) : (
             <div className="feedback__list">
               {items.map((it) => {

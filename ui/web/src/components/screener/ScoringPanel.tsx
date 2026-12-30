@@ -172,7 +172,7 @@ export function ScoringPanel() {
             Scoring weights
             {server?.customised && <span className="scoring__badge">customised</span>}
           </div>
-          <div className="scoring__sub">Tune how every event is scored. One global setting — it re-ranks the whole wire, never a single news item.</div>
+          <div className="scoring__sub">One setting for the whole wire</div>
         </div>
         <div className="scoring__headbtns">
           {autotune && !staticMode && (
@@ -203,7 +203,7 @@ export function ScoringPanel() {
             {WEIGHT_SECTIONS.map((sec) => (
               <section key={sec.group} className="scoring__section">
                 <div className="scoring__sectitle">{sec.title}</div>
-                <div className="scoring__sechint">{sec.hint}</div>
+                {sec.hint && <div className="scoring__sechint">{sec.hint}</div>}
                 <div className="scoring__rows">
                   {sec.rows.map((row) => (
                     <div key={row.id} className="scoring__row" title={row.meaning}>
@@ -217,7 +217,7 @@ export function ScoringPanel() {
 
             <section className="scoring__section">
               <div className="scoring__sectitle">Overall boost</div>
-              <div className="scoring__sechint">How hard all the adjustments push. 0 = ignore them (use the AI read alone), 1 = normal, 2 = double.</div>
+              <div className="scoring__sechint">0 ignores the adjustments · 1 normal · 2 double</div>
               <div className="scoring__boost">
                 <input className="scoring__slider" type="range" min={0} max={2} step={0.05} value={draft.boost_weight} onChange={(e) => setBoost(Number(e.target.value))} aria-label="overall boost" />
                 <span className="scoring__boostval mono">{draft.boost_weight.toFixed(2)}×</span>
@@ -226,9 +226,9 @@ export function ScoringPanel() {
 
             <section className="scoring__section scoring__auditsec">
               <div className="scoring__sectitle">Auto-tune history</div>
-              <div className="scoring__sechint">Every weight change the loop made from your feedback — each one reversible. {autotune?.paused ? 'Paused right now.' : 'Runs daily; a change only lands if it clears the tuner’s floors and a backtest.'}</div>
+              <div className="scoring__sechint">{autotune?.paused ? 'Paused right now' : 'Runs daily'}</div>
               {changes.length === 0 ? (
-                <div className="scoring__auditempty">No automatic changes yet. Once enough feedback agrees on a category, the loop nudges its weight — at most 3 points a day — and it shows up here, with the feedback that drove it.</div>
+                <div className="scoring__auditempty">No automatic changes yet.</div>
               ) : (
                 <ul className="scoring__audit">
                   {changes.slice(0, 12).map((c) => (
