@@ -99,6 +99,8 @@ const FUNDS: Span = { from: 45, until: 170 }
 const ANY_DAY: Span = { from: -Infinity, until: Infinity }
 /** How far a share stands below its high changes with every price. */
 const FRESH_PRICE_MS = 48 * 60 * 60_000
+/** The SEC's newest close is two to six weeks old. A share that has not been in its list for longer has no price. */
+const CLOSE_OLD_MS = 50 * 86_400_000
 /** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
  *  change is held against the price it leads to, because +200% and +210% are nearly the same price. */
 const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growth: 3, owners: 10 } as const
@@ -172,18 +174,28 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       return value === null ? null : key === 'size' || key === 'sales' ? value : round(value)
     }
     const price = n('price')
-    // An average share count says little about a foreign company, whose US share can stand for several of its own.
-    const size = take('size', own(t('country') === 'USA' && price !== null && book?.shares ? price * book.shares / 1e6 : null), r('marketCap'), 'finviz')
-    // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const line = market?.lines[marketSymbol(row.ticker)]
+    const reports = market?.funds
+    // The newest close in the SEC's files, on all shares of the company. The funds' own count of its shares says whether the
+    // filing's count is in the same unit (Berkshire files in A shares, some in thousands). A jump in the price since then leaves
+    // no size, and so does one in the count that no price shows. The US share of a foreign company can stand for several of
+    // its own, so only one that is American or in the S&P 500, which takes no such shares, gets a size this way.
+    const lots = group.map((g) => market?.lines[marketSymbol(g.ticker)]?.funds)
+    const part = book?.shares && lots.every((x) => x !== undefined) ? lots.reduce((sum, x) => sum + x!, 0) / book.shares * 100 : null
+    const recent = !!line && now - Date.parse(line.last[0]) <= CLOSE_OLD_MS
+    const whole = recent && (t('country') === 'USA' || /S&(amp;)?P\s*500/i.test(t('index') ?? '')) && part !== null && part >= 1 && part <= 130 && (line!.jump ? line!.jump <= book!.end : !book!.recount)
+    const size = take('size', whole ? { value: line!.last[1] * book!.shares! / 1e6, at: line!.last[0] } : null, r('marketCap'), 'finviz', ANY_DAY)
+    // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
-    const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', ANY_DAY)
+    const year = recent && line!.before ? { value: (line!.last[1] / line!.before[1] - 1) * 100, at: line!.last[0] } : null
+    const change = take('price', yearChange(line, r('price'), r('perf52w')) ?? year, r('perf52w'), 'finviz', ANY_DAY)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
-    const reports = market?.funds
     const held = reports && line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
+    // What they held on the quarter's last day, against the average of the filing's quarter, not of a later count.
+    const own_part = reports && whole && book!.average && Math.abs(Date.parse(book!.end) - Date.parse(reports.end)) <= 100 * 86_400_000 ? part! * book!.shares! / book!.average : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : null, r('instOwn'), 'finviz', FUNDS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : own_part !== null && own_part <= 130 ? { value: own_part, at: reports!.end } : null, r('instOwn'), 'finviz', FUNDS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
@@ -213,8 +225,28 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const forecast = forward !== null && forward > 0 ? r('forwardPE') : null
     // Nobody forecasts it: the year it has reported stands in, and says so.
     const trailing = forward || industry?.startsWith('REIT') ? null
-      : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && cap ? { value: round(cap * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
+      : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && size !== null ? { value: round(size * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
+    const long = r('sales5Years'); const span = book?.year
+    const five = long ? { ...long, from: 'finviz' as const } : span?.sales && span.sales_before ? { value: ((span.sales / span.sales_before) ** (1 / 5) - 1) * 100, at: span.end, from: 'filing' as const } : null
+    if (five) sources.growth5 = { from: five.from, at: five.at.slice(0, 10) }
     if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
+    /** The same from its own filing. A year's cash and dividends stand against the size of today. More
+     *  cash out than in is a number too, below zero. */
+    const filedMore = (): ScreenMore | null => {
+      const values: ScreenMore['values'] = {}; const read: ScreenMore['read'] = {}
+      const put = (id: MoreId, v: number | null | undefined, at: string, places = 1) => { if (v !== null && v !== undefined && Number.isFinite(v)) { values[id] = round(v, places); read[id] = at } }
+      const full = book?.year; const yielded = (cash: number | undefined) => (cash !== undefined && size ? cash / (size * 1e6) * 100 : null)
+      // Declared on one share, it stands against the price of one, unless a split came in between.
+      const one = full?.per_share !== undefined && whole && !(line!.jump && line!.jump > full.end) ? full.per_share / line!.last[1] * 100 : null
+      if (full) put('dividend', yielded(full.dividends) ?? one, full.end)
+      if (book && !financial) {
+        put('operating_margin', of(book.operating_income, book.sales), book.end)
+        if (book.debt !== undefined && book.equity && book.equity > 0) put('debt', book.debt / book.equity, book.end, 2)
+        if (full) put('cash_yield', yielded(full.free_cash), full.end)
+      }
+      const days = Object.values(read).sort()
+      return days.length ? { from: 'filing', at: days[0], values, ...(days[0] === days[days.length - 1] ? {} : { read }) } : null
+    }
     // For the filters a reader can add. A bank's debt is its stock in trade and its cash flow is its customers' money,
     // so neither says anything there. Finviz leaves a price to cash flow empty where the company spends more than it earns.
     const more = (): ScreenMore | null => {
@@ -228,6 +260,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       if (high && now - Date.parse(high.at) >= FRESH_PRICE_MS) old.below_high = high.at.slice(0, 10)
       else put('below_high', 'high52w', (v) => Math.max(0, -v))
       const days = Object.values(read).sort()
+      if (!days.length && !old.below_high) return filedMore()
       return days.length || old.below_high ? { from: 'finviz', at: days[0] ?? old.below_high!, values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(old.below_high ? { old } : {}) } : null
     }
     const facts: Facts = {
@@ -240,15 +273,15 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
       // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides. Where
       // the market value is not known either, nobody has a P/E, and a loss alone takes no company out.
-      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? (cap === null ? null : book?.net_income) ?? 0) < 0),
+      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? (size === null ? null : book?.net_income) ?? 0) < 0),
       pe_vs_peers_pct: null, peer_pe: null,
-      sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years'),
+      sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: five === null ? null : round(five.value),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
       in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),
       contracts: news('contracts'), guidance: outlook(),
       red_flags: adverse('governance'), legal: adverse('legal'), capacity: news('capacity'),
-      debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), ...(n('debtEq') === null ? { long_debt_only: true as const } : {}), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
+      debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && (book.debt ?? book.long_term_debt) !== undefined ? round((book.debt ?? book.long_term_debt)! / book.equity, 2) : null), ...(n('debtEq') === null && book?.debt === undefined ? { long_debt_only: true as const } : {}), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps ?? (size !== null && book?.sales ? round(size * 1e6 / book.sales, 2) : null),
     }
     // Two banks can file two different lines as their sales, so their own filings give no place in the industry.
     return { tickers: group.map((r) => r.ticker), industry, sales: financial && sources.sales?.from === 'filing' ? null : sales, facts }
@@ -279,12 +312,15 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const sold = members.some((m) => m.sales === null && usLines.has(m)) ? [] : members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
     const total = sold.reduce((sum, m) => sum + m.sales!, 0)
     sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
+    // One measure for all of them: next year's earnings where anyone has a forecast, or else the last year's.
+    const basis = members.some((x) => x.facts.forward_pe !== null) ? 'forward_pe' as const : 'trailing_pe' as const
+    const known = members.flatMap((m) => { const pe = m.facts[basis]; return pe === null ? [] : [{ m, pe }] })
     for (const m of members) {
-      const peers = members.filter((p) => p !== m && p.facts.forward_pe !== null).map((p) => p.facts.forward_pe!)
+      const peers = known.filter((p) => p.m !== m).map((p) => p.pe)
       const peer = peers.length >= MIN_PEERS ? middle(peers) : null
       if (peer === null) continue
       m.facts.peer_pe = round(peer)
-      if (m.facts.forward_pe !== null) m.facts.pe_vs_peers_pct = round((m.facts.forward_pe / peer - 1) * 100)
+      const mine = m.facts[basis]; if (mine !== null) m.facts.pe_vs_peers_pct = round((mine / peer - 1) * 100)
     }
   }
   return new Map(base.flatMap((b) => b.tickers.map((ticker) => [ticker, b.facts] as const)))
@@ -322,10 +358,10 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
     for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
     // A row about a number that no US-listed company has at the moment is not a row without companies.
-    const us = inside.filter((f) => !f.home)
+    const us = inside.filter((f) => !f.home); const level = g.members.where?.min_debt_to_equity
     for (const [key, of, word] of NEEDS) if (us.length && g.members.where?.[key] !== undefined) {
       if (us.every((f) => f[of] === null)) g.not_known = `US-listed companies not known: no ${word}`
-      else if (of === 'debt_to_equity' && us.every((f) => f.long_debt_only)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
+      else if (of === 'debt_to_equity' && us.some((f) => f.long_debt_only && f.debt_to_equity !== null && level !== undefined && f.debt_to_equity < level)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
     }
     for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
   })

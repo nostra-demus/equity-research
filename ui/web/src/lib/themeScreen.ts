@@ -58,9 +58,6 @@ export interface Step {
   kinds?: Record<Verdict, string> & { keeps: string }
   /** Where the filter stands in the list of filters to add. A step without it is one of the framework's. */
   group?: string
-  /** An empty number nearly always is an answer here, so a company without one is left out where its source gives the
-   *  number for others. Where no source is open for it, it is not known like any other. */
-  strict?: true
   /** The starting level. */
   usual: number
   on: boolean
@@ -77,7 +74,7 @@ export interface Step {
 }
 
 export const times = (v: number) => `${v >= 100 ? Math.round(v) : Math.round(v * 10) / 10}×`
-/** The price to earnings a company is judged on: next year's, or last year's where nobody forecasts the next. */
+/** The price to earnings a company is judged on: next year's where there is a forecast, or the last year's. */
 export const earnings = (c: ScreenCompany) => c.forward_pe ?? c.trailing_pe
 export const growth = (f: ScreenFiling | null): number | null => (f ? Math.round((f.now / f.prior - 1) * 1000) / 10 : null)
 export const signed = (v: number, unit = '%') => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v) >= 10 ? Math.round(Math.abs(v)) : Math.round(Math.abs(v) * 10) / 10}${unit}`
@@ -99,8 +96,10 @@ const shown = (at: Level['at'], say: (v: number) => string) => (c: ScreenCompany
 const BY_REPORT = { Europe: 'its yearly report' }
 const AT_HOME = { Taiwan: 'its exchange', ...BY_REPORT }
 const FILED = 'The company’s SEC filing'
-/** For a number that only Finviz had: its pages are closed to programs, so nothing of it is shown. */
-const NONE_NOW = 'None for US-listed companies now. Finviz is closed to programs'
+/** The SEC prints the closes of every US-listed share twice a month, two to six weeks late. */
+const PRICED = 'The company’s SEC filing, at the newest share price in the SEC’s files, which is two to six weeks old'
+/** For a number that only Finviz had: its pages are closed to programs, and no free source we may read has it. */
+export const NONE_NOW = 'None now. Finviz is closed to programs, and we found no other free source'
 const APART = 'No number, or two sources that fall on different sides of the level'
 
 /** The framework's points that test a number or the news, in the list's own order. Points 13 (sector) and 7 (suppliers)
@@ -113,11 +112,11 @@ const FRAMEWORK: Step[] = [
   { id: 'monopoly', idea: 'Monopoly', label: 'Sales rank in industry', basis: 'past 12 months', year: true, from: 'sales', usual: 5, on: false,
     rule: { measure: 'Place by yearly sales. A rank, not a share of the market', against: 'Companies over $2bn in the same industry, in every market we read', source: FILED, home: AT_HOME, gap: 'No full year of sales for it, or for another US-listed company of its industry' },
     level: { sign: '≤', lead: 'Top', unit: '', min: 1, words: (n) => `Top ${n}`, axis: { from: 0, to: 20, bar: 1, by: 1, marks: [[0.5, '#1'], [4.5, '#5'], [9.5, '#10'], [14.5, '#15'], [19.5, '#20']] }, at: (c) => c.sales_rank }, show: shown((c) => c.sales_rank, (v) => `#${v}`) },
-  { id: 'valuation', idea: 'Valuation', label: 'Price to earnings', basis: 'next year’s forecast', from: 'earnings', usual: 30, on: true, losses: true,
-    rule: { measure: 'Share price ÷ next year’s forecast earnings, or last year’s where nobody forecasts. A company that loses money is removed', source: NONE_NOW, home: AT_HOME, gap: 'No earnings figure or no price. Property trusts are never given one' },
+  { id: 'valuation', idea: 'Valuation', label: 'Price to earnings', basis: 'past 12 months', year: true, from: 'earnings', usual: 30, on: true, losses: true,
+    rule: { measure: 'Market value ÷ net income. Not next year’s forecast, which no free source gives. A company that loses money is removed', source: PRICED, home: AT_HOME, gap: 'No earnings figure, or no market value we can be sure of. Property trusts are never given one' },
     level: level('≤', '×', (c) => earnings(c), axis('×', 0, 60, 3, [0, 15, 30, 45, 60]), { min: 1 }), show: (c) => { const pe = earnings(c); return c.loss_making ? 'Loss' : pe === null ? null : times(pe) } },
   { id: 'peers', idea: 'Peers', label: 'P/E against industry', basis: (n) => (n < 0 ? `at least ${-n}% cheaper` : n ? `up to ${n}% dearer` : 'same or cheaper'), from: 'earnings', usual: 0, on: false, losses: true,
-    rule: { measure: 'Price to next year’s forecast earnings. A company that loses money is removed', against: 'The middle company of its industry', source: NONE_NOW, gap: 'No forecast, or fewer than five others to compare with' },
+    rule: { measure: 'Price to earnings of the past 12 months. A company that loses money is removed', against: 'The middle company of its industry', source: PRICED, home: AT_HOME, gap: 'No price to earnings, or fewer than five others to compare with' },
     level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `At least ${-n}% cheaper` : n ? `Up to ${n}% dearer` : 'Same or cheaper'), axis: { from: -60, to: 100, bar: 10, by: 5, marks: [[-50, 'Half'], [0, 'Its industry'], [50, '+50%'], [100, 'Double']] }, at: (c) => c.pe_vs_peers_pct }, show: shown((c) => c.pe_vs_peers_pct, (v) => signed(v)) },
   { id: 'scale', idea: 'Scale', label: 'Sales growth', basis: 'latest quarter on a year ago', usual: 10, on: true, sourced: { key: 'growth', field: 'sales_growth_pct' },
     rule: { measure: 'Sales of the latest reported quarter', measuredAt: { Taiwan: 'the months of this year so far', Europe: 'the last full year' }, against: 'The same months a year before', source: FILED, home: AT_HOME, gap: APART },
@@ -132,7 +131,7 @@ const FRAMEWORK: Step[] = [
     rule: { measure: 'What the newest reports on results and outlook say. Results are not held against what management promised', source: 'Our news archive', gap: 'No such news, or good and bad within a week' },
     test: (c) => { const n = newsSays(c.guidance); return n === 'positive' ? 'pass' : n === 'negative' ? 'fail' : 'unknown' }, show: (c) => { const n = newsSays(c.guidance); return n && { positive: 'Good', negative: 'Bad', mixed: 'Mixed' }[n] } },
   { id: 'discovered', idea: 'Discovered', label: 'Share price change', basis: 'past 12 months', usual: 50, on: false, sourced: { key: 'price', field: 'price_change_1y_pct' },
-    rule: { measure: 'The share price on the day it was read', against: 'The price a year before', source: NONE_NOW, gap: APART },
+    rule: { measure: 'The newest share price in the SEC’s files, two to six weeks old', against: 'The price a year before that', source: 'The SEC’s list of late settlements, which prints each share’s close', gap: 'No price a year apart, or a jump that can be a split' },
     level: level('≤', '%', (c) => c.price_change_1y_pct, axis('%', -50, 150, 10, [-50, 0, 50, 100, 150], 5), { either: true }), show: shown((c) => c.price_change_1y_pct, (v) => signed(v)) },
   { id: 'capacity', idea: 'Capacity', label: 'Plant and equipment', basis: 'book value, on a year ago', usual: 10, on: false,
     rule: { measure: 'Net book value: what was paid, less wear. Not a measure of capacity. Buying another company or higher prices raise it too', against: 'The same line a year before', source: 'The company’s SEC filing only', gap: 'Its filings give no such figure' },
@@ -150,21 +149,21 @@ const billions = (c: ScreenCompany) => (c.market_cap_musd === null ? null : c.ma
 const SIZES = [2, 5, 10, 20, 50, 100, 200, 500, 1000]
 /** The filters a reader can add, by what they are about. */
 const ADDED: Step[] = [
-  added('Size', 'size', 'Market value', 'when last read', 10, level('≥', 'bn', billions, { from: 2, to: 1000, bar: 1, by: 1, stops: SIZES, marks: [2, 10, 50, 200].map(mark('bn', '$')).concat([[1000, '$1tn']]) }, { lead: '$' }), (v) => money(v * 1000),
-    { measure: 'All shares at the price of the day it was read', source: NONE_NOW, home: { Taiwan: 'its exchange', Europe: 'fund reports and SEC prices' }, gap: APART }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
+  added('Size', 'size', 'Market value', 'at the newest price', 10, level('≥', 'bn', billions, { from: 2, to: 1000, bar: 1, by: 1, stops: SIZES, marks: [2, 10, 50, 200].map(mark('bn', '$')).concat([[1000, '$1tn']]) }, { lead: '$' }), (v) => money(v * 1000),
+    { measure: 'All shares at the newest price. For the US it is two to six weeks old', source: PRICED, home: { Taiwan: 'its exchange', Europe: 'fund reports and SEC prices' }, gap: 'The shares in its filing and those the funds report do not fit together, or it is a foreign company whose US share can stand for several of its own' }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
   added('Profit', 'gross', 'Gross margin', 'past 12 months', 40, level('≥', '%', (c) => c.gross_margin_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100])), percent,
     { measure: 'What is left of sales after the cost of what was sold', source: FILED, home: AT_HOME, gap: APART }, { year: true, sourced: { key: 'margin', field: 'gross_margin_pct' } }),
-  added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', home: BY_REPORT }, { year: true }),
-  added('Profit', 'cash_yield', 'Free cash flow yield', 'past 12 months', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5), { min: 0 }), percent,
-    { measure: 'Cash left after investment ÷ market value', home: BY_REPORT, gap: 'In Europe, none where more cash goes out than comes in. Not worked out for banks and insurers' }, { year: true, strict: true }),
-  added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales over the past five years, as an average a year' }),
+  added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', source: FILED, home: BY_REPORT, gap: 'Its filing gives no operating profit. Not used for banks and insurers' }, { year: true }),
+  added('Profit', 'cash_yield', 'Free cash flow yield', 'last full year', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5)), percent,
+    { measure: 'Cash from operations less what was paid for plant, equipment and software ÷ market value', source: PRICED, home: BY_REPORT, how: 'Below zero where more cash goes out than comes in', gap: 'Its filing does not show both, or no market value. Not worked out for banks and insurers' }, { year: true }),
+  added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales of the last full year against those of five years before, as an average a year', source: FILED, gap: 'Its filings do not give both years under one name' }, { from: 'growth5' }),
   added('Growth', 'profit_forecast', 'EPS growth forecast', 'earnings per share, next year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast growth of earnings per share (EPS) in the next fiscal year', how: 'Not total profit, which grows at another pace when the number of shares changes' }),
-  added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity', home: BY_REPORT, gap: 'No number, or equity below zero. Not used for banks and insurers' }),
-  added('Debt, payouts', 'dividend', 'Dividend yield', 'at the price last read', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'A year’s dividend ÷ share price', home: BY_REPORT, gap: 'In Europe, none where no dividend is paid' }, { strict: true }),
+  added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity, without leases', source: FILED, home: BY_REPORT, gap: 'Its filing does not show all the debt due within a year, or equity is below zero. Not used for banks and insurers' }),
+  added('Debt, payouts', 'dividend', 'Dividend yield', 'last full year, at the newest price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'Dividends on common shares in the last full year ÷ market value', source: PRICED, home: BY_REPORT, gap: 'Its filing shows none, or no market value. Most of these pay none' }, { year: true }),
   added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds' }),
   added('Owners', 'trades', 'Change in insider holdings', 'period not given', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'How much the shares its own management holds changed, in percent', how: 'Not proof of buying on the market, and 0% is no change' }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
-    { measure: 'What funds and other institutions hold', source: NONE_NOW, gap: APART }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
+    { measure: 'What the funds that report to the SEC hold, those with $100m or more', source: 'The funds’ quarterly reports to the SEC, on the shares in the company’s filing', gap: 'The two counts of its shares do not fit together' }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
   added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
   added('Market view', 'target', 'Analysts’ price target', 'against the price last read', 15, level('≥', '%', more('target'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'The average target of the analysts who follow it', against: 'The share price on the day it was read' }),
   added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the share price is under its highest price', gap: 'No number, or one read more than two days ago, which is too old for a price' }),
@@ -305,8 +304,8 @@ export const setStep = (settings: Settings, id: StepId, on: boolean, level = set
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
 /** A filter put into the funnel. */
 export const addStep = (settings: Settings, step: Step): Settings => setStep(settings, step.id, true)
-/** Settings kept from before a strict filter looked at each company's source: it had left out everyone without a number. */
-export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => !STEPS.some((s) => s.id === id && s.strict)) })
+/** Settings kept from before 30 December 2026: these two then left out everyone without a number, unasked. */
+export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => id !== 'cash_yield' && id !== 'dividend') })
 /** A filter taken out again: it leaves nothing behind. */
 export function removeStep(settings: Settings, step: Step): Settings {
   const rest = (list: string[]) => list.filter((x) => x !== step.id)
@@ -429,15 +428,14 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
     left.filter((c) => (chain === 'suppliers' ? supplier(c) : chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
   for (const step of stepsOf(settings)) {
     const old = tooOld(step, left)
-    const note = noteOf(step, settings) + (step.year && left.some((c) => sourceOf(step, c)?.from === 'annual') ? ' or last full year' : '') + (old ? ` · ${old.n === left.length ? 'all' : old.n} too old to use` : '')
+    const basis = noteOf(step, settings)
+    const note = basis + (step.year && !basis.includes('last full year') && left.some((c) => sourceOf(step, c)?.from === 'annual') ? ' or last full year' : '') + (old ? ` · ${old.n === left.length ? 'all' : old.n} too old to use` : '')
     if (settings.off.includes(step.id)) { push(step.id, step.label, note, null, left); continue }
     const only = settings.knownOnly.includes(step.id)
     const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) }))
-    const gives = new Set(step.strict ? companies.flatMap((c) => (c.more && step.level!.at(c) !== null ? [c.more.from] : [])) : [])
-    const out = (c: ScreenCompany) => only || !!c.more && gives.has(c.more.from)
-    const kept = verdicts.filter(({ c, v }) => v === 'pass' || v === 'unknown' && !out(c))
-    const unknown = verdicts.filter(({ v }) => v === 'unknown'); const gone = unknown.filter(({ c }) => out(c)).length
-    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), unknown.length - gone, gone)
+    const kept = verdicts.filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
+    const unknown = verdicts.filter(({ v }) => v === 'unknown').length; const gone = only ? unknown : 0
+    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), unknown - gone, gone)
   }
   return stages
 }
@@ -547,7 +545,9 @@ export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker'
  *  exchange prints of a margin is the newest report, not a year, and Finviz does not say which months it means. */
 function basisOf(step: Step, s: Pick<ScreenSource, 'from' | 'at'> | null): string {
   const year = s && `year to ${fullDay(s.at)}`
-  if (s?.from === 'annual') return step.id === 'gross' ? '' : ` · ${step.id === 'debt' ? `balance sheet of ${fullDay(s.at)}` : step.id === 'dividend' ? `paid in the ${year}, at the newest price` : step.id === 'cash_yield' ? `${year}, at the newest price` : year}`
+  const itsOwn = step.id === 'debt' || step.id === 'dividend' || step.id === 'cash_yield'
+  if (s?.from === 'annual' || s?.from === 'filing' && itsOwn) return step.id === 'gross' ? '' : ` · ${step.id === 'debt' ? `balance sheet of ${fullDay(s.at)}` : step.id === 'dividend' ? `for the ${year}, at the newest price` : step.id === 'cash_yield' ? `${year}, at the newest price` : year}`
+  if (step.id === 'growth5' && s?.from === 'filing') return ` · five years to ${fullDay(s.at)}, average a year`
   if (s?.from === 'finviz' && step.year) return ''
   return ` · ${s?.from === 'twse' && step.id === 'gross' ? 'newest report' : step.id === 'size' && s && s.from !== 'finviz' && s.from !== 'filing' ? 'at the newest price' : step.basis}`
 }
@@ -600,9 +600,9 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
     switch (step.id) {
       case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${summed}${c.gross_margin_pct === null ? '' : `, ${also(`${percent(c.gross_margin_pct)} gross margin`, 'margin', 'return', percent)}`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent) }
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
-      case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings') }
+      case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings', c.sources.earnings?.from === 'filing' && c.sources.size?.from === 'closes' ? `, at the price of ${day(c.sources.size.at)}` : '') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${salesOf(c.sources.growth)} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
+      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${salesOf(c.sources.growth)} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth5?.from === 'filing' ? ` to ${day(c.sources.growth5.at)}` : ''}`, signed) }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, ...(c.order_book ? filing('Contracted sales still to come, all years ahead:', c.order_book) : { text: 'No number yet' }), ...apart('Contract news, not part of the number', c.contracts) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const says = badReports(c.red_flags, 'management or accounts')
@@ -616,7 +616,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
         if (value === null) { const old = c.more?.old?.[step.id as MoreId]; return old ? { ...none, text: 'Too old to use', source: named({ from: c.more!.from, at: old }) } : none }
         const s = sourceOf(step, c)
         const text = `${value}${basisOf(step, s)}`
-        return { ...base, ...(key ? from(text, key, '', key === 'size' ? money : percent) : s?.from === 'annual' && c.filing ? { text, link: { url: c.filing.url, label: SOURCE_NAME.annual } } : { text, source: s ? dated(s) : SOURCE_NAME.finviz }) } }
+        return { ...base, ...(key ? from(text, key, '', key === 'size' ? money : percent) : (s?.from === 'annual' || s?.from === 'filing') && c.filing?.end === s.at ? { text, link: { url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] } } : { text, source: s ? dated(s) : SOURCE_NAME[step.rule.source === FILED ? 'filing' : 'finviz'] }) } }
     }
   })
 }

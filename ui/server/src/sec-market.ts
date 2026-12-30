@@ -26,9 +26,15 @@ export interface MarketLine {
   split: number
   /** Shares held by the funds at `funds_end`. */
   funds?: number
+  /** The close a year before `last`. Left out where a jump in between looks like a split: these files alone cannot tell it
+   *  from a crash. */
+  before?: Close
+  /** The day of the newest such jump. Shares counted before it are not today's. */
+  jump?: string
 }
 export interface SecMarket {
-  version: 1
+  /** Version 1 has no `before` and `jump`. It stays in use while the new one is read. */
+  version: 1 | 2
   retrieved_at: string
   /** The newest quarter of fund reports: its file, its last day, and the shares behind each CUSIP. */
   funds: { file: string; end: string; shares: Record<string, number> } | null
@@ -43,6 +49,8 @@ const RETRY = 6 * 60 * 60_000
 /** A year of a price change is 52 weeks. */
 export const PRICE_YEAR_MS = 364 * DAY_MS
 const YEAR_AGO_FROM = 7; const YEAR_AGO_TO = 15
+/** The newest close can be this old when its file comes out, and the one a year before it as much older. */
+const LATE = 46
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 export const marketSymbol = (ticker: string) => ticker.toUpperCase().replace(/[^A-Z0-9]/g, '')
@@ -58,8 +66,8 @@ export const zipLinks = (html: string, page: string) => [...html.matchAll(/href=
   try { const url = new URL(href, page); return url.protocol === 'https:' && url.hostname.replace(/^www\./, '') === 'sec.gov' ? [url.href] : [] } catch { return [] }
 })
 /** The half-month files that reach from a year ago to now, oldest first. */
-export function closeFiles(html: string, now: number): string[] {
-  const from = new Date(now - PRICE_YEAR_MS - YEAR_AGO_FROM * DAY_MS)
+export function closeFiles(html: string, now: number, late = 0): string[] {
+  const from = new Date(now - PRICE_YEAR_MS - (YEAR_AGO_FROM + late) * DAY_MS)
   const first = `${from.toISOString().slice(0, 7).replace('-', '')}${from.getUTCDate() < 16 ? 'a' : 'b'}`
   const files = new Map(zipLinks(html, CLOSES_PAGE).flatMap((url) => { const half = /cnsfails(\d{6}[ab])\.zip$/i.exec(url)?.[1].toLowerCase(); return half && half >= first ? [[half, url] as const] : [] }))
   return [...files].sort(([a], [b]) => a.localeCompare(b)).map(([, url]) => url)
@@ -168,13 +176,16 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
     // Shares counted before a split cannot be held against today's price.
     const usable = held > 0 && !jumps.some((j) => j.d > dayOf(funds!.end))
     const [d, p] = closes[closes.length - 1]
-    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}) }
+    const then = d - PRICE_YEAR_MS / DAY_MS
+    const [near] = closes.filter(([x]) => Math.abs(x - then) <= 6).sort((a, b) => Math.abs(a[0] - then) - Math.abs(b[0] - then))
+    const newest = jumps[jumps.length - 1]?.d
+    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(near && !jumps.some((j) => j.d > near[0]) ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }) }
   }
   return lines
 }
 
 async function collect(sec: Source, now: number, last: SecMarket | null): Promise<SecMarket> {
-  const files = closeFiles(await sec.text(CLOSES_PAGE), now)
+  const files = closeFiles(await sec.text(CLOSES_PAGE), now, LATE)
   // A year is 23 files, or a few less while the newest are late.
   if (files.length < 20) throw new Error('The SEC page lists less than a year of files.')
   const shares = new Map<string, Share>()
@@ -191,7 +202,7 @@ async function collect(sec: Source, now: number, last: SecMarket | null): Promis
   } catch { sec.check() }
   const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
-  return { version: 1, retrieved_at: new Date(now).toISOString(), funds, lines }
+  return { version: 2, retrieved_at: new Date(now).toISOString(), funds, lines }
 }
 
 export function isSecMarket(value: unknown): value is SecMarket {
@@ -199,11 +210,11 @@ export function isSecMarket(value: unknown): value is SecMarket {
   const record = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v)
   const amount = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0
   const close = (v: unknown) => Array.isArray(v) && typeof v[0] === 'string' && Number.isFinite(Date.parse(v[0])) && amount(v[1])
-  return record(m) && m!.version === 1 && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
+  return record(m) && (m!.version === 1 || m!.version === 2) && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
     && (m!.funds === null || record(m!.funds) && typeof m!.funds!.file === 'string' && secDate(m!.funds!.end) !== null && record(m!.funds!.shares) && Object.values(m!.funds!.shares).every(amount))
-    && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)))
+    && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)) && (l.before === undefined || close(l.before)) && (l.jump === undefined || secDate(l.jump) !== null))
 }
 
 export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
-  every: EVERY, retry: RETRY, valid: isSecMarket, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
+  every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 2, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
 }, deps)

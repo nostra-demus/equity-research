@@ -9,11 +9,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
-import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
+import type { MoreId, ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
 import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
 import { ScreenData } from './ScreenData'
@@ -252,6 +252,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   })
   const whom = (s: Stage) => s.id === 'market' || s.id === 'sector' || s.id === 'suppliers'
   const choices = toAdd(settings)
+  /** Its only source is closed, and nobody here has a number for it: there is nothing to filter. */
+  const shut = ({ id, rule, level }: Step) => rule.source === NONE_NOW && !!level && !data.companies.some((c) => level.at(c) !== null || c.more?.old?.[id as MoreId])
   const funnel = (
     <>
       {theme.hype_cycle && (
@@ -266,7 +268,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       {choices.length > 0 && (
         <div className="screen__add">
           <button type="button" className="screen__addbtn" aria-expanded={adding} onClick={() => setAdding(!adding)}><span aria-hidden>{adding ? '−' : '+'}</span>Add a filter</button>
-          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
+          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" disabled={shut(s)} title={shut(s) ? NONE_NOW : `${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
         </div>
       )}
     </>
@@ -311,7 +313,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {data.scope.stopped && data.scope.newest && <p className="screen__stopped">Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from {dayMonth(data.scope.newest)}.</p>}
+      {data.scope.stopped && data.scope.newest && <p className="screen__stopped">US share prices come from the SEC’s files and are two to six weeks old. The list of US companies and their industries is the last one read from Finviz, on {dayMonth(data.scope.newest)}.</p>}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">
