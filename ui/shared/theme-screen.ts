@@ -56,7 +56,7 @@ export type SourceId = typeof SOURCE_IDS[number]
 export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; other?: number; other_at?: string }
 export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]
-export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' ? 'closes' : 'filing')
+export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' || key === 'size' ? 'closes' : 'filing')
 /** Numbers for the filters a reader can add to the framework's own. */
 export const MORE_IDS = ['operating_margin', 'profit_forecast', 'debt', 'cash_yield', 'dividend', 'short', 'target', 'below_high'] as const
 export type MoreId = typeof MORE_IDS[number]

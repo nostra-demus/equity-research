@@ -37,7 +37,7 @@ const archive = { state: 'read' as const, days: 90, reports: 50_000, newest: '20
 // with his word, the period and the comparison under it. Adoption is the panel's: it filters nothing.
 const all = runFunnel([co('A')], groups, freshPicks(groups), freshSettings())
 assert.deepEqual(all.map((s) => s.id), ['market', 'sector', 'suppliers', 'moat', 'monopoly', 'valuation', 'peers', 'scale', 'orders', 'governance', 'guidance', 'discovered', 'capacity'])
-assert.deepEqual(all.slice(3).map((s) => `${s.label} | ${s.note}`), ['Return on capital | Moat · past 12 months', 'Sales rank in industry | Monopoly · past 12 months', 'Price to earnings | Valuation · next year’s forecast', 'P/E against industry | Peers · same or cheaper', 'Sales growth | Scale · latest quarter on a year ago',
+assert.deepEqual(all.slice(3).map((s) => `${s.label} | ${s.note}`), ['Return on capital | Moat · past 12 months', 'Sales rank in industry | Monopoly · past 12 months', 'Price to earnings | Valuation · past 12 months', 'P/E against industry | Peers · same or cheaper', 'Sales growth | Scale · latest quarter on a year ago',
   'Order book growth | Order book · on a year ago', 'Bad governance news | Governance · past 90 days', 'Results and outlook news | Guidance · past 90 days', 'Share price change | Discovered · past 12 months', 'Plant and equipment | Capacity · book value, on a year ago'])
 assert.equal(noteOf(stepOf('peers'), setStep(off(), 'peers', true, -20)), 'Peers · at least 20% cheaper'); assert.equal(noteOf(stepOf('peers'), setStep(off(), 'peers', true, 20)), 'Peers · up to 20% dearer')
 assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s.level ? !s.kinds : s.kinds && s.test)), 'every step says what it measures, from where, and what not known means')
@@ -175,7 +175,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(margin('filing'), '30% return on capital (to 30 Sept 2026), 40% gross margin'); assert.equal(margin('finviz'), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz, read 30 Dec)')
   assert.equal(margin('filing', { agrees: false, other: 52 }), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz says 52%)')
   assert.equal(answersFor(two(30, 28, { gross_margin_pct: 40, filing: null, sources: { return: { from: 'finviz', at: '2026-12-30' }, margin: { from: 'filing', at: '2026-09-30' } } }), settings)[0].text, '30% return on capital, 40% gross margin (filing to 30 Sept 2026)')
-  assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five (Finviz)')
+  assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five')
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
   assert.deepEqual(answersFor(sales, off())[1], { id: 'monopoly', label: 'Sales rank in industry', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, read 30 Dec, period not given' })
@@ -290,7 +290,15 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS SHUT ELSE', 2, 2, 1])
   const strict = stage(runFunnel(list, groups, freshPicks(groups), { ...paid, knownOnly: ['dividend'] }), 'dividend')
   assert.deepEqual([names(strict.left), strict.unknown, strict.unknownOut], ['PAYS', 0, 3])
-  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at the price last read', 'Finviz, read 30 Dec']])
+  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1%', 'Finviz, read 30 Dec, period not given']])
+  // From the SEC: each number with its own period and the day of the price. Only what the newest filing holds opens it.
+  const filed = co('CAT', { trailing_pe: 31.4, market_cap_musd: 268_000, sales_growth_5y_pct: 10.1, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/' },
+    sources: { size: { from: 'closes', at: '2026-12-10' }, earnings: { from: 'filing', at: '2026-09-30' } }, more: { from: 'filing', at: '2025-12-31', values: { operating_margin: 18, dividend: 1.03 }, read: { operating_margin: '2026-09-30', dividend: '2025-12-31' } } })
+  const reads = (['size', 'operating_margin', 'dividend', 'growth5'] as const).reduce((s, id) => addStep(s, stepOf(id)), off())
+  const told = answersFor(filed, reads)
+  assert.equal(told.find((a) => a.id === 'valuation')!.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 10 Dec 2026')
+  assert.deepEqual((['size', 'operating_margin', 'dividend', 'growth5'] as const).map((id) => { const a = told.find((x) => x.id === id)!; return [a.text, a.source ?? a.link!.label] }),
+    [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · paid in the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · average a year', 'Filing']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]

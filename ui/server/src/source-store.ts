@@ -71,6 +71,8 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   every: number
   retry: number
   valid: (value: unknown) => value is T
+  /** A file from before a change of what is read: it stays in use, and the next read is due at once. */
+  outdated?: (value: T) => boolean
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
   /** `keep` saves what a long read has so far, dated 1970: it is in use at once, and a start after a cut goes on from it. */
@@ -89,7 +91,7 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   const load = () => loaded ??= (async () => {
     try {
       const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (spec.valid(value)) { saved = value; nextAt = Date.parse(value.retrieved_at) + spec.every }
+      if (spec.valid(value)) { saved = value; nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
     } catch { /* First use, or a damaged file: read it again from the SEC. */ }
   })()
   const stopped = () => closed || providerDeployPending(path.dirname(file))

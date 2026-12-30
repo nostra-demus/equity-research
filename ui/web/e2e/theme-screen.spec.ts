@@ -51,7 +51,7 @@ test('the funnel counts each step from the one before, and a missing number drop
   await open(page, context)
   // Who is looked at, then the tests, each named after its number with his own word and the period under it.
   await expect(panel(page).getByRole('list', { name: 'Which companies' }).locator('.screen__name')).toHaveText([/^Marketby home country$/, /^Sector\d+ of \d+ subsectors$/, /^Supplierssell to the likely winners$/])
-  await expect(panel(page).getByRole('list', { name: 'Filters', exact: true }).locator('.screen__name')).toHaveText(['Return on capitalMoat · past 12 months', 'Sales rank in industryMonopoly · past 12 months', 'Price to earningsValuation · next year’s forecast', 'P/E against industryPeers · same or cheaper', 'Sales growthScale · latest quarter on a year ago',
+  await expect(panel(page).getByRole('list', { name: 'Filters', exact: true }).locator('.screen__name')).toHaveText(['Return on capitalMoat · past 12 months', 'Sales rank in industryMonopoly · past 12 months', 'Price to earningsValuation · past 12 months', 'P/E against industryPeers · same or cheaper', 'Sales growthScale · latest quarter on a year ago',
     'Order book growthOrder book · on a year ago', 'Bad governance newsGovernance · past 90 days', 'Results and outlook newsGuidance · past 90 days', 'Share price changeDiscovered · past 12 months', 'Plant and equipmentCapacity · book value, on a year ago'])
   await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, All: 7 left')
   await expect(row(page, 'Sector')).toHaveAccessibleName(/6 left, 1 removed, incl\. 1 supplier$/)
@@ -80,9 +80,9 @@ test('a level is set in its row, on the picture or by keyboard, and the switch r
   // Typed: the funnel follows every key, and Escape puts back what was there.
   await level(page, 'Price to earnings').click()
   await page.keyboard.type('6')
-  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 6× or less: 0 left, 5 removed')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · past 12 months, 6× or less: 0 left, 5 removed')
   await page.keyboard.type('0')
-  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 60× or less: 5 left')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · past 12 months, 60× or less: 5 left')
   await page.keyboard.press('Escape')
   await expect(level(page, 'Price to earnings')).toHaveValue('30')
   await level(page, 'Price to earnings').fill('60')
@@ -97,7 +97,7 @@ test('a level is set in its row, on the picture or by keyboard, and the switch r
   await page.mouse.down()
   await page.mouse.move(place(33), plot.y + 30, { steps: 5 })
   await expect(level(page, 'Price to earnings')).toHaveValue('33')
-  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 33× or less: 4 left, 1 removed')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · past 12 months, 33× or less: 4 left, 1 removed')
   await page.mouse.move(place(15), plot.y + 30, { steps: 5 })
   await page.mouse.up()
   await expect(level(page, 'Price to earnings')).toHaveValue('15')
@@ -115,7 +115,7 @@ test('a level is set in its row, on the picture or by keyboard, and the switch r
   await expect(level(page, 'Price to earnings')).toHaveCount(0) // a row that is off is its name alone
   await expect(slider).toHaveValue('16')
   await onOff.click()
-  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · next year’s forecast, 16× or less: 0 left, 5 removed')
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName('Price to earnings, Valuation · past 12 months, 16× or less: 0 left, 5 removed')
   await onOff.click()
   await slider.fill('20')
   await expect(onOff).toHaveAttribute('aria-checked', 'true')
@@ -347,14 +347,14 @@ test('a filter is added, turned round and removed again', async ({ page, context
   await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => (c.ticker === 'BEST' ? { ...c, market_cap_musd: 60_000 } : c)) } }))
   await panel(page).getByRole('button', { name: 'Add a filter' }).click()
   await panel(page).getByRole('button', { name: 'Market value', exact: true }).click()
-  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, when last read, $10bn or more: 1 left, 2 removed')
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, at the newest price, $10bn or more: 1 left, 2 removed')
   await expect(listed(page)).toHaveText(['BEST Works'])
   // Its scale runs over several powers of ten, so the slider goes from stop to stop.
   const slider = step(page, 'Market value').getByRole('slider')
   await slider.focus(); await page.keyboard.press('ArrowRight')
   await expect(level(page, 'Market value')).toHaveValue('20')
   await step(page, 'Market value').getByRole('button', { name: 'Market value: at least' }).click()
-  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, when last read, $20bn or less: 2 left, 1 removed')
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, at the newest price, $20bn or less: 2 left, 1 removed')
   // Kept over a reload, and one more answer on the card.
   await page.reload()
   await expect(row(page, 'Market value')).toHaveAccessibleName(/\$20bn or less/)
@@ -462,16 +462,19 @@ test('a European company shows its yearly report and opens it', async ({ page, c
 test('a source that may not be read any more is said to be so', async ({ page, context }) => {
   const body = { ...screen, scope: { ...screen.scope, stopped: true }, groups: screen.groups.map((g, i) => (i ? g : { ...g, not_known: 'US-listed companies not known: no debt figure' })) }
   await open(page, context, () => ({ json: body }))
-  await expect(panel(page)).toContainText('Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from 30 Dec.')
+  await expect(panel(page)).toContainText('US share prices come from the SEC’s files and are two to six weeks old. The list of US companies and their industries is the last one read from Finviz, on 30 Dec.')
   await expect(panel(page).getByRole('button', { name: 'Data', exact: true })).toBeVisible()
   // Nobody has a price now, so nobody is dropped or passed on one: all are counted as not known.
   await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, forward_pe: null, trailing_pe: null, loss_making: false, more: null, sources: {} })) } }))
   await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/5 left, incl\. 5 not known/)
-  await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('None for US-listed companies now. Finviz is closed to programs')
+  await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('at the newest share price in the SEC’s files, which is two to six weeks old')
   // A row that turns on such a number says so, also where it still has companies from elsewhere.
   await row(page, 'Sector').click(); await expect(step(page, 'Sector')).toContainText('US-listed companies not known: no debt figure')
   // An added filter whose empty numbers used to be an answer leaves nobody out now.
-  await panel(page).getByRole('button', { name: 'Add a filter' }).click(); await panel(page).getByRole('button', { name: 'Dividend yield' }).click()
+  // What no free source gives cannot be added, and says why.
+  await panel(page).getByRole('button', { name: 'Add a filter' }).click()
+  const short = panel(page).getByRole('button', { name: 'Short interest' }); await expect(short).toBeDisabled(); await expect(short).toHaveAttribute('title', /no other free source/)
+  await panel(page).getByRole('button', { name: 'Dividend yield' }).click()
   await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: (\d) left, incl\. \1 not known/)
   // The same filter kept from before the source closed: let go once, and what the reader chooses after that stands.
   await page.evaluate(() => { const key = 'screening.framework.screener'; const kept = JSON.parse(localStorage.getItem(key)!); localStorage.setItem(key, JSON.stringify({ ...kept, knownOnly: ['dividend'] })); localStorage.removeItem(`${key}.strict`) })

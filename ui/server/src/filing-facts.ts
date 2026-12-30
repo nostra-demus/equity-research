@@ -2,7 +2,7 @@ import type { ScreenFiling } from '../../shared/theme-screen'
 import { createSourceStore, type Source, type SourceDeps } from './source-store'
 
 // What listed companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
-// free file per line of the accounts and per period ("frames"), so a day costs about a hundred requests and never one
+// free file per line of the accounts and per period ("frames"), so a day costs about 150 requests and never one
 // per company. Every figure is the company's own filing, with the day its period ended and a link.
 //
 // Three rules hold for every figure here:
@@ -18,6 +18,14 @@ const SALES = ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax'
 const EQUITY = 'StockholdersEquity'
 const DEBT = ['LongTermDebtNoncurrent', 'LongTermDebt', 'LongTermDebtAndCapitalLeaseObligations'] as const
 const SHARES = 'WeightedAverageNumberOfDilutedSharesOutstanding'
+/** Debt due within a year: all of it, or the part of the long-term debt and the short-term loans apart. */
+const DUE = ['DebtCurrent', 'LongTermDebtCurrent', 'ShortTermBorrowings', 'CommercialPaper'] as const
+/** Cash lines. A company files them for the year so far, and the SEC's files hold only quarters and years, so they are read
+ *  for the last full year. */
+const CASH = 'NetCashProvidedByUsedInOperatingActivities'
+const CAPEX = ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'] as const
+const DIVIDENDS = ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends'] as const
+const GROWTH_YEARS = 5
 
 /** One company's accounts at its newest reported quarter. Money in dollars; sales and profits are the year to `end`. */
 export interface FilingAccounts {
@@ -29,11 +37,18 @@ export interface FilingAccounts {
   net_income?: number
   equity?: number
   long_term_debt?: number
+  /** All of it, where the filing shows what is due within a year too. */
+  debt?: number
+  operating_income?: number
   /** Diluted, the average of the quarter. */
   shares?: number
+  /** The last full year: cash from operations less what was paid for plant and equipment, the dividends paid, and its sales
+   *  with those of five years before. */
+  year?: { end: string; free_cash?: number; dividends?: number; sales?: number; sales_before?: number }
 }
 export type FilingCompany = Partial<Record<Line, ScreenFiling>> & { accounts?: FilingAccounts; exchange?: string }
-export type FilingFacts = { version: 2; retrieved_at: string; newest_end: string | null; companies: Record<string, FilingCompany> }
+/** Version 2 has no `debt`, `operating_income` and `year`. It stays in use while the new one is read. */
+export type FilingFacts = { version: 2 | 3; retrieved_at: string; newest_end: string | null; companies: Record<string, FilingCompany> }
 
 const DAY_MS = 86_400_000
 const RETRY_MS = 60 * 60_000
@@ -128,7 +143,8 @@ export function yearTo(flow: Flow, end: number): number | null {
 const newestFact = (flow: Flow) => [...flow.quarters, ...flow.years].reduce<Fact | null>((best, f) => (!best || f.end > best.end ? f : best), null)
 
 /** The accounts of one company, all at one period end. `sales` holds one flow for each name the line goes by. */
-export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Flow; net_income: Flow; shares: Flow; equity: Fact[]; debt: Fact[][] }): FilingAccounts | null {
+export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Flow; net_income: Flow; shares: Flow; equity: Fact[]; debt: Fact[][]
+  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][] }): FilingAccounts | null {
   const last = [...lines.sales, lines.net_income].flatMap((flow) => newestFact(flow) ?? []).reduce<Fact | null>((best, f) => (!best || f.end > best.end ? f : best), null)
   if (!last) return null
   const end = Date.parse(last.end)
@@ -139,7 +155,7 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const quarter = widest((flow) => (quarterTo(flow, end - 364 * DAY_MS) ?? 0) > 0 ? quarterTo(flow, end) : null)
   const year = widest((flow) => yearTo(flow, end))
   const accounts: FilingAccounts = { end: last.end, url: filingUrl(cik, last.accn) }
-  const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
+  const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'debt' | 'operating_income' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
   if (quarter) accounts.quarter_sales = { now: quarter.v, prior: quarterTo(quarter.flow, end - 364 * DAY_MS)! }
   if (year && year.v > 0) accounts.sales = year.v
   put('gross_profit', yearTo(lines.gross_profit, end))
@@ -147,6 +163,23 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   put('equity', at(lines.equity))
   put('long_term_debt', lines.debt.map(at).find((v) => v !== undefined))
   put('shares', at(lines.shares.quarters) ?? at(lines.shares.years))
+  if (lines.operating_income) put('operating_income', yearTo(lines.operating_income, end))
+  // `LongTermDebt` has the part due within a year in it, `LongTermDebtNoncurrent` has not. What the filing does not show is
+  // never taken for nothing: without a line for the near debt, only the long-term part is known.
+  const [far, whole] = lines.debt.map(at); const [due, part, loans, paper] = (lines.due ?? []).map(at)
+  const short = loans ?? paper
+  put('debt', far !== undefined && due !== undefined ? far + due : whole !== undefined && short !== undefined ? whole + short : far !== undefined && part !== undefined ? far + part + (short ?? 0) : undefined)
+  // The last full year, by whichever yearly line is newest, and not more than a year behind the rest.
+  const yearly = [lines.cash ?? [], ...lines.sales.map((f) => f.years)].flat().map((f) => f.end).filter((d) => Date.parse(d) >= end - 366 * DAY_MS && Date.parse(d) <= end + SAME_END).sort().pop()
+  if (yearly) {
+    const on = (facts: Fact[] | undefined, day = Date.parse(yearly)) => facts?.find((f) => near(f.end, day))?.val
+    const first = (sets: Fact[][] | undefined) => sets?.map((s) => on(s)).find((v) => v !== undefined)
+    const most = (sets: Fact[][] | undefined, day?: number) => { const all = (sets ?? []).flatMap((s) => on(s, day) ?? []).filter((v) => v > 0); return all.length ? Math.max(...all) : undefined }
+    const cash = on(lines.cash); const paid = first(lines.capex); const dividends = first(lines.dividends)
+    const sales = most(lines.sales.map((f) => f.years)); const sales_before = most(lines.sales_before, Date.parse(yearly) - GROWTH_YEARS * 365.25 * DAY_MS)
+    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - Math.abs(paid) } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...(sales !== undefined && sales_before !== undefined ? { sales, sales_before } : {}) }
+    if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
+  }
   return Object.keys(accounts).length > 2 ? accounts : null
 }
 
@@ -155,9 +188,10 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
   const number = (v: unknown) => v === undefined || typeof v === 'number' && Number.isFinite(v)
   const link = (v: unknown) => typeof v === 'string' && v.startsWith('https://www.sec.gov/')
   const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
-  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.shares].every(number)
+  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares].every(number)
+    && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.sales, v.year.sales_before].every(number))
     && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
-  return !!f && f.version === 2 && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
+  return !!f && (f.version === 2 || f.version === 3) && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
     && !!f.companies && typeof f.companies === 'object' && !Array.isArray(f.companies)
     && Object.values(f.companies).every((c) => c && (c.order_book === undefined || ok(c.order_book)) && (c.plant === undefined || ok(c.plant))
       && (c.accounts === undefined || accounts(c.accounts)) && (c.exchange === undefined || typeof c.exchange === 'string'))
@@ -212,10 +246,10 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const { found, put } = gather(tickers)
   for (const line of Object.keys(TAGS) as Line[]) await yearOnYear(sec, line, { tag: TAGS[line] }, latest, QUARTERS_BACK, tickers, put)
   const next = before(latest, -1)
-  const flow = async (tag: string, unit = 'USD', quarters = FLOW_QUARTERS, years = FLOW_YEARS): Promise<(cik: number) => Flow> => {
+  const flow = async (tag: string, unit = 'USD', quarters = FLOW_QUARTERS, years = FLOW_YEARS, ago = 0): Promise<(cik: number) => Flow> => {
     const q: Map<number, Fact>[] = []; const y: Map<number, Fact>[] = []
     for (let back = 0; back < quarters; back++) q.push(await readFrame(sec, { tag, unit }, inQuarter(before(next, back))))
-    for (let back = 0; back < years; back++) y.push(await readFrame(sec, { tag, unit }, `CY${next.year - back}`))
+    for (let back = 0; back < years; back++) y.push(await readFrame(sec, { tag, unit }, `CY${next.year - ago - back}`))
     const of = (periods: Map<number, Fact>[], cik: number) => periods.flatMap((m) => m.get(cik) ?? [])
     return (cik) => ({ quarters: of(q, cik), years: of(y, cik) })
   }
@@ -228,14 +262,23 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const gross = await flow('GrossProfit'); const income = await flow('NetIncomeLoss'); const shares = await flow(SHARES, 'shares', 3, 2)
   const equity = await balances(EQUITY)
   const debt = []; for (const tag of DEBT) debt.push(await balances(tag))
+  const due = []; for (const tag of DUE) due.push(await balances(tag))
+  const operating = await flow('OperatingIncomeLoss')
+  const years = async (tag: string, ago = 0): Promise<(cik: number) => Fact[]> => { const read = await flow(tag, 'USD', 0, FLOW_YEARS, ago); return (cik) => read(cik).years }
+  const cash = await years(CASH)
+  const capex = []; for (const tag of CAPEX) capex.push(await years(tag))
+  const dividends = []; for (const tag of DIVIDENDS) dividends.push(await years(tag))
+  const before5 = []; for (const tag of SALES) before5.push(await years(tag, GROWTH_YEARS))
+  const each = <T,>(reads: ((cik: number) => T)[], cik: number) => reads.map((read) => read(cik))
   for (const cik of tickers.keys()) {
-    const accounts = accountsOf(cik, { sales: sales.map((f) => f(cik)), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: debt.map((f) => f(cik)) })
+    const accounts = accountsOf(cik, { sales: each(sales, cik), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: each(debt, cik),
+      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), dividends: each(dividends, cik), sales_before: each(before5, cik) })
     if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
   }
-  return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
+  return { version: 3, retrieved_at: new Date(now).toISOString(), ...found }
 }
 export const createFilingFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
-  every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
+  every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, outdated: (f) => f.version < 3, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
 }, deps)
 
 // A foreign company listed in the US files once a year, under the international rules or the American ones, and in its own

@@ -59,6 +59,20 @@ assert.equal(Math.round(9240 / (35675 + 5087) * 1000) / 10, 22.7)
 const later = accountsOf(1, { ...empty, sales: [{ ...caterpillar, quarters: caterpillar.quarters.slice(0, -1) }], net_income: part(caterpillar, 0.1) })!
 assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', undefined, undefined], 'sales of an older quarter never stand beside the profit of a newer one')
 assert.equal(accountsOf(1, empty), null)
+{ // The last full year for what is filed as a sum since January, and all of the debt only where the filing shows the near part.
+  const day = (end: string, val: number) => facts([['2025-01-01', end, val]])
+  const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [[], day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748), day('2020-12-31', 39022)] }
+  const full = accountsOf(18230, all)!
+  assert.deepEqual(full.year, { end: '2025-12-31', free_cash: (11739 - 4285) * 1e6, dividends: 2749e6, sales: 67589e6, sales_before: 41748e6 }); assert.equal(Math.round(full.operating_income! / 1e6), Math.round(77773 * 0.2))
+  assert.equal(accountsOf(1, { ...all, capex: [[], []] })!.year!.free_cash, undefined, 'what was paid for plant is not filed, so it is not nought')
+  assert.equal(accountsOf(1, { ...all, sales_before: [] })!.year!.sales, undefined)
+  assert.equal(accountsOf(1, { ...empty, net_income: part(caterpillar, 0.1), cash: day('2024-12-31', 5), dividends: [day('2024-12-31', 5)] })!.year, undefined, 'a year that is more than a year behind the rest')
+  const on = (v: number) => facts([['', '2026-09-30', v]])
+  // [long-term without the near part, long-term with it], [all due within a year, near part, loans, paper]
+  for (const [far, near, debt] of [[[on(30), []], [on(8), on(5), on(3), []], 38], [[on(30), []], [[], on(5), on(3), []], 38], [[on(30), []], [[], on(5), [], []], 35], [[[], on(35)], [[], [], [], on(4)], 39], [[on(30), on(35)], [[], [], [], []], undefined], [[[], on(35)], [[], on(5), [], []], undefined], [[[], []], [on(8), [], [], []], undefined]] as [Fact[][], Fact[][], number | undefined][]) {
+    assert.equal(accountsOf(1, { ...empty, sales: [caterpillar], debt: far, due: near })!.debt, debt && debt * 1e6)
+  }
+}
 // A quarter without any sales, after one that had some, is a fall of all of it and not a missing number.
 const stopped = accountsOf(1, { ...empty, sales: [none, { ...caterpillar, quarters: caterpillar.quarters.map((q) => (q.end === '2026-09-30' ? { ...q, val: 0 } : q)) }] })!
 assert.deepEqual(stopped.quarter_sales, { now: 0, prior: 17638e6 })
@@ -111,7 +125,7 @@ try {
   assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
   assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
   const first = asked.length
-  assert.ok(first <= 110, `a whole market for ${first} requests`)
+  assert.ok(first <= 160, `a whole market for ${first} requests`)
 
   clock += DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'not asked again within the day')
   broken = true; clock += 2000; await reader.read(); await reader.settled()
@@ -131,6 +145,10 @@ try {
     assert.equal(await damaged.read(), null); await damaged.settled(); assert.ok(isFilingFacts(await damaged.read()), 'a damaged or older file is read again from the filings')
     await damaged.close(); await damaged.read(); await damaged.settled()
   }
+  // A file from before the last change of what is read stays in use, and the next read does not wait for its day.
+  fs.writeFileSync(file, JSON.stringify({ ...value, version: 2, retrieved_at: new Date(clock).toISOString() }))
+  const older = createFilingFacts(file, deps); assert.equal((await older.read())!.version, 2); await older.settled(); assert.equal((await older.read())!.version, 3)
+  const enough = asked.length; await older.read(); await older.settled(); assert.equal(asked.length, enough); await older.close()
   // Closing in the middle of a download ends at once and saves nothing.
   const cut = path.join(dir, 'cut', 'filing-facts.json')
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })

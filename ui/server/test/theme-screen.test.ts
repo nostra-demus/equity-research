@@ -189,16 +189,21 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const both = only(nv, year)
   assert.deepEqual([both.return_pct, both.gross_margin_pct, both.sales_growth_pct], [20, 40, 12], 'the number is the filing\u2019s, not a blend')
   assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true, other: 21, other_at: READ }, 'what agrees is told too: it can still lie on the other side of a level'); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true, other: 12.4, other_at: READ })
-  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000, other_at: '2026-09-30' }, '50m shares at $20 is $1.0bn: within reach')
+  // The size beside Finviz's: the newest close in the SEC's files on the shares of the filing, where the funds' count fits.
+  const close = { last: ['2026-12-10', 20] as [string, number], year_ago: [], split: 1, funds: 35e6 }
+  const sized = (numbers: Numbers, l: object = {}, more: Parameters<typeof company>[4] = {}, shares = year.shares) => companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', numbers, more)], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, shares } } } }, NOW,
+    { version: 2, retrieved_at: AT, funds: { file: 'f', end: '2026-09-30', shares: {} }, lines: { AAA: { ...close, ...l } } }).get('AAA')!
+  assert.deepEqual([sized(nv).market_cap_musd, sized(nv).sources.size], [1050, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000, other_at: '2026-12-10' }], '50m shares at $20 is $1.0bn: within reach')
+  assert.deepEqual([both.market_cap_musd, both.sources.size], [1050, { from: 'finviz', at: '2026-12-30' }])
   assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true, other: 400, other_at: '2026-09-30' }, 'an industry is ranked on one measure')
   assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL, return_of: { income: 60e6, equity: 200e6, debt: 100e6 } })
   assert.deepEqual([both.sources.owners, both.sources.price], [{ from: 'finviz', at: '2026-12-30' }, { from: 'finviz', at: '2026-12-30' }])
 
-  const apart = only({ ...nv, roi: 9, salesQoQ: 2, marketCap: 3000 }, year)
+  const apart = only({ ...nv, roi: 9, salesQoQ: 2 }, year)
   assert.equal(apart.return_pct, 20); assert.deepEqual(apart.sources.return, { from: 'filing', at: '2026-09-30', agrees: false, other: 9, other_at: READ })
   assert.deepEqual(apart.sources.growth, { from: 'filing', at: '2026-09-30', agrees: false, other: 2, other_at: READ })
-  assert.deepEqual([apart.market_cap_musd, apart.sources.size], [3000, { from: 'finviz', at: '2026-12-30', agrees: false, other: 1000, other_at: '2026-09-30' }])
-  assert.equal(only({ ...nv, marketCap: 3000 }, year, { country: 'Taiwan' }).sources.size!.agrees, undefined, 'a foreign share can stand for several, so its size has one source')
+  assert.deepEqual(sized({ ...nv, marketCap: 3000 }).sources.size, { from: 'finviz', at: '2026-12-30', agrees: false, other: 1000, other_at: '2026-12-10' })
+  assert.equal(sized({ ...nv, marketCap: 3000 }, {}, { country: 'Taiwan' }).sources.size!.agrees, undefined, 'a foreign share can stand for several, so its size has one source')
 
   const alone = only({}, year); assert.deepEqual([alone.return_pct, alone.sales_musd, alone.sources.return], [20, 400, { from: 'filing', at: '2026-09-30' }], 'Finviz has nothing: the filing stands')
   const finviz = only(nv, undefined); assert.deepEqual([finviz.return_pct, finviz.sources.return, finviz.filing], [21, { from: 'finviz', at: '2026-12-30' }, null], 'no filing: Finviz stands')
@@ -220,11 +225,38 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const market = { version: 1 as const, retrieved_at: AT, funds: { file: 'f', end: '2026-09-30', shares: {} }, lines: { AAA: { last: ['2026-12-10', 19.5] as [string, number], year_ago: [['2025-12-31', 18.2]] as [string, number][], split: 1, funds: 35e6 } } }
   const closed = companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA'), NOW, market); const a = closed.get('AAA')!
   assert.deepEqual([a.name, a.industry, a.return_pct, a.gross_margin_pct, a.sales_growth_pct, a.sales_musd, a.debt_to_equity], ['Alpha Inc', 'Semiconductors', 20, 40, 12, 400, 0.5], 'its own filing stands')
-  assert.deepEqual([a.market_cap_musd, a.forward_pe, a.trailing_pe, a.pe_vs_peers_pct, a.price_change_1y_pct, a.institutions_own_pct, a.insider_own_pct, a.insider_change_pct, a.sales_growth_5y_pct, a.price_to_sales, a.more, a.loss_making], [null, null, null, null, null, null, null, null, null, null, null, false])
-  assert.deepEqual([...new Set(Object.values(a.sources).map((s) => s!.from))], ['filing'], 'and no price of the SEC steps in under another name')
+  // 50m shares at the SEC's close of $19.50, and what follows from it. Each with its own source and day.
+  assert.deepEqual([a.market_cap_musd, a.trailing_pe, a.price_to_sales, a.institutions_own_pct], [975, 16.25, 2.44, 70])
+  assert.deepEqual([a.sources.size, a.sources.earnings, a.sources.owners], [{ from: 'closes', at: '2026-12-10' }, { from: 'filing', at: '2026-09-30' }, { from: 'funds', at: '2026-09-30' }])
+  assert.deepEqual([a.forward_pe, a.pe_vs_peers_pct, a.price_change_1y_pct, a.insider_own_pct, a.insider_change_pct, a.sales_growth_5y_pct, a.more, a.loss_making], [null, null, null, null, null, null, null, false], 'what no file gives is not known')
+  const b = closed.get('BBB')!; assert.deepEqual([b.market_cap_musd, b.trailing_pe, b.price_to_sales, b.sources], [null, null, null, {}])
+  { // The rest of a full filing: a year's cash and dividends stand against the size.
+    const full = { ...year, debt: 150e6, operating_income: 80e6, year: { end: '2025-12-31', free_cash: 39e6, dividends: 19.5e6, sales: 380e6, sales_before: 200e6 } }
+    const at = (accounts: object, l: object = {}, sector = 'Technology', country = 'USA', index?: string) => { const c = company('AAA', 'Alpha Inc', 'Semiconductors', {}, { sector, country, index }); return companyFacts([{ ...c, price: null, finviz: identityOnly(c.finviz) }], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: accounts as typeof year } } }, NOW,
+      { ...market, version: 2, lines: { AAA: { ...market.lines.AAA, before: ['2025-12-11', 15], ...l } } }).get('AAA')! }
+    const f = at(full)
+    assert.deepEqual(f.more, { from: 'filing', at: '2025-12-31', values: { operating_margin: 20, debt: 0.75, cash_yield: 4, dividend: 2 }, read: { operating_margin: '2026-09-30', debt: '2026-09-30', cash_yield: '2025-12-31', dividend: '2025-12-31' } })
+    assert.deepEqual([f.debt_to_equity, f.sales_growth_5y_pct, f.price_change_1y_pct, f.sources.price], [0.75, 13.7, 30, { from: 'closes', at: '2026-12-10' }])
+    assert.deepEqual(at(full, {}, 'Financial').more?.values, { dividend: 2 }, 'a bank’s debt and cash say nothing')
+    assert.deepEqual(at({ ...full, year: { ...full.year, free_cash: -1 } }).more?.values.cash_yield, undefined)
+    assert.equal(at({ ...full, net_income: -5e6 }).loss_making, true, 'with a size a loss is an answer again')
+    // No size where the two counts of the shares do not fit, where the shares changed since, and where one share stands for several.
+    for (const [what, l, accounts, country, index] of [['in thousands', {}, { shares: 50e3 }, 'USA'], ['in A shares', { funds: 900e6 }, {}, 'USA'], ['a thousand times too many', {}, { shares: 50e9 }, 'USA'], ['not counted by the funds', { funds: undefined }, {}, 'USA'], ['split since', { jump: '2026-11-02' }, {}, 'USA'], ['foreign', {}, {}, 'China']] as [string, object, object, string, string?][]) {
+      const g = at({ ...full, ...accounts }, l, 'Technology', country, index)
+      assert.deepEqual([g.market_cap_musd, g.trailing_pe, g.price_to_sales, g.institutions_own_pct, g.more?.values.dividend, g.loss_making], [null, null, null, null, undefined, false], what)
+    }
+    assert.equal(at(full, { jump: '2026-08-02' }).market_cap_musd, 975, 'the shares were counted after it'); assert.equal(at(full, {}, 'Technology', 'Ireland', 'S&P 500').market_cap_musd, 975)
+  }
+  { // P/E against the industry: on last year's earnings where nobody has a forecast.
+    const seven = [10, 20, 30, 40, 50, 60, 70].map((v, i) => ({ t: `C${i}`, v }))
+    const all = companyFacts(seven.map(({ t }) => bare(t, `Company ${t}`)), { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: Object.fromEntries(seven.map(({ t, v }) => [t, { accounts: { ...year, net_income: 1000e6 / v } }])) }, NOW,
+      { ...market, version: 2, lines: Object.fromEntries(seven.map(({ t }) => [t, { ...market.lines.AAA, last: ['2026-12-10', 20] as [string, number] }])) })
+    assert.deepEqual([all.get('C0')!.trailing_pe, all.get('C0')!.peer_pe, all.get('C0')!.pe_vs_peers_pct], [10, 45, -77.8])
+  }
   assert.deepEqual([a.sales_rank, a.industry_size, a.sales_share_pct], [null, null, null], 'with one company’s sales missing no place is certain')
   assert.deepEqual([...companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA', 'BBB'), NOW).values()].map((f) => f.sales_rank), [1, 2])
-  const dear = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Semiconductors'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), closed)!
+  const unpriced = companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA'), NOW)
+  const dear = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Semiconductors'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), unpriced)!
   assert.deepEqual([dear.groups[0].not_known, dear.groups[1].not_known, tickers(dear, 1)], ['US-listed companies not known: no price to sales', undefined, ['AAA', 'BBB']], 'an empty row says why')
   // One that also trades at home has the number from there, which says nothing about the others.
   const abroad: HomeCompany = { ticker: '9999.TW', us_ticker: 'BBB', name: 'Beta', industry: 'Semiconductors', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 5000, sales_musd: 900, sales_growth_pct: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null, trailing_pe: 20, loss_making: false, net_margin_pct: 5, price_to_sales: 16 }
@@ -233,7 +265,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   // The long-term part of the debt can only be too low: over the level it is an answer, under it the row says what it stands on.
   const owing = (min_debt_to_equity: number) => { const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_debt_to_equity } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), closed)!; return [tickers(built, 0), built.groups[0].not_known] }
   const part = 'US-listed companies by long-term debt alone, so some can be missing'
-  assert.deepEqual([owing(0.4), owing(1.5)], [[['AAA'], part], [[], part]])
+  assert.deepEqual([owing(0.4), owing(1.5)], [[['AAA'], undefined], [[], part]])
   // A loss a year ago takes nobody out while no company has a P/E, and the forecast that would decide is hidden.
   const lost = { version: 2 as const, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, net_income: -5e6 } } } }
   assert.equal(companyFacts([bare('AAA', 'Alpha Inc')], lost, NOW).get('AAA')!.loss_making, false)
