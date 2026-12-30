@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:31:05Z",
+  "generated_at": "2026-12-30T03:38:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1807,6 +1807,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-144",
+      "headline": "Samsung Shares Poised for Worst Quarter in 26 Years on AI Doubts",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts-11798601418939.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:30:18Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Samsung is facing its worst quarterly performance in 26 years due to skepticism regarding its AI strategy and execution.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Samsung is facing its worst quarterly performance in 26 years due to skepticism regarding its AI strategy and execution.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-140",
       "headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
       "headline_en": null,
@@ -1949,55 +1998,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-092",
-      "headline": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:54:18Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Microsoft's AI CEO calling for a ban on self-sustaining AI agents highlights potential future regulatory headwinds for the AI sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Microsoft's AI CEO calling for a ban on self-sustaining AI agents highlights potential future regulatory headwinds for the AI sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373816,9 +373816,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1063,
-    "news_picked_today": 196,
-    "news_dropped_today": 846
+    "news_seen_today": 1084,
+    "news_picked_today": 205,
+    "news_dropped_today": 858
   },
   "book_momentum": {
     "live_count": 8,
