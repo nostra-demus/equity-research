@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:45:37Z",
+  "generated_at": "2026-12-30T15:51:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -784,6 +784,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-773",
+      "headline": "Snap to Pay Up to $500 Million to Settle Teen Addiction Suits",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/snap-to-pay-up-to-500-million-to-settle-teen-addiction-suits-254c9c16?mod=rss_Technology",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T15:35:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agrees to pay up to $500 million to settle teen addiction lawsuits, a quantified litigation cost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agrees to pay up to $500 million to settle teen addiction lawsuits, a quantified litigation cost.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1974,55 +2023,6 @@
           "name": "RS Group",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-552",
-      "headline": "Yes Bank approves SMBC deal to hike stake to 62% through Rs 70k crore investment",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/yes-bank-approves-smbc-deal-to-hike-stake-to-62-through-rs-70k-crore-investment/articleshow/137167339.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:41:16Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Yes Bank approved a deal for SMBC to acquire a 62% stake via a Rs 70,000 crore investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Yes Bank approved a deal for SMBC to acquire a 62% stake via a Rs 70,000 crore investment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -373569,9 +373569,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20806,
-    "news_picked_today": 1420,
-    "news_dropped_today": 12089
+    "news_seen_today": 20923,
+    "news_picked_today": 1431,
+    "news_dropped_today": 12171
   },
   "book_momentum": {
     "live_count": 8,
