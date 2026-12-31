@@ -1,7 +1,7 @@
 import { NEWS, STATE_DIR } from '../config'
 import type { CnbcRow } from './cnbc-quote'
 import { gateRow, listingCountry, type QuoteSubject } from './equity-quote'
-import { isNo, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
+import { isNo, isPage, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
 import { directorySuffixes, directoryTickerIdentityKey, normTicker } from './symbology'
 
 // Yahoo's price list, beside CNBC's: free, no key, up to twenty shares in one request, in every market.
@@ -74,10 +74,10 @@ export async function yahooQuote(listing: QuoteSubject, deps: { fetchFn?: typeof
   if (wanted.length && !leftAloneUntil(dir, 'yahoo', now)) {
     try {
       const response = await ask(buildYahooUrl(wanted), { headers: { 'User-Agent': PLAIN_NAME, Accept: 'application/json' }, signal: AbortSignal.timeout(5000) })
-      const text = await response.text(); let json: unknown = null; let page = false
-      try { json = JSON.parse(text) } catch { page = response.ok }
-      if (page || isNo(response.status)) leaveAlone(dir, 'yahoo', now)
-      else if (response.ok || response.status === 404) { const rows = parseYahooRows(json); for (const s of wanted) kept.set(s, { at: now, row: rows.get(s) ?? null }) }
+      const text = await response.text(); let json: unknown
+      try { json = JSON.parse(text) } catch { /* a page or a mishap */ }
+      if (isNo(response.status) || response.ok && json === undefined && isPage(text)) leaveAlone(dir, 'yahoo', now)
+      else if (response.ok && json !== undefined || response.status === 400 || response.status === 404) { const rows = parseYahooRows(json); for (const s of wanted) kept.set(s, { at: now, row: rows.get(s) ?? null }) }
     } catch { /* No answer this time. There is a price from the other source, or none. */ }
   }
   for (const s of symbols) {

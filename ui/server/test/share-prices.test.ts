@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import type { QuoteSubject } from '../src/news/equity-quote'
+import { isNo, isPage, leaveAlone } from '../src/news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols } from '../src/news/yahoo-quote'
 import { createSharePrices, newestPrice, sameMoment, type PriceFeed, type SharePrices } from '../src/share-prices'
 
@@ -108,6 +109,16 @@ const reader = (feed: PriceFeed, listings: QuoteSubject[], answer: (symbols: str
   const rest = reader('yahoo', two, day(2, 23), home, NOW + 52 * 3_600_000)
   const all = await rest.run()
   assert.deepEqual([rest.asked[0].slice(0, 7), all.got!.prices.T24.price, all.got!.go_on], [['T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'AAA'], 23, undefined])
+  // Another reader of the same source is told no in the middle of the read: nothing more is asked for here either.
+  const shared = path.join(folder(), 'cnbc.json')
+  const quote = (symbols: string[]) => ({ FormattedQuoteResult: { FormattedQuote: symbols.map((s) => ({ symbol: s, name: `${s} Holdings Inc`, last: '20', last_time: '2026-12-30', currencyCode: 'USD' })) } })
+  const told = reader('cnbc', Array.from({ length: 120 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`)), (symbols) => { leaveAlone(path.dirname(shared), 'cnbc', NOW); return quote(symbols) }, shared)
+  const stopped = await told.run()
+  assert.deepEqual([told.asked.length, Object.keys(stopped.got!.prices).length, stopped.got!.go_on], [1, 50, 'T50'])
+  assert.match(stopped.status.error ?? stopped.rows[0].reason ?? '', /left alone until 2026-12-31 09:00 UTC\. 70 of 120 shares/, 'CNBC for an hour')
+  // What is a no, and what is not.
+  assert.deepEqual([401, 403, 429, 451, 400, 404, 408, 414, 425, 500].map(isNo), [true, true, true, true, false, false, false, false, false, false])
+  assert.deepEqual(['<html>', ' Too Many Requests', '', '{"a":', ' [1,'].map(isPage), [true, true, false, false, false])
   // A service that answers and never has a price is not asked for the whole list.
   const many = Array.from({ length: 200 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`))
   const empty = reader('yahoo', many, () => ({ spark: { result: [] } }), path.join(folder(), 'yahoo.json')); const nothing = await empty.run()

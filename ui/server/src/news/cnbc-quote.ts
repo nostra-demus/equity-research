@@ -24,7 +24,7 @@
 // contract) yields NO entry rather than a faked or zero price (CLAUDE.md §3).
 
 import { STATE_DIR } from '../config'
-import { isNo, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
+import { isNo, isPage, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
 
 // The only two hosts this module ever talks to: the quote service and the chart service.
 const CNBC_HOST = 'https://quote.cnbc.com'
@@ -46,11 +46,11 @@ export async function askCnbc(url: string, timeoutMs: number, deps: CnbcDeps = {
     const timer = setTimeout(() => ctrl.abort(), timeoutMs)
     try {
       const res = await fetchFn(url, { headers: { 'user-agent': PLAIN_NAME, accept: '*/*' }, signal: ctrl.signal })
-      if (res.status === 400 || res.status === 404) return null // about these symbols, not about us
-      if (isNo(res.status)) { leaveAlone(stateDir, service, nowMs); return null }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const text = await res.text()
-      try { return JSON.parse(text) } catch { leaveAlone(stateDir, service, nowMs); return null }
+      if (res.status === 400 || res.status === 404) return null // about these symbols: asking again changes nothing
+      const text = res.ok ? await res.text() : ''
+      try { if (res.ok) return JSON.parse(text) } catch { /* a page or a mishap */ }
+      if (isNo(res.status) || isPage(text)) { leaveAlone(stateDir, service, nowMs); return null }
+      throw new Error(`no data, HTTP ${res.status}`)
     } catch {
       if (attempt === 1) await new Promise((r) => setTimeout(r, 500))
     } finally {

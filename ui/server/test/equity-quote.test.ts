@@ -495,6 +495,15 @@ await check('an answer about the symbols in a request is no refusal', async () =
   }
 })
 
+await check('a mishap is tried once more and silences nobody', async () => {
+  for (const mishap of [new Response('', { status: 408 }), new Response(''), new Response('{"FormattedQuoteResult":')]) {
+    let asked = 0
+    const deps = baseDeps({ fetchFn: (async () => (asked++ ? new Response(cnbcBody([AMZN_ROW])) : mishap)) as unknown as typeof fetch })
+    assert.equal((await getQuotes([AMZN_SUBJ], deps)).get('AMZN')!.quote!.price, 244.85)
+    assert.equal(asked, 2)
+  }
+})
+
 await check('getQuotes honours an override symbol from the repo config', async () => {
   const repoRoot = tmp()
   fs.mkdirSync(path.join(repoRoot, 'frameworks'), { recursive: true })

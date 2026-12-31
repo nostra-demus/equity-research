@@ -3,7 +3,7 @@ import { NEWS } from './config'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
-import { leaveAlone, leftAloneFor, leftAloneUntil } from './news/left-alone'
+import { isPage, leaveAlone, leftAloneFor, leftAloneUntil, NO } from './news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols, YAHOO_PER_REQUEST } from './news/yahoo-quote'
 import { createSourceStore, type SourceDeps, type SourcePart } from './source-store'
 import { fetchText } from './taiwan-facts'
@@ -33,8 +33,6 @@ export interface SharePrices { version: 1; retrieved_at: string
   go_on?: string }
 
 const HOUR = 3_600_000
-/** A no: refused, or a page where the prices should be. */
-const NO = /HTTP 4\d\d|with a page/
 /** After so many answers without one price, something is wrong with the service or with our questions. */
 const MOST_EMPTY = 3
 /** Prices older than this are no prices of now, whatever the source calls them. The same limit as for single prices: a week. */
@@ -67,18 +65,21 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
     const { most, symbols, address, rows } = FEEDS[feed]
     const wanted = (await spec.listings()).map((listing) => ({ listing, symbols: symbols(listing) })).filter((w) => w.symbols.length)
     if (!wanted.length) throw new Error('The list of companies is not there yet.')
-    const dir = path.dirname(file); const until = leftAloneUntil(dir, feed, now)
-    if (until) throw new Error(`It refused our last request and is left alone until ${until.slice(0, 16).replace('T', ' ')} UTC.`)
+    const dir = path.dirname(file); const clock = deps.now ?? Date.now
     const names = [...new Set(wanted.flatMap((w) => w.symbols))]
     const first = Math.max(0, names.indexOf(last?.go_on ?? ''))
     const all = [...names.slice(first), ...names.slice(0, first)]
     const found = new Map<string, Row>(); const unasked = new Set<string>()
     for (let i = 0; i < all.length; i += most) {
       source.step(`prices, ${i} of ${all.length}`)
-      try { for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row) }
-      catch (error) {
+      try {
+        // Before each request: another reader of this source can have been told no since the last one.
+        const until = leftAloneUntil(dir, feed, clock())
+        if (until) throw new Error(`It refused our last request and is left alone until ${until.slice(0, 16).replace('T', ' ')} UTC.`)
+        for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row)
+      } catch (error) {
         source.check()
-        if (NO.test(String(error))) leaveAlone(dir, feed, now)
+        if (NO.test(String(error))) leaveAlone(dir, feed, clock())
         if (!found.size) throw error
         for (const symbol of all.slice(i)) unasked.add(symbol)
         source.missed(`${error instanceof Error ? error.message : String(error)} ${all.length - i} of ${all.length} shares were not asked for.`)
@@ -103,9 +104,9 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
     return { version: 1, retrieved_at: new Date(now).toISOString(), prices, ...(unasked.size ? { go_on: [...unasked][0] } : {}) }
   },
 }, { fetchJson: async (url, closing) => {
-  // 404 says that none of the shares in this request is known.
-  const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 404/.test(String(error))) return 'null'; throw error })
-  try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered with a page, not with prices.`) }
+  // 400 and 404 are about the shares in this request. The others still get their prices.
+  const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 40[04]/.test(String(error))) return 'null'; throw error })
+  try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered ${isPage(text) ? 'with a page, not with prices' : 'with a cut-off file'}.`) }
 }, ...deps })
 export type SharePriceReader = ReturnType<typeof createSharePrices>
 
