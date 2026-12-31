@@ -66,6 +66,7 @@ This module optionally reads business-model outputs if available:
 - `03_segment-map.md` → used by `revenue-drivers`, `margin-drivers`
 - `06_value-chain.md` → used by `margin-drivers`
 - `10_external-dependency.md` → used by `earnings-sensitivity`, and by `revenue-drivers` + `margin-drivers` for the cycle-position read (Cycle-Position Rule in MODULE_RULES)
+- `13_industry-and-growth-runway.md` → used by `revenue-drivers` (market against company growth) and `margin-drivers` (supply cycle and capacity coming)
 
 If business-model hasn't run, each affected agent proceeds independently.
 

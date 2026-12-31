@@ -118,6 +118,18 @@ If multiple caps affect the same score, use the most restrictive. State explicit
 
 ---
 
+## Market-Size and Cycle Rule (Hard Rule)
+
+`13_industry-and-growth-runway` is the only place in the engine that sizes a market or names a supply-cycle position. Other agents, in this module and later ones, use its Section 8 hand-off as written, with its range, year and confidence.
+
+- A market size with fewer than two independent legs, or one that rests on the company's own claim, is not a basis for a valuation input. It may only be shown, labelled.
+- "Not proven from available data" in that hand-off means absent. No later agent fills it with its own number from memory or from an uncited web page.
+- The supply cycle (`13`) and the company's sensitivity to the cycle (`10`) are two different facts. A highly cyclical company can sit in a mid-cycle market. State both.
+
+Score caps on `Growth runway /100` are listed in the agent file and are applied again, not re-argued, by `99_business-model-synthesis`.
+
+---
+
 ## Style Rules
 
 - Plain English. Short sentences.
@@ -227,11 +239,10 @@ Layer 2 (parallel, depend on Layer 1):
 
 Layer 3 (parallel, depend on Layer 2):
 - `moat` (depends on competitive-map)
+- `industry-and-growth-runway` (depends on business-identity, segment-map, competitive-map, external-dependency)
+- `red-flags-sweep` (depends on disqualifier-scan, segment-map, customer-geography, business-quality, external-dependency, capital-allocation-governance; it does not wait for `moat` or `industry-and-growth-runway`, so the synthesis raises any flag that only shows there)
 
-Layer 4 (sequential, depends on most prior):
-- `red-flags-sweep`
-
-Layer 5 (sequential, synthesizer):
+Layer 4 (sequential, synthesizer):
 - `business-model-synthesis`
 
 If an upstream output is missing, the dependent subagent notes it explicitly:

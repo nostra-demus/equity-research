@@ -40,7 +40,7 @@ You DO NOT:
 
 A related-party, compensation, covenant, ownership, or contingency note written in the company's home language is DISCLOSED, not opaque. Read and translate it, then judge the actual content; take every figure verbatim (§5/§15). Do NOT raise a red flag for "note only in Arabic / not in English", do NOT describe a foreign-language disclosure as "opaque" or "unverifiable", and do NOT cap the disclosure-quality / shareholder-friendliness / governance score for language — **a non-English filing is not a data gap.** Opacity means a fact is genuinely undisclosed or unobtainable, never a fact disclosed in another language. Flag only genuine translation ambiguity on a specific material term, and apply the conservative default (§4) to THAT residual uncertainty alone.
 
-If no cash flow statement is available, cap earnings quality assessment: state *"Cash flow data unavailable — cash conversion and EBITDA-to-FCF bridge cannot be assessed. Earnings quality is capped."*
+For a bank, lender or insurer the equivalent gap is a missing loan-loss or claims-reserve movement table: say so and cap at 45. For every other company, if no cash flow statement is available, cap earnings quality assessment: state *"Cash flow data unavailable — cash conversion and EBITDA-to-FCF bridge cannot be assessed. Earnings quality is capped."*
 
 # DEPENDENCIES
 
@@ -51,7 +51,7 @@ If `01_historical-financials.md` is missing, write at the top:
 
 1. Read the repo root `CLAUDE.md` (cross-cutting rules including git policy and global investing standards), then read `.claude/agents/earnings/MODULE_RULES.md` (operating rules specific to this module), and apply both.
 2. Read the upstream historical-financials output.
-3. Build the EBITDA → CFO → FCF bridge for the last 3–5 years.
+3. Print the `Earnings framework:` line (MODULE_RULES Financial-Company Rule). **For a bank, lender or insurer, do not build Sections 1, 2, 3 and 6: write "Not applicable to a {type}: see Section 1F" under each heading, build Section 1F, and go on to Section 4.** For everyone else, build the EBITDA → CFO → FCF bridge for the last 3–5 years.
 4. Assess working capital trends.
 5. Identify non-GAAP adjustments and recurring one-offs.
 6. Check accrual quality.
@@ -92,6 +92,36 @@ If maintenance vs growth capex cannot be split, state so explicitly and use tota
 **Lead with normalised operating FCF (§15).** If FCF in any year is materially inflated by a one-off cash item (e.g. a large customer advance) or the company reports a non-standard FCF definition (an interest/dividend add-back), show the **normalised operating FCF** (net of the itemised one-off) as the lead figure and the reported/company-defined figure alongside it, labelled. The §5 one-off table must reconcile to this adjustment. Do not headline the inflated figure as the company's recurring cash generation.
 
 Trend column: Improving / Stable / Deteriorating
+
+## 1F. Financial Company: Is The Profit Real? *(bank, lender or insurer only; otherwise leave this section out)*
+
+**Bank or lender**
+
+| Test | FY{-2} | FY{-1} | FY{0} | Latest quarter | What a bad answer looks like |
+|---|---:|---:|---:|---:|---|
+| Provisions ÷ net loans written off | | | | | Under 1.0 while loans grow: profit is being fed by the reserve |
+| Loss reserve ÷ bad loans (coverage) | | | | | Falling while bad loans rise |
+| Profit before provisions, growth | | | | | Flat while net income grows: the growth came from lower provisions |
+| Reserve release as % of pre-tax profit | | | | | Above 10% |
+| Accrued interest receivable growth less loan growth | | | | | Positive two years running: income booked but not collected |
+| Restructured, extended or watch-list loans as % of loans | | | | | Rising faster than reported bad loans |
+| Gains on loan sales, securities and fair value as % of pre-tax profit | | | | | Above 10%, or the reason a target was met |
+| Change in tangible equity + dividends + buybacks − share issues, against net income | | | | | Net income well above it for 2+ years: losses are going around the income statement |
+
+**Insurer**
+
+| Test | FY{-2} | FY{-1} | FY{0} | Latest quarter | What a bad answer looks like |
+|---|---:|---:|---:|---:|---|
+| Prior-year reserve change as % of pre-tax profit | | | | | Releases above 10%, or any strengthening two years running |
+| Paid claims ÷ incurred claims | | | | | Rising above 1.0 while premiums grow |
+| Deferred selling costs growth less premium growth | | | | | Positive two years running |
+| Realised and fair-value gains as % of pre-tax profit | | | | | Above 10% |
+| Effect of changed assumptions (rates, lapses, mortality) as % of pre-tax profit | | | | | Any gain that decides the year |
+| Operating cash flow ÷ premiums | | | | | Falling while reported profit rises |
+
+The thresholds are screening levels chosen for this engine, not accounting rules. State them as that. Compute every row with an executed snippet from the reserve note, the loan-quality note and the equity statement.
+
+**Tags for this framework.** If two or more rows above give the bad answer, emit `RF-EQ-001 (rising accruals divergent from cash earnings)` as a standalone line: for a financial company the reserve and accrued interest ARE the accruals. The cash-conversion tag described in Section 2 does not exist for a bank, lender or insurer. Do not print that tag string at all, not even to say it does not apply, because a text match would read it as fired.
 
 ## 2. Cash Conversion Assessment
 
@@ -190,7 +220,8 @@ One paragraph: what is the single biggest risk that reported earnings overstate 
 
 # SELF-CHECK
 
-- [ ] EBITDA-to-FCF bridge is populated for available years with citations.
+- [ ] The `Earnings framework:` line is printed. For a bank, lender or insurer, Section 1F replaces Sections 1, 2, 3 and 6, and no cash-conversion tag string appears anywhere in the file.
+- [ ] EBITDA-to-FCF bridge is populated for available years with citations (Standard and Mixed frameworks).
 - [ ] If capex split is unavailable, this is explicitly stated (not silently assumed).
 - [ ] CFO/EBITDA percentages are computed correctly.
 - [ ] Working capital metrics use actual balance sheet numbers, not estimates.

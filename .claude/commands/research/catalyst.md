@@ -72,6 +72,8 @@ Build the cross-module context string `<CROSS_MODULE_CONTEXT>` by joining one se
 - `Management-governance cross-module path: <MANAGEMENT_GOVERNANCE_PATH>.`
 - `Valuation cross-module path: <VALUATION_PATH>.`
 
+`competitive-intel` is an optional input declared as `reads_from` in the catalyst synthesis. It is not resolved here: the agents read `<RUN_ROOT>/competitive-intel/` directly when it holds a finished synthesis, and say so when it does not.
+
 If none are available, use the literal string `none`. Per `.claude/agents/catalyst/MODULE_RULES.md`, agents parse the labels for the modules they read and ignore the rest.
 
 ## 5. Run the shared module pipeline

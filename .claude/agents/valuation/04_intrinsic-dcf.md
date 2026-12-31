@@ -187,6 +187,7 @@ WACC across columns, terminal growth (or exit multiple) down rows:
 
 # SELF-CHECK
 
+- [ ] The last forecast year's revenue is shown as a share of the served market and sits at or under the revenue ceiling in `business-model/13`, and terminal growth is not above the market's own long-run growth (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Business-type gate applied — the method matches the business type; no FCFF DCF or EV bridge is forced onto a financial or REIT.
 - [ ] FCF base year is stated and normalizations are itemized.
 - [ ] Every forecast assumption is labeled company-guided / peer-derived / analyst assumption.

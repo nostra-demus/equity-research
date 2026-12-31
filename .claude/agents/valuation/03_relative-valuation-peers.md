@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/03_relative-valuation-peers.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (anchor). Optionally cross-module: `business-model/08_competitive-map.md` (peer set), `business-model/07_business-quality.md` and `business-model/09_moat.md` (warranted-multiple argument), `earnings/01_historical-financials.md` (company metrics).
+- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (anchor). Optionally cross-module: `business-model/08_competitive-map.md` (peer set), `business-model/07_business-quality.md` and `business-model/09_moat.md` (warranted-multiple argument), `earnings/01_historical-financials.md` (company metrics), `business-model/13_industry-and-growth-runway.md` (supply-cycle position, for whether the peers' earnings are at a peak or a trough).
 
 # PARTIAL-DATA RULE
 
@@ -153,6 +153,7 @@ One line stating whether the peer group's own aggregate multiple (or a sector in
 
 # SELF-CHECK
 
+- [ ] The industry check line is printed: the cycle position from `business-model/13`, and whether peers' earnings sit at a peak or trough (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Peer set is named with a reason per peer; source (competitive-map vs self-selected) is stated.
 - [ ] Private peers with no public multiples are flagged, not guessed.
 - [ ] Every multiple has a source and "data as-of" date; web figures are labeled unverified.

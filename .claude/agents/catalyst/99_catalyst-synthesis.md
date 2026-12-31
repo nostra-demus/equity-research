@@ -1,6 +1,7 @@
 ---
 name: catalyst-synthesis
 depends_on: [business-model, earnings, balance-sheet-survival, management-governance, valuation]
+reads_from: [competitive-intel]
 description: Reads the catalyst module's specialist outputs and produces the final module report — Abstract, Verdict block (with 5 scores and a catalyst verdict), the consolidated 12-month calendar, Score Cap application, Note to Final Synthesizer, and Simple Summary. The master synthesizer reads this output and DEFERS its "Catalyst Calendar" (§7) section to it.
 tools: Read, Glob, Grep, Bash
 layer: 2
@@ -47,7 +48,9 @@ The `depends_on` list makes this module run LAST under `/research:full` (after b
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md` (especially §17 and §24) and `.claude/agents/catalyst/MODULE_RULES.md`, and apply both.
-2. Read every specialist output (`00`, `01`). Note the triage verdict and the calendar.
+2. Read every specialist output in the module folder, in this order:
+   - `00_catalyst-data-triage.md` — what scheduled-event data exists, and the triage verdict
+   - `01_catalyst-calendar.md` — the calendar, the trigger test and the positioning snapshot
 3. Apply the score caps from `MODULE_RULES.md`.
 4. Compose the verdict block and scores; compose the Abstract LAST.
 5. Write the file.
@@ -102,6 +105,8 @@ Three to five lines, evidence-cited — a required test the verdict must survive
 
 Reproduce the calendar from `01_catalyst-calendar.md` (do not re-derive). Keep all columns: Date/Window, Catalyst, Category, Why It Matters, Evidence, Bullish Trigger, Bearish Trigger, Timing (Proven/Vague), §24 Flag. If "No proven catalyst yet," state it here.
 
+Then reproduce Section 1A (trigger test) and Section 1B (positioning) from `01`. The master synthesizer needs the first for its own trigger gate and the second for its positioning cap.
+
 ## 3. Score Cap Application
 
 | Cap Trigger | Applied? (Y/N) | Affected Score | Final Cap |
@@ -110,6 +115,7 @@ Reproduce the calendar from `01_catalyst-calendar.md` (do not re-derive). Keep a
 | All catalysts undated / thematic | | Catalyst strength; verdict | strength max 50; verdict ≤ "timing vague" |
 | Upstream modules did not run | | Overall usefulness | max 75 |
 | §24-flagged catalyst is the main bullish catalyst | | Catalyst strength | max 55; flag it |
+| Main catalyst's number has no like-for-like comparable, or passed in both of the last two periods | | Catalyst strength | max 60 |
 
 If multiple caps affect the same score, use the most restrictive.
 
@@ -123,6 +129,8 @@ Bullet list, no prose paragraphs. **Surface what the timing MEANS — do not res
 - The biggest negative / bearish catalyst and its date
 - Any §24-flagged catalyst that must NOT be read as conviction-lifting
 - Whether timing is proven or vague (this drives the §7 / confidence caps in the master synthesizer)
+- Positioning: short interest, days to cover and the option-priced move with their dates, or "Not proven from available data" (this decides the master synthesizer's options/positioning cap)
+- Any trigger that failed the trigger test and what replaced it
 - Biggest missing scheduled-event data point
 - **Explicit handoff:** the master synthesizer's "Catalyst Calendar" (§7) section should defer to this synthesis; its catalyst-timing confidence caps (`CLAUDE.md` §17) should be driven by the Timing-visibility read here.
 
@@ -143,6 +151,7 @@ Bullet list, no prose paragraphs. **Surface what the timing MEANS — do not res
 - [ ] The verdict is exactly one of the 5 categories.
 - [ ] Catalyst risk is flagged inverted (higher = worse); the other scores are higher = better.
 - [ ] Score caps are applied in Section 3 with explicit Y/N.
+- [ ] The trigger test and the positioning snapshot are carried from `01` with their dates, and no row was filled in here.
 - [ ] If "No proven catalyst yet," the verdict and Abstract say so and the timing-visibility score is low.
 - [ ] §24-flagged catalysts are surfaced and not sold as bullish.
 - [ ] Section 4 includes the explicit handoff telling the master synthesizer to defer its §7 section here.

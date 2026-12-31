@@ -275,6 +275,8 @@ Do this before writing §4 (the variant perception):
    If you cannot name evidence that outranks the module's, **the module wins and your thesis is not the headline.**
 4. **A module's most recent observation outranks its own historical trend.** A variable that HAS BEEN deteriorating but whose latest reported period turned is not deteriorating — it is recovering, and a thesis built on continued deterioration is arguing against the newest data point it has (§4: the more recent primary disclosure is the better evidence).
 
+5. **Growth, market size and industry supply have an owner too: `business-model/13_industry-and-growth-runway`.** If the thesis needs growth above what `13` says the market offers, a share no company has held, or a cycle position that differs from `13`'s, that is an override and steps 3 and 4 apply. If `13` marked the market size "Not proven from available data", the thesis may not state one, and a thesis that rests on "large and growing market" is not proven.
+
 **The miss this exists for.** On AMZN 2026-07-10 the headline variant perception was "D&A from the capex wave compresses AWS margins" at 60% probability. The engine's own `earnings/03_margin-drivers.md` recorded, that same day, AWS margin **recovering 35.4% → 37.7%** in the latest reported quarter, labelled **Tailwind, High confidence**, *"the new capacity is beginning to be monetized"*; `99_earnings-synthesis` returned **"Earnings accelerating"**, setup **"Balanced"**, and forecast Q2 EBIT **above** consensus. The refutation was in the engine's own file and was demoted to a parenthetical — *"even though Q1 2026 recovered to 37.7%"*. Three weeks later AWS margin printed **39.4%** and the stock closed above the run's own bull case. Nothing in Step 3 was violated, because the module and the thesis were never put side by side.
 
 Record the outcome of this check in §5 (Thesis → Antithesis → Final Thesis) even when the signs agree — "sign check: margin-drivers agrees (Headwind, High)" is one line, and its absence is what let the inversion pass silently.
@@ -1046,7 +1048,7 @@ Suggested caps. **A cap applies only when the data OR its dedicated module is ab
 - Without a governance read (no `management-governance` module): cap 80; and regardless, do not exceed 80 while an unresolved **Critical governance red flag** stands
 - Without filings verification: maximum 70
 - Without catalyst timing: maximum 75
-- Without options/positioning data: maximum 80
+- Without options/positioning data: maximum 80 (read it from the catalyst synthesis, positioning snapshot; the cap lifts only when short interest or an option-priced move is there with a source and a date)
 - Above 85 only if filings, consensus, a valuation range, a solvency read, a governance read, catalysts, and market-implied expectations all broadly support the same conclusion
 
 Additional downgrades:

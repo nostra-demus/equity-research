@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/02_multiples-own-history.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (use its anchor numbers verbatim). Optionally `earnings/01_historical-financials.md` and `earnings/04_guidance-consensus.md` (cross-module) for the metric base and forward estimates.
+- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (use its anchor numbers verbatim). Optionally `earnings/01_historical-financials.md` and `earnings/04_guidance-consensus.md` (cross-module) for the metric base and forward estimates, and `business-model/13_industry-and-growth-runway.md` (cross-module) for the industry's supply-cycle position.
 
 # PARTIAL-DATA RULE
 
@@ -122,6 +122,7 @@ One line stating whether the sector as a whole re-rated or de-rated materially o
 
 # SELF-CHECK
 
+- [ ] The industry check line is printed: the cycle position from `business-model/13`, and the multiple on mid-cycle earnings beside today's when the position is late, peak, trough or recovering (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Anchor numbers (price, EV, shares) match `01` exactly.
 - [ ] Every multiple is labeled LTM / NTM / FY and reported vs adjusted.
 - [ ] Historical bands cite a real source; if unavailable, the partial-data note is applied.

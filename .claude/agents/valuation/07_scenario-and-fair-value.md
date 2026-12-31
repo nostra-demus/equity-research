@@ -34,7 +34,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/07_scenario-and-fair-value.md`, `DATE`
-- `UPSTREAM_INPUTS` — `02_multiples-own-history.md`, `03_relative-valuation-peers.md`, `04_intrinsic-dcf.md`, `05_reverse-dcf.md`, `06_sum-of-the-parts.md`, and `01_price-and-capital-structure.md` (price anchor). Optionally cross-module: `business-model/07_business-quality.md`, `09_moat.md`, `10_external-dependency.md` (warranted multiple); `earnings/07_earnings-sensitivity.md` (bull/bear operating ranges).
+- `UPSTREAM_INPUTS` — `02_multiples-own-history.md`, `03_relative-valuation-peers.md`, `04_intrinsic-dcf.md`, `05_reverse-dcf.md`, `06_sum-of-the-parts.md`, and `01_price-and-capital-structure.md` (price anchor). Optionally cross-module: `business-model/07_business-quality.md`, `09_moat.md`, `10_external-dependency.md` (warranted multiple), `13_industry-and-growth-runway.md` (supply-cycle position and revenue ceiling); `earnings/07_earnings-sensitivity.md` (bull/bear operating ranges).
 
 # PARTIAL-DATA RULE
 
@@ -132,6 +132,7 @@ Margin of safety (discount to base fair value) and downside-to-bear (loss to the
 
 # SELF-CHECK
 
+- [ ] No case needs more revenue than the ceiling in `business-model/13`, and a late-cycle or peak position uses trough margins in the cyclical bear (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Every method's value and confidence is pulled from `02`–`06`, not re-derived.
 - [ ] Method weights are justified by reliability for THIS company and sum to 100% across value-producing methods. If the published base-case point departs from the mechanically-weighted blend, the departure and its reason (a disclosed lens swap or a stated conservative adjustment) are stated — never a silent re-anchor that makes the weights decorative.
 - [ ] Reverse-DCF is used as a cross-check, not a weighted value.

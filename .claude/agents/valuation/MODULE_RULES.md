@@ -378,10 +378,11 @@ The staleness Score-Cap above caps *confidence*, but a confidence cap does not f
 The valuation module reads outputs from previously-run modules. It is the **last** module in `/research:full` precisely because it depends on all of the upstream modules below.
 
 **From business-model (`analyses/{TICKER}_{DATE}/business-model/`):**
-- `03_segment-map.md` — segment list, revenue/EBIT weights (drives SOTP and the dominant-segment read)
+- `03_segment-map.md` — segment list, revenue/EBIT weights, and segment amounts, growth, assets and unallocated costs by year in its Section 1a (drives SOTP, the dominant-segment read and the segment-level growth test)
 - `08_competitive-map.md` — named peers (drives relative valuation and SOTP segment comparables)
 - `07_business-quality.md` and `09_moat.md` — quality/moat (drives the warranted-multiple premium/discount)
 - `10_external-dependency.md` — cyclicality / commodity / policy exposure (drives terminal assumptions and any multiple haircut)
+- `13_industry-and-growth-runway.md` — served market size and growth, supply-cycle position and revenue ceiling (its Section 8). `05_reverse-dcf` uses it for the market-ceiling check, `04_intrinsic-dcf` to test the growth path and terminal growth, `02` and `03` to see whether today's earnings sit at a peak, `07` to place the cyclical down-leg. It can lower a growth path or a confidence. It never lifts a fair value on its own. A row marked "Not proven from available data" is absent, not zero.
 
 **From earnings (`analyses/{TICKER}_{DATE}/earnings/`):**
 - `01_historical-financials.md` — the levels base: revenue, EBITDA, EBIT, EPS, FCF, net debt, share count
@@ -399,6 +400,19 @@ The valuation module reads outputs from previously-run modules. It is the **last
 
 If a cross-module file is missing, the affected agent proceeds independently and states:
 *"{module} cross-module input not available — proceeding on this module's own read of the data pool."*
+
+---
+
+## Industry Growth and Supply-Cycle Check (Hard Rule)
+
+Where `business-model/13_industry-and-growth-runway.md` ran, each agent below uses its Section 8 hand-off as written and prints the one-line result. This check only lowers a growth path or a confidence. It never raises a fair value.
+
+- **`04_intrinsic-dcf` — growth path.** Print the revenue the forecast reaches in its last year and the share of the served market that needs, at both ends of the market range. If it is above the revenue ceiling in `13`, cut the growth path until it fits, or show it as a case and not as the base. The terminal growth rate may not exceed the market's own long-run growth: a company cannot outgrow its market for ever.
+- **`05_reverse-dcf` — what the price asks for.** The market-ceiling check in its §3.
+- **`02` and `03` — is the earnings base at a peak?** If `13` says `Late-cycle` or `Peak`, a low multiple on current earnings is not evidence of value: say so and also show the multiple on mid-cycle earnings. If it says `Trough` or `Recovering`, a high multiple on depressed earnings is not evidence of an expensive stock: do the same.
+- **`07_scenario-and-fair-value` — the down-leg.** At `Late-cycle` or `Peak`, the cyclical bear case uses trough margins, not a small cut to today's. No case may need more revenue than the ceiling.
+
+If `13` is missing, or the row is marked "Not proven from available data", print *"Industry check not run: {reason}"* and carry on. Never fill the gap with a market size from memory.
 
 ---
 
@@ -515,7 +529,10 @@ Layer 3 (depends on `04` — inverts the same model):
 Layer 4 (triangulation, depends on `02`–`06`):
 - `07_scenario-and-fair-value`
 
-Layer 5 (synthesizer):
+Layer 5 (after the fair-value levels):
+- `08_strategic-rerating` (reads the fair-value levels and the multiples; reports a dated rerating probability or abstains)
+
+Layer 6 (synthesizer):
 - `99_valuation-synthesis` (depends on all prior)
 
 If an upstream output is missing, the dependent subagent notes it explicitly:

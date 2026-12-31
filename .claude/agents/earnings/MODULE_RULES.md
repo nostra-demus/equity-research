@@ -247,6 +247,7 @@ When data is missing or weak, these hard caps override the agent's own scoring. 
 | No consensus / estimate data (genuinely absent — NOT merely stale) | Consensus setup max 30 |
 | Consensus present but stale (data-as-of predates the latest reported quarter) | Cap via the named triggers (e.g. no-revision-history) plus an explicitly-labeled discretionary staleness haircut — do NOT borrow the no-consensus max-30 value, which would read as "consensus absent" |
 | No cash flow statement | Earnings quality max 45 |
+| Bank, lender or insurer with no loan-loss or claims-reserve movement table | Earnings quality max 45 (this replaces the cash-flow-statement cap for these companies) |
 | No earnings transcript AND no sell-side proxy | Earnings clarity max 70 |
 | Transcript role filled ONLY by a sell-side proxy (no verbatim) | Earnings clarity max 70 — equal to the no-call/press-release cap above, NEVER below it (the proxy is directionally better than a press release and every NUMBER is still anchored to the primary doc, so it cannot make the read *less* clear than having no call colour at all); still capped below a verbatim transcript. Every guidance/driver read from it flagged "via unverified sell-side paraphrase" and cross-checked to the primary doc |
 | No segment-level P&L for multi-segment business | Earnings clarity max 70 |
@@ -269,9 +270,25 @@ The earnings module optionally reads outputs from previously-run modules:
 - `analyses/{TICKER}_{DATE}/business-model/03_segment-map.md` — segment structure
 - `analyses/{TICKER}_{DATE}/business-model/06_value-chain.md` — pricing power context
 - `analyses/{TICKER}_{DATE}/business-model/10_external-dependency.md` — external variable identification
+- `analyses/{TICKER}_{DATE}/business-model/13_industry-and-growth-runway.md` — market growth (volume and price apart) and the industry's supply-cycle position
 
 If these files are missing, the earnings module proceeds independently and each affected agent states:
 *"Business-model module not available — segment decomposition and external variable identification based on this module's own read."*
+
+---
+
+## Financial-Company Rule (Hard Rule)
+
+For a bank, lender or insurer, EBITDA, cash conversion, receivable and inventory days, and free cash flow do not measure anything. Lending cash out is the business, so operating cash flow swings with loan growth, not with the quality of profit. Forcing the industrial tables onto such a company produces false alarms and hides the real risk, which sits in provisions, reserves and accrued interest.
+
+Take the business type from `business-model/02_business-identity.md` where it ran, otherwise from the filings, and print one line near the top of `01`, `06` and `99`: `Earnings framework: Standard`, `Earnings framework: Financial ({bank or lender / insurer})`, or `Earnings framework: Mixed` (an operating company that consolidates a finance or insurance arm).
+
+- **Financial:** `01` uses its Financial baseline table, `06` uses its Financial sections. Rows that do not apply say "Not applicable to a {type}". That is different from missing data and triggers no missing-data cap.
+- **Mixed:** run the Standard tables on the business without the finance arm where the company discloses that split, run the Financial table on the arm, and never add the two into one ratio. If the split is not disclosed, say so and mark the Standard ratios "distorted by the finance arm".
+- **Asset-light companies in finance** (exchanges, payment networks, asset managers, brokers that hold little risk) are Standard. Leave out customer cash passing through the balance sheet before measuring cash conversion.
+- **REITs** are Standard, with FFO and AFFO per share beside EPS. Inventory days do not apply.
+
+`balance-sheet-survival` picks its solvency framework by the same test (its MODULE_RULES, "Financial-Institution Framework"). The two must agree; if they do not, say so.
 
 ---
 
@@ -290,7 +307,7 @@ Do NOT add a separate segment-earnings agent. Instead, mandate inside `02_revenu
 For any business with a demand or margin cycle (auto/CV, commodities, capital goods, lenders, real estate, or anything the business-model `10_external-dependency` output flags as cyclical/policy-driven — or, if that output is unavailable, by inference), `02_revenue-drivers` and `03_margin-drivers` must each state **where in the cycle the latest reported period sits — peak / mid / trough — with evidence** (e.g. volumes or margins vs the prior peak and prior trough, a decade-high market share, replacement-cycle front-loading). Any one-time policy or macro tailwind in the latest period (a GST/tax-rate change, a rate-cut-driven demand pull-forward, a subsidy) must be **labelled as a one-time tailwind, not run-rate**, and the driver's direction must reflect that it can reverse. State plainly when the latest volumes/margins are NOT a normalised run-rate.
 
 - **Why this matters (downstream):** the DCF terminal margin, the valuation bear case, the leverage denominator, and the moat all inherit this read — if the cycle position is not stated here, those modules treat a peak as a baseline.
-- **Reconcile, don't diverge:** this read should agree with the business-model `10_external-dependency` cyclicality assessment; if they differ, flag it.
+- **Reconcile, don't diverge:** this read should agree with the business-model `10_external-dependency` cyclicality assessment; if they differ, flag it. Where `13_industry-and-growth-runway` ran, start from its supply-cycle position: that is the industry's, this read is the company's latest period, and a gap between them (a company at peak margin in a mid-cycle market) is itself a finding to state, not to smooth over.
 - **Young entity:** if the company has less than one full cycle of standalone history (e.g. a recent demerger/IPO), infer the cycle position from the predecessor entity, the segment, or industry history, and say which.
 - **Evidence-based only:** cite the cycle position from the data; do not manufacture a downturn the history does not show.
 

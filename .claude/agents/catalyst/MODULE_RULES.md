@@ -38,6 +38,8 @@ This module does NOT:
 4. **Proven vs vague timing.** Separate catalysts with a hard date (results date, AGM date, maturity date, scheduled regulatory decision) from those with only a soft window. The score rewards proven timing and penalizes vague timing.
 5. **Read catalysts through §24.** A hyped catalyst is not automatically bullish. A serial acquirer's next deal (§24 Filter 4) and a turnaround "inflection" without a delivered record (§24 Filter 2) are not conviction-lifting catalysts — flag them and do not let the calendar override the rejector filters. A fast-changing-industry product launch (§24 Filter 5) is a lower-confidence catalyst.
 6. **Be blunt.** If there is no proven catalyst, say "No proven catalyst yet" (consistent with `CLAUDE.md` §17 and §7 variant-perception honesty). Do not manufacture one.
+7. **A trigger with a number must be a real test (`CLAUDE.md` §17).** Say what it is measured against: the same period a year earlier, on the same basis the company will file. If part of the period has already reported, work out what the rest has to do. Then say what the trigger would have done on the last two reported periods. A trigger that today's numbers already pass, or that can be passed while the series is still falling year on year, is thrown out. The master synthesizer applies the same test to every threshold it publishes (its Hard Gate 11), and it needs these workings from here.
+8. **Know how the crowd is placed.** A dated event moves a crowded stock more. Short interest, days to cover and the move options are pricing are facts about the event, not a view on the company. Report them when they can be sourced, and say so plainly when they cannot.
 
 ---
 
@@ -135,6 +137,7 @@ The synthesis agent must pick exactly one:
 | Catalysts are all undated / thematic | Catalyst strength max 50; verdict no better than "Catalysts exist but timing vague" |
 | Upstream modules did not run (standalone, raw-data only) | Note the gap; Overall usefulness max 75 |
 | A §24-flagged catalyst (serial M&A / unproven turnaround) is the main "bullish" catalyst | Do not let it lift Catalyst strength above 55; flag it |
+| The main catalyst's trigger is a number with no like-for-like comparable, or it would have passed on both of the last two reported periods | Catalyst strength max 60 until the trigger is fixed |
 
 If multiple caps affect the same score, use the most restrictive.
 
@@ -144,11 +147,12 @@ If multiple caps affect the same score, use the most restrictive.
 
 This module runs last under `/research:full` and reads every prior module. The orchestrator passes one `<Dep> cross-module path:` sentence per dependency. Parse the labels for the modules below; if any is absent, proceed on the data pool and say so.
 
-- **earnings** — `05_beat-miss-setup`, `04_guidance-consensus`, `07_earnings-sensitivity` (next results, guidance dates, the variables that swing the print)
-- **balance-sheet-survival** — `02_maturity-wall-and-refinancing`, `99` (refinancing events, distress timeline)
+- **earnings** — `05_beat-miss-setup`, `04_guidance-consensus`, `07_earnings-sensitivity` (next results, guidance dates, the variables that swing the print), `08_earnings-red-flags` (what could turn a good print into a bad day), `01_historical-financials` (the year-ago and last-two-period figures for the trigger test)
+- **balance-sheet-survival** — `02_maturity-wall-and-refinancing`, `99` (refinancing events, distress timeline), `07_financial-institution-solvency` (for a bank, insurer or lender: regulator stress-test results and capital-return approvals)
 - **management-governance** — `05_board-and-shareholder-rights`, `02_capital-allocation-scorecard`, `01` (AGM votes, capital returns, M&A, succession)
-- **valuation** — `05_reverse-dcf`, `07_scenario-and-fair-value` (what's priced in; the re-rating trigger)
-- **business-model** — `10_external-dependency`, `11_capital-allocation-governance` (policy/regulatory/commodity catalysts; capital-return events)
+- **valuation** — `05_reverse-dcf`, `07_scenario-and-fair-value`, `08_strategic-rerating` (what's priced in; the re-rating trigger and its dated milestones)
+- **business-model** — `10_external-dependency`, `11_capital-allocation-governance`, `13_industry-and-growth-runway` (policy/regulatory/commodity catalysts; capital-return events; new industry capacity with start dates)
+- **competitive-intel** *(optional: declared as `reads_from`, so this module never waits for it)* — `00_competitive-intel-triage`, `03_readthrough-to-subject` (when each peer reports against this company's date, and which read-through its own print would confirm). Read it from `<RUN_ROOT>/competitive-intel/` when that folder holds a finished synthesis. Peers that report first are dated events for this stock.
 
 If a cross-module file is missing, the affected agent proceeds independently and states:
 *"{module} cross-module input not available — proceeding on this module's own read of the data pool."*

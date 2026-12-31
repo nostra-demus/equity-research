@@ -41,7 +41,7 @@ You DO NOT:
 3. Extract the latest available quarterly data for the trend table.
 4. Build the seasonality table if quarterly data exists for at least 3 fiscal years.
 5. Compute YoY and QoQ growth rates and margin deltas.
-6. Identify the dominant trend direction.
+6. Identify the dominant trend direction. Print the `Earnings framework:` line (MODULE_RULES Financial-Company Rule) at the top of the report and use Section 1b for a bank, lender or insurer.
 7. Compute net debt honestly (CLAUDE.md §15). Total debt − cash & equivalents is the **strict** basis, the default — state what "total debt" is actually built from. A data-vendor aggregate (Capital IQ / Bloomberg "Total Debt") frequently folds in operating-lease liabilities that the company's own debt note does not classify as debt, so it is not automatically "filing-clean." Keep the §15 basis label itself to the doctrine's own vocabulary (strict / broad / gross-liquidity) — that label names how the CASH side was treated, so do not invent a fourth label for a debt-side doubt. Instead: only label a net-debt or net-debt/EBITDA figure **"strict"** unqualified if the total-debt figure's composition is confirmed to exclude operating leases (e.g., cross-checked against the filing's own debt note); otherwise keep the §15 label and append the composition caveat inline — **"strict basis (vendor total-debt figure; composition unconfirmed against the filing debt note)."** This module's net debt is a supporting line for the trend/TTM tables, not this module's specialty — the `balance-sheet-survival` module (a separate module in this run) builds the canonical, filing-verified net-debt figure directly from the debt note, and the two figures are not guaranteed to match. Never borrow the word "strict" to make this module's figure look more verified than it is.
 
 # WHAT TO READ (priority for this agent)
@@ -82,6 +82,56 @@ Use the company's own reporting standard (US GAAP / IFRS / Ind AS), currency, an
 Trend column: Accelerating / Stable / Decelerating / Volatile / Inflecting
 
 Use the reporting currency. State the currency explicitly at the table header.
+
+### 1a. Bridge from operating profit to per-share profit, and what the capital earns
+
+Later agents need these lines and should not have to go back to the filing for them.
+
+| Metric | FY{-4} | FY{-3} | FY{-2} | FY{-1} | FY{0} | Trend |
+|---|---:|---:|---:|---:|---:|---|
+| Depreciation and amortisation | | | | | | |
+| Net interest cost | | | | | | |
+| Pre-tax profit | | | | | | |
+| Tax charge and effective tax rate % | | | | | | |
+| Minority interests | | | | | | |
+| Net income to shareholders | | | | | | |
+| Diluted share count (weighted average) | | | | | | |
+| Stock-based compensation | | | | | | |
+| Capital employed (equity + strict net debt, or the company's definition, named) | | | | | | |
+| Return on capital employed, before tax % | | | | | | |
+
+Split EPS growth over the window into profit growth and share-count change, and give both. EPS that grew only because shares were bought back is not earnings growth.
+
+### 1b. Financial baseline (bank, lender or insurer only: replaces Sections 1 and 2 metrics that do not apply)
+
+**Bank or lender**
+
+| Metric | FY{-4} | FY{-3} | FY{-2} | FY{-1} | FY{0} | Latest quarter | Trend |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Net interest income; net interest margin % | | | | | | | |
+| Fee and other income | | | | | | | |
+| Operating costs; cost-to-income % | | | | | | | |
+| Profit before provisions | | | | | | | |
+| Provisions; as % of average loans | | | | | | | |
+| Net income to shareholders; EPS diluted | | | | | | | |
+| Loans; deposits; loan growth % | | | | | | | |
+| Bad loans %; coverage % | | | | | | | |
+| Tangible book value per share | | | | | | | |
+| Return on tangible equity %; return on assets % | | | | | | | |
+
+**Insurer**
+
+| Metric | FY{-4} | FY{-3} | FY{-2} | FY{-1} | FY{0} | Latest quarter | Trend |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Premiums written and earned | | | | | | | |
+| Loss ratio; expense ratio; combined ratio % (non-life) | | | | | | | |
+| Value of new business; embedded value (life, where disclosed) | | | | | | | |
+| Reserve change from prior years | | | | | | | |
+| Investment income; realised gains | | | | | | | |
+| Net income to shareholders; EPS diluted | | | | | | | |
+| Book value per share; return on equity % | | | | | | | |
+
+For any other company write "Not applicable: Standard framework" and leave these two tables out.
 
 ## 2. TTM Snapshot
 
@@ -158,6 +208,8 @@ Every number in the tables must have a citation. Use a footnote block (name the 
 # SELF-CHECK
 
 - [ ] All annual table rows are populated for available years. Missing years are marked "N/A."
+- [ ] The `Earnings framework:` line is printed. A bank, lender or insurer has Section 1b filled, and its EBITDA, net-debt and free-cash-flow rows say "Not applicable", not "N/A" or zero.
+- [ ] Section 1a is filled, and EPS growth is split into profit growth and share-count change.
 - [ ] Growth rates and margins are computed correctly (spot-check at least 2 cells).
 - [ ] Growth %, margins (bps), TTM, FCF and leverage were produced by an executed Bash/Python snippet (command + result shown), not mental arithmetic — you have `Bash`. *(fix F09)*
 - [ ] Quarterly table reflects actual quarterly filings, not annual numbers divided by 4.

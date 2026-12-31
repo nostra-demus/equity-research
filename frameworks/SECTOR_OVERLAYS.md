@@ -15,6 +15,9 @@ Consumers key off the business type classified by `business-model/02_business-id
   present / absent in the pool.
 - **`earnings/02_revenue-drivers`, `03_margin-drivers`** build the decomposition on the
   sector KPIs where they apply.
+- **`earnings/01_historical-financials`** and **`06_earnings-quality`** use the bank and insurer rows to
+  swap in a baseline and a quality test that fit a balance-sheet business (earnings `MODULE_RULES`,
+  Financial-Company Rule).
 - **`business-model/07_business-quality`** weights the sector-specific factors.
 - **`balance-sheet-survival/00_solvency-data-triage`** reads the type to select the Standard,
   Financial or Mixed solvency framework.

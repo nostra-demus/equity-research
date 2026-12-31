@@ -32,11 +32,12 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/earnings/05_beat-miss-setup.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_historical-financials.md`, `02_revenue-drivers.md`, `03_margin-drivers.md`, `04_guidance-consensus.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
+- `UPSTREAM_INPUTS` — `01_historical-financials.md`, `02_revenue-drivers.md`, `03_margin-drivers.md`, `04_guidance-consensus.md`, `06_earnings-quality.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/earnings/01_historical-financials.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/earnings/02_revenue-drivers.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/earnings/03_margin-drivers.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/earnings/04_guidance-consensus.md` — REQUIRED
+  - `analyses/{TICKER}_{DATE}/earnings/06_earnings-quality.md` — REQUIRED: one-offs, reserve releases and working-capital swings that can make a beat that does not last (Section 5)
 
 # PARTIAL-DATA RULE
 
@@ -50,14 +51,14 @@ If any upstream is missing, note at the top:
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md` (cross-cutting rules including git policy and global investing standards), then read `.claude/agents/earnings/MODULE_RULES.md` (operating rules specific to this module), and apply both.
-2. Read all 4 upstream outputs.
+2. Read all 5 upstream outputs.
 3. Identify the top beat scenarios: which drivers would need to come in better than expected?
 4. Identify the top miss scenarios: which drivers would need to come in worse?
 5. Assess the setup: does the weight of evidence favor a beat, a miss, or is it balanced?
 
 # WHAT TO READ (priority for this agent)
 
-- **All 4 upstream outputs** — this agent synthesizes, not extracts
+- **All 5 upstream outputs** — this agent synthesizes, not extracts
 - **Seasonality table from 01** — is the next quarter a seasonally strong or weak quarter?
 - **Historical beat/miss pattern from 04** — does the company have a pattern?
 - **04's Alt-Data Cross-Check (§3A), when present** — an in-quarter panel read diverging from consensus beyond the vendor's stated error margin is among the strongest beat/miss evidence available; carry it as a named driver, cited with provider + as-of + error margin (`frameworks/EXTERNAL_DATA.md`), always as an estimate
@@ -76,15 +77,17 @@ In 2–3 sentences: what period the company will actually FILE next (not "next q
 
 ## 2. Beat Scenarios
 
-| Scenario | Driver | What Would Need To Happen | Likelihood (High / Mid / Low) | Evidence |
+| Scenario | Driver | What Would Need To Happen | Likelihood (word and % band, CLAUDE.md §10) and basis | Evidence |
 |---|---|---|---|---|
 | ... | ... | ... | ... | ... |
 
 List 2–4 realistic beat scenarios. Each must connect to a specific driver from 02 or 03.
 
+Likelihood uses the §10 words with their number bands (for example "Likely, 60–75%") and ends with its basis: empirical (sample size and window), a named base rate, or judgment. The scenarios can overlap, so they do not have to add to 100%. "High", "Mid" and "Low" on their own are not allowed: nobody can check them later.
+
 ## 3. Miss Scenarios
 
-| Scenario | Driver | What Would Need To Happen | Likelihood (High / Mid / Low) | Evidence |
+| Scenario | Driver | What Would Need To Happen | Likelihood (word and % band, CLAUDE.md §10) and basis | Evidence |
 |---|---|---|---|---|
 | ... | ... | ... | ... | ... |
 
@@ -139,9 +142,9 @@ Answer in 2–3 sentences: "If this earnings setup fails, what was the most like
 
 # SELF-CHECK
 
-- [ ] All 4 upstream outputs were read and informed the analysis.
+- [ ] All 5 upstream outputs were read and informed the analysis.
 - [ ] Every beat/miss scenario connects to a specific driver from 02 or 03 (not invented).
-- [ ] Likelihoods (High / Mid / Low) are supported by evidence, not vibes.
+- [ ] Every likelihood carries a §10 word, its % band and its basis, and is supported by evidence.
 - [ ] The setup verdict is exactly one of {Favors beat, Favors miss, Balanced, Unclear}.
 - [ ] If consensus data was missing, the verdict is capped at "Unclear" per partial-data rules.
 - [ ] Beat/miss threshold is linked to consensus where available, **on the basis the company will actually file** — `04` §1A's restated bar is carried verbatim with its basis label, and no standalone-quarter estimate is used as the bar for a cumulative (half-year / nine-month) print. If `04` §1A is missing or unresolved, the verdict is capped at Unclear.

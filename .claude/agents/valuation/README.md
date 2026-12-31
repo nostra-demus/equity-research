@@ -72,7 +72,7 @@ New evidence follows the existing intake/rerun path. Historical outputs are neve
 
 This module reads BOTH upstream modules if available:
 
-- business-model: `03_segment-map` (SOTP), `08_competitive-map` (peers), `07_business-quality` + `09_moat` (warranted multiple), `10_external-dependency` (cyclicality haircut)
+- business-model: `03_segment-map` (SOTP), `08_competitive-map` (peers), `07_business-quality` + `09_moat` (warranted multiple), `10_external-dependency` (cyclicality haircut), `13_industry-and-growth-runway` (market ceiling, growth path, cycle position)
 - earnings: `01_historical-financials` (levels base), `04_guidance-consensus` (forward estimates), `03_margin-drivers`, `07_earnings-sensitivity` (bull/base/bear ranges), `06_earnings-quality` (GAAP vs adjusted base)
 
 If an upstream module hasn't run, each affected agent proceeds independently and flags it.

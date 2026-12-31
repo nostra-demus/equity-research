@@ -42,7 +42,7 @@ You DO NOT:
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md`, then read `.claude/agents/valuation/MODULE_RULES.md`, and apply both.
-2. Build the segment inventory from `business-model/03_segment-map.md` (or the filings' segment note): each reportable segment, its revenue, and its EBIT/EBITDA.
+2. Build the segment inventory from `business-model/03_segment-map.md` (Section 1a holds the amounts by year, the intersegment eliminations and the unallocated corporate costs; or the filings' segment note): each reportable segment, its revenue, and its EBIT/EBITDA.
 3. For each segment, choose a **forward** valuation metric — NTM or FY+1 segment EBIT/EBITDA where a consensus or evidenced estimate exists (fall back to trailing ONLY where no forward metric is estimable, and label it) — and a defensible **forward** multiple, anchored to a NAMED comparable whose **business economics match the segment**. State the period basis (NTM / FY+1 / trailing) for every segment. **Match the comparable to the segment's economics, not its surface label** — a logistics-*services* arm on asset-light services comps, not asset-heavy trucking-fleet owners; a first-party cloud platform on hyperscaler comps, not generic IT-services — and say in one clause why it fits. Do NOT put a multiple on the last audited (trailing) year's segment earnings when a forward metric is estimable (it systematically misvalues a growing or shrinking segment). See MODULE_RULES Calculation Standard 10 (SOTP forward basis).
 4. Value each segment: segment metric × segment multiple = segment EV.
 5. Sum segment EVs to a gross enterprise value.
