@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:37:09Z",
+  "generated_at": "2026-12-31T22:46:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-762",
@@ -438,6 +438,50 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-778",
+      "headline": "Trump raises U.S. tariffs on Canadian cars and auto parts to 35%",
+      "headline_en": null,
+      "url": "https://www.cbsnews.com/news/trump-canada-auto-steel-tariffs-jan-1/",
+      "source_name": "CBS MoneyWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T22:39:51Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The US government is imposing a 35% tariff on Canadian automotive imports, which significantly impacts cross-border supply chains and costs for the auto sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The US government is imposing a 35% tariff on Canadian automotive imports, which significantly impacts cross-border supply chains and costs for the auto sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1949,60 +1993,6 @@
           "name": "Woolworths Group",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-292",
-      "headline": "Japan’s SMFG to Get Control of Yes Bank in $5.7 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-31/japan-s-smfg-to-get-control-of-yes-bank-in-5-7-billion-deal",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:03:29Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "A $5.7 billion acquisition deal for Yes Bank by SMFG is a major M&A event with significant implications for the banking sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A $5.7 billion acquisition deal for Yes Bank by SMFG is a major M&A event with significant implications for the banking sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SMFG",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -375628,9 +375618,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28543,
-    "news_picked_today": 2016,
-    "news_dropped_today": 19407
+    "news_seen_today": 28588,
+    "news_picked_today": 2021,
+    "news_dropped_today": 19447
   },
   "book_momentum": {
     "live_count": 8,
