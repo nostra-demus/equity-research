@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:19:46Z",
+  "generated_at": "2026-12-31T00:30:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-014",
@@ -90,6 +90,147 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-021",
+      "headline": "Singapore Fines CIMB $1.7 Million for Anti-Laundering Lapses",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/singapore-fines-cimb-1-7-million-for-anti-laundering-lapses",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:01:17Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "CIMB was fined $1.7 million by Singapore regulators for anti-money laundering lapses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "CIMB was fined $1.7 million by Singapore regulators for anti-money laundering lapses.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CIMB",
+          "ticker": null,
+          "listing_country": "MY"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-016",
+      "headline": "Major snack maker to shut down 5 factories, cuts 379 jobs",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/our-home-snack-maker-shuts-down-5-factories-cuts-379-jobs",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A major snack manufacturer is closing 5 factories and cutting 379 jobs, indicating operational restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A major snack manufacturer is closing 5 factories and cutting 379 jobs, indicating operational restructuring.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unknown Snack Maker",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-020",
+      "headline": "Cyberattacks threaten financial stability, PSBs least prepared: RBI flags AI risks",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/gaps-in-public-sector-banks-cyber-resilience-rbi/articleshow/137184806.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T23:44:05Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The RBI has flagged significant cybersecurity and AI risks for public sector banks, impacting operational risk profiles.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The RBI has flagged significant cybersecurity and AI risks for public sector banks, impacting operational risk profiles.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -187,6 +328,104 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-017",
+      "headline": "SCHEDULE 13D/A - Biglari Holdings Inc. (0001726173) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1726173/000080724926000114/0000807249-26-000114-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-31T00:19:25Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A Schedule 13D/A filing indicates a change in significant ownership or intent for Biglari Holdings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 74,
+      "triage_reason": "A Schedule 13D/A filing indicates a change in significant ownership or intent for Biglari Holdings.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Biglari Holdings Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-018",
+      "headline": "SCHEDULE 13D/A - GAMCO INVESTORS, INC. ET AL (0000807249) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/807249/000080724926000114/0000807249-26-000114-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-31T00:19:25Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A Schedule 13D/A filing indicates a change in significant ownership or intent for GAMCO Investors.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 74,
+      "triage_reason": "A Schedule 13D/A filing indicates a change in significant ownership or intent for GAMCO Investors.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GAMCO Investors, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -463,6 +702,49 @@
       },
       "event_types": [
         "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-019",
+      "headline": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:24:13Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A significant drop in gold prices is identified as a risk factor for India's loan industry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "A significant drop in gold prices is identified as a risk factor for India's loan industry.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
       ],
       "issuer_linkage": "sector",
       "companies": [],
@@ -329927,76 +330209,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7be5a1652401",
-      "idea_version": "IDEAV-ef302088dc473db7",
-      "idea_version_started_at": "2026-12-29T12:50:10Z",
-      "ticker": "LBTYA",
-      "company": "Liberty Global",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The sale of its stake in Belgian fiber joint venture Wyre for €711 million provides a substantial cash injection that strengthens capital structure and unlocks value from non-core infrastructure assets.",
-      "why_now": "Reported on December 29, 2026, creating an immediate valuation re-rating opportunity around asset monetization.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1e2ecf0e27b4"
-      ],
-      "primary_source_event_id": "EVT-1e2ecf0e27b4",
-      "source_headlines": [
-        "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million"
-      ],
-      "source_headline": "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T12:25:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T12:50:10Z",
-      "updated_at": "2026-12-29T12:50:10Z",
-      "decay_at": "2026-12-31T00:25:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-787b4c2edfcd",
       "idea_version": "IDEAV-e2d523a7a457c135",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -333141,6 +333353,76 @@
       "surfaced_at": "2026-12-28T17:22:13Z",
       "updated_at": "2026-12-28T17:22:13Z",
       "decay_at": "2026-12-30T01:29:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-7be5a1652401",
+      "idea_version": "IDEAV-ef302088dc473db7",
+      "idea_version_started_at": "2026-12-29T12:50:10Z",
+      "ticker": "LBTYA",
+      "company": "Liberty Global",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The sale of its stake in Belgian fiber joint venture Wyre for €711 million provides a substantial cash injection that strengthens capital structure and unlocks value from non-core infrastructure assets.",
+      "why_now": "Reported on December 29, 2026, creating an immediate valuation re-rating opportunity around asset monetization.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1e2ecf0e27b4"
+      ],
+      "primary_source_event_id": "EVT-1e2ecf0e27b4",
+      "source_headlines": [
+        "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million"
+      ],
+      "source_headline": "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T12:25:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T12:50:10Z",
+      "updated_at": "2026-12-29T12:50:10Z",
+      "decay_at": "2026-12-31T00:25:41Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336665,14 +336947,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 497,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       },
       "short": {
         "total_count": 279,
@@ -336696,6 +336978,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7be5a1652401",
+        "idea_version": "IDEAV-ef302088dc473db7",
+        "idea_version_started_at": "2026-12-29T12:50:10Z",
+        "ticker": "LBTYA",
+        "company": "Liberty Global",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The sale of its stake in Belgian fiber joint venture Wyre for €711 million provides a substantial cash injection that strengthens capital structure and unlocks value from non-core infrastructure assets.",
+        "why_now": "Reported on December 29, 2026, creating an immediate valuation re-rating opportunity around asset monetization.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1e2ecf0e27b4"
+        ],
+        "primary_source_event_id": "EVT-1e2ecf0e27b4",
+        "source_headlines": [
+          "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million"
+        ],
+        "source_headline": "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T12:25:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T12:50:10Z",
+        "updated_at": "2026-12-29T12:50:10Z",
+        "decay_at": "2026-12-31T00:25:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T00:25:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bf71a77c13d3",
         "idea_version": "IDEAV-c13fd38627007c91",
@@ -367165,79 +367520,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-02984b43cedf",
-        "idea_version": "IDEAV-e2d622d8587af350",
-        "idea_version_started_at": "2026-12-16T15:15:27Z",
-        "ticker": "APG",
-        "company": "APi Group",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company increased its fiscal year 2026 outlook and pulled forward its $10 billion revenue target for fiscal year 2027, indicating faster-than-anticipated organic growth.",
-        "why_now": "The announcement occurred on December 16, 2026, providing a fresh catalyst for earnings revisions.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5a306af4ae2a"
-        ],
-        "primary_source_event_id": "EVT-5a306af4ae2a",
-        "source_headlines": [
-          "APi Group Upgrades FY26 Outlook; Targets $10 Bln Revenue In FY27, Ahead Of Schedule"
-        ],
-        "source_headline": "APi Group Upgrades FY26 Outlook; Targets $10 Bln Revenue In FY27, Ahead Of Schedule",
-        "source_url": "https://www.nasdaq.com/articles/api-group-upgrades-fy26-outlook-targets-10-bln-revenue-fy27-ahead-schedule",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T13:15:51Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T15:15:27Z",
-        "updated_at": "2026-12-16T15:15:27Z",
-        "decay_at": "2026-12-18T01:15:51Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T13:26:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fec1fab83fc8",
         "idea_version": "IDEAV-dfe58eceded8fc57",
         "idea_version_started_at": "2026-12-16T15:15:27Z",
@@ -373647,7 +373929,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3798,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373657,7 +373939,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6702,
+    "inbox_unconsumed": 6708,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -373666,9 +373948,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 118,
-    "news_picked_today": 15,
-    "news_dropped_today": 103
+    "news_seen_today": 141,
+    "news_picked_today": 21,
+    "news_dropped_today": 120
   },
   "book_momentum": {
     "live_count": 8,
