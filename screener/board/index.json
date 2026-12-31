@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T04:26:27Z",
+  "generated_at": "2026-12-31T04:36:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1691,6 +1691,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-208",
+      "headline": "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-calls-off-hkc-jv-motilal-oswal-retains-buy-explains-why-growth-plans-remain-intact-12533094#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T03:34:28Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Dixon Technologies has terminated a joint venture with HKC, which impacts its previously announced expansion strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Dixon Technologies has terminated a joint venture with HKC, which impacts its previously announced expansion strategy.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-162",
       "headline": "NVIDIA’s Financing Loop Is under Pressure from Both Ends",
       "headline_en": null,
@@ -1827,55 +1877,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-146",
-      "headline": "Fujitsu Bets 300 Billion Yen on Quantum Computing Amid U.S.-China Race",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285073",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T06:42:03Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Fujitsu announced a 300 billion yen investment in quantum computing, representing a major capital expenditure to compete in the US-China tech race.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Fujitsu announced a 300 billion yen investment in quantum computing, representing a major capital expenditure to compete in the US-China tech race.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fujitsu",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
