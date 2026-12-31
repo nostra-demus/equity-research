@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:30:48Z",
+  "generated_at": "2026-12-31T07:47:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -86,6 +86,56 @@
       "event_types": [
         "guidance_change",
         "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dallah Health",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-475",
+      "headline": "‎Dallah Health sees 1.5–2% revenue drop in 2027",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1964817",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T09:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Dallah Health guides to a 1.5–2% revenue decline in 2027, a quantified guidance cut.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dallah Health guides to a 1.5–2% revenue decline in 2027, a quantified guidance cut.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change",
+        "earnings_revenue_margin"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1689,6 +1739,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-432",
+      "headline": "ICICI Lombard General Insurance Company Limited: ICICI Lombard General Insurance Company Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_15479_WebXMLFile_20261231_124252649.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T07:12:54Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICICI Lombard General Insurance Company Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-321",
       "headline": "Yes Bank Shares Fall 6% After Board Approves SMBC's ₹53,180 Crore Capital Infusion Plan",
       "headline_en": null,
@@ -1831,104 +1930,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-405",
-      "headline": "Urban Company Limited: Urban Company Limited has informed the Exchange about Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Receipt of order from GST Authorities",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/URBANCO_31122026121511_SE_Disclosure_GST_Order_UC_30122026.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:45:40Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Urban Company Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-397",
-      "headline": "Sahajanand Medical Technologies Ltd (545001): Sahajanand Medical Technologies Limited has informed the Exchange about the receipt of a Demand order in Form GST DRC-07 dated December 30, 2026, under section 73 of the Karnataka Goods and Services Tax Act, 2017/ Central Goods and Services Tax Act, 2017/ Integrated Goods and Services Tax Act, 2017 by the Office of the Deputy Commissioner, DGSTO-2, Bengaluru, Karnataka.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b7cdcee4-a353-457d-a8b3-e803f6326f04.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:32:23Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sahajanand Medical Technologies Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375673,9 +375674,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13108,
-    "news_picked_today": 565,
-    "news_dropped_today": 7603
+    "news_seen_today": 13678,
+    "news_picked_today": 658,
+    "news_dropped_today": 8080
   },
   "book_momentum": {
     "live_count": 8,
