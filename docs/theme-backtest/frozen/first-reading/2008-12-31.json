@@ -1,0 +1,1171 @@
+{
+ "cutoff": "2008-12-31",
+ "evidence_sha256": "3f03ae70b1aeb81a741502d931cbd231af5684fc02decb6d46aea76e2c2ef89b",
+ "voices": [
+  {
+   "voice": "CIBC World Markets",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "telecoms",
+     "document": "d1",
+     "industries": [
+      "Telcm"
+     ]
+    },
+    {
+     "words": "consumer staples, utilities (above benchmark)",
+     "document": "d1",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Util"
+     ]
+    },
+    {
+     "words": "energy stocks (modest overweight)",
+     "document": "d1",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "gold bullion (modest overweight)",
+     "document": "d1",
+     "industries": []
+    },
+    {
+     "words": "cash",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "bonds (underweight)",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "shares in general (market weight)",
+     "document": "d1",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Merrill Lynch",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "growth stocks",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "Treasuries",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "Chinese equities",
+     "document": "d2",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "value funds",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "credit-driven stories",
+     "document": "d2",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "textbook defensive positions",
+     "document": "d6",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Util"
+     ]
+    },
+    {
+     "words": "deep cyclical sectors",
+     "document": "d4",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    }
+   ]
+  },
+  {
+   "voice": "Merrill Lynch Survey of Fund Managers",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "healthcare, telecoms, utilities, consumer staples",
+     "document": "d6",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Telcm",
+      "Util",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    },
+    {
+     "words": "pharmaceuticals, consumer staples",
+     "document": "d6",
+     "industries": [
+      "Drugs",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    },
+    {
+     "words": "insurance (Europe)",
+     "document": "d4",
+     "industries": [
+      "Insur"
+     ]
+    },
+    {
+     "words": "bonds",
+     "document": "d6",
+     "industries": []
+    },
+    {
+     "words": "Chinese equities",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "basic resources, oil and gas (Europe)",
+     "document": "d4",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Oil"
+     ]
+    },
+    {
+     "words": "emerging market equities",
+     "document": "d6",
+     "industries": []
+    },
+    {
+     "words": "government bonds",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "BMO Capital Markets",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "US dollar",
+     "document": "d3",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "commodities",
+     "document": "d3",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Standard Chartered",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "gold",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "Asia among emerging markets",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "yen",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "oil",
+     "document": "d3",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "Australian dollar",
+     "document": "d3",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Danske Bank",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "retail, consumer durables and apparel, pharmaceuticals",
+     "document": "d3",
+     "industries": [
+      "Rtail",
+      "Clths",
+      "Drugs"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "materials, utilities (underweight)",
+     "document": "d3",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Util"
+     ]
+    }
+   ],
+   "mixed": [
+    {
+     "words": "financials, energy, IT (neutral)",
+     "document": "d3",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin",
+      "Oil",
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    }
+   ]
+  },
+  {
+   "voice": "UBS",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "consumer staples, telecoms, technology",
+     "document": "d3",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Telcm",
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "telecoms, consumer staples, healthcare",
+     "document": "d16",
+     "industries": [
+      "Telcm",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "corporate bonds",
+     "document": "d16",
+     "industries": []
+    },
+    {
+     "words": "bonds of utilities, telecoms and consumer staples",
+     "document": "d16",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "materials, energy",
+     "document": "d3",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Oil"
+     ]
+    },
+    {
+     "words": "utilities, industrials, consumer discretionary (modest underweight)",
+     "document": "d3",
+     "industries": [
+      "Util",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun"
+     ]
+    },
+    {
+     "words": "US dollar, yen",
+     "document": "d16",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "government bonds",
+     "document": "d16",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Standard & Poor's",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "financials, consumer discretionary",
+     "document": "d8",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin",
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Deutsche Bank",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "high yield bonds",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "GMO",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "high-quality US blue chips",
+     "document": "d5",
+     "industries": []
+    },
+    {
+     "words": "risk assets, more than the normal share",
+     "document": "d24",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Thornburg Investment Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "bonds rather than stocks",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "First American Funds",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "health-care stocks",
+     "document": "d5",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Turner Funds",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Aberdeen",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "health care (seen as largely immune to recession)",
+     "document": "d5",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BB&T Large Cap fund",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Hodges fund",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Jordan Opportunity fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "offshore deep-water drillers",
+     "document": "d5",
+     "industries": [
+      "Oil"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Causeway International Value",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "high-quality, economically sensitive capital goods and industrial companies",
+     "document": "d5",
+     "industries": [
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "UMB Scout International",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "health care, consumer staples",
+     "document": "d5",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Al Frank Fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "shares in general",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Hussman Strategic Growth",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "Treasury bonds",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Citigroup",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "JPMorgan Chase",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Goldman Sachs",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "the financial sector",
+     "document": "d14",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "First Trust Advisors",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "shares of cash-rich companies",
+     "document": "d8",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Fusion IQ",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Forester Value Fund",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "consumer staples",
+     "document": "d8",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "First Pacific Advisors",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "high-yield bonds",
+     "document": "d8",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Yardeni Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Economic Policy Institute",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "SIFMA Economic Advisory Roundtable",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "corporate bonds (narrower spreads)",
+     "document": "d11",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Dow Theory Letters",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "cash, gold",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Nouriel Roubini / RGE Monitor",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "cash, government bonds",
+     "document": "d13",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "shares in general",
+     "document": "d13",
+     "industries": []
+    },
+    {
+     "words": "commodities",
+     "document": "d13",
+     "industries": []
+    },
+    {
+     "words": "credit",
+     "document": "d13",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "BCA Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Northern Trust",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Moody's",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Fullermoney",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "commodities after a fall",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "US dollar (seen as peaking)",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Casey Research",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "gold stocks",
+     "document": "d12",
+     "industries": [
+      "Gold"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Jim Rogers",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "water and agriculture in China and Taiwan",
+     "document": "d12",
+     "industries": [
+      "Agric"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "large American banks",
+     "document": "d12",
+     "industries": [
+      "Banks"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "First Eagle",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "cash-rich companies",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Trends Research Institute",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US dollar",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "BNP Paribas",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Societe Generale",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "HSBC Global Asset Management",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "shares in general (prices too low)",
+     "document": "d15",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Barclays Wealth",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "riskier assets, before GDP recovers",
+     "document": "d15",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Jim O'Shaughnessy",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "State Street Global Advisors",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "credit, equities (moving in during 2009)",
+     "document": "d15",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Generali Investments",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Credit Suisse",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "defensive sectors",
+     "document": "d17",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Util"
+     ]
+    },
+    {
+     "words": "state-guaranteed and highly rated bonds",
+     "document": "d17",
+     "industries": []
+    },
+    {
+     "words": "gold, inflation-protected bonds",
+     "document": "d17",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "SunAmerica Value Fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "high-dividend large-cap value stocks",
+     "document": "d18",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Artio Global Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "consumer staples, health care",
+     "document": "d18",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "infrastructure-linked stocks",
+     "document": "d18",
+     "industries": [
+      "Cnstr"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Payden High Income Fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "high yield bonds; among them health care, utilities, energy, cable",
+     "document": "d18",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "bonds of carmakers, chemicals, retailers, restaurants, homebuilders",
+     "document": "d18",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Rydex Investments",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "managed futures",
+     "document": "d18",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Fidelity International",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "interest-rate-sensitive consumer cyclicals, consumer staples, health care",
+     "document": "d19",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "government bonds",
+     "document": "d19",
+     "industries": []
+    },
+    {
+     "words": "US dollar",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "late-cycle industrials, resource stocks, emerging markets",
+     "document": "d19",
+     "industries": [
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "commodities",
+     "document": "d19",
+     "industries": []
+    },
+    {
+     "words": "residential and commercial property",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Kitco Bullion Dealers",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "gold",
+     "document": "d20",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "LaSalle Futures",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "commodities",
+     "document": "d20",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "PIMCO",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "mortgages, banks, municipal bonds, high-grade company bonds, top emerging markets",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "assets that only look cheap against history",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Oaktree Capital Management",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "beaten-down assets, buying now",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "long-term Treasury bonds",
+     "document": "d25",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Dan Wiener",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "global stock funds",
+     "document": "d22",
+     "industries": []
+    },
+    {
+     "words": "Vanguard Dividend Growth fund",
+     "document": "d22",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "Vanguard Health Care fund (cut by half in 2008, still held)",
+     "document": "d22",
+     "industries": []
+    }
+   ]
+  }
+ ]
+}

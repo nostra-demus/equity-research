@@ -1,0 +1,523 @@
+{
+ "cutoff": "2020-03-31",
+ "evidence_sha256": "4b7738dda00083c067e395b28554a57c7a07fcd704b2a2eb2481cf5bc1669fc9",
+ "voices": [
+  {
+   "voice": "BlackRock",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "U.S. equities",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "quality shares",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "min-vol shares",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "global high yield bonds",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "Asia ex-Japan equities",
+     "document": "d23",
+     "industries": []
+    },
+    {
+     "words": "sustainable investing",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "energy",
+     "document": "d2",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "value shares",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "European equities",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "Japanese equities",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "global investment grade bonds",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "emerging market equities",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "U.S. Treasuries",
+     "document": "d2",
+     "industries": []
+    },
+    {
+     "words": "momentum shares",
+     "document": "d23",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "JPMorgan",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "credit and equities",
+     "document": "d1",
+     "industries": []
+    },
+    {
+     "words": "stocks against bonds",
+     "document": "d21",
+     "industries": []
+    },
+    {
+     "words": "high-quality assets, a diversified portfolio",
+     "document": "d21",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "developed-market bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "oil and some emerging-market currencies",
+     "document": "d1",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Goldman Sachs",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Gavekal Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "equities",
+     "document": "d1",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "RBC Capital Markets",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care",
+     "document": "d3",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "financials",
+     "document": "d3",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "growth against value",
+     "document": "d3",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Credit Suisse",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Societe Generale",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "DataTrek Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Bank of America",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "discretionary: travel, restaurants",
+     "document": "d6",
+     "industries": [
+      "Meals"
+     ]
+    },
+    {
+     "words": "banks",
+     "document": "d6",
+     "industries": [
+      "Banks"
+     ]
+    },
+    {
+     "words": "energy",
+     "document": "d6",
+     "industries": [
+      "Oil"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Fund managers in the BofA Global Fund Manager Survey, March 2020",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "defensive shares: health care and utilities",
+     "document": "d7",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Util"
+     ]
+    },
+    {
+     "words": "cash",
+     "document": "d7",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "global equities",
+     "document": "d7",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Deutsche Bank",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "investment grade against high yield",
+     "document": "d10",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Guggenheim Investments",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Sonoma Wealth Advisors",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "airlines",
+     "document": "d6",
+     "industries": [
+      "Trans"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Wells Fargo",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Capital Innovations",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "S&P Global Ratings",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Great Hill Capital",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "single companies",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Delos Capital Advisors",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Shaffer Asset Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "TD Ameritrade",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "US shares",
+     "document": "d6",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Essex Investment Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "single companies",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "E*Trade",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Morgan Stanley",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Federal Reserve Bank of St. Louis",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "People's Bank of China",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "UBS",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "shares",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "emerging market and corporate debt",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "China and Korea shares",
+     "document": "d18",
+     "industries": []
+    },
+    {
+     "words": "US Treasuries against German bunds",
+     "document": "d18",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Allianz Global Investors",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "US Treasuries, gold, energy",
+     "document": "d13",
+     "industries": [
+      "Oil"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "risk assets",
+     "document": "d13",
+     "industries": []
+    },
+    {
+     "words": "sovereign bonds",
+     "document": "d13",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "GMO",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "emerging markets value shares, liquid alternatives",
+     "document": "d11",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "U.S. equities",
+     "document": "d11",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Oaktree",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Research Affiliates",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "foreign developed and emerging market equities",
+     "document": "d14",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "developed market fixed income",
+     "document": "d14",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "T. Rowe Price",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "transportation companies, airlines, hotels",
+     "document": "d16",
+     "industries": [
+      "Trans",
+      "Meals"
+     ]
+    },
+    {
+     "words": "some non-investment-grade credits",
+     "document": "d16",
+     "industries": []
+    },
+    {
+     "words": "equities, added to in a measured way",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Vanguard",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  }
+ ]
+}

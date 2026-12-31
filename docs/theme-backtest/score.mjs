@@ -44,12 +44,12 @@ export function votes(voices) {
   }
   return count
 }
-/** THEME_BOARD.md section 3, for one industry, in whole numbers. */
-export function label({ favour, avoid, mixed }) {
+/** THEME_BOARD.md section 3, for one industry, in whole numbers. `least`: how many voices it takes, 3 by the rule. */
+export function label({ favour, avoid, mixed }, least = 3) {
   const [f, a] = [favour.length, avoid.length]; const n = f + a + mixed.length
-  if (f >= 3 && f * 5 >= n * 3 && a * 4 < n) return 'winner'
-  if (a >= 3 && a * 5 >= n * 3 && f * 4 < n) return 'loser'
-  return f >= 3 || a >= 3 ? 'divided' : 'too few'
+  if (f >= least && f * 5 >= n * 3 && a * 4 < n) return 'winner'
+  if (a >= least && a * 5 >= n * 3 && f * 4 < n) return 'loser'
+  return f >= least || a >= least ? 'divided' : 'too few'
 }
 
 export function random(seed) { // mulberry32
@@ -90,18 +90,26 @@ export function scoreDate(data, win, lose, seed = 20261231, draws = 10000) {
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('score.mjs')) {
   const fs = await import('node:fs'); const here = new URL('.', import.meta.url).pathname
   const returns = fs.existsSync(`${here}industry-returns.json`) ? JSON.parse(fs.readFileSync(`${here}industry-returns.json`, 'utf8')) : null
-  const results = {}
-  for (const file of fs.readdirSync(`${here}frozen`).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()) {
-    const { cutoff, voices } = JSON.parse(fs.readFileSync(`${here}frozen/${file}`, 'utf8'))
-    const count = votes(voices); const by = (l) => Object.keys(count).filter((i) => label(count[i]) === l).sort()
-    const [win, lose] = [by('winner'), by('loser')]
-    results[cutoff] = { voices: voices.length, winners: win, losers: lose, divided: by('divided'), too_few: by('too few'), votes: Object.fromEntries(Object.entries(count).map(([i, c]) => [i, `${c.favour.length} for, ${c.avoid.length} against, ${c.mixed.length} in two minds`])),
-      ...(returns ? { result: scoreDate(returns[cutoff], win, lose) } : {}) }
-  }
-  if (returns) {
+  const run = (folder, only = () => true, least = 3) => {
+    const results = {}
+    for (const file of fs.readdirSync(`${here}${folder}`).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()) {
+      const { cutoff, voices } = JSON.parse(fs.readFileSync(`${here}${folder}/${file}`, 'utf8'))
+      const count = votes(voices.filter(only)); const by = (l) => Object.keys(count).filter((i) => label(count[i], least) === l).sort()
+      const [win, lose] = [by('winner'), by('loser')]
+      results[cutoff] = { voices: voices.filter(only).length, winners: win, losers: lose, divided: by('divided'), too_few: by('too few'), votes: Object.fromEntries(Object.entries(count).map(([i, c]) => [i, `${c.favour.length} for, ${c.avoid.length} against, ${c.mixed.length} in two minds`])),
+        ...(returns ? { result: scoreDate(returns[cutoff], win, lose) } : {}) }
+    }
+    if (!returns) return { dates: results }
     const done = Object.values(results).map((r) => r.result); const gaps = done.map((r) => r.next12.gap); const share = done.map((r) => r.next12.beats_random_pct ?? 0)
-    const summary = { dates: done.length, winners_beat_losers: gaps.filter((g) => g > 0).length, average_share_of_random_pairs_beaten: round(share.reduce((s, x) => s + x, 0) / share.length) }
+    const summary = { dates: done.length, dates_with_a_number: gaps.filter((g) => g !== null).length, winners_beat_losers: gaps.filter((g) => g > 0).length, average_share_of_random_pairs_beaten: round(share.reduce((s, x) => s + x, 0) / share.length) }
     summary.verdict = summary.winners_beat_losers >= 5 && summary.average_share_of_random_pairs_beaten >= 75 ? 'passes the bar set beforehand' : 'no evidence that it adds anything'
-    fs.writeFileSync(`${here}industry-results.json`, JSON.stringify({ summary, dates: results }, null, 1) + '\n'); console.log(JSON.stringify(summary))
-  } else console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, { votes: _, ...r }]) => [k, r])), null, 1))
+    return { summary, dates: results }
+  }
+  const main = run('frozen')
+  // The four other readings named in CHANGES.md, entry 5. They show how much hangs on one choice; the verdict is the main one's.
+  const other = { only_houses_on_todays_list: run('frozen', (v) => v.on_todays_list), first_reader_alone: run('frozen/first-reading'), two_voices_enough: run('frozen', undefined, 2), four_voices_needed: run('frozen', undefined, 4) }
+  if (returns) {
+    fs.writeFileSync(`${here}industry-results.json`, JSON.stringify({ ...main, other_readings: other }, null, 1) + '\n')
+    console.log(JSON.stringify([main, ...Object.values(other)].map((r) => r.summary), null, 1))
+  } else for (const [name, r] of Object.entries({ main, ...other })) { console.log(`\n${name}`); for (const [d, x] of Object.entries(r.dates)) console.log(` ${d}  up: ${x.winners.join(' ') || 'none'}  | down: ${x.losers.join(' ') || 'none'}  | divided: ${x.divided.join(' ') || 'none'}`) }
 }
