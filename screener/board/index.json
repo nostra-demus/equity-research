@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:30:20Z",
+  "generated_at": "2026-12-31T00:34:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-014",
@@ -803,6 +803,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-022",
+      "headline": "INVESTOR DEADLINE: Cerebras Systems Inc. (CBRS) Investors with Substantial Losses May Seek to Lead the Cerebras Class Action Lawsuit Before February 22, 2027 Deadline",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/investor-deadline-cerebras-systems-inc-cbrs-investors-with-substantial-losses-may-seek-to-lead-the-cerebras-class-action-lawsuit-before-february-22-2027-deadline-302976072.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-31T00:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A class action lawsuit filing against Cerebras Systems indicates potential legal risk and management credibility issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "A class action lawsuit filing against Cerebras Systems indicates potential legal risk and management credibility issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cerebras Systems Inc.",
+          "ticker": "CBRS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-002",
       "headline": "Blaize Closes $2.3 Million Senior Secured Convertible Note Financing",
       "headline_en": null,
@@ -916,6 +965,49 @@
       "triage_score": 47,
       "triage_reason": "A specific threat against a commercial tower in Riyadh by the Houthis represents a significant geopolitical and security escalation.",
       "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-023",
+      "headline": "Iran war live: More tankers catch fire after hitting Strait of Hormuz mines",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-31T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Military escalation in the Strait of Hormuz involving oil tankers constitutes a major commodity supply shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Military escalation in the Strait of Hormuz involving oil tankers constitutes a major commodity supply shock.",
+      "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
       "rank_factors": {
@@ -373939,7 +374031,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6708,
+    "inbox_unconsumed": 6710,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -373948,9 +374040,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 141,
-    "news_picked_today": 21,
-    "news_dropped_today": 120
+    "news_seen_today": 155,
+    "news_picked_today": 23,
+    "news_dropped_today": 132
   },
   "book_momentum": {
     "live_count": 8,
