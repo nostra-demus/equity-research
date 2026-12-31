@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-// A source that said no is left alone for half a day: by every reader of ours that asks it, and across a restart, which
-// is why it is written down.
+// A source that said no is left alone for half a day, also across a restart, which is why it is written down. It holds for
+// both readers of Yahoo and for the list of prices from CNBC, not for the older reader of single CNBC prices.
 
 export const LEFT_ALONE_MS = 12 * 3_600_000
 const fileIn = (dir: string) => path.join(dir, 'left-alone.json')
