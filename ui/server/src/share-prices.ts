@@ -3,14 +3,14 @@ import { NEWS } from './config'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
-import { LEFT_ALONE_MS, leaveAlone, leftAloneUntil } from './news/left-alone'
+import { leaveAlone, leftAloneFor, leftAloneUntil } from './news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols, YAHOO_PER_REQUEST } from './news/yahoo-quote'
 import { createSourceStore, type SourceDeps, type SourcePart } from './source-store'
 import { fetchText } from './taiwan-facts'
 
 // The newest price of every company on a list, twice a day, from CNBC and from Yahoo. Each is a file of its own, so one that
 // says no or is down never takes the other away. A list is asked for in as few requests as the source allows, one after the
-// other, under a plain name of our own. A no ends the read at once, and the source is left alone for half a day (left-alone.ts):
+// other, under a plain name of our own. A no ends the read at once, and the source is left alone for a while (left-alone.ts):
 // there is no second try and no second way in. A page instead of prices, such as one that asks for consent, is a no too.
 // What is read is a price, its time, and the highest price of the past 52 weeks.
 //
@@ -61,7 +61,7 @@ const fresh = (p: SharePrice, now: number) => now - Date.parse(p.at) <= MOST_DAY
 /** `name`: the row in the list of sources. `listings`: who is asked for, with a price known from elsewhere where there is
  *  one, so that a price in the wrong unit is told from a real one. `counts`: how the row counts its companies. */
 export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: string; listings: () => Promise<QuoteSubject[]>; counts?: Pick<SourcePart<SharePrices>, 'screened' | 'of'> }, deps: SourceDeps = {}) => createSourceStore<SharePrices>(file, {
-  every: 12 * HOUR, retry: LEFT_ALONE_MS, no: NO, valid, size: (v) => Object.keys(v.prices).length,
+  every: 12 * HOUR, retry: leftAloneFor(feed), no: NO, valid, size: (v) => Object.keys(v.prices).length,
   parts: { prices: { name: spec.name, url: FEEDS[feed].url, ...spec.counts, days: (v, now) => Object.entries(v.prices).map(([ticker, p]) => [ticker, fresh(p, now) ? p.at.slice(0, 10) : undefined]) } },
   async collect(source, now, last) {
     const { most, symbols, address, rows } = FEEDS[feed]

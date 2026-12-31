@@ -531,6 +531,32 @@ await check('getPulse keeps the previous data and reports stale:true when a due 
   state.fail = false
 })
 
+await check('a refusal of the prices keeps the last ones, marked old, and is not asked about for an hour', async () => {
+  const f = makeFetch()
+  const names = new Set<string>()
+  let refuses = false
+  let asked = 0
+  const fetchFn = (async (input: any, init: any) => {
+    const host = new URL(String(input)).host
+    if (host.endsWith('cnbc.com')) names.add(String(init?.headers?.['user-agent']))
+    if (host !== 'quote.cnbc.com') return f.fetchFn(input, init)
+    asked++
+    return refuses ? new Response('Access Denied', { status: 403 }) : f.fetchFn(input, init)
+  }) as typeof fetch
+  const d = { manifest: makeManifest('pulse-no'), fetchFn, stateDir: tmp(), repoRoot: makeRepo() }
+  const read = async (ms: number) => (await getPulse('pulse-no', { ...d, now: at(ms) }))!
+  const first = T0 + PRICE_TTL_MS + 60_000
+  await read(T0)
+  refuses = true
+  const old = await read(first)
+  assert.deepEqual([old.stale, old.subjects.GOLD.price!.last, asked], [true, 3340.5, 2], 'one request, no second try')
+  refuses = false
+  assert.equal((await read(first + 59 * 60_000)).stale, true)
+  assert.equal(asked, 2)
+  assert.equal((await read(first + 61 * 60_000)).stale, false)
+  assert.deepEqual([asked, [...names]], [3, ['company-data-reader/1.0']])
+})
+
 await check('getPulse single-flight: two concurrent calls share ONE fetch per source', async () => {
   const repo2 = makeRepo()
   const state2 = tmp()
@@ -571,9 +597,12 @@ await check('a settled session shows its own move, not the 0% of a close compare
   const asked = charts
   await read(evening + 60_000)
   assert.equal(charts, asked, 'a chart service that refused is not asked again on every poll')
+  assert.equal(asked, 1, 'nor a second time at once')
 
   chartUp = true
-  const later = await read(evening + PRICE_TTL_MS + 60_000)
+  await read(evening + PRICE_TTL_MS + 60_000)
+  assert.equal(charts, asked, 'nor for the hour after it')
+  const later = await read(evening + 61 * 60_000)
   assert.equal(charts, asked + 1)
   assert.equal(later.price!.prev_close, 5700)
   assert.equal(later.price!.change_pct, -1.11)

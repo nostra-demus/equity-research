@@ -151,7 +151,7 @@ const ABSENT_TEXT: Record<AbsentReason, string> = {
   name_mismatch: "The price feed answered with a different company's name, so it is not used.",
   stale_feed: 'The newest price on offer is too old to call current.',
   implausible_price: "The price is far out of line with the research's — likely the wrong units or listing.",
-  feed_unavailable: 'The price feed could not be reached just now.',
+  feed_unavailable: 'The price feed gave no price just now. It is asked again within the hour.',
   not_quoted: 'The price feed came back without this listing in it.',
 }
 

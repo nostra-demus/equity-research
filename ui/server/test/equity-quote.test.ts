@@ -32,6 +32,7 @@ import {
   type QuoteDeps,
 } from '../src/news/equity-quote'
 import type { CnbcRow } from '../src/news/cnbc-quote'
+import { fetchIndexLevels } from '../src/watch/prices'
 
 let passed = 0
 async function check(name: string, fn: () => void | Promise<void>): Promise<void> {
@@ -455,6 +456,43 @@ await check('getQuotes reports feed_unavailable when the service cannot be reach
   const o = (await getQuotes([AMZN_SUBJ], baseDeps({ fetchFn: fn }))).get('AMZN')
   assert.equal(o!.quote, null)
   assert.equal(o!.reason, 'feed_unavailable', 'a dead feed is named, not silently blank')
+})
+
+await check('CNBC is asked under a plain name, and a refusal is taken: no second try, an hour of quiet, for everybody', async () => {
+  for (const no of [403, 429, '<html>Access Denied</html>']) {
+    const names: string[] = []
+    let refuses = false
+    const fetchFn = (async (_url: any, init: any) => {
+      names.push(String(init?.headers?.['user-agent']))
+      if (!refuses) return new Response(cnbcBody([AMZN_ROW, { ...AMZN_ROW, symbol: '.SPX', name: 'S&P 500', last_time: '2026-07-22T15:00:00.000-0400' }]))
+      return typeof no === 'number' ? new Response('Access Denied', { status: no }) : new Response(no)
+    }) as unknown as typeof fetch
+    const deps = baseDeps({ fetchFn })
+    const ask = async (minutes: number) => (await getQuotes([AMZN_SUBJ], { ...deps, now: at(T0 + minutes * 60_000) })).get('AMZN')!
+    assert.equal((await ask(0)).quote!.stale, false)
+    refuses = true
+    const before = names.length
+    assert.deepEqual([(await ask(5)).quote!.price, (await ask(5)).quote!.stale], [244.85, true], 'the last price stays, and says that it is old')
+    assert.equal(names.length, before + 1, `${no}: one request, no second try`)
+    refuses = false
+    assert.equal((await ask(60)).quote!.stale, true)
+    const index = (minutes: number) => fetchIndexLevels(['.SPX'], { fetchFn, stateDir: deps.stateDir, timeoutMs: 1000, maxAgeDays: 7, now: new Date(T0 + minutes * 60_000) })
+    assert.equal((await index(60)).size, 0, 'told to one reader, kept by the others')
+    assert.equal((await getQuotes([HCG_SUBJ], { ...deps, now: at(T0 + 60 * 60_000) })).get('HCG')!.reason, 'feed_unavailable', 'a listing without a price says that there is none')
+    assert.equal(names.length, before + 1, 'nobody asked in that hour')
+    assert.equal((await ask(66)).quote!.stale, false, 'and then it is asked again')
+    assert.equal((await index(66)).size, 1)
+    assert.deepEqual([...new Set(names)], ['company-data-reader/1.0'])
+  }
+})
+
+await check('an answer about the symbols in a request is no refusal', async () => {
+  for (const status of [400, 404]) {
+    let asked = 0
+    const deps = baseDeps({ fetchFn: (async () => { asked++; return asked === 1 ? new Response('', { status }) : new Response(cnbcBody([AMZN_ROW])) }) as unknown as typeof fetch })
+    assert.equal((await getQuotes([HCG_SUBJ], deps)).get('HCG')!.reason, 'feed_unavailable')
+    assert.equal((await getQuotes([AMZN_SUBJ], deps)).get('AMZN')!.quote!.price, 244.85, `${status}: one odd ticker does not silence the others`)
+  }
 })
 
 await check('getQuotes honours an override symbol from the repo config', async () => {

@@ -104,12 +104,12 @@ export function marketIndexFor(exchange: string | null | undefined, currency: st
 /** Index levels, with the same age rule a stock price gets: a level older than `maxAgeDays` is not current. */
 export async function fetchIndexLevels(
   symbols: string[],
-  opts: { fetchFn?: typeof fetch; timeoutMs: number; maxAgeDays: number; now: Date },
+  opts: { fetchFn?: typeof fetch; stateDir?: string; timeoutMs: number; maxAgeDays: number; now: Date },
 ): Promise<Map<string, { last: number; as_of: string | null }>> {
   const out = new Map<string, { last: number; as_of: string | null }>()
   if (!symbols.length) return out
   let rows: Map<string, CnbcRow> | null
-  try { rows = await fetchCnbcRows(opts.fetchFn ?? fetch, symbols, opts.timeoutMs) } catch { return out }
+  try { rows = await fetchCnbcRows(symbols, opts.timeoutMs, { fetchFn: opts.fetchFn, stateDir: opts.stateDir, now: () => opts.now }) } catch { return out }
   if (!rows) return out
   for (const sym of symbols) {
     const r = rows.get(sym)
