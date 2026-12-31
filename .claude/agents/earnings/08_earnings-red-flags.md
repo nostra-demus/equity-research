@@ -234,6 +234,8 @@ Examples:
 
 ## 7. Earnings Quality / Accounting Red Flags
 
+For a bank, lender or insurer (`Earnings framework: Financial` in `06`), take the flags from `06` Section 1F: provisions below write-offs, reserve releases, accrued interest outrunning loans, a large deferred tax credit. The cash-conversion and working-capital examples below do not apply to it.
+
 Examples:
 - CFO not tracking EBITDA
 - CFO/EBITDA weak or deteriorating

@@ -62,7 +62,7 @@ A non-English disclosure is read and translated, not logged as a gap (CLAUDE.md 
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md`, then `.claude/agents/balance-sheet-survival/MODULE_RULES.md` (the **Financial-Institution Framework** section above all), and apply both.
-2. Identify the regulator, the accounting standard, and whether figures are consolidated or for the bank / insurer alone. Capital ratios are often published on both. Never put a standalone ratio against a consolidated requirement.
+2. Identify the regulator, the accounting standard, and whether figures are consolidated or for the bank / insurer alone. Capital ratios are often published on both. Never put a standalone ratio against a consolidated requirement. **Several regulated entities, no group requirement** (a holding company with banks in several countries): give each regulated entity its own row in Section 1, name the tightest, and show the parent's own free cash as money that could be put in, never as capital already there. Say which share of group loans the tightest entity holds.
 3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert the tightest gap into money: `headroom in currency = (actual ratio − required ratio) × risk-weighted assets`. That amount is the loss the institution can take before restrictions begin.
 4. **Earnings that absorb losses first.** Pre-provision profit (income before bad-loan charges and tax) is the first line of defence. State it for the latest year and as a share of loans.
 5. **Asset quality.** Bad loans gross and net, the share covered by provisions, the yearly loss rate against its worst year on record, restructured or modified loans, early-stage arrears, the largest sector and single-name exposures, and how much of the book is less than two years old. A bad-loan ratio that falls because the book grew fast is not an improvement: test it against the older loans where vintage data exists, and say when it does not.
@@ -141,6 +141,7 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Net stable funding ratio (NSFR — stable funding against long-term assets) | | | |
 | Liquid assets ÷ funding that can leave within 30 days | | n/a | |
 | Loans ÷ deposits | | n/a | |
+| Share of the last 12 months' loan growth paid for by new deposits | | n/a | |
 
 ## 5. Rate Exposure
 
@@ -165,7 +166,7 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Undrawn commitments that cannot be cancelled (`05`) | | | |
 | Tax rate used | | | |
 
-Mark every blank "Not proven from available data" and name the cap it triggers.
+Mark every blank "Not proven from available data" and name the cap it triggers. Every row must cover the same set of businesses. If capital is disclosed for one regulated entity and profit or loans only for the whole group, say so in the Basis column: `06` then labels its result a bound on a mixed basis.
 
 ## 7. Mixed framework only: the Finance Arm and Its Parent
 

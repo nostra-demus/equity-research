@@ -119,7 +119,7 @@ If floating exposure is immaterial or no working-capital data exists, still incl
 
 ## 2F. Capital and Funding Stress (Financial framework, and the finance arm of a Mixed company)
 
-Take every input from `07`'s Section 6. If one is missing, mark the cases that need it "Not assessable", name the input, and do not fill it with an assumption.
+Take every input from `07`'s Section 6. If its Basis column shows capital and profit covering different sets of businesses, scale profit and loans to the regulated entity's share where that share is disclosed; where it is not, run the case, label it "mixed basis: flatters the result", and let it support no verdict better than Adequate. If an input is missing, mark the cases that need it "Not assessable", name the input, and do not fill it with an assumption.
 
 | Metric | Base | Moderate credit loss (worst year on record, for one year) | Severe credit loss (worst year on record, for three years) | Rate shock (unrealised losses taken in full) | Combined (severe loss + rate shock + funding outflow) |
 |---|---:|---:|---:|---:|---:|

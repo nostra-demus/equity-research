@@ -106,6 +106,7 @@ Trend column: Improving / Stable / Deteriorating
 | Accrued interest receivable growth less loan growth | | | | | Positive two years running: income booked but not collected |
 | Restructured, extended or watch-list loans as % of loans | | | | | Rising faster than reported bad loans |
 | Gains on loan sales, securities and fair value as % of pre-tax profit | | | | | Above 10%, or the reason a target was met |
+| Deferred tax credit as % of net income (profit booked against tax not yet saved, common where provisions are only deductible once a loan is written off) | | | | | Above 15%, or rising faster than net income |
 | Change in tangible equity + dividends + buybacks − share issues, against net income | | | | | Net income well above it for 2+ years: losses are going around the income statement |
 
 **Insurer**
