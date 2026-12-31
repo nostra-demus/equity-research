@@ -120,7 +120,7 @@ const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growt
 const apart = (key: keyof typeof APART, a: number, b: number) => Math.abs(a - b) / (key === 'size' || key === 'sales' ? Math.abs(a) : key === 'price' ? 100 + a : 1)
 type Read = { value: number; at: string
   /** Who gives it, where that is not the official source for its kind, and what a second one of the same rank says. */
-  from?: SourceId; second?: { value: number; at: string; from: SourceId; agrees: boolean } }
+  from?: SourceId; second?: { value: number; at: string; from: SourceId } }
 /** One number from two sources. The official one goes first; `lead` names the other one where every company of a list must
  *  be measured the same way. The other fills in when the first has nothing. Two readings of different quarters are never
  *  held against each other: the newer one stands alone. Only an amount stays with its lead, because a rank needs one measure. */
@@ -133,7 +133,7 @@ function settle(key: Sourced & keyof typeof APART, official: Read | null, finviz
   if (!used) return { value: null }
   const source: ScreenSource = { from: used.from ?? first, at: used.at.slice(0, 10) }
   if (other && !older && !newer) Object.assign(source, { agrees: apart(key, used.value, other.value) <= APART[key], other: round(other.value), other_at: other.at.slice(0, 10) })
-  else if (used.second) Object.assign(source, { agrees: used.second.agrees, other: round(used.second.value), other_at: used.second.at.slice(0, 10), other_from: used.second.from })
+  else if (used.second) Object.assign(source, { agrees: true, other: round(used.second.value), other_at: used.second.at.slice(0, 10), other_from: used.second.from })
   return { value: used.value, source }
 }
 /** The change over a year from the SEC's close of a year ago to a price of today. A split in between shows as a jump, and
@@ -196,13 +196,14 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const reports = market?.funds
     // The newest price: of the last session, or the SEC's newest close where neither CNBC nor Yahoo has one. The shares of the
     // filing and the closes of a year ago belong to the share as the SEC last saw it. After a jump since then that can be a
-    // split, nobody can say from here what they are worth: the price is shown, and nothing is worked out from it.
+    // split, nobody can say from here what they are worth, and where the two sources are far apart neither is proven: the
+    // price is shown, and nothing is worked out from it.
     const seen = line && recentClose(line, now) ? line : undefined
     const live = newestPrice(row.ticker, feeds, now)
-    const jumped = !!live && !!seen && splitIn(seen.last[1], live.price) !== 1
-    const today = !seen || jumped ? null : live ? { value: live.price, at: live.at, from: live.from as SourceId, other: live.other } : { value: seen.last[1], at: seen.last[0], from: 'closes' as const, other: undefined }
+    const unsure = !!live && (live.other?.agrees === false || !!seen && splitIn(seen.last[1], live.price) !== 1)
+    const today = !seen || unsure ? null : live ? { value: live.price, at: live.at, from: live.from as SourceId, other: live.other } : { value: seen.last[1], at: seen.last[0], from: 'closes' as const, other: undefined }
     /** A number that turns on the price, and the same one at the other source's price. */
-    const priced = (make: (price: number) => number): Read | null => today && { value: make(today.value), at: today.at, from: today.from, ...(today.other ? { second: { value: make(today.other.price), at: today.other.at, from: today.other.from, agrees: today.other.agrees } } : {}) }
+    const priced = (make: (price: number) => number): Read | null => today && { value: make(today.value), at: today.at, from: today.from, ...(today.other ? { second: { value: make(today.other.price), at: today.other.at, from: today.other.from } } : {}) }
     const share_price: SharePriceNow | null = live ? { value: round(live.price, 2), at: live.at, from: live.from, ...(live.close ? { close: true as const } : {}), ...(live.other && !live.other.agrees ? { other: { value: round(live.other.price, 2), from: live.other.from } } : {}) }
       : seen ? { value: seen.last[1], at: seen.last[0], from: 'closes', close: true } : null
     // That price on all shares of the company. Only for one that files like an American company:
@@ -215,7 +216,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // A year before today's price, or else before the SEC's newest close.
     const since = today && live ? yearChange(line, today, null) : null
     const from = since && today!.value / (1 + since.value / 100)
-    const year = from ? priced((price) => (price / from - 1) * 100) : seen?.before && !jumped ? { value: (seen.last[1] / seen.before[1] - 1) * 100, at: seen.last[0] } : null
+    const year = from ? priced((price) => (price / from - 1) * 100) : seen?.before && !unsure ? { value: (seen.last[1] / seen.before[1] - 1) * 100, at: seen.last[0] } : null
     const change = take('price', yearChange(line, r('price'), r('perf52w')) ?? year, r('perf52w'), 'finviz', ANY_DAY)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
@@ -273,7 +274,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
         if (full) put('cash_yield', yielded(full.free_cash), full.end)
       }
       // The feed's own high of the year, where it holds the one the SEC's closes show. Without it, both numbers are the SEC's.
-      const high = seen?.high && !jumped ? live?.high && live.high >= seen.high[1] * 0.98 ? live : 'closes' : null
+      const high = seen?.high && !unsure ? [live, live?.other].find((p) => p?.high && p.high >= seen.high![1] * 0.98) ?? 'closes' : null
       if (high === 'closes') put('below_high', (1 - seen!.last[1] / seen!.high![1]) * 100, seen!.last[0])
       else if (high) put('below_high', (1 - high.price / high.high!) * 100, high.at.slice(0, 10))
       const days = Object.values(read).sort()

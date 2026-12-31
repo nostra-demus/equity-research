@@ -96,20 +96,31 @@ await check('the second source answers when the first one fails, under its own n
 await check('Yahoo\'s own answer goes through the same gates, and a no is not asked about again', async () => {
   const day = Date.parse(`${YESTERDAY}T21:00:00.000Z`) / 1000
   const asked: string[] = []
-  const answer = (meta: Record<string, unknown> | number) => deps(null, { second: undefined, fetchFn: (async (url: any) => {
+  const answer = (meta: Record<string, unknown> | number | string) => deps(null, { second: undefined, fetchFn: (async (url: any) => {
     asked.push(String(url))
     if (!String(url).includes('yahoo')) return new Response('', { status: 503 })
-    return typeof meta === 'number' ? new Response('Too Many Requests', { status: meta }) : new Response(JSON.stringify({ spark: { result: [{ symbol: meta.symbol, response: [{ meta }] }] } }))
+    return typeof meta === 'number' ? new Response('Too Many Requests', { status: meta }) : typeof meta === 'string' ? new Response(meta) : new Response(JSON.stringify({ spark: { result: [{ symbol: meta.symbol, response: [{ meta }] }] } }))
   }) as unknown as typeof fetch })
   const meta = { symbol: 'ACME', regularMarketPrice: 129.1, regularMarketTime: day, currency: 'USD', longName: 'Acme Holdings Co', fullExchangeName: 'NYSE', currentTradingPeriod: { regular: { start: day - 23400, end: day } } }
   const good = (await marketPrice(ACME, answer(meta))).price
   assert.deepEqual([good?.source, good?.price, good?.exchange, good?.as_of_is_close], ['Yahoo', 129.1, 'NYSE', true])
   for (const wrong of [{ longName: 'Zenith Mining Corp' }, { currency: 'CAD' }, { regularMarketTime: day - 30 * 86_400 }]) assert.equal((await marketPrice(ACME, answer({ ...meta, ...wrong }))).price, null, JSON.stringify(wrong))
   assert.equal((await marketPrice({ ...ACME, entryPrice: 1.3 }, answer(meta))).price, null, 'a price in the wrong unit')
-  asked.length = 0
-  const no = answer(429)
-  for (let i = 0; i < 3; i++) assert.equal((await marketPrice(ACME, no)).price, null)
-  assert.equal(asked.filter((u) => u.includes('yahoo')).length, 1, 'after a no it is left alone')
+  for (const no of [429, 403, '<html>Before you continue</html>']) {
+    asked.length = 0
+    const d = answer(no)
+    for (let i = 0; i < 3; i++) assert.equal((await marketPrice(ACME, d)).price, null)
+    await marketPrice(ACME, { ...answer(meta), stateDir: d.stateDir })
+    assert.equal(asked.filter((u) => u.includes('yahoo')).length, 1, 'after a no it is left alone, also by a new start of the app')
+    assert.equal((await marketPrice(ACME, { ...answer(meta), stateDir: d.stateDir, now: () => new Date(NOW + 13 * 3_600_000) })).price?.price, 129.1, 'and is asked again after half a day')
+  }
+  // An answer that is kept for a quarter of an hour is not one for later.
+  let down = false
+  const later = answer(meta); const live = later.fetchFn!
+  later.fetchFn = (async (url: any) => { if (down) throw new Error('down'); return live(url) }) as unknown as typeof fetch
+  assert.equal((await marketPrice(ACME, later)).price?.price, 129.1); down = true
+  assert.equal((await marketPrice(ACME, later)).price?.price, 129.1)
+  assert.equal((await marketPrice(ACME, { ...later, now: () => new Date(NOW + 16 * 60_000) })).price, null)
 })
 await check('a listing outside the US is asked for on its own market', async () => {
   let of: unknown = null

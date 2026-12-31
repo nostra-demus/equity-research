@@ -318,11 +318,11 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(told.find((a) => a.id === 'valuation')!.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 10 Dec 2026')
   assert.deepEqual((['size', 'operating_margin', 'dividend', 'growth5'] as const).map((id) => { const a = told.find((x) => x.id === id)!; return [a.text, a.source ?? a.links![0].label] }),
     [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · for the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · five years to 31 Dec 2025, average a year', 'filing to 31 Dec 2025']])
-  // At the price of the last session, from CNBC. What Yahoo says beside it is told where it is far off.
+  // At the price of the last session, from CNBC, with Yahoo's beside it.
   const now = (more: Partial<ScreenSource> = {}, share: object = {}) => co('CAT', { ...filed, sources: { ...filed.sources, size: { from: 'cnbc', at: '2026-12-29', ...more } }, share_price: { value: 571.2, at: '2026-12-29T21:00:00.000Z', from: 'cnbc', close: true, ...share } })
-  const [pe, worth] = ['valuation', 'size'].map((id) => answersFor(now({ agrees: false, other: 300_000, other_at: '2026-12-29', other_from: 'yahoo' }), reads).find((a) => a.id === id)!)
+  const [pe, worth] = ['valuation', 'size'].map((id) => answersFor(now({ agrees: true, other: 270_000, other_at: '2026-12-29', other_from: 'yahoo' }), reads).find((a) => a.id === id)!)
   assert.equal(pe.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 29 Dec 2026')
-  assert.deepEqual([worth.text, worth.source], ['$268bn · at the newest price (Yahoo says $300bn)', 'CNBC, 29 Dec'])
+  assert.deepEqual([worth.text, worth.source], ['$268bn · at the newest price', 'CNBC, 29 Dec'])
   assert.deepEqual(sharePrice(now()), { price: '$571.20', source: 'CNBC, close of 29 Dec 2026', other: null })
   assert.equal(sharePrice(now({}, { other: { value: 611, from: 'yahoo' } }))!.other, 'Yahoo shows $611.00')
   assert.match(sharePrice(now({}, { close: undefined, from: 'yahoo' }))!.source, /^Yahoo, (29|30) Dec 2026, \d\d:\d\d$/, 'a price from the open market has its time')

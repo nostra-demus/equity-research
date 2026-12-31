@@ -548,18 +548,19 @@ test('a company shows its newest share price, who gives it, and where it is an o
   await page.clock.setFixedTime('2026-12-30T12:00:00Z')
   const of = (from: 'cnbc' | 'yahoo' | 'closes', at: string, more = {}) => ({ value: 129.4, at, from, close: true as const, ...more })
   const priced: Record<string, Partial<ScreenCompany>> = {
-    BEST: { share_price: of('cnbc', '2026-12-29T21:00:00.000Z', { other: { value: 141, from: 'yahoo' } }), sources: { ...BOTH, size: { from: 'cnbc', at: '2026-12-29', agrees: false, other: 8700, other_at: '2026-12-29', other_from: 'yahoo' } } },
-    LOWR: { share_price: of('closes', '2026-12-10') }, DEAR: { share_price: null },
+    BEST: { share_price: of('cnbc', '2026-12-29T21:00:00.000Z'), sources: { ...BOTH, size: { from: 'cnbc', at: '2026-12-29', agrees: true, other: 8100, other_at: '2026-12-29', other_from: 'yahoo' } } },
+    LOWR: { share_price: of('closes', '2026-12-10') }, DEAR: { share_price: null }, FLAG: { share_price: of('cnbc', '2026-12-29T21:00:00.000Z', { other: { value: 141, from: 'yahoo' } }) },
   }
   await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => ({ ...c, share_price: of('yahoo', '2026-12-29T21:00:00.000Z'), ...priced[c.ticker] })) } }))
   await expect(panel(page).locator('.screen__stopped')).toHaveText('1 of 6 US share prices is two to six weeks old, from the SEC’s files: CNBC and Yahoo gave none for it.')
   await row(page, 'Market').click()
   const card = async (name: string) => { const button = panel(page).getByRole('button', { name: new RegExp(`^${name}`) }); await button.click(); return panel(page).locator('.screen__price') }
-  await expect(await card('BEST')).toHaveText('$129.40 CNBC, close of 29 Dec 2026 Yahoo shows $141.00'); await card('BEST')
+  await expect(await card('BEST')).toHaveText('$129.40 CNBC, close of 29 Dec 2026'); await card('BEST')
+  await expect(await card('FLAG')).toHaveText('$129.40 CNBC, close of 29 Dec 2026 Yahoo shows $141.00'); await card('FLAG')
   await expect(await card('LOWR')).toHaveText('$129.40 SEC prices, close of 10 Dec 2026. No newer price'); await card('LOWR')
   await expect(await card('DEAR')).toHaveCount(0)
   await panel(page).getByRole('button', { name: /^Data/ }).click(); await panel(page).getByRole('button', { name: /^Size:/ }).click()
-  await expect(panel(page).locator('.screen__sources li').filter({ hasText: 'BEST' })).toHaveText(/\$8\.0bn CNBC, 29 Dec.*\$8\.7bn Yahoo/)
+  await expect(panel(page).locator('.screen__sources li').filter({ hasText: 'BEST' })).toHaveText(/\$8\.0bn CNBC, 29 Dec.*\$8\.1bn Yahoo/)
 })
 
 test('a source that may not be read any more is said to be so', async ({ page, context }) => {

@@ -1,13 +1,15 @@
+import path from 'node:path'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
+import { LEFT_ALONE_MS, leaveAlone, leftAloneUntil } from './news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols, YAHOO_PER_REQUEST } from './news/yahoo-quote'
 import { createSourceStore, type SourceDeps, type SourcePart } from './source-store'
 import { fetchText } from './taiwan-facts'
 
 // The newest price of every company on a list, twice a day, from CNBC and from Yahoo. Each is a file of its own, so one that
 // says no or is down never takes the other away. A list is asked for in as few requests as the source allows, one after the
-// other, under a plain name of our own. A no ends the read at once, and the source is left alone until the next one is due:
+// other, under a plain name of our own. A no ends the read at once, and the source is left alone for half a day (left-alone.ts):
 // there is no second try and no second way in. A page instead of prices, such as one that asks for consent, is a no too.
 // What is read is a price, its time, and the highest price of the past 52 weeks.
 //
@@ -25,9 +27,15 @@ export interface SharePrice { price: number
   high?: number }
 export interface SharePrices { version: 1; retrieved_at: string
   /** By the ticker as the caller writes it, in the currency the caller named: pounds, not pence. */
-  prices: Record<string, SharePrice> }
+  prices: Record<string, SharePrice>
+  /** Where a read was cut short: the first symbol it did not get to, and the next read begins there. */
+  go_on?: string }
 
 const HOUR = 3_600_000
+/** A no: refused, or a page where the prices should be. */
+const NO = /HTTP 4\d\d|with a page/
+/** After so many answers without one price, something is wrong with the service or with our questions. */
+const MOST_EMPTY = 3
 /** Prices older than this are no prices of now, whatever the source calls them. */
 const MOST_DAYS = 7
 type Row = Pick<CnbcRow, 'last' | 'currency' | 'name' | 'asOf' | 'dateOnly' | 'yearHigh'>
@@ -52,24 +60,30 @@ const fresh = (p: SharePrice, now: number) => now - Date.parse(p.at) <= MOST_DAY
 /** `name`: the row in the list of sources. `listings`: who is asked for, with a price known from elsewhere where there is
  *  one, so that a price in the wrong unit is told from a real one. `counts`: how the row counts its companies. */
 export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: string; listings: () => Promise<QuoteSubject[]>; counts?: Pick<SourcePart<SharePrices>, 'screened' | 'of'> }, deps: SourceDeps = {}) => createSourceStore<SharePrices>(file, {
-  every: 12 * HOUR, retry: 12 * HOUR, no: /HTTP 4\d\d|with a page/, valid, size: (v) => Object.keys(v.prices).length,
+  every: 12 * HOUR, retry: LEFT_ALONE_MS, no: NO, valid, size: (v) => Object.keys(v.prices).length,
   parts: { prices: { name: spec.name, url: FEEDS[feed].url, ...spec.counts, days: (v, now) => Object.entries(v.prices).map(([ticker, p]) => [ticker, fresh(p, now) ? p.at.slice(0, 10) : undefined]) } },
   async collect(source, now, last) {
     const { most, symbols, address, rows } = FEEDS[feed]
     const wanted = (await spec.listings()).map((listing) => ({ listing, symbols: symbols(listing) })).filter((w) => w.symbols.length)
     if (!wanted.length) throw new Error('The list of companies is not there yet.')
-    const all = [...new Set(wanted.flatMap((w) => w.symbols))]
+    const dir = path.dirname(file); const until = leftAloneUntil(dir, feed, now)
+    if (until) throw new Error(`It refused our last request and is left alone until ${until.slice(0, 16).replace('T', ' ')} UTC.`)
+    const names = [...new Set(wanted.flatMap((w) => w.symbols))]
+    const first = Math.max(0, names.indexOf(last?.go_on ?? ''))
+    const all = [...names.slice(first), ...names.slice(0, first)]
     const found = new Map<string, Row>(); const unasked = new Set<string>()
     for (let i = 0; i < all.length; i += most) {
       source.step(`prices, ${i} of ${all.length}`)
       try { for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row) }
       catch (error) {
         source.check()
+        if (NO.test(String(error))) leaveAlone(dir, feed, now)
         if (!found.size) throw error
         for (const symbol of all.slice(i)) unasked.add(symbol)
         source.missed(`${error instanceof Error ? error.message : String(error)} ${all.length - i} of ${all.length} shares were not asked for.`)
         break
       }
+      if (!found.size && i + most >= most * MOST_EMPTY) break
     }
     const prices: SharePrices['prices'] = {}
     for (const { listing, symbols } of wanted) {
@@ -85,25 +99,26 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
       if (!prices[listing.ticker] && before && fresh(before, now) && symbols.some((s) => unasked.has(s))) prices[listing.ticker] = before
     }
     if (!Object.keys(prices).length) throw new Error('The answer held no price that fits a company.')
-    return { version: 1, retrieved_at: new Date(now).toISOString(), prices }
+    return { version: 1, retrieved_at: new Date(now).toISOString(), prices, ...(unasked.size ? { go_on: [...unasked][0] } : {}) }
   },
 }, { fetchJson: async (url, closing) => {
-  const text = await fetchText(url, closing, undefined, 20)
+  // 404 says that none of the shares in this request is known.
+  const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 404/.test(String(error))) return 'null'; throw error })
   try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered with a page, not with prices.`) }
 }, ...deps })
 export type SharePriceReader = ReturnType<typeof createSharePrices>
 
-/** Two prices of about the same moment: a day's close beside another of that day, or two within two hours of each other. */
+/** Two prices of about the same moment: two closes of one day, or two of one day within two hours of each other. */
 export const sameMoment = (a: { at: string; close?: boolean }, b: { at: string; close?: boolean }): boolean =>
-  a.at.slice(0, 10) === b.at.slice(0, 10) && (!!a.close || !!b.close || Math.abs(Date.parse(a.at) - Date.parse(b.at)) <= 2 * HOUR)
+  a.at.slice(0, 10) === b.at.slice(0, 10) && (!!a.close && !!b.close || Math.abs(Date.parse(a.at) - Date.parse(b.at)) <= 2 * HOUR)
 /** Farther apart than this, in percent, two prices of one moment prove neither. */
 export const PRICES_AGREE_PCT = 5
 
-export interface NewestPrice extends SharePrice { from: PriceFeed; other?: { from: PriceFeed; price: number; at: string; agrees: boolean } }
+export interface NewestPrice extends SharePrice { from: PriceFeed; other?: SharePrice & { from: PriceFeed; agrees: boolean } }
 /** One company's newest price of the two sources, and what the other one says about the same moment. CNBC's on a day both have. */
 export function newestPrice(ticker: string, feeds: Partial<Record<PriceFeed, SharePrices | null>>, now: number): NewestPrice | null {
   const [first, second] = (['cnbc', 'yahoo'] as const).flatMap((from) => { const p = feeds[from]?.prices[ticker]; return p && fresh(p, now) ? [{ ...p, from }] : [] })
     .sort((a, b) => b.at.slice(0, 10).localeCompare(a.at.slice(0, 10)))
   if (!first) return null
-  return { ...first, ...(second && sameMoment(first, second) ? { other: { from: second.from, price: second.price, at: second.at, agrees: Math.abs(second.price / first.price - 1) * 100 <= PRICES_AGREE_PCT } } : {}) }
+  return { ...first, ...(second && sameMoment(first, second) ? { other: { ...second, agrees: Math.abs(second.price / first.price - 1) * 100 <= PRICES_AGREE_PCT } } : {}) }
 }

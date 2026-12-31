@@ -310,10 +310,11 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
       const high = on({ cnbc: feed(20.8, { high: 26.2 }) }).more!
       assert.deepEqual([high.values.below_high, high.by, high.read!.below_high], [20.6, { below_high: 'cnbc' }, day])
       assert.deepEqual(on({ cnbc: feed(20.8, { high: 22 }) }).more!.by, { below_high: 'closes' }, 'a high under one the SEC printed is not the high of the year')
+      assert.deepEqual(on({ cnbc: feed(20.8), yahoo: feed(20.9, { high: 26.2 }) }).more!.by, { below_high: 'yahoo' }, 'the other feed has one')
       const one = on({ cnbc: null, yahoo: feed(20.9) })
       assert.deepEqual([one.market_cap_musd, one.sources.size], [1045, { from: 'yahoo', at: day }])
       const off = on({ cnbc: feed(20.8), yahoo: feed(23) })
-      assert.deepEqual([off.sources.size?.agrees, off.share_price?.other], [false, { value: 23, from: 'yahoo' }], 'two that disagree are both told')
+      assert.deepEqual([off.share_price?.value, off.share_price?.other, off.market_cap_musd, off.trailing_pe, off.price_change_1y_pct, off.more!.values.below_high, off.more!.values.dividend], [20.8, { value: 23, from: 'yahoo' }, null, null, null, undefined, undefined], 'two that disagree are both told, and neither is proven')
       for (const none of [{}, { cnbc: null, yahoo: null }, { cnbc: feed(20.8, { at: '2026-12-20T21:00:00.000Z' }) }]) {
         const old = on(none)
         assert.deepEqual([old.market_cap_musd, old.sources.size, old.share_price], [975, { from: 'closes', at: '2026-12-10' }, { value: 19.5, at: '2026-12-10', from: 'closes', close: true }], 'the SEC’s close stands in, under its own name and day')

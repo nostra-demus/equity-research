@@ -21,7 +21,7 @@ const us = (ticker: string, companyName: string, entryPrice: number | null = nul
   assert.deepEqual(of('BRK.B', null, 'USD'), ['BRK-B'])
   assert.deepEqual(of('AAL', 'London Stock Exchange'), ['AAL.L'])
   assert.deepEqual(of('SU.PA', 'Euronext Paris'), ['SU.PA'], 'a ticker that carries its market stays as it is')
-  assert.deepEqual(of('700', 'Hong Kong Stock Exchange'), ['0700.HK'])
+  for (const hk of ['700', '0700', '00700', '700.HK']) assert.deepEqual(of(hk, 'Hong Kong Stock Exchange'), ['0700.HK'])
   assert.deepEqual(of('247540', 'KOSDAQ', 'KRW'), ['247540.KQ'])
   assert.deepEqual(of('005930', null, 'KRW'), ['005930.KS', '005930.KQ'], 'the main market first where nothing says which')
   assert.deepEqual(of('SU', null, 'EUR'), [], 'euros alone name no country')
@@ -79,26 +79,39 @@ const reader = (feed: PriceFeed, listings: QuoteSubject[], answer: (symbols: str
 }
 
 { // A no at once: one request, no prices, and the row in the list of sources says it. The file of the day before stays.
+  const folder = () => fs.mkdtempSync(path.join(dir, 'no-'))
   const two = [us('AAA', 'AAA Holdings Inc'), ...Array.from({ length: 25 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`))]
-  const refuse = () => { throw new Error('HTTP 429 from query1.finance.yahoo.com') }
-  const no = reader('yahoo', two, refuse)
+  const refuse = () => { throw new Error('query1.finance.yahoo.com answered HTTP 429.') }
+  const day = (at: number, price: number) => (symbols: string[]) => spark(...symbols.map((s) => meta(s, price, { regularMarketTime: CLOSE + at * 86_400 })))
+  const home = path.join(folder(), 'yahoo.json')
+  const no = reader('yahoo', two, refuse, home)
   const first = await no.run()
   assert.deepEqual([no.asked.length, first.got, first.status.state], [1, null, 'failed'])
   assert.match(first.status.error!, /429/); assert.match(first.rows[0].reason!, /429/)
-  const good = reader('yahoo', two, (symbols) => spark(...symbols.map((s) => meta(s, 20)))); await good.run()
-  const later = reader('yahoo', two, refuse, good.file, NOW + 13 * 3_600_000)
+  // A new start of the app does not ask again, and after half a day it does.
+  const soon = reader('yahoo', two, day(0, 20), home, NOW + 3_600_000)
+  assert.deepEqual([(await soon.run()).got, soon.asked.length, soon.asked.length], [null, 0, 0])
+  assert.match((await reader('yahoo', two, day(0, 20), home, NOW + 3_600_000).run()).status.error!, /left alone until 2026-12-31 20:00 UTC/)
+  const good = reader('yahoo', two, day(0, 20), home, NOW + 13 * 3_600_000)
+  assert.equal(Object.keys((await good.run()).got!.prices).length, 26)
+  const later = reader('yahoo', two, refuse, home, NOW + 26 * 3_600_000)
   const kept = await later.run()
   assert.deepEqual([later.asked.length, Object.keys(kept.got!.prices).length, kept.got!.prices.AAA.at], [1, 26, '2026-12-30T21:00:01.000Z'])
   assert.match(kept.status.error!, /429/)
-  // A no half way: what was read is new, the rest keeps its last price and day, and the row says how many were not asked for.
+  // A no half way: what was read is new, the rest keeps its last price and day, the row says how many were not asked for,
+  // and the next read begins with those.
   let calls = 0
-  const half = reader('yahoo', two, (symbols) => { if (calls++) refuse(); return spark(...symbols.map((s) => meta(s, 22, { regularMarketTime: CLOSE + 86_400 }))) }, good.file, NOW + 26 * 3_600_000)
+  const half = reader('yahoo', two, (symbols) => (calls++ ? refuse() : day(1, 22)(symbols)), home, NOW + 39 * 3_600_000)
   const part = await half.run()
-  assert.deepEqual([part.got!.prices.AAA.price, part.got!.prices.T24.price, part.got!.prices.T24.at.slice(0, 10)], [22, 20, '2026-12-30'])
+  assert.deepEqual([part.got!.prices.AAA.price, part.got!.prices.T24.price, part.got!.prices.T24.at.slice(0, 10), part.got!.go_on], [22, 20, '2026-12-30', 'T19'])
   assert.match(part.status.error ?? part.rows[0].reason ?? '', /6 of 26 shares were not asked for/)
-  // An answer with nothing in it is no reason to forget what was known.
-  const empty = await reader('yahoo', two, () => ({ spark: { result: [] } })).run()
-  assert.deepEqual([empty.got, empty.status.state], [null, 'failed'])
+  const rest = reader('yahoo', two, day(2, 23), home, NOW + 52 * 3_600_000)
+  const all = await rest.run()
+  assert.deepEqual([rest.asked[0].slice(0, 7), all.got!.prices.T24.price, all.got!.go_on], [['T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'AAA'], 23, undefined])
+  // A service that answers and never has a price is not asked for the whole list.
+  const many = Array.from({ length: 200 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`))
+  const empty = reader('yahoo', many, () => ({ spark: { result: [] } }), path.join(folder(), 'yahoo.json')); const nothing = await empty.run()
+  assert.deepEqual([nothing.got, nothing.status.state, empty.asked.length], [null, 'failed', 3])
 }
 
 { // The newest of the two, and what the other one says about the same moment.
@@ -112,7 +125,7 @@ const reader = (feed: PriceFeed, listings: QuoteSubject[], answer: (symbols: str
   assert.equal(newest(read({ price: 20, at: '2026-12-20T21:00:00.000Z' }), null), null, 'a price of eleven days ago is no price of now')
   assert.equal(newest(null, null), null)
   const at = (t: string, close?: boolean) => ({ at: `2026-12-30T${t}:00.000Z`, close })
-  assert.deepEqual([sameMoment(at('15:00'), at('16:30')), sameMoment(at('15:00'), at('18:00')), sameMoment(at('15:00'), at('21:00', true))], [true, false, true])
+  assert.deepEqual([sameMoment(at('15:00'), at('16:30')), sameMoment(at('15:00'), at('18:00')), sameMoment(at('00:00', true), at('21:00', true)), sameMoment(at('15:00'), at('21:00', true)), sameMoment(at('20:59'), at('21:00', true))], [true, false, true, false, true])
 }
 
 console.warn = warn
