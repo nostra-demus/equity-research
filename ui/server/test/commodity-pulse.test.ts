@@ -538,7 +538,7 @@ await check('a refusal of the prices keeps the last ones, marked old, and is not
   let asked = 0
   const fetchFn = (async (input: any, init: any) => {
     const host = new URL(String(input)).host
-    if (host.endsWith('cnbc.com')) names.add(String(init?.headers?.['user-agent']))
+    if (host === 'quote.cnbc.com' || host === 'ts-api.cnbc.com') names.add(String(init?.headers?.['user-agent']))
     if (host !== 'quote.cnbc.com') return f.fetchFn(input, init)
     asked++
     return refuses ? new Response('Access Denied', { status: 403 }) : f.fetchFn(input, init)

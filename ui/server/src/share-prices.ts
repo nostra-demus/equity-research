@@ -33,6 +33,8 @@ export interface SharePrices { version: 1; retrieved_at: string
   go_on?: string }
 
 const HOUR = 3_600_000
+/** Something is wrong with the shares in one request. The others are still asked for. */
+const ODD = /HTTP 4(00|14)/
 /** After so many answers without one price, something is wrong with the service or with our questions. */
 const MOST_EMPTY = 3
 /** Prices older than this are no prices of now, whatever the source calls them. The same limit as for single prices: a week. */
@@ -69,7 +71,7 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
     const names = [...new Set(wanted.flatMap((w) => w.symbols))]
     const first = Math.max(0, names.indexOf(last?.go_on ?? ''))
     const all = [...names.slice(first), ...names.slice(0, first)]
-    const found = new Map<string, Row>(); const unasked = new Set<string>()
+    const found = new Map<string, Row>(); const unasked = new Set<string>(); const odd = new Set<string>()
     for (let i = 0; i < all.length; i += most) {
       source.step(`prices, ${i} of ${all.length}`)
       try {
@@ -79,14 +81,21 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
         for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row)
       } catch (error) {
         source.check()
-        if (NO.test(String(error))) leaveAlone(dir, feed, clock())
-        if (!found.size) throw error
-        for (const symbol of all.slice(i)) unasked.add(symbol)
-        source.missed(`${error instanceof Error ? error.message : String(error)} ${all.length - i} of ${all.length} shares were not asked for.`)
-        break
+        const asked = all.slice(i, i + most); const why = error instanceof Error ? error.message : String(error)
+        if (ODD.test(why)) {
+          console.warn(`[${spec.name}] ${why} Asked for: ${asked.join(' ')}`)
+          for (const symbol of asked) odd.add(symbol)
+        } else {
+          if (NO.test(why)) leaveAlone(dir, feed, clock())
+          if (!found.size) throw error
+          for (const symbol of all.slice(i)) unasked.add(symbol)
+          source.missed(`${why} ${all.length - i} of ${all.length} shares were not asked for.`)
+          break
+        }
       }
       if (!found.size && i + most >= most * MOST_EMPTY) break
     }
+    if (!found.size) throw new Error('The answer held no price.')
     const prices: SharePrices['prices'] = {}
     for (const { listing, symbols } of wanted) {
       for (const symbol of symbols) {
@@ -96,16 +105,16 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
         prices[listing.ticker] = { price: fits.price, at: row.asOf!, ...(row.dateOnly ? { close: true as const } : {}), ...(row.yearHigh ? { high: Math.max(row.yearHigh * scale, fits.price) } : {}) }
         break
       }
-      // Not asked for this time: the price of the last read stands, with its own day.
+      // No answer about it this time: the price of the last read stands, with its own day.
       const before = last?.prices[listing.ticker]
-      if (!prices[listing.ticker] && before && fresh(before, now) && symbols.some((s) => unasked.has(s))) prices[listing.ticker] = before
+      if (!prices[listing.ticker] && before && fresh(before, now) && symbols.some((s) => unasked.has(s) || odd.has(s))) prices[listing.ticker] = before
     }
     if (!Object.keys(prices).length) throw new Error('The answer held no price that fits a company.')
     return { version: 1, retrieved_at: new Date(now).toISOString(), prices, ...(unasked.size ? { go_on: [...unasked][0] } : {}) }
   },
 }, { fetchJson: async (url, closing) => {
-  // 400 and 404 are about the shares in this request. The others still get their prices.
-  const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 40[04]/.test(String(error))) return 'null'; throw error })
+  // 404 says that none of the shares in this request is known.
+  const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 404/.test(String(error))) return 'null'; throw error })
   try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered ${isPage(text) ? 'with a page, not with prices' : 'with a cut-off file'}.`) }
 }, ...deps })
 export type SharePriceReader = ReturnType<typeof createSharePrices>

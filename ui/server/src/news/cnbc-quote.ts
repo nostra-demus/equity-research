@@ -38,7 +38,7 @@ export interface CnbcDeps { fetchFn?: typeof fetch; now?: () => Date; stateDir?:
  */
 export async function askCnbc(url: string, timeoutMs: number, deps: CnbcDeps = {}): Promise<unknown> {
   const { fetchFn = fetch, now = () => new Date(), stateDir = STATE_DIR } = deps
-  const service = url.startsWith(CNBC_CHART_HOST) ? 'cnbc-charts' : 'cnbc'
+  const service = new URL(url).origin === CNBC_CHART_HOST ? 'cnbc-charts' : 'cnbc'
   for (let attempt = 1; attempt <= 2; attempt++) {
     const nowMs = now().getTime()
     if (leftAloneUntil(stateDir, service, nowMs)) return null
