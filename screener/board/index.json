@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:51:04Z",
+  "generated_at": "2026-12-31T16:02:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-679",
@@ -389,6 +389,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-709",
+      "headline": "‎Anan plans AED935M mandatory convertible sukuk issue",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1964993",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T19:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Anan plans to issue AED 935 million in mandatory convertible sukuk, which will dilute existing shareholders upon conversion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Anan plans to issue AED 935 million in mandatory convertible sukuk, which will dilute existing shareholders upon conversion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anan",
+          "ticker": null,
+          "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1956,55 +2005,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-057",
-      "headline": "SIIC Environment’s controlling shareholder launches privatisation offer at HK$2 a share",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/siic-environments-controlling-shareholder-launches-privatisation-offer-hk2-share",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:21:11Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Controlling shareholder launched a privatisation offer at HK$2 per share, representing a clear exit event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Controlling shareholder launched a privatisation offer at HK$2 per share, representing a clear exit event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SIIC Environment",
-          "ticker": null,
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -334386,77 +334386,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e4878a658d1f",
-      "idea_version": "IDEAV-cde2ba7b0abc1b1c",
-      "idea_version_started_at": "2026-12-30T04:26:17Z",
-      "ticker": "00377",
-      "company": "China Huajun Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A highly dilutive non-underwritten rights issue of one share for every two existing shares increases share supply and signals severe balance sheet stress.",
-      "why_now": "Proposed in the exchange filing on December 30, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ba027083b79c"
-      ],
-      "primary_source_event_id": "EVT-ba027083b79c",
-      "source_headlines": [
-        "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
-      ],
-      "source_headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-30T04:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T04:26:17Z",
-      "updated_at": "2026-12-30T04:26:17Z",
-      "decay_at": "2026-12-31T16:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a715901dbcb3",
       "idea_version": "IDEAV-36dd83bc720b2522",
       "idea_version_started_at": "2026-12-31T04:41:56Z",
@@ -337737,6 +337666,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e4878a658d1f",
+      "idea_version": "IDEAV-cde2ba7b0abc1b1c",
+      "idea_version_started_at": "2026-12-30T04:26:17Z",
+      "ticker": "00377",
+      "company": "China Huajun Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A highly dilutive non-underwritten rights issue of one share for every two existing shares increases share supply and signals severe balance sheet stress.",
+      "why_now": "Proposed in the exchange filing on December 30, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ba027083b79c"
+      ],
+      "primary_source_event_id": "EVT-ba027083b79c",
+      "source_headlines": [
+        "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
+      ],
+      "source_headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-30T04:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T04:26:17Z",
+      "updated_at": "2026-12-30T04:26:17Z",
+      "decay_at": "2026-12-31T16:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ab82153bc578",
       "idea_version": "IDEAV-f12356ebf5ab8004",
       "idea_version_started_at": "2026-12-29T01:57:54Z",
@@ -338827,9 +338827,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -338837,9 +338837,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       }
     },
     "retention": {
@@ -338858,6 +338858,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e4878a658d1f",
+        "idea_version": "IDEAV-cde2ba7b0abc1b1c",
+        "idea_version_started_at": "2026-12-30T04:26:17Z",
+        "ticker": "00377",
+        "company": "China Huajun Group",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A highly dilutive non-underwritten rights issue of one share for every two existing shares increases share supply and signals severe balance sheet stress.",
+        "why_now": "Proposed in the exchange filing on December 30, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ba027083b79c"
+        ],
+        "primary_source_event_id": "EVT-ba027083b79c",
+        "source_headlines": [
+          "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
+        ],
+        "source_headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 93,
+        "newest_source_at": "2026-12-30T04:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T04:26:17Z",
+        "updated_at": "2026-12-30T04:26:17Z",
+        "decay_at": "2026-12-31T16:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T16:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3bb4c249dc6a",
         "idea_version": "IDEAV-1f57a429720225e7",
@@ -375737,87 +375811,12 @@
         "archived_at": "2026-12-15T03:16:33Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ea6cc705ed39",
-        "idea_version": "IDEAV-e12888f40b785db6",
-        "idea_version_started_at": "2026-12-12T04:26:21Z",
-        "ticker": "WTR",
-        "company": "Welltower Inc.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Welltower Inc. entered into an equity distribution agreement to sell up to $7.5 billion in common stock, which could dilute existing shareholders.",
-        "why_now": "The equity distribution agreement was announced on December 12, 2026, signaling potential dilution.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-46a09e0b35e2"
-        ],
-        "primary_source_event_id": "EVT-46a09e0b35e2",
-        "source_headlines": [
-          "Welltower Inc. Enters Into Equity Distribution Agreement for Up to $7,500,000,000 in Common Stock"
-        ],
-        "source_headline": "Welltower Inc. Enters Into Equity Distribution Agreement for Up to $7,500,000,000 in Common Stock",
-        "source_url": "https://www.nasdaq.com/articles/welltower-inc-enters-equity-distribution-agreement-7500000000-common-stock",
-        "source_name": "Nasdaq",
-        "materiality_max": 83,
-        "newest_source_at": "2026-12-12T03:08:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T04:26:21Z",
-        "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T15:08:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T03:16:33Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3831,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
