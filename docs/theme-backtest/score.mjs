@@ -1,0 +1,107 @@
+// The scoring program of the historical test (PROTOCOL.md, sections 6 and 8). Written before any result was opened.
+//   node score.mjs                  reads frozen/*.json and industry-returns.json, writes industry-results.json
+//   extract(csv, cutoffs)           makes industry-returns.json from the library's file; it ran in a browser, because the
+//                                   machine this was built on may not open the library's site
+export const INDUSTRIES = 'Agric Food Soda Beer Smoke Toys Fun Books Hshld Clths Hlth MedEq Drugs Chems Rubbr Txtls BldMt Cnstr Steel FabPr Mach ElcEq Autos Aero Ships Guns Gold Mines Coal Oil Util Telcm PerSv BusSv Hardw Softw Chips LabEq Paper Boxes Trans Whlsl Rtail Meals Banks Insur RlEst Fin Other'.split(' ')
+
+const add = (month, n) => { const i = Math.floor(month / 100) * 12 + (month % 100) - 1 + n; return Math.floor(i / 12) * 100 + (i % 12) + 1 }
+export function extract(csv, cutoffs) {
+  const lines = csv.split(/\r?\n/)
+  const table = (heading) => {
+    const at = lines.findIndex((l) => l.trim().startsWith(heading)); if (at < 0) throw new Error(`No table: ${heading}`)
+    const names = lines[at + 1].split(',').slice(1).map((s) => s.trim())
+    if (names.join() !== INDUSTRIES.join()) throw new Error(`Other industries than expected: ${names}`)
+    const rows = new Map()
+    for (let i = at + 2; /^\s*\d{6},/.test(lines[i] ?? ''); i++) { const [m, ...v] = lines[i].split(','); rows.set(Number(m), v.map(Number)) }
+    return rows
+  }
+  const returns = table('Average Value Weighted Returns -- Monthly'); const firms = table('Number of Firms in Portfolios'); const size = table('Average Firm Size')
+  const over = (from, to, i) => {
+    let v = 1
+    for (let m = from; m <= to; m = add(m, 1)) { const r = returns.get(m)?.[i]; if (r === undefined || r <= -99) return null; v *= 1 + r / 100 }
+    return Math.round((v - 1) * 1e5) / 1e3
+  }
+  return Object.fromEntries(cutoffs.map((day) => {
+    const month = Number(day.slice(0, 7).replace('-', ''))
+    return [day, Object.fromEntries(INDUSTRIES.map((name, i) => [name, {
+      before12: over(add(month, -11), month, i), next6: over(add(month, 1), add(month, 6), i), next12: over(add(month, 1), add(month, 12), i),
+      firms: firms.get(month)[i], value: Math.round(firms.get(month)[i] * size.get(month)[i]),
+    }]))]
+  }))
+}
+
+/** What every voice says about one industry: its own narrower words have been put first by whoever filled in the file. */
+export function votes(voices) {
+  const count = {}
+  for (const v of voices) {
+    const said = (key) => new Set((v[key] ?? []).flatMap((x) => x.industries))
+    const [yes, no, both] = [said('favours'), said('avoids'), said('mixed')]
+    for (const i of new Set([...yes, ...no, ...both])) {
+      if (!INDUSTRIES.includes(i)) throw new Error(`${v.voice}: no industry ${i}`)
+      const c = (count[i] ??= { favour: [], avoid: [], mixed: [] })
+      c[both.has(i) || yes.has(i) && no.has(i) ? 'mixed' : yes.has(i) ? 'favour' : 'avoid'].push(v.voice)
+    }
+  }
+  return count
+}
+/** THEME_BOARD.md section 3, for one industry, in whole numbers. */
+export function label({ favour, avoid, mixed }) {
+  const [f, a] = [favour.length, avoid.length]; const n = f + a + mixed.length
+  if (f >= 3 && f * 5 >= n * 3 && a * 4 < n) return 'winner'
+  if (a >= 3 && a * 5 >= n * 3 && f * 4 < n) return 'loser'
+  return f >= 3 || a >= 3 ? 'divided' : 'too few'
+}
+
+export function random(seed) { // mulberry32
+  let a = seed >>> 0
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+}
+const round = (v) => (v === null ? null : Math.round(v * 10) / 10)
+export function group(data, names, key, equal = false) {
+  const has = names.filter((i) => data[i][key] !== null); if (!has.length) return null
+  const w = (i) => (equal ? 1 : data[i].value); const all = has.reduce((s, i) => s + w(i), 0)
+  return has.reduce((s, i) => s + w(i) * data[i][key], 0) / all
+}
+/** Winners minus losers. Where one side is empty the whole market stands in for it. */
+const gap = (data, win, lose, key, equal) => {
+  if (!win.length && !lose.length) return null
+  const market = group(data, INDUSTRIES, key, equal)
+  return (win.length ? group(data, win, key, equal) : market) - (lose.length ? group(data, lose, key, equal) : market)
+}
+export function scoreDate(data, win, lose, seed = 20261231, draws = 10000) {
+  const out = {}
+  for (const key of ['next12', 'next6']) for (const equal of [false, true]) {
+    const mine = gap(data, win, lose, key, equal); const market = group(data, INDUSTRIES, key, equal)
+    const next = random(seed); let worse = 0
+    if (mine !== null) for (let d = 0; d < draws; d++) {
+      const pool = [...INDUSTRIES]
+      for (let i = 0; i < win.length + lose.length; i++) { const j = i + Math.floor(next() * (pool.length - i)); [pool[i], pool[j]] = [pool[j], pool[i]] }
+      if (gap(data, pool.slice(0, win.length), pool.slice(win.length, win.length + lose.length), key, equal) < mine) worse++
+    }
+    const ranked = [...INDUSTRIES].sort((a, b) => data[b].before12 - data[a].before12)
+    out[key + (equal ? '_equal' : '')] = { winners: round(group(data, win, key, equal)), losers: round(group(data, lose, key, equal)), market: round(market), gap: round(mine),
+      beats_random_pct: mine === null ? null : round(worse / draws * 100),
+      last_year_gap: mine === null ? null : round(gap(data, ranked.slice(0, win.length), lose.length ? ranked.slice(-lose.length) : [], key, equal)) }
+  }
+  const middle = [...INDUSTRIES].map((i) => data[i].next12).sort((a, b) => a - b)[24]
+  return { ...out, winners_above_middle: `${win.filter((i) => data[i].next12 > middle).length} of ${win.length}`, losers_below_middle: `${lose.filter((i) => data[i].next12 < middle).length} of ${lose.length}` }
+}
+
+if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('score.mjs')) {
+  const fs = await import('node:fs'); const here = new URL('.', import.meta.url).pathname
+  const returns = fs.existsSync(`${here}industry-returns.json`) ? JSON.parse(fs.readFileSync(`${here}industry-returns.json`, 'utf8')) : null
+  const results = {}
+  for (const file of fs.readdirSync(`${here}frozen`).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()) {
+    const { cutoff, voices } = JSON.parse(fs.readFileSync(`${here}frozen/${file}`, 'utf8'))
+    const count = votes(voices); const by = (l) => Object.keys(count).filter((i) => label(count[i]) === l).sort()
+    const [win, lose] = [by('winner'), by('loser')]
+    results[cutoff] = { voices: voices.length, winners: win, losers: lose, divided: by('divided'), too_few: by('too few'), votes: Object.fromEntries(Object.entries(count).map(([i, c]) => [i, `${c.favour.length} for, ${c.avoid.length} against, ${c.mixed.length} in two minds`])),
+      ...(returns ? { result: scoreDate(returns[cutoff], win, lose) } : {}) }
+  }
+  if (returns) {
+    const done = Object.values(results).map((r) => r.result); const gaps = done.map((r) => r.next12.gap); const share = done.map((r) => r.next12.beats_random_pct ?? 0)
+    const summary = { dates: done.length, winners_beat_losers: gaps.filter((g) => g > 0).length, average_share_of_random_pairs_beaten: round(share.reduce((s, x) => s + x, 0) / share.length) }
+    summary.verdict = summary.winners_beat_losers >= 5 && summary.average_share_of_random_pairs_beaten >= 75 ? 'passes the bar set beforehand' : 'no evidence that it adds anything'
+    fs.writeFileSync(`${here}industry-results.json`, JSON.stringify({ summary, dates: results }, null, 1) + '\n'); console.log(JSON.stringify(summary))
+  } else console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, { votes: _, ...r }]) => [k, r])), null, 1))
+}
