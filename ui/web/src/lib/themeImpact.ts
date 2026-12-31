@@ -2,7 +2,7 @@
 // ui/web/DESIGN.md §10b). The ranges are the server's (ui/server/src/theme-impact.ts). The sum here is the reader's own
 // what-if on a company's sales, from the margins it filed. No React, no store.
 
-import type { CompanyImpact, ImpactDriver, ImpactRange, ScreenImpact } from '../../../shared/theme-impact'
+import type { CompanyImpact, ImpactBasis, ImpactDriver, ImpactPage, ImpactRange, ScreenImpact } from '../../../shared/theme-impact'
 import type { ScreenCompany, SourceId } from '../../../shared/theme-screen'
 
 /** A real minus sign, so it lines up with the plus. Zero has none. */
@@ -23,7 +23,7 @@ export const partSpan = (low: number, high: number) => span(part(low), part(high
 
 /** "$3,875", "$84.3": a price with its unit's own sign, and what it is counted in after it. */
 const priced = (value: number, unit: string) => {
-  const n = value.toLocaleString('en-US', { maximumFractionDigits: value < 1000 ? 1 : 0 })
+  const n = value.toLocaleString('en-US', { minimumFractionDigits: value < 1 ? 2 : 0, maximumFractionDigits: value < 10 ? 2 : value < 1000 ? 1 : 0 })
   const m = /^([$€£¥])\s*(.*)$/.exec(unit)
   return m ? { price: `${m[1]}${n}`, per: m[2] } : { price: n, per: unit }
 }
@@ -34,17 +34,38 @@ export const priceSpan = ({ low, high, unit }: Pick<ImpactDriver, 'low' | 'high'
 const day = (iso: string, year = false) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' })
 const month = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-export interface ImpactLine { change: string; against: string; part?: string }
-/** What each change is measured from. The two can have opposite signs, so neither ever stands without its words. */
+export interface ImpactLine { from: string; change: string; at: string; part?: string }
+/** What each change is measured from. The two can have opposite signs, so neither ever stands without its name and its price. */
 export function impactLines(c: CompanyImpact, driver: ImpactDriver): ImpactLine[] {
   return [
-    ...(c.past ? [{ change: changeSpan(c.past, c.currency), against: `against the average of ${month(driver.past.from)} to ${month(driver.past.to)}`, ...(c.past_of ? { part: `${partSpan(c.past_of.low_pct, c.past_of.high_pct)} of net income, year to ${day(c.past_of.end, true)}` } : {}) }] : []),
-    ...(c.now ? [{ change: changeSpan(c.now, c.currency), against: `against the price of ${day(driver.now.at)}, held for a year` }] : []),
-    ...(c.outlook ? [{ change: changeSpan(c.outlook, c.currency), against: `against its own ${c.outlook.period} outlook of ${change(c.outlook.value_m, c.currency).slice(1)}`, part: partSpan(c.outlook.low_pct, c.outlook.high_pct) }] : []),
+    ...(c.past ? [{ from: 'Against the past year', change: changeSpan(c.past, c.currency), at: `${price(driver.past.value, driver.unit)} on average, ${month(driver.past.from)} to ${month(driver.past.to)}`, ...(c.past_of ? { part: `${partSpan(c.past_of.low_pct, c.past_of.high_pct)} of net income, year to ${day(c.past_of.end, true)}` } : {}) }] : []),
+    ...(c.now ? [{ from: 'Against the latest price', change: changeSpan(c.now, c.currency), at: `${price(driver.now.value, driver.unit)} on ${day(driver.now.at)}, held for a year` }] : []),
+    ...(c.outlook ? [{ from: `Against its ${c.outlook.period} outlook`, change: changeSpan(c.outlook, c.currency), at: `${change(c.outlook.value_m, c.currency).slice(1)}, counted from ${price(driver.now.value, driver.unit)} on ${day(driver.now.at)}`, part: partSpan(c.outlook.low_pct, c.outlook.high_pct) }] : []),
   ]
 }
-/** Whose sum it is and which year's volumes stand behind it. */
-export const ruleBy = (c: CompanyImpact) => `${c.by === 'company' ? 'Company’s own rule' : 'Our sum from its filing'}, ${c.year} volumes`
+const TAX: Record<ImpactBasis, string> = { after_tax: 'after tax', before_tax: 'before tax', ebitda: 'before tax', revenue: 'before tax', cost: 'before tax', not_stated: 'before or after tax not stated' }
+export const metricOf = (c: CompanyImpact) => `${c.metric}, ${TAX[c.basis]}`
+
+export interface ImpactFlag { tag: string; why: string }
+/** What keeps the number from being the company's own rule used as it was written. Each has its reason. */
+export function impactFlags(c: CompanyImpact, driver: ImpactDriver): ImpactFlag[] {
+  const { rule } = c; const year = driver.period.slice(0, 4)
+  const [from, to = from] = c.year.split(' to ')
+  return [
+    ...(c.assumes ? [{ tag: 'Stand-in', why: `The rule is for ${rule.price}. Assumed: ${c.assumes}` }] : []),
+    ...(rule.stretched ? [{ tag: 'Stretched', why: `Written for ${priceSpan({ ...rule.written!, unit: rule.unit })}, used at ${priceSpan({ ...rule.at!, unit: rule.unit })}` }] : []),
+    ...(c.old ? [{ tag: 'Old rule', why: c.old }] : year < from || year > to ? [{ tag: `${c.year} rule`, why: `Written for ${c.year}, used for ${year}` }] : []),
+  ]
+}
+const amount = (n: number, unit: string) => (unit === '%' ? `${Math.round(n)}%` : priced(n, unit).price)
+/** How far the rule was carried: "for $1 a barrel, used for up to $13.8". */
+export function ruleUse({ rule, year }: CompanyImpact): string {
+  const level = rule.written && rule.written.low === rule.written.high ? `, written at ${price(rule.written.low, rule.unit)}` : ''
+  return `${year} rule for ${rule.unit === '%' ? amount(rule.per, '%') : price(rule.per, rule.unit)}, used for up to ${amount(rule.used, rule.unit)}${level}`
+}
+/** "30 Jan 2026", "Nov 2026", or that the page has none. */
+export const pageDay = ({ published }: ImpactPage) => (!published ? 'no date' : published.length > 7 ? day(published, true) : published.length > 4 ? month(`${published}-01`) : published)
+export const pageTitle = (p: ImpactPage) => `${p.publisher}${p.place ? `, ${p.place}` : ''}, ${pageDay(p)}`
 
 /** The row above the funnel: the condition and how many companies have a number. */
 export function impactHead(impact: ScreenImpact): { title: string; count: string | null } {
@@ -81,4 +102,6 @@ export function readPercent(typed: string): number | null {
   return typed.trim() && Number.isFinite(n) && n >= -100 && n <= 300 ? n : null
 }
 export const reportDay = (c: SalesCase) => `year to ${day(c.end, true)}`
+/** "24 Dec". */
+export const priceDay = (driver: ImpactDriver) => day(driver.now.at)
 export const callsOf = (calls: ImpactDriver['agree'], unit: string) => calls.map((c) => ({ ...c, price: priced(c.value, unit).price }))

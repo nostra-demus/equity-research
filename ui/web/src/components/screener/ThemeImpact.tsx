@@ -1,18 +1,18 @@
 // "If it plays out" on the Screening panel (ui/web/DESIGN.md §10b): what the price behind a theme would do to a company's
 // own numbers. `ImpactHead` is one row above the funnel, for the whole theme. `ImpactCard` is on an opened company.
 //
-// Every range stands with what it is measured from, whose rule it is and what is held still. A company without a rule
+// Every range stands with what it is measured from, the company's rule and its date, and what is held still. A rule for
+// another price, used outside the prices it was written for, or old, is tagged and says why. A company without a rule
 // says "Not estimated" and why. The what-if on sales is the reader's number and is marked as that.
 
 import { Fragment, useState } from 'react'
-import { callsOf, changeSpan, impactHead, impactLines, partSpan, price, priceSpan, readPercent, reportDay, ruleBy, salesCase, whyNone } from '../../lib/themeImpact'
+import { callsOf, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, price, priceDay, priceSpan, readPercent, reportDay, ruleUse, salesCase, whyNone } from '../../lib/themeImpact'
 import { SOURCE_NAME } from '../../lib/themeScreen'
-import type { ImpactPage, ScreenImpact } from '../../../../shared/theme-impact'
+import type { ScreenImpact } from '../../../../shared/theme-impact'
 import type { ScreenCompany } from '../../../../shared/theme-screen'
 import './themeimpact.css'
 
 const Page = ({ url, label }: { url: string; label: string }) => <a className="screen__source" href={url} target="_blank" rel="noreferrer">{label} ↗</a>
-const pageTitle = ({ publisher, place }: ImpactPage) => `${publisher}${place ? `, ${place}` : ''}`
 
 export function ImpactHead({ impact, companies }: { impact: ScreenImpact; companies: readonly ScreenCompany[] }) {
   const [open, setOpen] = useState(false)
@@ -34,7 +34,7 @@ function Worked({ impact: { driver, companies: found }, companies }: { impact: E
       <dl className="screen__facts">
         <div><dt>{driver.period}</dt><dd>{list(driver.agree)}</dd></div>
         {driver.against.length > 0 && <div><dt>Disagrees</dt><dd>{list(driver.against)}</dd></div>}
-        <div><dt>Latest</dt><dd>{price(driver.now.value, driver.unit)} <Page url={driver.now.url} label={driver.now.name} /></dd></div>
+        <div><dt>Latest price</dt><dd>{price(driver.now.value, driver.unit)}, {priceDay(driver)} <Page url={driver.now.url} label={driver.now.name} /></dd></div>
         <div><dt>Past year</dt><dd>{price(driver.past.value, driver.unit)} on average {driver.past.pages.map((p) => <Fragment key={p.period}> <Page url={p.page.url} label={p.period} /></Fragment>)}</dd></div>
       </dl>
       <ul className="timpact__list" aria-label="Companies with a number">
@@ -42,8 +42,9 @@ function Worked({ impact: { driver, companies: found }, companies }: { impact: E
           const mine = found[c.ticker]
           return mine ? [
             <li key={c.ticker}>
-              <span><b>{c.name}</b> <span>{mine.metric}, a year</span> <Page url={mine.page.url} label="Rule" /></span>
-              {impactLines(mine, driver).map((l) => <span key={l.against}><b>{l.change}</b> <span>{l.against}</span></span>)}
+              <span><b>{c.name}</b> <span>{metricOf(mine)}, a year</span> <Page url={mine.page.url} label={`Rule, ${pageDay(mine.page)}`} /></span>
+              {impactLines(mine, driver).map((l) => <span key={l.from}><b>{l.change}</b> <span>{l.from.toLowerCase()}</span></span>)}
+              <span className="timpact__tags">{impactFlags(mine, driver).map((f) => <span key={f.tag} title={f.why}>{f.tag}</span>)}</span>
             </li>] : []
         })}
       </ul>
@@ -61,9 +62,10 @@ export function ImpactCard({ impact, c }: { impact: ScreenImpact; c: ScreenCompa
         {none && <div><dt>Its numbers</dt><dd>Not estimated <span className="screen__from">{none.text}</span>{none.url && <> <Page url={none.url} label="Page" /></>}</dd></div>}
         {mine && impact.state === 'ok' && <>
           <div><dt>Price</dt><dd>{impact.driver.name} at {priceSpan(impact.driver)} <span className="screen__from">{impact.driver.period}, {impact.driver.agree.length} of {impact.driver.agree.length + impact.driver.against.length} forecasts</span></dd></div>
-          <div><dt>{mine.metric}</dt><dd>{impactLines(mine, impact.driver).map((l) => <div key={l.against}><b>{l.change}</b> <span className="screen__from">{l.against}{l.part && ` · ${l.part}`}</span></div>)}</dd></div>
-          <div><dt>Rule</dt><dd>{mine.says} <Page url={mine.page.url} label={pageTitle(mine.page)} /> <span className="screen__from">{ruleBy(mine)}</span></dd></div>
-          <div><dt>Held still</dt><dd>Volumes, other prices and costs, and what the company does about it{mine.assumes && <div>{mine.assumes}</div>}</dd></div>
+          <div><dt>{metricOf(mine)}</dt><dd>{impactLines(mine, impact.driver).map((l) => <div key={l.from}>{l.from} <b>{l.change}</b> <span className="screen__from">{l.at}{l.part && ` · ${l.part}`}</span></div>)}</dd></div>
+          {impactFlags(mine, impact.driver).map((f) => <div key={f.tag} className="timpact__flag"><dt>{f.tag}</dt><dd>{f.why}</dd></div>)}
+          <div><dt>Rule</dt><dd>{mine.says} <Page url={mine.page.url} label={pageTitle(mine.page)} /> <span className="screen__from">{ruleUse(mine)}</span></dd></div>
+          <div><dt>Held still</dt><dd>Volumes, other prices and costs, and what the company does about it</dd></div>
           <div><dt>Not in it</dt><dd>{mine.gap}</dd></div>
         </>}
         <SalesRow c={c} />

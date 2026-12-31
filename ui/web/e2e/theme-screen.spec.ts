@@ -771,7 +771,7 @@ const IMPACT: ScreenImpact = {
   state: 'ok',
   driver: { name: 'Brent crude oil', unit: '$ a barrel', period: '2027 average', direction: 'down', low: 77, high: 85, agree: [{ name: 'ING', value: 77, url: 'https://example.com/ing' }, { name: 'EIA', value: 85 }], against: [{ name: 'IATA (airline budget)', value: 102 }],
     now: { value: 90.8, at: '2026-12-24', name: 'Wire', url: 'https://example.com/now' }, past: { value: 86.3, from: '2025-10-01', to: '2026-09-30', pages: [{ period: 'Q4 2025', value: 63.73, page: PAGE }] } },
-  companies: { BEST: { metric: 'Earnings after tax', basis: 'after_tax', currency: 'USD', by: 'company', year: '2026', says: 'A change of $1 a barrel is worth about $600 million a year.', gap: 'A large move can be worth more or less for each dollar.', page: PAGE, assumes: 'Its price follows Brent',
+  companies: { BEST: { metric: 'Earnings', basis: 'after_tax', currency: 'USD', rule: { price: 'liquids price', unit: '$ a barrel', per: 1, used: 13.8, written: { low: 60, high: 70 }, at: { low: 77, high: 90.8 }, stretched: true }, year: '2026', old: 'A newer one does not open', says: 'A change of $1 a barrel is worth about $600 million a year.', gap: 'A large move can be worth more or less for each dollar.', page: PAGE, assumes: 'It moves by the same dollars as Brent',
     past: { low: -5580, high: -780 }, now: { low: -8280, high: -3480 }, past_of: { low_pct: -28.1, high_pct: -3.9, income_m: 19_850, end: '2026-09-30', url: 'https://www.sec.gov/x' } } },
   looked: { MINE: { why: 'Its outlook gives no effect of a price change', page: PAGE } },
 }
@@ -784,17 +784,18 @@ test('what a theme would do to a company’s numbers is a range with its base, i
   const head = panel(page).getByRole('button', { name: /^If it plays out/ })
   await expect(head).toHaveText('If it plays outBrent crude oil at $77 to $85 a barrel1 company')
   await head.click()
-  await expect(panel(page).locator('.timpact__worked .screen__facts')).toHaveText(/2027 average\$77 ING ↗ · \$85 EIADisagrees\$102 IATA \(airline budget\)Latest\$90.8 a barrel Wire ↗Past year\$86.3 a barrel on average\s+Q4 2025 ↗/)
-  await expect(panel(page).getByRole('list', { name: 'Companies with a number' }).getByRole('listitem')).toHaveText(['BEST Works Earnings after tax, a year Rule ↗−$5.6bn to −$780m against the average of Oct 2025 to Sept 2026−$8.3bn to −$3.5bn against the price of 24 Dec, held for a year'])
+  await expect(panel(page).locator('.timpact__worked .screen__facts')).toHaveText(/2027 average\$77 ING ↗ · \$85 EIADisagrees\$102 IATA \(airline budget\)Latest price\$90.8 a barrel, 24 Dec Wire ↗Past year\$86.3 a barrel on average\s+Q4 2025 ↗/)
+  await expect(panel(page).getByRole('list', { name: 'Companies with a number' }).getByRole('listitem')).toHaveText(['BEST Works Earnings, after tax, a year Rule, 7 May 2026 ↗−$5.6bn to −$780m against the past year−$8.3bn to −$3.5bn against the latest priceStand-inStretchedOld rule'])
   await head.click()
   const card = async (name: string) => { await panel(page).locator('.screen__cobtn', { hasText: `${name} Works` }).click(); return panel(page).getByRole('region', { name: 'If the theme plays out' }) }
   let shown = await card('BEST')
   await expect(shown.getByRole('heading')).toHaveText('If the theme plays outa sum, not a forecast')
-  await expect(shown.locator('dt')).toHaveText(['Price', 'Earnings after tax', 'Rule', 'Held still', 'Not in it', /^Sales/])
+  await expect(shown.locator('dt')).toHaveText(['Price', 'Earnings, after tax', 'Stand-in', 'Stretched', 'Old rule', 'Rule', 'Held still', 'Not in it', /^Sales/])
   await expect(shown.locator('dd').nth(0)).toHaveText('Brent crude oil at $77 to $85 a barrel 2027 average, 2 of 3 forecasts')
-  await expect(shown.locator('dd').nth(1)).toHaveText(/−\$5\.6bn to −\$780m against the average of Oct 2025 to Sept 2026 · −28% to −4% of net income, year to 30 Sept 2026−\$8\.3bn to −\$3\.5bn against the price of 24 Dec, held for a year/)
-  await expect(shown.getByRole('link', { name: 'BEST, price rules, p.3 ↗' })).toHaveAttribute('href', PAGE.url)
-  await expect(shown.locator('dd').nth(3)).toContainText('Its price follows Brent')
+  await expect(shown.locator('dd').nth(1)).toHaveText('Against the past year −$5.6bn to −$780m $86.3 a barrel on average, Oct 2025 to Sept 2026 · −28% to −4% of net income, year to 30 Sept 2026Against the latest price −$8.3bn to −$3.5bn $90.8 a barrel on 24 Dec, held for a year')
+  await expect(shown.getByRole('link', { name: 'BEST, price rules, p.3, 7 May 2026 ↗' })).toHaveAttribute('href', PAGE.url)
+  await expect(shown.locator('.timpact__flag dd')).toHaveText(['The rule is for liquids price. Assumed: It moves by the same dollars as Brent', 'Written for $60 to $70 a barrel, used at $77 to $90.8 a barrel', 'A newer one does not open'])
+  await expect(shown.locator('dd').nth(5)).toContainText('2026 rule for $1 a barrel, used for up to $13.8')
   // His own number: 10% of $2.0bn, at an 18% operating and a 40% gross margin. A word that is no number changes nothing.
   const sales = shown.getByRole('textbox', { name: 'Your change in sales, in percent' })
   await expect(shown.locator('dd').last()).toContainText('Operating profit +$36m to +$80m +10% to +22% · your number, not the theme’s')

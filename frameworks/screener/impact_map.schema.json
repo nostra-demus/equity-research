@@ -15,8 +15,8 @@
       "properties": {
         "url": { "type": "string", "pattern": "^https://" },
         "publisher": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "published": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "null: the page gives no date we read." },
-        "opened": { "$ref": "#/$defs/day" },
+        "published": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "null: the page gives no date we read. A company's rule must have one." },
+        "opened": { "$ref": "#/$defs/day", "description": "The day the address itself answered in a browser with the words on it. A stored copy of a page does not count: it can outlive the page." },
         "place": { "type": "string", "minLength": 1, "maxLength": 60 }
       }
     },
@@ -93,32 +93,35 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["tickers", "name", "driver", "metric", "basis", "by", "year", "rule", "says", "gap", "source"],
+        "required": ["tickers", "name", "driver", "metric", "basis", "year", "rule", "says", "gap", "source"],
         "properties": {
           "tickers": { "$ref": "#/$defs/tickers" },
           "name": { "type": "string", "minLength": 1 },
           "driver": { "type": "string" },
           "metric": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The figure the rule moves, in the company's words where they are plain." },
-          "basis": { "enum": ["after_tax", "ebitda", "revenue", "cost", "not_stated"] },
-          "by": { "enum": ["company", "our_sum"], "description": "our_sum: an amount from the page times the price change." },
-          "year": { "type": "string", "pattern": "^\\d{4}( to \\d{4})?$", "description": "The year whose volumes the rule is written for." },
+          "basis": { "enum": ["after_tax", "before_tax", "ebitda", "revenue", "cost", "not_stated"], "description": "after_tax only where the page says so or defines the figure so. EBITDA, revenue and a cost are before tax by what they are." },
+          "of_net_income": { "const": true, "description": "The figure is net income or a part of it, so the change can stand against the net income the company files." },
+          "year": { "type": "string", "pattern": "^\\d{4}( to \\d{4})?$", "description": "The year the rule is written for. Once it has ended the screen calls the rule old." },
           "rule": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["effect_m", "currency", "moves"],
+            "required": ["price", "effect_m", "currency", "moves"],
             "properties": {
+              "price": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The price the page writes the rule for, as in `says`. Where it is not the driver's own, the driver only stands in for it and `assumes` says how." },
               "per": { "type": "number", "exclusiveMinimum": 0 },
               "unit": { "type": "string", "minLength": 1 },
               "per_pct": { "type": "number", "exclusiveMinimum": 0, "description": "Where the rule is for a change in percent." },
               "effect_m": { "type": "number", "exclusiveMinimum": 0, "description": "In millions of `currency`, for a whole year." },
               "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
-              "moves": { "enum": ["with", "against"], "description": "with: a higher price raises the figure." }
+              "moves": { "enum": ["with", "against"], "description": "with: a higher price raises the figure." },
+              "written": {
+                "type": "object", "additionalProperties": false, "required": ["low", "high"],
+                "description": "The driver's price the page writes the rule at, in the rule's unit: a range, or one price twice. Left out where the page names none.",
+                "properties": { "low": { "type": "number", "exclusiveMinimum": 0 }, "high": { "type": "number", "exclusiveMinimum": 0 } }
+              }
             }
           },
-          "amount": {
-            "type": "object", "additionalProperties": false, "required": ["value", "unit"],
-            "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "type": "string", "pattern": "^million " } }
-          },
+          "stale": { "type": "string", "minLength": 1, "maxLength": 140, "description": "Why the rule may be out of date before its year has ended, such as a newer version nobody could open." },
           "outlook": {
             "type": "object", "additionalProperties": false, "required": ["value_m", "period"],
             "description": "The company's own outlook for the figure the rule moves.",

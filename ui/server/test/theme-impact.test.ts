@@ -5,8 +5,9 @@
 //   2. only forecasts for the right period and on the theme's side make the range, and the others are told beside it;
 //   3. no number where a part is missing: no forecast, none that agrees, another unit, a reused ticker, no rule;
 //   4. a share of net income only like for like: after tax, in dollars, for the same four quarters, and with a profit;
-//   5. the published map on the published boards gives the numbers worked out by hand here;
-//   6. the route sends it, keeps the screen when the map is broken or gone, and the page reads what is sent.
+//   5. a rule used for another price, outside the prices it was written for or after its year is marked, and only then;
+//   6. the published map on the published boards gives the numbers worked out by hand here;
+//   7. the route sends it, keeps the screen when the map is broken or gone, and the page reads what is sent.
 // Run: npx tsx test/theme-impact.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
@@ -24,7 +25,7 @@ import { readImpact, type ScreenImpact } from '../../shared/theme-impact'
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const json = (rel: string) => JSON.parse(fs.readFileSync(path.join(repoRoot, rel), 'utf8'))
 const page = { url: 'https://example.com/guide', publisher: 'Example', published: null, opened: '2026-12-31' }
-const rule = (tickers: string[], name: string, more: object = {}) => ({ tickers, name, driver: 'metal', metric: 'Net income', basis: 'after_tax', by: 'company', year: '2026', rule: { per: 1, unit: '$ a tonne', effect_m: 10, currency: 'USD', moves: 'with' }, says: 'One dollar is $10 million.', gap: 'Costs.', source: page, ...more })
+const rule = (tickers: string[], name: string, more: object = {}) => ({ tickers, name, driver: 'metal', metric: 'Net income', basis: 'after_tax', of_net_income: true, year: '2026', rule: { price: 'metal', per: 1, unit: '$ a tonne', effect_m: 10, currency: 'USD', moves: 'with' }, says: 'One dollar is $10 million.', gap: 'Costs.', source: page, ...more })
 const sheet = () => structuredClone({
   schema_version: 'theme-impact/v1', as_of: '2026-12-31', outlook_board: 'commodity/themes/board.json',
   drivers: [{ id: 'metal', commodity: 'Metal', unit: '$ a tonne', period: '2027 average', units: { '$ a pound': 2000 }, past: [
@@ -32,9 +33,9 @@ const sheet = () => structuredClone({
   themes: [{ theme_id: 'up', driver: 'metal', direction: 'up' }, { theme_id: 'down', driver: 'metal', direction: 'down' }, { theme_id: 'why', none: 'The path already holds it.', source: page }],
   companies: [
     rule(['AAA', 'AAA.L'], 'Alpha'),
-    rule(['PND'], 'Pound Works', { rule: { per: 0.01, unit: '$ a pound', effect_m: 30, currency: 'CAD', moves: 'with' } }),
-    rule(['BUY'], 'Buyer', { basis: 'cost', metric: 'Metal bill', rule: { per: 1, unit: '$ a tonne', effect_m: 5, currency: 'USD', moves: 'against' } }),
-    rule(['PCT'], 'Percent Lines', { rule: { per_pct: 10, effect_m: 200, currency: 'USD', moves: 'against' }, outlook: { value_m: 4000, period: '2027' }, assumes: 'Fuel follows the metal' }),
+    rule(['PND'], 'Pound Works', { rule: { price: 'metal', per: 0.01, unit: '$ a pound', effect_m: 30, currency: 'CAD', moves: 'with' } }),
+    rule(['BUY'], 'Buyer', { basis: 'cost', metric: 'Metal bill', rule: { price: 'metal', per: 1, unit: '$ a tonne', effect_m: 5, currency: 'USD', moves: 'against' } }),
+    rule(['PCT'], 'Percent Lines', { rule: { price: 'fuel', per_pct: 10, effect_m: 200, currency: 'USD', moves: 'against' }, outlook: { value_m: 4000, period: '2027' }, assumes: 'Fuel follows the metal' }),
   ],
   looked: [{ tickers: ['NON'], name: 'Nonesuch', driver: 'metal', why: 'No rule in its results', source: page }],
 })
@@ -46,7 +47,7 @@ const outlook = (forecasts: [string, number, string][], now = 110, unit = '$ a t
 const CALLS = outlook([['bank', 120, '2027 average'], ['house', 140, '2027 average'], ['bear', 90, '2027 average'], ['bank', 500, 'end of 2027'], ['lines', 130, '2027 average, airline budget']])
 type Filing = { end: string; url: string; return_of?: { income: number; equity: number } } | null
 const co = (ticker: string, name: string, filing: Filing = null) => ({ ticker, name, filing })
-const ask = (theme_id: string, companies: ReturnType<typeof co>[], m = map(), board: ThemeBoard | null = CALLS) => { const r = themeImpact(m, board, { theme_id }, companies, sameCompany); assert.deepEqual(readImpact(JSON.parse(JSON.stringify(r))), JSON.parse(JSON.stringify(r)), 'the page reads what the server makes'); return r }
+const ask = (theme_id: string, companies: ReturnType<typeof co>[], m = map(), board: ThemeBoard | null = CALLS, today = '2026-12-31') => { const r = themeImpact(m, board, { theme_id }, companies, sameCompany, today); assert.deepEqual(readImpact(JSON.parse(JSON.stringify(r))), JSON.parse(JSON.stringify(r)), 'the page reads what the server makes'); return r }
 const ok = (r: ScreenImpact) => { assert.equal(r.state, 'ok', JSON.stringify(r)); return r as Extract<ScreenImpact, { state: 'ok' }> }
 const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify(r)); return (r as Extract<ScreenImpact, { state: 'none' }>).why }
 
@@ -81,16 +82,28 @@ const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify
   assert.deepEqual(share(filing()), { low_pct: 0.8, high_pct: 10.8, income_m: 2000, end: '2026-09-30', url: 'https://www.sec.gov/x' })
   assert.deepEqual([share(null), share(filing({ return_of: undefined })), share(filing({ return_of: { income: -1e9, equity: 1e10 } })), share(filing({ end: '2026-06-30' }))], [undefined, undefined, undefined, undefined], 'no filing, no income, a loss, another year')
   assert.ok(share(filing({ end: '2026-10-31' })), 'a year that ends a month later is still the same one')
-  for (const change of [{ basis: 'ebitda' }, { basis: 'not_stated' }, { rule: { ...rule([], '').rule, currency: 'CAD' } }]) assert.equal(share(filing(), map((m) => Object.assign(m.companies[0], change))), undefined, JSON.stringify(change))
+  for (const change of [{ basis: 'ebitda' }, { of_net_income: undefined }, { rule: { ...rule([], '').rule, currency: 'CAD' } }]) assert.equal(share(filing(), map((m) => Object.assign(m.companies[0], change))), undefined, JSON.stringify(change))
+}
+{ // 5. How the rule was used. The prices are 120 and 140, from 110 today and 118.4 on average.
+  const used = (more: object = {}, today?: string, ticker = 'AAA') => ok(ask('up', [co(ticker, ticker === 'AAA' ? 'Alpha' : ticker === 'PND' ? 'Pound Works' : 'Percent Lines')], map((m) => Object.assign(m.companies[0].rule, more)), CALLS, today)).companies[ticker]
+  assert.deepEqual(used().rule, { price: 'metal', unit: '$ a tonne', per: 1, used: 30 }, '140 is 30 above today: thirty times what it was written for')
+  assert.deepEqual([used({}, undefined, 'PND').rule, used({}, undefined, 'PCT').rule], [{ price: 'metal', unit: '$ a pound', per: 0.01, used: 0.015 }, { price: 'fuel', unit: '%', per: 10, used: 27.273 }], 'in the rule’s own unit, and in percent')
+  assert.deepEqual(used({ written: { low: 100, high: 130 } }).rule, { price: 'metal', unit: '$ a tonne', per: 1, used: 30, written: { low: 100, high: 130 }, at: { low: 110, high: 140 }, stretched: true })
+  assert.equal(used({ written: { low: 112, high: 150 } }).rule.stretched, true, 'the price it is measured from counts too')
+  assert.equal(used({ written: { low: 110, high: 140 } }).rule.stretched, undefined); assert.equal(used({ written: { low: 90, high: 90 } }).rule.stretched, undefined, 'one price is no range')
+  assert.deepEqual([used().old, used({}, '2027-01-01').old], [undefined, '2026 has ended. Its new rule is not in yet'])
+  const late = (year: string, stale?: string) => ok(ask('up', [co('AAA', 'Alpha')], map((m) => Object.assign(m.companies[0], { year, ...(stale ? { stale } : {}) })), CALLS, '2027-06-01')).companies.AAA.old
+  assert.deepEqual([late('2026 to 2027'), late('2027', 'A newer one exists')], [undefined, 'A newer one exists'])
 }
 { // The shape check: a broken part makes no map at all.
-  const broken: ((m: any) => void)[] = [(m) => { m.schema_version = 'v2' }, (m) => { m.companies[0].rule.effect_m = '10' }, (m) => { m.companies[0].rule.effect_m = 0 }, (m) => { delete m.companies[0].rule.unit }, (m) => { m.companies[0].rule.moves = 'both' }, (m) => { m.companies[0].source.url = 'http://example.com' }, (m) => { m.drivers[0].past = [] }, (m) => { m.drivers[0].past[0].from = 'autumn' }, (m) => { m.drivers[0].units['$ a pound'] = 0 }, (m) => { m.themes[0].direction = 'sideways' }, (m) => { m.companies = null }, (m) => { m.looked[0].why = '' }]
+  const broken: ((m: any) => void)[] = [(m) => { m.schema_version = 'v2' }, (m) => { m.companies[0].rule.effect_m = '10' }, (m) => { m.companies[0].rule.effect_m = 0 }, (m) => { delete m.companies[0].rule.unit }, (m) => { m.companies[0].rule.moves = 'both' }, (m) => { m.companies[0].source.url = 'http://example.com' }, (m) => { m.drivers[0].past = [] }, (m) => { m.drivers[0].past[0].from = 'autumn' }, (m) => { m.drivers[0].units['$ a pound'] = 0 }, (m) => { m.themes[0].direction = 'sideways' }, (m) => { m.companies = null }, (m) => { delete m.companies[0].rule.price }, (m) => { m.companies[0].rule.written = { low: 5 } }, (m) => { m.companies[0].year = 'next' }, (m) => { m.companies[0].stale = '' }, (m) => { m.looked[0].why = '' }]
   broken.forEach((change, i) => { const m = sheet(); change(m); assert.equal(parseImpactMap(m), null, `broken part ${i}`) })
   assert.equal(parseImpactMap(null), null)
   const sent = JSON.parse(JSON.stringify(ask('up', [co('AAA', 'Alpha')])))
   assert.equal(readImpact(undefined), null); assert.equal(readImpact({ ...sent, driver: { ...sent.driver, low: '120' } }), null); assert.equal(readImpact({ ...sent, companies: { AAA: { ...sent.companies.AAA, now: { low: 3, high: 1 } } } }), null)
+  assert.equal(readImpact({ ...sent, companies: { AAA: { ...sent.companies.AAA, rule: undefined } } }), null, 'no number without how its rule was used')
 }
-{ // 5. The published files. The board moves, so the sum is checked against its own row, by hand, for one rule of each kind.
+{ // 6. The published files. The board moves, so the sum is checked against its own row, by hand, for one rule of each kind.
   const real = parseImpactMap(json('screener/themes/impact_map.json')); assert.ok(real)
   const board = parseThemeBoard(json(real.outlook_board)); assert.ok(board.ok)
   const names: Record<string, string> = Object.fromEntries(real.companies.flatMap((c) => c.tickers.map((t) => [t, c.name])))
@@ -101,12 +114,13 @@ const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify
     assert.ok(t.direction === 'up' ? low > now.value : high < now.value)
     const by = (ticker: string, per: number, effect: number, from: number) => { const mine = r.companies[ticker]; const got = from === now.value ? mine.now! : mine.past!
       for (const [end, value] of [[low, got.low], [high, got.high]]) assert.ok(Math.abs((end - from) / per * effect - value) < 0.2, `${ticker}: ${value}`) }
-    if (r.companies.CVX) { by('CVX', 1, 600, now.value); by('CVX', 1, 600, past.value); by('DAL', 0.01 * 42, 42.69, now.value) }
-    if (r.companies.NEM) by('NEM', 100, 505, past.value)
-    if (r.companies.FCX) by('FCX', 0.1 * 2204.62, 400, now.value)
+    if (r.companies.CVX) { by('CVX', 1, 600, now.value); by('CVX', 1, 600, past.value); by('DAL', 0.01 * 42, 40, now.value); by('UAL', 1, 116, now.value); by('OXY', 1, 240 + 25, past.value); assert.ok(r.companies.TTE.rule.stretched, 'its page writes the rule for $60 to $70') }
+    if (r.companies.NEM) { by('NEM', 100, 505, past.value); by('B', 100, 270, now.value) }
+    if (r.companies.FCX) { by('FCX', 0.1 * 2204.62, 390, now.value); by('SCCO', 0.1 * 2204.62, 120, past.value); assert.equal(r.companies.FCX.rule.stretched, undefined) }
+    for (const [ticker, mine] of Object.entries(r.companies)) assert.equal(!!mine.assumes, !r.driver.name.toLowerCase().startsWith(mine.rule.price.toLowerCase()), `${ticker}: a stand-in is said, and only a stand-in`)
   }
 }
-{ // 6. The route.
+{ // 7. The route.
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-impact-'))
   try {
     const put = (rel: string, value: unknown) => { const file = path.join(root, rel); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, typeof value === 'string' ? value : JSON.stringify(value)) }
@@ -126,4 +140,4 @@ const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify
     await app.close()
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 }
-console.log('theme-impact: the sum, forecasts that agree, honest gaps, share of net income, published files, route')
+console.log('theme-impact: the sum, forecasts that agree, honest gaps, share of net income, how a rule was used, published files, route')

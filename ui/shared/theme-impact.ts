@@ -7,21 +7,37 @@
  * It is a sum on stated assumptions and not a forecast: everything else is held still, and a company without a rule on
  * a page somebody opened gets no number, only the reason (frameworks/screener/THEME_BOARD.md §12). */
 
-/** What the figure is. A move is set against net income only where both are after tax. */
-export const IMPACT_BASES = ['after_tax', 'ebitda', 'revenue', 'cost', 'not_stated'] as const
+/** What the figure is. EBITDA, revenue and a cost are before tax by what they are. */
+export const IMPACT_BASES = ['after_tax', 'before_tax', 'ebitda', 'revenue', 'cost', 'not_stated'] as const
 export type ImpactBasis = typeof IMPACT_BASES[number]
 
 export interface ImpactPage { url: string; publisher: string; published: string | null; opened: string; place?: string }
 /** The change in the figure over a year, in millions of the rule's currency, at the two ends of the price range. */
 export interface ImpactRange { low: number; high: number }
+/** The company's own rule next to what it was used for. A rule for one dollar says little about twenty. */
+export interface ImpactRule {
+  /** The price the page writes it for: "Brent", "jet fuel". Another one than the theme's has `assumes`. */
+  price: string
+  /** "$ a barrel", or "%". The amounts below are in it. */
+  unit: string
+  /** The change it is written for, and the largest it was used for here. */
+  per: number
+  used: number
+  /** The price the page writes it at, and the prices it was used at. Two equal ends are one price. */
+  written?: ImpactRange
+  at?: ImpactRange
+  /** Used at a price outside the range the page writes it for. */
+  stretched?: true
+}
 export interface CompanyImpact {
   metric: string
   basis: ImpactBasis
   currency: string
-  /** `our_sum`: an amount from the page times the price change, and not the company's own rule. */
-  by: 'company' | 'our_sum'
-  /** The year whose volumes the rule is written for. */
+  rule: ImpactRule
+  /** The year the rule is written for. */
   year: string
+  /** Why the rule is not current any more. Absent: nothing known against it today. */
+  old?: string
   says: string
   gap: string
   page: ImpactPage
@@ -68,7 +84,8 @@ const web = (v: unknown) => typeof v === 'string' && /^https:\/\//.test(v)
 const isPage = (v: unknown): v is ImpactPage => obj(v) && web(v.url) && text(v.publisher) && (v.published === null || text(v.published)) && text(v.opened) && (v.place === undefined || text(v.place))
 const isRange = (v: unknown) => obj(v) && num(v.low) && num(v.high) && v.low <= v.high
 const isCall = (v: unknown) => obj(v) && text(v.name) && num(v.value) && (v.url === undefined || web(v.url))
-const isCompany = (v: unknown): v is CompanyImpact => obj(v) && text(v.metric) && IMPACT_BASES.includes(v.basis) && text(v.currency) && ['company', 'our_sum'].includes(v.by) && text(v.year) && text(v.says) && text(v.gap) && isPage(v.page)
+const isRule = (v: unknown): v is ImpactRule => obj(v) && text(v.price) && text(v.unit) && num(v.per) && num(v.used) && (v.written === undefined || isRange(v.written) && isRange(v.at)) && (v.stretched === undefined || v.stretched === true)
+const isCompany = (v: unknown): v is CompanyImpact => obj(v) && text(v.metric) && IMPACT_BASES.includes(v.basis) && text(v.currency) && isRule(v.rule) && text(v.year) && (v.old === undefined || text(v.old)) && text(v.says) && text(v.gap) && isPage(v.page)
   && (v.assumes === undefined || text(v.assumes)) && (v.past === undefined || isRange(v.past)) && (v.now === undefined || isRange(v.now))
   && (v.past_of === undefined || obj(v.past_of) && num(v.past_of.low_pct) && num(v.past_of.high_pct) && num(v.past_of.income_m) && text(v.past_of.end) && web(v.past_of.url))
   && (v.outlook === undefined || isRange(v.outlook) && num(v.outlook.low_pct) && num(v.outlook.high_pct) && num(v.outlook.value_m) && text(v.outlook.period))

@@ -1,26 +1,36 @@
 // The words and the reader's what-if behind "If it plays out" on the Screening panel (themeImpact.ts).
 // Run: npx tsx src/lib/themeImpact.test.ts
 import assert from 'node:assert/strict'
-import { change, changeSpan, impactHead, impactLines, partSpan, price, priceSpan, readPercent, ruleBy, salesCase, whyNone } from './themeImpact'
+import { change, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, price, priceSpan, readPercent, ruleUse, salesCase, whyNone } from './themeImpact'
 import type { CompanyImpact, ImpactDriver, ScreenImpact } from '../../../shared/theme-impact'
 import type { ScreenCompany } from '../../../shared/theme-screen'
 
 const page = { url: 'https://example.com/guide', publisher: 'Example', published: null, opened: '2026-12-31' }
 const driver: ImpactDriver = { name: 'Brent crude oil', unit: '$ a barrel', period: '2027 average', direction: 'down', low: 77, high: 85, agree: [{ name: 'A', value: 77 }, { name: 'B', value: 85 }], against: [], now: { value: 90.8, at: '2026-12-24', name: 'Wire', url: 'https://example.com/now' }, past: { value: 86.3, from: '2025-10-01', to: '2026-09-30', pages: [] } }
-const oil: CompanyImpact = { metric: 'Earnings after tax', basis: 'after_tax', currency: 'USD', by: 'company', year: '2026', says: 'x', gap: 'y', page, past: { low: -5580, high: -780 }, now: { low: -8280, high: -3480 } }
+const oil: CompanyImpact = { metric: 'Earnings', basis: 'after_tax', currency: 'USD', rule: { price: 'Brent', unit: '$ a barrel', per: 1, used: 13.8 }, year: '2026', says: 'x', gap: 'y', page, past: { low: -5580, high: -780 }, now: { low: -8280, high: -3480 } }
 
 // Amounts: the sign, the unit and no more figures than the rule carries.
 assert.deepEqual([change(-5580), change(780), change(-154.8), change(22.8, 'CAD'), change(999.6), change(120_000), change(4.26), change(0), change(-0.01), change(40, 'TWD')], ['−$5.6bn', '+$780m', '−$155m', '+C$23m', '+$1.0bn', '+$120bn', '+$4.3m', '$0m', '$0m', '+TWD 40m'])
 assert.equal(changeSpan({ low: -300, high: 1200 }), '−$300m to +$1.2bn'); assert.equal(changeSpan({ low: 50, high: 50 }), '+$50m', 'one forecast is one number')
 assert.equal(partSpan(-28.4, 3.6), '−28% to +4%'); assert.equal(partSpan(0.2, 0.3), '0%')
-assert.deepEqual([priceSpan(driver), price(90.8, '$ a barrel'), price(12837.07, '$ a tonne'), priceSpan({ low: 3875, high: 3875, unit: '$ an ounce' }), price(17.57, 'US cents a pound')], ['$77 to $85 a barrel', '$90.8 a barrel', '$12,837 a tonne', '$3,875 an ounce', '17.6 US cents a pound'])
+assert.deepEqual([priceSpan(driver), price(90.8, '$ a barrel'), price(12837.07, '$ a tonne'), priceSpan({ low: 3875, high: 3875, unit: '$ an ounce' }), price(17.57, 'US cents a pound'), price(0.01, '$ a gallon')], ['$77 to $85 a barrel', '$90.8 a barrel', '$12,837 a tonne', '$3,875 an ounce', '17.6 US cents a pound', '$0.01 a gallon'])
 
 // Each change says what it is measured from.
 assert.deepEqual(impactLines({ ...oil, past_of: { low_pct: -28, high_pct: -3.9, income_m: 20_000, end: '2026-09-30', url: 'https://www.sec.gov/x' } }, driver), [
-  { change: '−$5.6bn to −$780m', against: 'against the average of Oct 2025 to Sept 2026', part: '−28% to −4% of net income, year to 30 Sept 2026' },
-  { change: '−$8.3bn to −$3.5bn', against: 'against the price of 24 Dec, held for a year' }])
-assert.deepEqual(impactLines({ ...oil, past: undefined, now: undefined, outlook: { low: 131.6, high: 313.1, low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } }, driver), [{ change: '+$132m to +$313m', against: 'against its own 2027 outlook of $3.4bn', part: '+4% to +9%' }])
-assert.deepEqual([ruleBy(oil), ruleBy({ ...oil, by: 'our_sum', year: '2025' })], ['Company’s own rule, 2026 volumes', 'Our sum from its filing, 2025 volumes'])
+  { from: 'Against the past year', change: '−$5.6bn to −$780m', at: '$86.3 a barrel on average, Oct 2025 to Sept 2026', part: '−28% to −4% of net income, year to 30 Sept 2026' },
+  { from: 'Against the latest price', change: '−$8.3bn to −$3.5bn', at: '$90.8 a barrel on 24 Dec, held for a year' }])
+assert.deepEqual(impactLines({ ...oil, past: undefined, now: undefined, outlook: { low: 131.6, high: 313.1, low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } }, driver), [{ from: 'Against its 2027 outlook', change: '+$132m to +$313m', at: '$3.4bn, counted from $90.8 a barrel on 24 Dec', part: '+4% to +9%' }])
+assert.deepEqual([metricOf(oil), metricOf({ ...oil, metric: 'Fuel bill', basis: 'cost' }), metricOf({ ...oil, basis: 'not_stated' })], ['Earnings, after tax', 'Fuel bill, before tax', 'Earnings, before or after tax not stated'])
+
+// How far the rule was carried, its date, and what is marked on it.
+const used = (rule: Partial<CompanyImpact['rule']>, more: Partial<CompanyImpact> = {}): CompanyImpact => ({ ...oil, ...more, rule: { ...oil.rule, ...rule } })
+assert.deepEqual([ruleUse(oil), ruleUse(used({ price: 'jet fuel', unit: '$ a gallon', per: 0.01, used: 0.329 })), ruleUse(used({ price: 'fuel cost', unit: '%', per: 10, used: 15.2 }, { year: '2027' })), ruleUse(used({ unit: '$ an ounce', per: 100, used: 785, written: { low: 4500, high: 4500 }, at: { low: 3653, high: 4438 } }))],
+  ['2026 rule for $1 a barrel, used for up to $13.8', '2026 rule for $0.01 a gallon, used for up to $0.33', '2027 rule for 10%, used for up to 15%', '2026 rule for $100 an ounce, used for up to $785, written at $4,500 an ounce'])
+assert.deepEqual([pageDay({ ...page, published: '2026-01-30' }), pageDay({ ...page, published: '2026-11' }), pageDay(page), pageTitle({ ...page, place: 'p.3' })], ['30 Jan 2026', 'Nov 2026', 'no date', 'Example, p.3, no date'])
+const marks = (c: CompanyImpact) => impactFlags(c, driver).map((f) => `${f.tag}: ${f.why}`)
+assert.deepEqual(marks(oil), ['2026 rule: Written for 2026, used for 2027'])
+assert.deepEqual([marks({ ...oil, year: '2027' }), marks({ ...oil, year: '2027 to 2028' }), marks({ ...oil, year: '2026 to 2027' })], [[], [], []], 'a rule for the year of the price needs no mark')
+assert.deepEqual(marks(used({ price: 'liquids price', written: { low: 60, high: 70 }, at: { low: 77, high: 90.8 }, stretched: true }, { assumes: 'It moves by the same dollars', old: '2026 has ended' })), ['Stand-in: The rule is for liquids price. Assumed: It moves by the same dollars', 'Stretched: Written for $60 to $70 a barrel, used at $77 to $90.8 a barrel', 'Old rule: 2026 has ended'], 'an old rule is not also called one for another year')
 
 // The row above the funnel, and why a company has no number.
 const worked: ScreenImpact = { state: 'ok', driver, companies: { CVX: oil }, looked: { COP: { why: 'Its outlook gives no rule', page } } }
@@ -42,4 +52,4 @@ for (const [why, extra] of Object.entries({
   'a source that is closed': { sources: { sales: { from: 'finviz', at: '2026-12-30' }, margin: { from: 'finviz', at: '2026-12-30' } }, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18 } } },
 } as Record<string, Partial<ScreenCompany>>)) assert.equal(salesCase(co(extra), 10), null, why)
 assert.deepEqual([readPercent('-15'), readPercent('−15 %'), readPercent('+7,5'), readPercent(''), readPercent('-'), readPercent('-120'), readPercent('abc')], [-15, -15, 7.5, null, null, null, null])
-console.log('themeImpact: amounts, what a change is measured from, gaps, the what-if on sales')
+console.log('themeImpact: amounts, what a change is measured from, what a rule is marked with, gaps, the what-if on sales')

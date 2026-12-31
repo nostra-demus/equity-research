@@ -12,18 +12,20 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md section 12 states them for
      reason and its page why there is no number. Never both.
   3. The pieces of a past average follow each other without a gap and make exactly one year.
   4. A number restated in another unit equals the page's own number times a unit the price declares.
-  5. A rule is in dollars of a unit its price knows, or in percent. A percent rule says what ties it to the price.
-  6. The size of a rule stands in the words from its page. An `our_sum` rule equals its amount times the change, and
-     the amount stands in those words.
-  7. A page is https, on no site that bars programs, opened no later than today and not before it was published.
+  5. A rule is in dollars of a unit its price knows, or in percent. It names the price its page writes it for, and says
+     what ties the two exactly where that is another price.
+  6. The size of a rule and the price it is for stand in the words from its page. Only an after-tax rule in dollars can
+     be a part of net income.
+  7. A page is https, on no site that bars programs, opened no later than today and not before it was published. It is
+     the company's own or its regulator's, never a site that retells it, and a rule's page has a date.
   8. A company with a rule is not also in the list of those without one.
 
 Usage:
-    python3 scripts/validate_impact_map.py <impact_map.json>     # also notes prices the outlook board has no forecast for
+    python3 scripts/validate_impact_map.py <impact_map.json>     # also notes missing forecasts and rules that are old
     python3 scripts/validate_impact_map.py --selftest            # prove each rule can fail
 
 A missing forecast is a note and not a failure: the outlook board is refreshed on its own, and the screen then says that
-there is nothing to work from.
+there is nothing to work from. An old rule is one too: the screen marks it as old until somebody redoes it.
 
 Exit 0 = valid; 1 = violations printed; 2 = usage.
 """
@@ -43,6 +45,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_PATH = os.path.join(REPO, "frameworks", "screener", "impact_map.schema.json")
 # CLAUDE.md section 4: closed to programs. The last one lists numbers somebody else wrote and bars programs too.
 CLOSED_HOSTS = ("nseindia.com", "nseindia.in", "bseindia.com", "hkexnews.hk", "hkex.com.hk", "asx.com.au", "markitdigital.com", "finviz.com", "stockanalysis.com")
+# They retell what a company published, or keep a copy of it. The company's own page or its filing is the source.
+RETOLD_HOSTS = ("fool.com", "morningstar.com", "seekingalpha.com", "yahoo.com", "investing.com", "marketscreener.com", "stocktitan.net", "quartr.com", "fortune.com")
 TOO_STRONG = re.compile(r"\b(will (?:earn|gain|lose|rise|fall)|guaranteed|certain to|proven)\b", re.IGNORECASE)
 
 
@@ -70,7 +74,7 @@ def source_errors(where: str, source: dict, today: str) -> list[str]:
         host = ""
     if not host:
         errors.append(f"{where}: {source['url']!r} is not a web address")
-    errors += [f"{where}: {host} is closed to programs" for site in CLOSED_HOSTS if host == site or host.endswith("." + site)]
+    errors += [f"{where}: {host} {why}" for sites, why in ((CLOSED_HOSTS, "is closed to programs"), (RETOLD_HOSTS, "only retells what a company published")) for site in sites if host == site or host.endswith("." + site)]
     if day(source["opened"]) is None or source["opened"] > today:
         errors.append(f"{where}: opened on {source['opened']}, which is no day up to today")
     published = source["published"]
@@ -127,25 +131,22 @@ def rule_errors(company: dict, driver: dict) -> list[str]:
     errors = []
     if ("per" in rule) == ("per_pct" in rule) or ("per" in rule) != ("unit" in rule):
         return [f"{where}: a rule is for an amount in a unit, or for a percentage, and one of the two"]
-    size = rule.get("per", rule.get("per_pct"))
     if "per" in rule and rule["unit"] != driver["unit"] and rule["unit"] not in driver.get("units", {}):
         errors.append(f"{where}: the unit {rule['unit']!r} is not one of the price's units")
-    if "per_pct" in rule and "assumes" not in company:
-        errors.append(f"{where}: a rule in percent does not say what ties it to {driver['commodity']}")
-    if company["by"] == "our_sum":
-        amount = company.get("amount")
-        if amount is None or "per" not in rule:
-            errors.append(f"{where}: our own sum has no amount from the page")
-        else:
-            if not says(company["says"], amount["value"]):
-                errors.append(f"{where}: the amount {amount['value']} is not in the words from the page")
-            if abs(amount["value"] * size - rule["effect_m"]) > 0.005 * rule["effect_m"]:
-                errors.append(f"{where}: {amount['value']} times {size} is not {rule['effect_m']}")
-    else:
-        if "amount" in company:
-            errors.append(f"{where}: an amount belongs to our own sum only")
-        if not says(company["says"], rule["effect_m"]):
-            errors.append(f"{where}: the size {rule['effect_m']} is not in the words from the page")
+    own_price = driver["commodity"].lower().startswith(rule["price"].lower())
+    if own_price == ("assumes" in company):
+        errors.append(f"{where}: a rule for {rule['price']!r} {'needs nothing that' if own_price else 'does not say what'} ties it to {driver['commodity']}")
+    if rule["price"].lower() not in company["says"].lower():
+        errors.append(f"{where}: the price {rule['price']!r} is not in the words from the page")
+    written = rule.get("written")
+    if written and ("per" not in rule or written["low"] > written["high"]):
+        errors.append(f"{where}: the price the rule is written at is no range in the rule's unit")
+    if "of_net_income" in company and (company["basis"], rule["currency"]) != ("after_tax", "USD"):
+        errors.append(f"{where}: only an after-tax rule in dollars is a part of net income")
+    if not says(company["says"], rule["effect_m"]):
+        errors.append(f"{where}: the size {rule['effect_m']} is not in the words from the page")
+    if company["source"]["published"] is None:
+        errors.append(f"{where}: the page of the rule has no date")
     if "outlook" in company and not says(company["says"], company["outlook"]["value_m"]):
         errors.append(f"{where}: the outlook {company['outlook']['value_m']} is not in the words from the page")
     for key in ("says", "gap"):
@@ -192,8 +193,8 @@ def validate_impact(impact, schema=None, today: str | None = None) -> list[str]:
     return errors
 
 
-def notes(impact: dict, board: dict) -> list[str]:
-    """What the outlook board does not give today. The screen says the same, so this fails nothing."""
+def notes(impact: dict, board: dict, today: str) -> list[str]:
+    """What is missing or old today. The screen says the same, so this fails nothing."""
     rows = {row["commodity"]: row for theme in board.get("themes", []) for row in theme.get("price_outlook", [])}
     found = []
     for driver in impact["drivers"]:
@@ -204,7 +205,8 @@ def notes(impact: dict, board: dict) -> list[str]:
             found.append(f"price {driver['id']}: the outlook board gives it in {row['unit']!r}, not {driver['unit']!r}")
         elif not any(forecast["period"] == driver["period"] for forecast in row["forecasts"]):
             found.append(f"price {driver['id']}: the outlook board has no forecast for {driver['period']!r}")
-    return found
+    old = [company["tickers"][0] for company in impact["companies"] if "stale" in company or company["year"][-4:] < today[:4]]
+    return found + ([f"old rules, look for new ones: {', '.join(old)}"] if old else [])
 
 
 def selftest() -> int:
@@ -218,12 +220,12 @@ def selftest() -> int:
             {"period": "January to September 2026", "from": "2026-01-01", "to": "2026-09-30", "value": 13400, "source": page}]}],
         "themes": [{"theme_id": "grid", "driver": "copper", "direction": "up"}, {"theme_id": "rates", "none": "The path already holds it.", "source": page}],
         "companies": [
-            {"tickers": ["AAA", "AAA.L"], "name": "Alpha", "driver": "copper", "metric": "EBITDA", "basis": "ebitda", "by": "company", "year": "2027",
-             "rule": {"per": 0.1, "unit": "$ a pound", "effect_m": 1400, "currency": "USD", "moves": "with"}, "says": "Ten cents a pound is 1.4 billion dollars.", "gap": "Tax.", "source": page},
-            {"tickers": ["BBB"], "name": "Beta", "driver": "copper", "metric": "Copper bill", "basis": "cost", "by": "our_sum", "year": "2026", "amount": {"value": 4269, "unit": "million pounds"},
-             "rule": {"per": 0.01, "unit": "$ a pound", "effect_m": 42.69, "currency": "USD", "moves": "with"}, "says": "It bought 4,269 million pounds.", "gap": "Its own prices.", "source": page},
-            {"tickers": ["CCC"], "name": "Gamma", "driver": "copper", "metric": "Net income", "basis": "after_tax", "by": "company", "year": "2027", "outlook": {"value_m": 3365, "period": "2027"}, "assumes": "Wire follows copper",
-             "rule": {"per_pct": 10, "effect_m": 206, "currency": "USD", "moves": "against"}, "says": "10% is $206 million. It expects $3,365 million.", "gap": "Demand.", "source": page}],
+            {"tickers": ["AAA", "AAA.L"], "name": "Alpha", "driver": "copper", "metric": "EBITDA", "basis": "ebitda", "year": "2027",
+             "rule": {"price": "copper", "per": 0.1, "unit": "$ a pound", "effect_m": 1400, "currency": "USD", "moves": "with", "written": {"low": 5, "high": 7}}, "says": "Ten cents a pound of copper is 1.4 billion dollars.", "gap": "Tax.", "source": page},
+            {"tickers": ["BBB"], "name": "Beta", "driver": "copper", "metric": "Earnings", "basis": "after_tax", "of_net_income": True, "year": "2026",
+             "rule": {"price": "copper", "per": 0.01, "unit": "$ a pound", "effect_m": 43, "currency": "USD", "moves": "with"}, "says": "One cent a pound of copper is $43 million.", "gap": "Its own prices.", "source": page},
+            {"tickers": ["CCC"], "name": "Gamma", "driver": "copper", "metric": "Net income", "basis": "after_tax", "year": "2027", "outlook": {"value_m": 3365, "period": "2027"}, "assumes": "Wire follows copper",
+             "rule": {"price": "wire", "per_pct": 10, "effect_m": 206, "currency": "USD", "moves": "against"}, "says": "10% of wire is $206 million. It expects $3,365 million.", "gap": "Demand.", "source": page}],
         "looked": [{"tickers": ["DDD"], "name": "Delta", "driver": "copper", "why": "No rule", "source": page}],
     }
     failures: list[str] = []
@@ -260,10 +262,15 @@ def selftest() -> int:
     expect("percent of what", lambda m: gamma(m).pop("assumes"), "does not say what ties it")
     expect("a size the page does not have", lambda m: alpha(m)["rule"].update({"effect_m": 1500}), "is not in the words from the page")
     expect("an outlook the page does not have", lambda m: gamma(m)["outlook"].update({"value_m": 3635}), "the outlook 3635 is not in the words")
-    expect("a sum that is wrong", lambda m: beta(m)["rule"].update({"effect_m": 426.9}), "is not 426.9")
-    expect("an amount the page does not have", lambda m: beta(m)["amount"].update({"value": 4270}), "the amount 4270 is not in the words")
-    expect("our own sum of nothing", lambda m: beta(m).pop("amount"), "no amount from the page")
-    expect("an amount without a sum", lambda m: alpha(m).update({"amount": {"value": 1, "unit": "million pounds"}}), "belongs to our own sum only")
+    expect("another price without a word on it", lambda m: alpha(m)["rule"].update({"price": "wire"}), "does not say what ties it")
+    expect("its own price as a stand-in", lambda m: alpha(m).update({"assumes": "Copper follows copper"}), "needs nothing")
+    expect("a price the page does not have", lambda m: gamma(m)["rule"].update({"price": "cable"}), "the price 'cable' is not in the words")
+    expect("a range upside down", lambda m: alpha(m)["rule"].update({"written": {"low": 7, "high": 5}}), "is no range in the rule's unit")
+    expect("a price level for a rule in percent", lambda m: gamma(m)["rule"].update({"written": {"low": 5, "high": 7}}), "is no range in the rule's unit")
+    expect("EBITDA as net income", lambda m: alpha(m).update({"of_net_income": True}), "only an after-tax rule")
+    expect("Canadian dollars as net income", lambda m: beta(m)["rule"].update({"currency": "CAD"}), "only an after-tax rule")
+    expect("a rule without a date", lambda m: alpha(m)["source"].update({"published": None}), "has no date")
+    expect("a page that retells", lambda m: alpha(m)["source"].update({"url": "https://www.fool.com/x"}), "only retells")
     expect("a promise", lambda m: alpha(m).update({"gap": "It will earn more."}), "more than a rule can show")
     expect("a company twice", lambda m: m["companies"].append(copy.deepcopy(alpha(m))), "AAA on copper: listed twice")
     expect("with and without a rule", lambda m: m["looked"][0].update({"tickers": ["AAA.L"]}), "is also listed without one")
@@ -275,10 +282,16 @@ def selftest() -> int:
     for name, change, needle in (("no row", {"commodity": "Tin"}, "has no 'Copper'"), ("another unit", {"unit": "$ a pound"}, "not '$ a tonne'"), ("another year", {"forecasts": [{"period": "end of 2027"}]}, "no forecast for")):
         board = copy.deepcopy(outlook)
         board["themes"][0]["price_outlook"][0].update(change)
-        if not any(needle in note for note in notes(good, board)):
-            failures.append(f"note for {name}: expected {needle!r}, got {notes(good, board)}")
-    if notes(good, outlook):
-        failures.append(f"a full outlook board must bring no note, got {notes(good, outlook)}")
+        if not any(needle in note for note in notes(good, board, today)):
+            failures.append(f"note for {name}: expected {needle!r}, got {notes(good, board, today)}")
+    if notes(good, outlook, today):
+        failures.append(f"a full outlook board must bring no note, got {notes(good, outlook, today)}")
+    if notes(good, outlook, "2027-01-01") != ["old rules, look for new ones: BBB"]:
+        failures.append(f"a rule for a year that has ended must bring a note, got {notes(good, outlook, '2027-01-01')}")
+    late = copy.deepcopy(good)
+    alpha(late)["stale"] = "A newer one exists"
+    if notes(late, outlook, today) != ["old rules, look for new ones: AAA"]:
+        failures.append(f"a rule known to be out of date must bring a note, got {notes(late, outlook, today)}")
     if failures:
         print("FAIL selftest")
         for failure in failures:
@@ -308,7 +321,7 @@ def main(argv: list[str]) -> int:
         return 1
     print(f"OK   {rel} — {len(impact['drivers'])} prices, {sum('driver' in t for t in impact['themes'])} themes, {len(impact['companies'])} companies with a rule, {len(impact['looked'])} without one")
     try:
-        found = notes(impact, load_json(os.path.join(REPO, impact["outlook_board"])))
+        found = notes(impact, load_json(os.path.join(REPO, impact["outlook_board"])), datetime.date.today().isoformat())
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         found = [f"{impact['outlook_board']} could not be read: {error}"]
     for note in found:
