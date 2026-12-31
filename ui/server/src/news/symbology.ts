@@ -94,6 +94,9 @@ const DIRECTORY_SUFFIXES_BY_COUNTRY: Record<string, ReadonlySet<string>> = {
   EG: new Set(['CA']), AE: new Set(['DU', 'AD']),
 }
 
+/** The suffixes the directory gives the shares of a country, its main market first. None: it writes them bare, or we do not know. */
+export const directorySuffixes = (country: string): string[] => [...DIRECTORY_SUFFIXES_BY_COUNTRY[country] ?? []]
+
 /** Stable identity for one saved local listing. A country-proven Yahoo suffix is only a directory
  * spelling, so `NHY` and `NHY.OL` both become `NHY` when the saved country is Norway. Unknown or
  * conflicting countries keep the full spelling, and share-class dots such as `BRK.A` are untouched. */

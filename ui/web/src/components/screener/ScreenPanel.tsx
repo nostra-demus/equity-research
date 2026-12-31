@@ -9,7 +9,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSPr
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  LINK_LABEL, NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, hasLinks, inMarket, keepUnknown, levelWords, linkIn, linkNow, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, reasonFor, removeStep, runFunnel, scorecard, setStep, signOf,
+  LINK_LABEL, NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, hasLinks, inMarket, keepUnknown, levelWords, linkIn, linkNow, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, reasonFor, removeStep, runFunnel, oldPrices, scorecard, setStep, sharePrice, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Reason, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
@@ -163,6 +163,11 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const missing = data.scope.home.flatMap((h) => missingMarket(h) ?? [])
   if (data.scope.listed?.no_industry) missing.push(`${count(data.scope.listed.no_industry)} US companies whose industry the SEC’s files leave open. They are in no sector`)
+  const { stopped, listed, newest } = data.scope
+  // What a reader has to know about the whole list, in the line under the header.
+  const stated = [oldPrices(data.companies),
+    stopped && listed?.carried ? `${count(listed.carried)} US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.` : '',
+    stopped && !listed && newest ? `The list of US companies and their industries is the last one read from Finviz, on ${dayMonth(newest)}.` : ''].filter(Boolean)
   const [settings, setSettingsState] = useState<Settings>(() => {
     const kept = readSettings(store.read(settingsKey))
     if (store.read(strictKey)) return kept
@@ -323,7 +328,7 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {data.scope.stopped && (data.scope.listed || data.scope.newest) && <p className="screen__stopped">US share prices come from the SEC’s files and are two to six weeks old.{data.scope.listed ? !!data.scope.listed.carried && ` ${count(data.scope.listed.carried)} US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.` : ` The list of US companies and their industries is the last one read from Finviz, on ${dayMonth(data.scope.newest!)}.`}</p>}
+      {stated.length > 0 && <p className="screen__stopped">{stated.join(' ')}</p>}
       {checking && <CompanySources swarmId={swarmId} />}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
@@ -713,8 +718,10 @@ function Places({ c, data, sources }: { c: ScreenCompany; data: Loaded; sources:
 function Detail({ c, data, sources, settings }: { c: ScreenCompany; data: Loaded; sources: Sources; settings: Settings }) {
   const research = useOpenResearch()(c.ticker)
   const google = googleFinance(c)
+  const price = sharePrice(c)
   return (
     <div className="screen__detail">
+      {price && <p className="screen__price"><b>{price.price}</b> <span className="screen__from">{price.source}</span>{price.other && <> <span className="screen__differs">{price.other}</span></>}</p>}
       <div className="screen__links">
         {google && <a className="btn" href={google} target="_blank" rel="noreferrer">Google Finance ↗</a>}
         {research && <button type="button" className="btn" onClick={research}>Open research ▸</button>}
