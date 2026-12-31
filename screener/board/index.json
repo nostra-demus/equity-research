@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:55:05Z",
+  "generated_at": "2026-12-31T06:04:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -95,6 +95,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-335",
+      "headline": "Hindustan Copper eyes Chilean mines, targets three-fold production increase by 2030",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/hindustan-copper-eyes-chilean-mines-targets-three-fold-production-increase-by-2030/article71875393.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:56:31Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Hindustan Copper announced a major strategic expansion plan to triple production capacity by 2030 through international asset acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hindustan Copper announced a major strategic expansion plan to triple production capacity by 2030 through international asset acquisition.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hindustan Copper",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-329",
+      "headline": "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/raymond-share-price-subsidiary-jk-maini-global-aerospace-acquires-germany-deharde-gmbh-airbus-supply-chain-20063254.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:49:01Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Raymond subsidiary to acquire Deharde GmbH for 20 crore INR.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Raymond subsidiary to acquire Deharde GmbH for 20 crore INR.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Raymond",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1783,92 +1881,6 @@
         "regulatory"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-191",
-      "headline": "Trump Signs Order to Prohibit Money Transfers to Somalia",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-signs-order-to-prohibit-money-transfers-to-somalia",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:54:14Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "A prohibition on money transfers to Somalia is a significant regulatory action affecting financial flows and regional stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A prohibition on money transfers to Somalia is a significant regulatory action affecting financial flows and regional stability.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-166",
-      "headline": "Trump imposes 15% tariff on refined copper imports from January 2027",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/commodities/trump-imposes-15-tariff-on-refined-copper-imports-from-january-2027/article71875215.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:29:26Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The imposition of a 15% tariff on refined copper imports will increase costs for downstream manufacturers and disrupt global supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The imposition of a 15% tariff on refined copper imports will increase costs for downstream manufacturers and disrupt global supply chains.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -375468,9 +375480,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2507,
-    "news_picked_today": 386,
-    "news_dropped_today": 1998
+    "news_seen_today": 2751,
+    "news_picked_today": 404,
+    "news_dropped_today": 2224
   },
   "book_momentum": {
     "live_count": 8,
