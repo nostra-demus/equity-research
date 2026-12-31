@@ -74,7 +74,7 @@ def extract_step_10b1_block(md_text):
     return "\n".join(lines[start:end])
 
 
-def write_fixture(root, business_type, primary_valuation_method):
+def write_fixture(root, business_type, primary_valuation_method, track=None):
     os.makedirs(root, exist_ok=True)
     rec = {
         "ticker": "TEST", "decision_date": PRE_CUTOFF_DATE, "decision": "Watchlist",
@@ -102,6 +102,12 @@ def write_fixture(root, business_type, primary_valuation_method):
         json.dump(rec, f)
     with open(os.path.join(root, "final_thesis.md"), "w", encoding="utf-8") as f:
         f.write(THESIS)
+    if track:  # check BX reads the two modules' own files; W's cases have neither, so BX stays N/A for them
+        for sub, name, text in (("business-model", "02_business-identity.md", "identity\n"),
+                                ("valuation", "00_valuation-data-triage.md", f"| Business type track | {track} | x | y |\n")):
+            os.makedirs(os.path.join(root, sub), exist_ok=True)
+            with open(os.path.join(root, sub, name), "w", encoding="utf-8") as f:
+                f.write(text)
 
 
 def run_block(block_path, run_root):
@@ -138,6 +144,12 @@ def main():
         print("  [XX] full.md Step 10B.1 check W call does NOT gate on `_live_date` "
               "(a pre-SECTOR_DATE rerun would bypass the §16 sector-valuation-method check)")
 
+    if re.search(r"eval_bx_sector_method_inputs\(\s*_live_date\s*,", block):
+        print("  [ok] full.md Step 10B.1 check BX call gates on `_live_date`")
+    else:
+        bad += 1
+        print("  [XX] full.md Step 10B.1 check BX call is missing or does NOT gate on `_live_date`")
+
     # (name, business_type, primary_valuation_method, must-be-present, must-be-absent)
     cases = [
         ("Bank on FCFF DCF (forbidden)", "Bank / lender", "FCFF DCF", [W_MSG], []),
@@ -172,6 +184,27 @@ def main():
                 bad += 1
                 print(f"  [XX] pre-cutoff folder, {name}: expected present={must!r} absent={mustnot!r}\n"
                       f"       GATE: {gl!r}")
+        # Check BX through the same live block. Its landing date is moved back so the wiring is proven
+        # before the date arrives, not after; the date itself is pinned by `eval.py selftest`.
+        early = os.path.join(tmp, "step10b1_bx.py")
+        needle = "import sector_valuation_checks as svc\n"
+        assert block.count(needle) == 1, "the svc import moved — update this test"
+        with open(early, "w", encoding="utf-8") as f:
+            f.write(block.replace(needle, needle + "svc.BX_DATE = '2026-01-01'\n"))
+        bx_cases = [
+            ("blank fields", None, None, "Y — Financial", ["names no business type", "names no method"], []),
+            ("a lender under a label W does not know", "Digital finance platform", "EV/EBITDA", "Y — Financial",
+             ["§16 valuation method: 00_valuation-data-triage.md"], [W_MSG]),
+            ("a clean operating company", "Generic operating company", "FCFF DCF", "Y — Operating", [],
+             ["§16 valuation method", "names no business type", "names no method"]),
+        ]
+        for index, (name, bt, pvm, track, must, mustnot) in enumerate(bx_cases):
+            run_root = os.path.join(tmp, f"bx{index}", f"TEST_{PRE_CUTOFF_DATE}")
+            write_fixture(run_root, bt, pvm, track)
+            gl = gate_line(run_block(early, run_root))
+            ok = bool(gl) and all(m in gl for m in must) and all(m not in gl for m in mustnot)
+            bad += not ok
+            print(f"  [{'ok' if ok else 'XX'}] check BX live, {name}" + ("" if ok else f": {gl!r}"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

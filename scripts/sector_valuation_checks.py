@@ -43,6 +43,10 @@ Both callers treat a non-empty list as a violation and `None`/`[]` as no violati
 Check BJ (§16 "no double-charging a quality gap", `eval_bj_quality_double_count`) lives here too — same
 §16 valuation-method doctrine, same two callers, same return convention. See its section below.
 
+Check BX (`eval_bx_sector_method_inputs`) closes the two ways W could be passed without being answered:
+leaving one of its two fields blank, and labelling the company or the method as something W does not
+recognise. See its section below W.
+
 Check BN (§9 "the base rate must match the CLAIM's unit", `eval_bn_reverse_dcf_base_rate_unit`) also lives
 here. It judges the valuation module's reverse-DCF orb, with the same two callers and the same return
 convention. See its section at the end of this file.
@@ -152,6 +156,124 @@ def eval_w_sector_valuation(business_type, primary_valuation_method):
             for fm in fmethods:
                 if fm in pvm_norm and fm not in hits: hits.append(fm)
     return hits
+
+
+# ── Check BX — the sector-method rule cannot be passed by a blank or a relabel ────────────────────
+# W reads two free-text fields the master writes, and nothing else. So W is silent when either is blank
+# (DECISION_LEDGER.md §5 requires both on runs ≥ 2026-06-18; nothing enforced it — issue #751), and it is
+# silent when the label avoids its keywords: a lender filed as "Digital financial-services platform" may
+# be priced on EV/EBITDA with W reporting clean. The finish-gate's repair pass could also clear a W hit by
+# rewriting the label alone (issue #750). The label does move: EMAAR_2026-07-03 is "Generic operating
+# company" and EMAAR_2026-07-10, the same company a week later, is "REIT / real estate".
+#
+# BX therefore judges the call against facts the master does not write. The valuation module classifies the
+# company itself, in a closed five-word vocabulary, before any value exists: the "Business type track" row of
+# 00_valuation-data-triage.md, and `business_type` in valuation_summary.json. Where either says Financial or
+# REIT, the Method Map (valuation/MODULE_RULES.md) binds whatever the record's label says, and two facts in
+# the sidecar show what the value was really built on: a weighted case multiplied on EBITDA / EBIT / sales at
+# enterprise level, and (Financial only) a weighted DCF discounted at a WACC instead of a cost of equity.
+#
+# Deliberately NOT judged: whether the classification is right, a label that merely differs from the track,
+# and FCFF used on a REIT but described as something else (a REIT sidecar can carry a WACC as context).
+BX_DATE = "2027-01-02"
+_BX_TRACK_FORBIDDEN = {"financial": _FIN_INSTITUTION_FORBIDDEN, "reit": _REIT_FORBIDDEN}
+_BX_TRACKS = ("operating", "financial", "reit", "commodity", "holding")
+_BX_TRACK_ROW = re.compile(r"^\s*\|[\s*]*business type track\b[^|]*\|([^|]*)\|", re.I | re.M)
+_BX_TRACK_CELL = re.compile(r"^y(?:es)?\s*[—–:-]\s*(" + "|".join(_BX_TRACKS) + r")\b", re.I)
+_BX_PLACEHOLDER = re.compile(r"^(?:(?:n\s*/?\s*a|tbd|unknown|null|none|not)\b|[\W_]+$)", re.I)
+# SECTOR_OVERLAYS.md gives this row EV/EBITDA; the Method Map's "Financial" row is "bank / insurer".
+_BX_FEE_BUSINESS = re.compile(r"\basset manager\b|\bexchange\b", re.I)
+_BX_EV_METRIC = re.compile(r"ebit|\bsales\b|\brevenues?\b", re.I)
+
+
+def valuation_track(triage_md, sidecar):
+    """{source: track} for each valuation-module artifact that names one of the five Method Map types. The
+    triage cell must LEAD with the word ("Y — Financial"): older rows hold a bare "Y" and put the answer in
+    prose ("Operating ... not a financial or REIT"), where a keyword search would read the denial as the answer."""
+    out = {}
+    row = _BX_TRACK_ROW.search(triage_md) if isinstance(triage_md, str) else None
+    cell = _BX_TRACK_CELL.match(row.group(1).replace("*", "").strip()) if row else None
+    if cell:
+        out["00_valuation-data-triage.md"] = cell.group(1).lower()
+    bt = sidecar.get("business_type") if isinstance(sidecar, dict) else None
+    if isinstance(bt, str) and bt.strip().lower() in _BX_TRACKS:
+        out["valuation_summary.json"] = bt.strip().lower()
+    return out
+
+
+def _bx_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x
+
+
+def eval_bx_sector_method_inputs(judged_date, record, identity_md, triage_md, sidecar):
+    """Core of check BX. None = N/A (pre-gate, not a record, a refusal to rate, or neither module ran);
+    [] = clean; [...] = violations. `identity_md` / `triage_md` are the texts of business-model/02 and
+    valuation/00 (None when that module did not run, which DECISION_LEDGER.md §5 allows to leave its field "").
+
+    Message prefixes are the finish-gate's routing keys (`/research:full` 10B.1a): "valuation_summary.json:"
+    goes to the file's only writer, "§16 valuation method:" may not be cleared by relabelling."""
+    if not (isinstance(judged_date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", judged_date)
+            and judged_date >= BX_DATE and isinstance(record, dict)):
+        return None
+    decision = record.get("decision")
+    if isinstance(decision, str) and decision.strip().lower().startswith("insufficient data"):
+        return None
+    if not isinstance(identity_md, str) and not isinstance(triage_md, str):
+        return None
+
+    def text(key):
+        v = record.get(key)
+        v = v.strip() if isinstance(v, str) else ""
+        return "" if _BX_PLACEHOLDER.search(v) else v
+
+    out = []
+    label, method = text("business_type"), text("primary_valuation_method")
+    if isinstance(identity_md, str) and not label:
+        out.append(f"decision_record.json business_type={record.get('business_type')!r} names no business type, so the "
+                   f"sector ↔ method rule cannot be applied — copy the classification from "
+                   f"business-model/02_business-identity.md (\"Generic operating company\" when no overlay matches)")
+    if isinstance(triage_md, str) and not method:
+        out.append(f"decision_record.json primary_valuation_method={record.get('primary_valuation_method')!r} names no "
+                   f"method, so nothing can check that it is valid for this kind of business — copy the \"Dominant "
+                   f"valuation method\" from valuation/99_valuation-synthesis.md")
+    elif method and not headline_method(method).strip():
+        out.append(f"decision_record.json primary_valuation_method={method!r} names only cross-checks or exclusions — "
+                   f"state the method the call is priced on")
+    if not isinstance(triage_md, str):
+        return out
+
+    tracks = valuation_track(triage_md, sidecar)
+    if not tracks and isinstance(sidecar, dict):
+        out.append(f"valuation_summary.json: business_type={sidecar.get('business_type')!r} is not one of Operating / "
+                   f"Financial / REIT / Commodity / Holding, and 00_valuation-data-triage.md does not name one either")
+    bound = {t: [src for src, tt in tracks.items() if tt == t] for t in _BX_TRACK_FORBIDDEN if t in tracks.values()}
+    if "financial" in bound and _BX_FEE_BUSINESS.search(label.split("(", 1)[0]):
+        del bound["financial"]
+    already = set(eval_w_sector_valuation(label, method) or [])  # W reports these itself
+    norm = re.sub(r"[^a-z0-9]+", "", headline_method(method).lower())
+    for track, sources in bound.items():
+        who = f"{' and '.join(sources)} classif{'y' if len(sources) > 1 else 'ies'} the company as {track.upper() if track == 'reit' else 'Financial'}"
+        hits = [fm for fm in _BX_TRACK_FORBIDDEN[track] if fm in norm and fm not in already]
+        if hits:
+            out.append(f"§16 valuation method: {who}, but primary_valuation_method={method!r} uses {hits!r}, which the "
+                       f"Business-Type Method Map bars (record label: {label or 'blank'!r})")
+        if not isinstance(sidecar, dict):
+            continue
+        cases = sidecar.get("scenarios")
+        for s in cases if isinstance(cases, list) else []:
+            if not isinstance(s, dict) or s.get("set_membership") == "sensitivity" or not _bx_num(s.get("multiple")):
+                continue
+            basis = " / ".join(s[k] for k in ("metric_basis", "multiple_basis") if isinstance(s.get(k), str))
+            if (s.get("basis") or sidecar.get("basis")) == "ev" and _BX_EV_METRIC.search(basis):
+                out.append(f"§16 valuation method: {who}, but the {s.get('label')!r} case in valuation_summary.json is "
+                           f"priced on an enterprise-value multiple ({basis})")
+        rates, weights = sidecar.get("discount_rate"), sidecar.get("method_weights")
+        if track == "financial" and isinstance(rates, dict) and isinstance(weights, dict):
+            wacc, w = rates.get("wacc"), weights.get("dcf")
+            if _bx_num(wacc) and _bx_num(w) and w > 0 and wacc != rates.get("cost_of_equity"):
+                out.append(f"§16 valuation method: {who}, but the weighted DCF in valuation_summary.json is discounted "
+                           f"at a WACC ({wacc}) — a lender's or insurer's equity is valued directly at its cost of equity")
+    return out
 
 
 # ── Check BJ — §16 "no double-charging a quality gap" ─────────────────────────────────────────────
