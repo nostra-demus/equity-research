@@ -12,13 +12,14 @@ import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { WireConfig } from '../../lib/wire'
 import { hasLeadingCompanies } from '../../lib/leadingCompanies'
-import { boardAgeDays, boardCounts, missedRefresh, sourceGroups, voteWords } from '../../lib/themeDesk'
+import { LABEL_KIND, boardAgeDays, boardCounts, minorityViews, missedRefresh, sourceGroups, voteWords } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, formatLooseDate, themeTally, withHypeCycle, type InvestorTheme, type ThemeBoard, type ThemeBoardRead, type TrustedSource,
 } from '../../../../shared/theme-board'
 import { WireProvider } from '../wire/WireContext'
 import { AgreementBar } from './AgreementBar'
 import { CompanyView } from './CompanyView'
+import { MINORITY_TITLE, MinorityView } from './Dissent'
 import { EventDetail } from './EventDetail'
 import { HypeCycleView } from './HypeCycleView'
 import { LeadingCompanies } from './LeadingCompanies'
@@ -32,7 +33,7 @@ const REFRESH_MS = 5 * 60_000
 /** A board older than this is still shown, with a plain note that it is due a refresh. */
 const STALE_DAYS = 14
 
-type Overview = 'hype' | 'prices' | 'companies' | 'sources'
+type Overview = 'hype' | 'prices' | 'companies' | 'minority' | 'sources'
 type Pane = { kind: 'theme'; id: string } | { kind: Overview }
 
 /** The views over the whole board, in bar order. A view shows only when the board carries what it draws. */
@@ -40,11 +41,12 @@ const OVERVIEWS: { kind: Overview; label: string; icon: string }[] = [
   { kind: 'hype', label: 'All themes on the hype cycle', icon: 'M1 13 C4 13 5 1 7.5 1 S10 10 13 10.5 S18 6 23 5.5' },
   { kind: 'prices', label: 'Where prices are heading', icon: 'M12 1v12M16 3.5h6M12 7H4M16 10.5h3' },
   { kind: 'companies', label: 'Leading companies worldwide', icon: 'M3 13V6h5v7M10 13V1h5v12M17 13V4h4v9' },
+  { kind: 'minority', label: MINORITY_TITLE, icon: 'M3 3h11M3 7h11M3 11h11M18 11h3' },
   { kind: 'sources', label: 'Sources we read', icon: 'M3 2.5h18M3 7h18M3 11.5h12' },
 ]
-function overviewsOf(board: ThemeBoard) {
+function overviewsOf(board: ThemeBoard, minority: boolean) {
   const carries: Record<Overview, boolean> = {
-    hype: withHypeCycle(board) !== null, prices: board.themes.some((t) => t.price_outlook), companies: hasLeadingCompanies(board), sources: true,
+    hype: withHypeCycle(board) !== null, prices: board.themes.some((t) => t.price_outlook), companies: hasLeadingCompanies(board), minority, sources: true,
   }
   return OVERVIEWS.filter((o) => carries[o.kind])
 }
@@ -230,7 +232,9 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
   checkRunning: boolean
   more: { label: string; onOpen: () => void } | null
 }) {
-  const overviews = useMemo(() => overviewsOf(board), [board])
+  const tallies = useMemo(() => new Map(board.themes.map((t) => [t.theme_id, themeTally(t, board.sources)])), [board])
+  const minority = useMemo(() => minorityViews(board, tallies), [board, tallies])
+  const overviews = useMemo(() => overviewsOf(board, minority !== null), [board, minority])
   const hypeBoard = useMemo(() => withHypeCycle(board), [board])
   const [wanted, setPaneState] = useState<Pane>(() => savedPane(swarmId) ?? { kind: 'theme', id: board.themes[0]?.theme_id ?? '' })
   // A remembered view the board no longer carries gives way to the first theme, never to an empty pane.
@@ -243,7 +247,6 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
 
   const groups = useMemo(() => sourceGroups(board, trusted), [board, trusted])
   const counts = useMemo(() => boardCounts(groups), [groups])
-  const tallies = useMemo(() => new Map(board.themes.map((t) => [t.theme_id, themeTally(t, board.sources)])), [board])
   const numbers = useMemo(() => new Map(board.themes.map((t, i) => [t.theme_id, i + 1])), [board])
 
   // A refreshed board may have dropped the theme on screen — fall back to the first one rather than a blank pane.
@@ -290,7 +293,7 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
           ))}
         </div>
 
-        <div className="tdesk__listhead" id="tdesk-list-label">{board.themes.length} themes</div>
+        <div className="tdesk__listhead"><span id="tdesk-list-label">{board.themes.length} themes</span><span title={LABEL_KIND.note}>{LABEL_KIND.bar}</span></div>
         <ol className="tdesk__list" aria-labelledby="tdesk-list-label">
           {board.themes.map((t, i) => {
             const tally = tallies.get(t.theme_id)!
@@ -331,6 +334,8 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
           <PriceOverview board={board} onOpenTheme={openTheme} />
         ) : pane.kind === 'companies' ? (
           <LeadingCompanies board={board} onOpenTheme={openTheme} />
+        ) : pane.kind === 'minority' && minority ? (
+          <MinorityView board={board} tallies={tallies} minority={minority} onOpenTheme={openTheme} />
         ) : pane.kind === 'sources' ? (
           <ThemeSourcesView swarmId={swarmId} board={board} groups={groups} counts={counts} refreshCommand={refreshCommand} />
         ) : theme ? (

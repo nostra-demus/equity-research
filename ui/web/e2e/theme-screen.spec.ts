@@ -187,7 +187,7 @@ test('a step with no scale is picked by its groups, and adoption shows the curve
 test('no news is not a clean record, and an open filter says what it measures and from where', async ({ page, context }) => {
   await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, co('HUSH', { in_news: false })] } }))
   await expect(row(page, 'Bad governance news')).toHaveAccessibleName('Bad governance news, Governance · past 90 days, None: 4 left, 1 removed, incl. 1 not known')
-  await expect(panel(page).getByText('2 pass all 4 filters that are on, 2 have something not known')).toBeVisible()
+  await expect(panel(page).getByText('2 passed, 2 not known')).toBeVisible()
   await row(page, 'Bad governance news').click()
   await expect(step(page, 'Bad governance news').locator('.screen__tile')).toHaveText(['3News, none bad', '1Bad report', '✓1Not known'])
   await expect(step(page, 'Bad governance news').locator('.screen__facts')).toContainText('No important news on the company')
@@ -209,6 +209,9 @@ test('news that was not read is not a result, and the page asks again', async ({
   let answer: ThemeScreenRead = { ...screen, companies: blank, news: { state: 'reading', days: 0, reports: 0, newest: null } }
   await open(page, context, () => ({ json: answer }))
   await expect(step(page, 'Bad governance news').locator('.screen__kept')).toHaveText('News not read yet')
+  // Then nobody has passed. What holds for all of them stands once over the list, and a row says only what is its own.
+  const kept = panel(page).getByRole('list', { name: 'Kept, something not known for all: Bad governance news' })
+  await expect(kept.locator('.screen__coname')).toHaveCount(4); await expect(kept.locator('.screen__gaps')).toHaveText(['Not known: Return on capital'])
   await row(page, 'Bad governance news').click()
   await expect(step(page, 'Bad governance news').locator('.screen__facts')).toContainText('News not read yet: 4')
   answer = { ...answer, news: { state: 'old', days: 90, reports: 50_000, newest: '2026-12-24T09:00:00Z' } }
@@ -256,6 +259,31 @@ test('the tick on what AI undercuts says what it is and what it removes, and a f
   await row(page, 'Price to earnings').click()
   const loss = step(page, 'Price to earnings').locator('.screen__tile--loss')
   await expect(loss).toHaveText('1Lose money, removed'); await expect(loss.locator('.screen__tick')).toHaveCount(0); expect(await loss.evaluate((e) => e.tagName)).toBe('SPAN')
+})
+
+test('a company that passed stands apart from one that is only kept, in the list, the table and the file', async ({ page, context }) => {
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, co('HUSH', { in_news: false }), co('TORN', { sources: { ...BOTH, return: { ...FILED, agrees: false, other: 9, other_at: '2026-12-30' } } })] } }))
+  // BEST and MINE have a number for every filter that is on. Of the others each says which filter it did not pass.
+  const passed = panel(page).getByRole('list', { name: 'Passed every filter that is on' }); const kept = panel(page).getByRole('list', { name: 'Kept, something not known' })
+  await expect(passed.locator('.screen__coname')).toHaveText(['BEST Works', 'MINE Works'])
+  await expect(passed.locator('.screen__gaps')).toHaveCount(0)
+  await expect(kept.locator('.screen__cobtn').filter({ hasText: 'GAPS' }).locator('.screen__gaps')).toHaveText('Not known: Return on capital')
+  await expect(kept.locator('.screen__cobtn').filter({ hasText: 'HUSH' }).locator('.screen__gaps')).toHaveAttribute('title', 'Kept, not passed: Bad governance news (no news to go by)')
+  await expect(kept.locator('.screen__cobtn').filter({ hasText: 'TORN' }).locator('.screen__gaps')).toHaveAttribute('title', 'Kept, not passed: Return on capital (two sources disagree)')
+  // At an open step only what was asked so far counts against a company. HUSH lacks news, and that comes later.
+  await row(page, 'Return on capital').click()
+  await expect(kept.locator('.screen__coname')).toHaveText(['GAPS Works', 'TORN Works'])
+  await row(page, 'Return on capital').click()
+  // In the table those that passed stay first in every order.
+  await panel(page).getByRole('button', { name: 'Full screen' }).click()
+  const table = panel(page).getByRole('table'); const order = table.locator('tbody th')
+  const parts = ['Passed every filter that is on', /^BEST/, /^MINE/, 'Kept, something not known', /^GAPS/, /^HUSH/, /^TORN/]
+  await expect(order).toHaveText(parts)
+  await table.getByRole('button', { name: 'Return on capital' }).click()
+  await expect(order.first()).toHaveText('Passed every filter that is on'); await expect(order.nth(3)).toHaveText('Kept, something not known')
+  const [file] = await Promise.all([page.waitForEvent('download'), panel(page).getByRole('button', { name: 'Download' }).click()])
+  const text = fs.readFileSync((await file.path())!, 'utf8')
+  expect(text).toMatch(/\nBEST Works,[^\n]*,Passes all,/); expect(text).toMatch(/\nHUSH Works,[^\n]*,Not known: Bad governance news,/)
 })
 
 test('the score counts what is not known, and a number that is too old says so', async ({ page, context }) => {
@@ -665,7 +693,7 @@ test('full screen: a table to sort, search and download; Escape goes back', asyn
 test('the panel hides to a tab, stays hidden, and leaves the theme readable on a smaller window', async ({ page, context }) => {
   await open(page, context)
   await panel(page).getByRole('button', { name: 'Hide the panel' }).click()
-  const tab = page.getByRole('button', { name: 'Open Screening, 3 left' })
+  const tab = page.getByRole('button', { name: 'Open Screening, 2 pass, 1 not known' })
   await expect(tab).toBeVisible()
   await page.reload()
   await expect(tab).toBeVisible()

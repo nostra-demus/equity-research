@@ -14,12 +14,13 @@ import { useOpenResearch } from '../../lib/useOpenResearch'
 import { HypePlot } from './HypePlot'
 import { HypeMiniCurve, HypeReadingsTable } from './HypeReadings'
 import { AgreementBar, AgreementCounts } from './AgreementBar'
+import { DissentSection } from './Dissent'
 import { SizeProof } from './LeadingCompanies'
 import { PriceOutlookSection } from './PriceOutlook'
 import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
 import { changeWords, formatPrice, middleOf, priceCalls } from '../../lib/priceOutlook'
-import { agreementWords, clickGlide, countingNotes, factIsDue, foldedCount, SOURCE_KIND_GROUP_LABEL, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, viewTags, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { agreementWords, clickGlide, countingNotes, dissentOf, factIsDue, foldedCount, LABEL_KIND, SOURCE_KIND_GROUP_LABEL, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, viewTags, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   HYPE_AGREEMENT_LABEL, HYPE_AGREEMENT_MEANING, HYPE_RANGE_LABEL, HYPE_VOTE_RULE, OWN_HYPE_CYCLE_TAG, isCombinedBoard, movedByWords, movedWords, rangeWidth, sourceCount,
   sourceCountWords, themeReadings,
@@ -39,6 +40,7 @@ const SECTOR_FILING_NOTE = 'Our own filing under the standard industry groups (G
 
 const SECTIONS = [
   { id: 'changing', label: 'What is changing' },
+  { id: 'against', label: 'Who disagrees' },
   { id: 'prices', label: 'Price forecasts' },
   { id: 'sectors', label: 'Who gains, who loses' },
   { id: 'companies', label: 'Companies named' },
@@ -151,7 +153,8 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   // The second angle and the kind of company list follow the board: what it does not carry is not shown.
   const prices = theme.price_outlook ?? []
   const leading = theme.companies.some((c) => c.proof_of_scale)
-  const sections = SECTIONS.filter((s) => (s.id === 'hype' ? hype : s.id === 'prices' ? prices.length > 0 : true))
+  const dissent = useMemo(() => dissentOf(theme, board.sources), [theme, board.sources])
+  const sections = SECTIONS.filter((s) => (s.id === 'hype' ? hype : s.id === 'prices' ? prices.length > 0 : s.id === 'against' ? dissent : true))
   // Our own hype cycle: the readings behind this theme's place. Empty for any other kind of place.
   const combinedBoard = !!hypeBoard && isCombinedBoard(hypeBoard)
   const readings = hypeBoard && hype?.basis === 'combined' ? themeReadings({ hype_cycle: hype }, hypeBoard.hype_cycle_reference) : []
@@ -180,6 +183,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
             <dd className="treader__held">
               <span className="treader__heldtop">
                 <span className={`tdesk__label tdesk__label--${theme.consensus}`} title={`${CONSENSUS_MEANING[theme.consensus]} ${countingNotes(tally)}`.trim()}>{CONSENSUS_LABEL[theme.consensus]}</span>
+                <span className="treader__tag treader__tag--first" title={LABEL_KIND.note}>{LABEL_KIND.tag}</span>
                 <AgreementBar tally={tally} size="full" />
               </span>
               <AgreementCounts tally={tally} />
@@ -215,7 +219,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
       </header>
 
       <nav className="treader__jump" aria-label="Sections of this theme">
-        {sections.map((s) => <button key={s.id} type="button" onClick={(e) => jump(s.id, clickGlide(e))}>{s.id === 'companies' && leading ? 'Leading companies' : s.label}</button>)}
+        {sections.map((s) => <button key={s.id} type="button" onClick={(e) => jump(s.id, clickGlide(e))}>{s.id === 'companies' && leading ? 'Leading companies' : s.id === 'against' && !dissent?.disagree.length && !dissent?.notCounted.length ? 'Risks they name' : s.label}</button>)}
       </nav>
 
       <section id="treader-changing" className="treader__section treader__two">
@@ -238,6 +242,8 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
           </ul>
         )}
       </section>
+
+      {dissent && <DissentSection dissent={dissent} theme={theme} board={board} tally={tally} onAll={(click) => { setFilter('challenges'); jump('views', clickGlide(click)) }} />}
 
       {prices.length > 0 && (
         <section id="treader-prices" className="treader__section">
