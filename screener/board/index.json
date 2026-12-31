@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T20:03:23Z",
+  "generated_at": "2026-12-31T20:15:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-733",
@@ -489,6 +489,55 @@
           "name": "Anan",
           "ticker": null,
           "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-759",
+      "headline": "FCC authorizes Starcloud to send 88,000 data center satellites into orbit",
+      "headline_en": null,
+      "url": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/",
+      "source_name": "GeekWire",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T19:45:43Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The FCC authorization for a large number of satellites for data centers represents a significant expansion of infrastructure in the data center and satellite communication sectors.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The FCC authorization for a large number of satellites for data centers represents a significant expansion of infrastructure in the data center and satellite communication sectors.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Starcloud",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -1966,55 +2015,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-194",
-      "headline": "Summit Midstream Raises Its 2026 EBITDA Guidance",
-      "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2026/12/30/summit-midstream-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T04:11:15Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Summit Midstream raised its 2026 EBITDA guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Summit Midstream raised its 2026 EBITDA guidance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Summit Midstream",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375707,9 +375707,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 26750,
-    "news_picked_today": 1875,
-    "news_dropped_today": 17823
+    "news_seen_today": 27001,
+    "news_picked_today": 1907,
+    "news_dropped_today": 18042
   },
   "book_momentum": {
     "live_count": 8,
