@@ -121,7 +121,8 @@ const reader = (feed: PriceFeed, listings: QuoteSubject[], answer: (symbols: str
   await reader('cnbc', list, quote, file).run()
   const spoilt = reader('cnbc', list, (symbols) => { if (symbols.includes('T60')) throw new Error('quote.cnbc.com answered HTTP 400.'); return { FormattedQuoteResult: { FormattedQuote: quote(symbols).FormattedQuoteResult.FormattedQuote.map((q) => ({ ...q, last: '21', last_time: '2026-12-31' })) } } }, file, NOW + 13 * 3_600_000)
   const others = await spoilt.run()
-  assert.deepEqual([spoilt.asked.length, others.got!.prices.T0.price, others.got!.prices.T60.price, others.got!.prices.T60.at.slice(0, 10), others.got!.prices.T119.price, others.status.error], [4, 21, 20, '2026-12-30', 21, null])
+  assert.deepEqual([spoilt.asked.length, others.got!.prices.T0.price, others.got!.prices.T60.price, others.got!.prices.T60.at.slice(0, 10), others.got!.prices.T119.price], [4, 21, 20, '2026-12-30', 21])
+  assert.match(others.status.error ?? '', /HTTP 400.*50 of 120 shares, T50 to T99/, 'and the list of sources says so')
   // What is a no, and what is not.
   assert.deepEqual([401, 403, 429, 451, 400, 404, 408, 414, 425, 500].map(isNo), [true, true, true, true, false, false, false, false, false, false])
   assert.deepEqual(['<html>', ' Too Many Requests', '', '{"a":', ' [1,'].map(isPage), [true, true, false, false, false])

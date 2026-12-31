@@ -83,8 +83,8 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
         source.check()
         const asked = all.slice(i, i + most); const why = error instanceof Error ? error.message : String(error)
         if (ODD.test(why)) {
-          console.warn(`[${spec.name}] ${why} Asked for: ${asked.join(' ')}`)
           for (const symbol of asked) odd.add(symbol)
+          source.missed(`${why} It would not take a request for ${asked.length} of ${all.length} shares, ${asked[0]} to ${asked.at(-1)}.`)
         } else {
           if (NO.test(why)) leaveAlone(dir, feed, clock())
           if (!found.size) throw error
