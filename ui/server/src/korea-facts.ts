@@ -183,7 +183,9 @@ export function accountsOf(code: string, sheets: Sheets): Accounts | null {
     const balance = get(later, 'BS') ?? get(year, 'BS')
     const last = (names: string[]) => { const v = names.map((name) => balance?.items[name]?.[0] ?? null).find((v) => v !== null); return typeof v === 'number' ? { now: v } : undefined }
     const sales = full.money ? undefined : of(REVENUE, 'PL'); const cost = of(COST, 'PL', true)
-    const plant = of(PLANT, 'CF', true)
+    const plant = of(PLANT, 'CF', true); const rights = of(RIGHTS, 'CF', true)
+    // Patents and software that were bought, for a sum that cannot be told: what went out in all is not known then either.
+    const more = !rights && [later, year].some((report) => get(report, 'CF')?.items[RIGHTS[0]])
     const sold = !full.money && newest ? newest.items[REVENUE[0]] : undefined
     // In a first quarter the three months are the whole year so far.
     const [three, three_before] = !sold ? [null, null] : sold[2] !== null || later![5] !== '1' ? [sold[2], sold[3]] : [sold[0], sold[1]]
@@ -195,7 +197,7 @@ export function accountsOf(code: string, sheets: Sheets): Accounts | null {
     const book = {
       start: new Date(Date.parse(end) - 364 * DAY_MS).toISOString().slice(0, 10), end, currency: full.currency, shares, sales,
       gross: of(GROSS, 'PL') ?? (sales && cost ? { now: sales.now - cost.now } : undefined), operating: of(OPERATING, 'PL'), profit: of(PROFIT, 'PL'),
-      equity: last(EQUITY), later: last(LATER), cash: of(CASH, 'CF'), capex: plant && { now: plant.now + (of(RIGHTS, 'CF', true)?.now ?? 0) }, dividends: of(DIVIDENDS, 'CF', true),
+      equity: last(EQUITY), later: last(LATER), cash: of(CASH, 'CF'), capex: plant && !more ? { now: plant.now + (rights?.now ?? 0) } : undefined, dividends: of(DIVIDENDS, 'CF', true),
       ...(newest ? { months: three !== null && three_before !== null ? { now: three, prior: three_before } : null } : {}),
     }
     return { book: Object.fromEntries(Object.entries(book).filter(([, v]) => v !== undefined)) as unknown as Book, ...(newest && before ? { before } : {}) }

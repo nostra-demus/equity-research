@@ -92,6 +92,8 @@ try {
   const months = { file: 'x', companies: { '005930': { name: '삼성전자', market: '', group: { end: '2026-09-30', currency: 'KRW', items: { [plant]: [-45 * T, -40 * T, null, null], [flow]: [90 * T, 50 * T, null, null] } } } } } as Sheets[string]
   const flows = accountsOf('005930', { ...sheets, '2026_3Q_CF': months })!.book
   assert.deepEqual([flows.capex, flows.cash], [{ now: 55 * T }, { now: 110 * T }], 'what was paid has a minus in one file and none in the other')
+  months.companies['005930'].group!.items['ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities'] = [3 * T, null, null, null]
+  assert.equal(accountsOf('005930', { ...sheets, '2026_3Q_CF': months })!.book.capex, undefined, 'a part that cannot be told is not nothing')
   const bank = accountsOf('105560', sheets)!.book
   assert.deepEqual([bank.profit, bank.sales, bank.months, Math.round(bank.shares! / 1e6)], [{ now: 5.8 * T + 5.6 * T - 5.1 * T }, undefined, null, 361], 'the form for banks has no months of last year, and they come from last year’s file')
   const { ['2025_3Q_PL']: _, ...without } = sheets

@@ -9,12 +9,13 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { EUROPE, FUND_HOLDINGS_PAGE, RATE_PAGES, createEuropeFacts, europeCompanies, filingsIndex, holdingSets, isLei, newestFilings, priceNow, readBook, readHoldings, type Account, type HeldShare } from '../src/europe-facts'
+import { EUROPE, EUROPE_LISTINGS, FUND_HOLDINGS_PAGE, RATE_PAGES, createEuropeFacts, europeCompanies, filingsIndex, holdingSets, isLei, newestFilings, priceNow, readBook, readHoldings, type Account, type HeldShare } from '../src/europe-facts'
 import { DOLLAR, inDollars } from '../src/fed-rates'
 import { CLOSES_PAGE, type Close } from '../src/sec-market'
 import { companyFacts } from '../src/theme-screen'
 import type { SourceStatus } from '../src/source-store'
 import type { SourceStatusRow } from '../../shared/source-status'
+import { yahooSymbols } from '../src/news/yahoo-quote'
 import { zip } from './zip-file'
 
 const now = Date.parse('2026-12-30T08:00:00Z')
@@ -30,6 +31,7 @@ const RR_LEI = '213800EC7997ZBLZJH69'; const SU_LEI = '969500A1YF1XUYYXS284'
   for (const c of EUROPE) assert.ok(isin(c.isin) && c.name && c.industry && /^[A-Z0-9-]+\.(L|PA|MI|MC|AS|BR|LS|IR|ST|CO|HE|OL|VI|AT)$/.test(c.ticker) && (!c.us || /^[A-Z]{4,5}$/.test(c.us)), JSON.stringify(c))
   for (const key of ['ticker', 'isin', 'name', 'us'] as const) { const all = EUROPE.flatMap((c) => c[key] ?? []); assert.equal(new Set(all).size, all.length, `every ${key} once`) }
   assert.ok(EUROPE.length > 300)
+  for (const l of EUROPE_LISTINGS) assert.deepEqual(yahooSymbols(l), [l.ticker], 'every market has its symbol, Dublin and Athens too')
   assert.equal(EUROPE.find((c) => c.ticker === 'RR.L')!.isin, RR); assert.equal(EUROPE.find((c) => c.ticker === 'SU.PA')!.isin, SU)
   assert.deepEqual([RR_LEI, SU_LEI, '213800EC7997ZBLZJH68', '', 'N/A'].map(isLei), [true, true, false, false, false])
 }
