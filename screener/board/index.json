@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:57:13Z",
+  "generated_at": "2026-12-31T04:05:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -92,6 +92,55 @@
           "name": "Samsung SDI",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-182",
+      "headline": "Yes Bank shares fall 5% after board approves SMBC controlling stake in Rs 69,928 crore deal. What are Nomura, others saying?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/yes-bank-shares-drop-4-after-board-approves-smbc-controlling-stake-in-rs-69928-crore-deal-what-are-nomura-others-saying/articleshow/137187459.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T03:52:27Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Yes Bank shares fell 5% following board approval of a controlling stake sale to SMBC in a Rs 69,928 crore deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Yes Bank shares fell 5% following board approval of a controlling stake sale to SMBC in a Rs 69,928 crore deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1839,60 +1888,6 @@
       "companies": [
         {
           "name": "ICICI Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-062",
-      "headline": "IRFC signs ₹8,000-cr loan agreements with NTPC Mining, Sinnar Thermal Power",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/irfc-signs-8000-cr-loan-agreements-with-ntpc-mining-sinnar-thermal-power/article71875069.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:23:48Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "IRFC signed loan agreements totaling 8,000 crore rupees with NTPC Mining and Sinnar Thermal Power.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "IRFC signed loan agreements totaling 8,000 crore rupees with NTPC Mining and Sinnar Thermal Power.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IRFC",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "NTPC Mining",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -375348,9 +375343,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1156,
-    "news_picked_today": 194,
-    "news_dropped_today": 962
+    "news_seen_today": 1201,
+    "news_picked_today": 210,
+    "news_dropped_today": 991
   },
   "book_momentum": {
     "live_count": 8,
