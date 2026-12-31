@@ -60,6 +60,16 @@ for (const module of graph.modules) {
       if (!deps.has(input)) problems.push(`${agent.key} reads ${input} but its UPSTREAM_INPUTS line does not name it`)
     }
 
+    //    The same holds for an earlier orb named only in the working steps, such as a method line to
+    //    read from the triage.
+    for (const [, target, stem] of body.matchAll(/(?:([a-z-]+)\/)?(\d\d_[a-z0-9-]+)(?:\.md)?`/g)) {
+      const input = `${stem}.md`
+      if ((target && target !== module.name) || input === file || deps.has(input)) continue
+      const layer = layerOf.get(input)
+      const problem = `${agent.key} reads ${input} but its UPSTREAM_INPUTS line does not name it`
+      if (layer !== undefined && layer < agent.layer && !problems.includes(problem)) problems.push(problem)
+    }
+
     // 3. What an orb waits for must finish first.
     for (const input of deps) {
       const layer = layerOf.get(input)

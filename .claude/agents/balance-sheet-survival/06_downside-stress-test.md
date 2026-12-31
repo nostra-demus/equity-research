@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/06_downside-stress-test.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_capital-structure-and-leverage.md`, `02_maturity-wall-and-refinancing.md`, `03_liquidity-runway.md`, `04_coverage-and-covenants.md`, `05_off-balance-sheet-and-contingencies.md`, `07_financial-institution-solvency.md` (the baseline for a bank, insurer or lender; a "Not applicable" stub otherwise). Optionally cross-module: `business-model/10_external-dependency.md` (how deep the cycle can cut), `earnings/03_margin-drivers.md` (downside margin), `earnings/06_earnings-quality.md` (cash-backed EBITDA).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line that picks the test), `01_capital-structure-and-leverage.md`, `02_maturity-wall-and-refinancing.md`, `03_liquidity-runway.md`, `04_coverage-and-covenants.md`, `05_off-balance-sheet-and-contingencies.md`, `07_financial-institution-solvency.md` (the baseline for a bank, insurer or lender; a "Not applicable" stub otherwise). Optionally cross-module: `business-model/10_external-dependency.md` (how deep the cycle can cut), `earnings/03_margin-drivers.md` (downside margin), `earnings/06_earnings-quality.md` (cash-backed EBITDA).
 
 # FRAMEWORK CHECK (do this first)
 
