@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:30:48Z",
+  "generated_at": "2026-12-31T08:06:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -86,6 +86,56 @@
       "event_types": [
         "guidance_change",
         "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dallah Health",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-475",
+      "headline": "‎Dallah Health sees 1.5–2% revenue drop in 2027",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1964817",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T09:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Dallah Health guides to a 1.5–2% revenue decline in 2027, a quantified guidance cut.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dallah Health guides to a 1.5–2% revenue decline in 2027, a quantified guidance cut.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change",
+        "earnings_revenue_margin"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1689,6 +1739,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-432",
+      "headline": "ICICI Lombard General Insurance Company Limited: ICICI Lombard General Insurance Company Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_15479_WebXMLFile_20261231_124252649.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T07:12:54Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICICI Lombard General Insurance Company Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-321",
       "headline": "Yes Bank Shares Fall 6% After Board Approves SMBC's ₹53,180 Crore Capital Infusion Plan",
       "headline_en": null,
@@ -1787,129 +1886,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-402",
-      "headline": "Vedanta Aluminium Metal Limited: Vedanta Aluminium Metal Limited has informed the Exchange regarding 'Submission of Letter of Offer for the Buy Back of Equity Shares of Vedanta Aluminium Metal Limited (the Company )'.",
+      "inbox_id": "INB-20261231-484",
+      "headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
       "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/VAML_31122026122114_VAMLSEIntimationSubmissionofLOFDec312026signed.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:51:23Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta Aluminium Metal Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-405",
-      "headline": "Urban Company Limited: Urban Company Limited has informed the Exchange about Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Receipt of order from GST Authorities",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/URBANCO_31122026121511_SE_Disclosure_GST_Order_UC_30122026.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:45:40Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Urban Company Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-397",
-      "headline": "Sahajanand Medical Technologies Ltd (545001): Sahajanand Medical Technologies Limited has informed the Exchange about the receipt of a Demand order in Form GST DRC-07 dated December 30, 2026, under section 73 of the Karnataka Goods and Services Tax Act, 2017/ Central Goods and Services Tax Act, 2017/ Integrated Goods and Services Tax Act, 2017 by the Office of the Deputy Commissioner, DGSTO-2, Bengaluru, Karnataka.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b7cdcee4-a353-457d-a8b3-e803f6326f04.pdf",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
       "source_name": "BSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:32:23Z",
+      "found_at": "2026-12-31T07:58:38Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
+      "prelim_note": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
+      "triage_reason": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 50,
         "source_tier": 8,
         "scope": 6,
         "event": 6,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1923,8 +1924,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Sahajanand Medical Technologies Ltd",
-          "ticker": null,
+          "name": "Quess Corp Ltd",
+          "ticker": "539978",
           "listing_country": "IN"
         }
       ],
@@ -334084,6 +334085,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0a413fed5537",
+      "idea_version": "IDEAV-6abeb0ec0cc44b20",
+      "idea_version_started_at": "2026-12-31T08:05:53Z",
+      "ticker": "QUESS",
+      "company": "Quess Corp Ltd",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An order has been passed by the Dispute Resolution Panel against Quess Corp Ltd, which could negatively impact its financial standing.",
+      "why_now": "The order was passed recently, making its financial implications immediate.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b023224cb383"
+      ],
+      "primary_source_event_id": "EVT-b023224cb383",
+      "source_headlines": [
+        "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel"
+      ],
+      "source_headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-31T07:58:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T08:05:53Z",
+      "updated_at": "2026-12-31T08:05:53Z",
+      "decay_at": "2027-01-01T19:58:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8a985b6b86ea",
       "idea_version": "IDEAV-2968aceeb66f7144",
       "idea_version_started_at": "2026-12-30T00:29:55Z",
@@ -335934,76 +336007,6 @@
       "surfaced_at": "2026-12-28T13:26:37Z",
       "updated_at": "2026-12-28T13:26:37Z",
       "decay_at": "2026-12-29T23:05:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b59b08f5af7b",
-      "idea_version": "IDEAV-dfd42816d802fcaf",
-      "idea_version_started_at": "2026-12-28T08:18:32Z",
-      "ticker": "PRY.MI",
-      "company": "Prysmian",
-      "exchange": "Milan",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Prysmian is acquiring TKH Group's optical fiber business for EUR225 million, which will consolidate its market share in the high-growth fiber optic cable sector.",
-      "why_now": "The acquisition was announced on December 28, 2026, and is expected to be accretive to earnings as it integrates the new assets.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5e21e32af17c"
-      ],
-      "primary_source_event_id": "EVT-5e21e32af17c",
-      "source_headlines": [
-        "Prysmian To Acquire TKH Group's Optical Fiber Business For EUR225 Mln"
-      ],
-      "source_headline": "Prysmian To Acquire TKH Group's Optical Fiber Business For EUR225 Mln",
-      "source_url": "https://www.nasdaq.com/articles/prysmian-acquire-tkh-groups-optical-fiber-business-eur225-mln",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T07:16:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T08:18:32Z",
-      "updated_at": "2026-12-28T08:18:32Z",
-      "decay_at": "2026-12-29T19:16:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338671,14 +338674,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 540,
     "shown_count": 497,
-    "hidden_count": 44,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 22
       },
       "short": {
         "total_count": 271,
@@ -338688,12 +338691,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3210,
+      "evicted_count": 3211,
       "oldest_retained_at": "2026-12-11T13:41:31Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1998,
-          "oldest_retained_at": "2026-12-17T03:43:28Z"
+          "evicted_count": 1999,
+          "oldest_retained_at": "2026-12-17T04:20:48Z"
         },
         "short": {
           "evicted_count": 1216,
@@ -341969,8 +341972,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T19:16:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T07:49:06Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -375653,8 +375656,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3822,
-    "live_count": 70,
+    "surfaced_total": 3823,
+    "live_count": 71,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375673,9 +375676,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13108,
-    "news_picked_today": 565,
-    "news_dropped_today": 7603
+    "news_seen_today": 13841,
+    "news_picked_today": 699,
+    "news_dropped_today": 8202
   },
   "book_momentum": {
     "live_count": 8,

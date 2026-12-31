@@ -244,12 +244,11 @@ export function symbolCandidates(subject: QuoteSubject): string[] {
 // ---- currency + minor-unit normalisation ----
 
 // London quotes in PENCE and says so, returning "GBp" where the major unit is "GBP". Because it
-// SELF-DECLARES, it can be normalised safely: divide by 100 and compare as GBP. Venues that quote a
+// SELF-DECLARES, it can be normalised safely: divide by 100 and compare as GBP. Yahoo declares the cents
+// of Johannesburg ("ZAc") and the agorot of Tel Aviv ("ILA") the same way. Venues that quote a
 // minor unit WITHOUT declaring it (agorot under a plain "ILS") cannot be detected this way and are
 // deliberately not special-cased — the plausibility gate is what stops those.
-const MINOR_UNIT_DIVISOR: Record<string, { major: string; divisor: number }> = {
-  GBP_MINOR: { major: 'GBP', divisor: 100 },
-}
+const MINOR_UNITS: Record<string, string> = { GBp: 'GBP', ZAc: 'ZAR', ILA: 'ILS' }
 
 /** Upper-cased ISO code. Note this INTENTIONALLY loses the GBp/GBP case distinction, so callers that
  *  care about minor units must use `resolveUnits` instead of comparing normalised codes. */
@@ -261,8 +260,8 @@ export const normCurrency = (c: string | null | undefined): string => String(c ?
  */
 export function resolveUnits(rowCurrency: string): { currency: string; divisor: number } {
   const raw = String(rowCurrency ?? '').trim()
-  if (raw === 'GBp' || raw.toUpperCase() === 'GBX') return { currency: MINOR_UNIT_DIVISOR.GBP_MINOR.major, divisor: MINOR_UNIT_DIVISOR.GBP_MINOR.divisor }
-  return { currency: raw.toUpperCase(), divisor: 1 }
+  const major = MINOR_UNITS[raw] ?? (raw.toUpperCase() === 'GBX' ? 'GBP' : undefined)
+  return major ? { currency: major, divisor: 100 } : { currency: raw.toUpperCase(), divisor: 1 }
 }
 
 // ---- the name gate ----
@@ -340,7 +339,7 @@ export function plausibleScale(price: number, entry: number | null | undefined):
  * unit) or the reason this candidate is refused.
  */
 export function gateRow(
-  row: CnbcRow,
+  row: Pick<CnbcRow, 'last' | 'currency' | 'name' | 'asOf'>,
   subject: QuoteSubject,
   nowMs: number,
   maxAgeDays: number,

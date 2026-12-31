@@ -130,6 +130,8 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   every: number
   /** The longest wait after a failed read, and the wait at once where the source refuses us. */
   retry: number
+  /** What a no of this source looks like, where its first one is taken: it is not asked a second time, and left alone for `retry`. */
+  no?: RegExp
   valid: (value: unknown) => value is T
   /** A file from before a change of what is read: it stays in use, and the next read is due at once. */
   outdated?: (value: T) => boolean
@@ -180,6 +182,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     asked++
     try { return await request() }
     catch (first) {
+      if (spec.no?.test(String(first))) { refused = true; throw first }
       await wait(10 * GAP_MS); if (stopped()) throw first
       try { return await request() } catch (error) { if (/HTTP (403|429)/.test(`${first} ${error}`)) refused = true; throw error }
     }
