@@ -1,13 +1,13 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-12T05:51:55Z",
+  "archived_at": "2026-12-31T00:10:04Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-54f8bd977a9e",
-    "idea_version": "IDEAV-4a200c5d83f9b3de",
-    "idea_version_started_at": "2026-12-09T06:28:54Z",
-    "ticker": "KMI",
-    "company": "Kinder Morgan",
+    "idea_id": "IDEA-47d6ca173e9c",
+    "idea_version": "IDEAV-12de008e4affb669",
+    "idea_version_started_at": "2026-12-28T01:32:22Z",
+    "ticker": "CCL",
+    "company": "Carnival Corporation",
     "exchange": "NYSE",
     "ticker_verified": true,
     "listing_verified": true,
@@ -15,15 +15,15 @@
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "short",
     "pair_with": null,
-    "reason": "The company provided downward guidance for its fiscal year 2027 adjusted earnings per share, suggesting margin or volume headwinds.",
-    "why_now": "The guidance revision was issued today, December 9, 2026.",
-    "conviction": 70,
+    "reason": "The breach of sensitive customer booking data increases litigation risk and potential reputational damage, which typically weighs on near-term margins.",
+    "why_now": "The breach was reported on December 27, 2026, with the impact on customer trust likely to manifest in upcoming booking cycles.",
+    "conviction": 50,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 67,
+    "trade_score": 60,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 21,
+      "impact": 14,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -51,26 +51,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-179879c034e1"
+      "EVT-c5a0ba1439d7"
     ],
-    "primary_source_event_id": "EVT-179879c034e1",
+    "primary_source_event_id": "EVT-c5a0ba1439d7",
     "source_headlines": [
-      "Kinder Morgan Sees Lower FY27 Adjusted EPS"
+      "Scammers have Carnival's Princess customers' real booking details"
     ],
-    "source_headline": "Kinder Morgan Sees Lower FY27 Adjusted EPS",
-    "source_url": "https://www.nasdaq.com/articles/kinder-morgan-sees-lower-fy27-adjusted-eps",
-    "source_name": "Nasdaq",
-    "materiality_max": 100,
-    "newest_source_at": "2026-12-09T05:32:36Z",
+    "source_headline": "Scammers have Carnival's Princess customers' real booking details",
+    "source_url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
+    "source_name": "TheStreet",
+    "materiality_max": 86,
+    "newest_source_at": "2026-12-27T23:37:14Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-09T06:28:54Z",
-    "updated_at": "2026-12-09T06:28:54Z",
-    "decay_at": "2026-12-10T17:32:36Z",
+    "surfaced_at": "2026-12-28T01:32:22Z",
+    "updated_at": "2026-12-28T01:32:22Z",
+    "decay_at": "2026-12-29T11:37:14Z",
     "status": "live",
     "promoted_signal_id": null
   }
