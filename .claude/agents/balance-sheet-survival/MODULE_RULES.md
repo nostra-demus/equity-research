@@ -286,6 +286,7 @@ When data is missing or weak, these hard caps override an agent's own scoring. T
 | Covenant headroom relies on assumed covenant-EBITDA addbacks | Covenant headroom max 60 |
 | HoldCo has material debt but upstreaming constraints unclear | Solvency strength max 70 |
 | *Financial framework:* capital ratio or its requirement not disclosed (for a lender with no regulatory ratio: no covenant, support agreement or leverage target disclosed either) | Solvency strength and Covenant headroom = "Not assessable"; Overall usefulness max 60 |
+| *Financial framework:* capital disclosed for one regulated entity, profit or loans only for the whole group, and the entity still passes the stress | Downside resilience = "Not assessable"; verdict not better than Adequate |
 | *Financial framework:* no bad-loan and provision data (insurer: no reserve-development data) | Solvency strength max 50; Downside resilience = "Not assessable" |
 | *Financial framework, bank or lender:* no LCR / NSFR and no asset-liability maturity table (for a lender without deposits: no table of loan repayments due) | Liquidity runway max 50 |
 | *Financial framework, insurer:* no disclosure of liquid assets against policy values that can be surrendered (life) or against claims due within 12 months (non-life) | Liquidity runway max 50 |

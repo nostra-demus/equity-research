@@ -177,6 +177,7 @@ If specialists disagreed on a number or direction, list the disagreement, the so
 | Covenant headroom relies on assumed covenant-EBITDA addbacks | | Covenant headroom | max 60 |
 | HoldCo has material debt but upstreaming constraints unclear | | Solvency strength | max 70 |
 | *Financial:* capital ratio or its requirement not disclosed (no regulatory ratio: no covenant, support agreement or leverage target either) | | Solvency strength; Covenant headroom | Not assessable; usefulness max 60 |
+| *Financial:* capital known for one entity, profit or loans only for the group, and the entity still passes the stress | | Downside resilience; verdict | Not assessable; not better than Adequate |
 | *Financial:* no bad-loan and provision (or reserve) data | | Solvency strength; Downside resilience | max 50; Not assessable |
 | *Bank or lender:* no LCR / NSFR and no asset-liability maturity table (no deposits: no table of loan repayments due) | | Liquidity runway | max 50 |
 | *Insurer:* no liquid assets against surrender values (life) or claims due within 12 months (non-life) | | Liquidity runway | max 50 |
