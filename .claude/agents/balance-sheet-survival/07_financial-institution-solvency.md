@@ -65,6 +65,7 @@ A non-English disclosure is read and translated, not logged as a gap (CLAUDE.md 
 2. Identify the regulator, the accounting standard, and whether figures are consolidated or for the bank / insurer alone. Capital ratios are often published on both. Never put a standalone ratio against a consolidated requirement. **Several regulated entities, no group requirement** (a holding company with banks in several countries): give each regulated entity its own row in Section 1, name the tightest, and show the parent's own free cash as money that could be put in, never as capital already there. Say which share of group loans the tightest entity holds.
 3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert **every** gap into money with that ratio's own denominator: `headroom in currency = (actual ratio − required ratio) × denominator`. The denominator is risk-weighted assets for CET1, Tier 1 and total capital; total exposure for the leverage ratio; the required capital for an insurer's solvency ratio (US risk-based capital: the level the ratio is quoted against, company action or authorised control; the first is twice the second, so name it and never set a ratio on one against a requirement on the other). **The tightest ratio is the one with the smallest gap in money**, not in basis points: one loss hits all of them, and a basis point is worth a different amount on each. That amount is the loss the institution can take before restrictions begin.
    **No regulator sets a capital ratio** (most captive finance arms, many leasing and finance companies): the binding requirement is what its lenders and its parent agreed. Take, in this order, the financial covenants in its credit agreements, the support agreement with the parent (minimum net worth, minimum coverage, what the parent must pay and when), then its own published leverage target, labelled as a target. If it has none of the three, say "no binding capital requirement disclosed", show equity ÷ total assets and the loss that would use up the equity, and apply the cap for an undisclosed requirement.
+   **A regulated lender can owe its lenders more than its regulator asks.** Add a row for every borrowing covenant in `04` (under Mixed, in the arm's own agreements): capital ratio, debt ÷ net worth, bad loans. If a covenant leaves less room than the regulatory ratio, it is the tightest.
    **Turn a ceiling round before using the formula.** The formula is for a minimum. A maximum debt ÷ net worth of 10 to 1 is a minimum net worth ÷ debt of 10%: gap in currency = net worth − (debt ÷ limit), on the covenant's own definition of net worth. Putting the debt multiple itself into the formula gives nonsense (Caterpillar Financial, end of 2025: a real gap of $0.7bn reads as $60bn).
    **An interest-coverage covenant is a limit on one year's profit, not on capital.** Its gap in currency is `(actual − minimum) × interest expense`, the fall in yearly pre-tax profit before interest that trips it. Give it its own row and compare it with the capital gap: at a finance arm it can bind first.
 4. **Earnings that absorb losses first.** Pre-provision profit (income before bad-loan charges and tax) is the first line of defence. State it for the latest year and as a share of loans.
@@ -171,11 +172,11 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Worst yearly credit cost on record (and the year) | | | |
 | Unrealised losses not in the ratio, after tax | | | |
 | Liquid assets, after pledged amounts | | | |
-| Uninsured deposits | | | |
+| Total deposits / of which uninsured | | | |
 | Market funding due within 12 months | | | |
 | Undrawn commitments that cannot be cancelled (`05`) | | | |
 | Lender without deposits: loan repayments due within 12 months; undrawn committed facilities and the covenants attached | | | |
-| Interest-coverage covenant: actual, minimum, yearly interest expense | | | |
+| Every borrowing covenant: actual, limit, its denominator (interest cover: yearly interest expense; bad loans: gross loans) | | | |
 | Yearly growth in the tightest ratio's denominator, and retained profit | | | |
 | Deferred tax assets that depend on future profits, and how much already comes out of core capital | | | |
 
@@ -196,7 +197,7 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Policy value that can be surrendered (life) or claims expected to be paid (non-life) within 12 months, and liquid assets after pledged amounts | | | |
 | Deferred tax assets that depend on future profits, and how much already comes out of capital | | | |
 
-Mark every blank "Not proven from available data" and name the cap it triggers. Every row must cover the same set of businesses. If capital is disclosed for one regulated entity and profit or loans only for the whole group, say so in the Basis column: `06` then labels its result a bound on a mixed basis.
+Mark every blank "Not proven from available data" and name the cap it triggers. Every row must cover the same set of businesses. If capital is disclosed for one regulated entity and profit or loans only for the whole group, say so in the Basis column, and look for the entity's own accounts: without them `06` can show that the entity fails, never that it survives.
 
 ## 7. Mixed framework only: the Finance Arm and Its Parent
 

@@ -132,7 +132,7 @@ Margin of safety (discount to base fair value) and downside-to-bear (loss to the
 
 # SELF-CHECK
 
-- [ ] No case needs more revenue than the ceiling in `business-model/13`, and a late-cycle or peak position uses trough margins in the cyclical bear (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
+- [ ] No case needs more revenue than the ceiling in `business-model/13` (a price-taking producer: no case sells more than its capacity, and a price away from mid-cycle is cited), and a late-cycle or peak position uses trough margins in the cyclical bear (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Every method's value and confidence is pulled from `02`–`06`, not re-derived.
 - [ ] Method weights are justified by reliability for THIS company and sum to 100% across value-producing methods. If the published base-case point departs from the mechanically-weighted blend, the departure and its reason (a disclosed lens swap or a stated conservative adjustment) are stated — never a silent re-anchor that makes the weights decorative.
 - [ ] Reverse-DCF is used as a cross-check, not a weighted value.

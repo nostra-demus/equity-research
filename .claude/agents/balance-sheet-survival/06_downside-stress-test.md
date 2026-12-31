@@ -119,7 +119,7 @@ If floating exposure is immaterial or no working-capital data exists, still incl
 
 ## 2F. Capital and Funding Stress (Financial framework, and the finance arm of a Mixed company)
 
-Take every input from `07`'s Section 6. If its Basis column shows capital and profit covering different sets of businesses, scale profit and loans to the regulated entity's share where that share is disclosed; where it is not, run the case, label it "mixed basis: flatters the result", and let it support no verdict better than Adequate. If an input is missing, mark the cases that need it "Not assessable", name the input, and do not fill it with an assumption.
+Take every input from `07`'s Section 6. If its Basis column shows capital and profit covering different sets of businesses, scale profit and loans to the regulated entity's share where that share is disclosed; where it is not, the case credits the regulated entity with earnings it may never receive, so it can prove failure and nothing else. If the entity falls below its requirement even with those earnings, report that. If it passes, write "Not assessable: capital and profit cover different businesses", give no break point, name the entity accounts that would settle it, and mark downside resilience "Not assessable". The verdict then rests on today's gap, asset quality and funding, and is not better than Adequate. If an input is missing, mark the cases that need it "Not assessable", name the input, and do not fill it with an assumption.
 
 | Metric | Base | Moderate credit loss (worst year on record, for one year) | Severe credit loss (worst year on record, for three years) | Rate shock (unrealised losses taken in full) | Combined (severe loss + rate shock + funding outflow) |
 |---|---:|---:|---:|---:|---:|
@@ -130,6 +130,7 @@ Take every input from `07`'s Section 6. If its Basis column shows capital and pr
 | Tightest capital ratio | | | | | |
 | Above the all-in requirement? | | | | | |
 | Above the bare minimum? | | | | | |
+| Every borrowing covenant met? (name the first that fails) | | | | | |
 
 - Hold pre-provision profit flat only in the moderate case. In the severe and combined cases cut it by a stated share and say why: income falls in the same downturn that brings the losses.
 - **If the institution has no bad year on record** (a young lender, or a book mostly built since the last downturn), its own history understates the loss. Use the worst year of its country's banking system or of a named, similar lender, cite it, and label the case "borrowed history".
@@ -155,7 +156,7 @@ For an insurer take the inputs from `07` Section 6's insurer table and replace t
 
 **Growth case, every Financial or Mixed run:** no loss at all, denominator growing at its latest yearly rate, last year's profit kept. State the year in which the tightest ratio reaches its requirement. A company that passes every loss case and fails this one within three years depends on new capital or slower growth.
 
-**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × that ratio's own denominator`, with the unrealised losses from `07` Section 3 taken off the actual ratio first in the combined case. Run (b) for every ratio `07` hands over, because a different one can bind at the bare minimum. For an interest-coverage covenant solve for one year: `loss = pre-provision profit − (minimum − 1) × interest expense`, and compare it with the capital answer. The lower one is the break point. For an insurer solve for the total loss in currency and as a multiple of the largest catastrophe loss: `loss = operating profit over the period + (actual ratio − target ratio) × required capital`.
+**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × that ratio's own denominator`, with the unrealised losses from `07` Section 3 taken off the actual ratio first in the combined case. Run (b) for every ratio `07` hands over, because a different one can bind at the bare minimum, and solve every borrowing covenant the same way: a lender can meet its regulator's ratio and still need a waiver. The first breach, of either kind, is the break point. For an interest-coverage covenant solve for one year: `loss = pre-provision profit − (minimum − 1) × interest expense`, and compare it with the capital answer. The lower one is the break point. For an insurer solve for the total loss in currency and as a multiple of the largest catastrophe loss: `loss = operating profit over the period + (actual ratio − target ratio) × required capital`.
 
 ## 3. Break Points
 
