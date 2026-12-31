@@ -94,7 +94,7 @@ const plain = (unit: string, lead = ''): Level['words'] => (n, sign) => `${mark(
 const level = (sign: Sign, unit: string, at: Level['at'], on: Level['axis'], extra: Partial<Level> = {}): Level => ({ sign, unit, words: plain(unit, extra.lead), axis: on, at, ...extra })
 /** A company's number as a row shows it. */
 const shown = (at: Level['at'], say: (v: number) => string) => (c: ScreenCompany) => { const v = at(c); return v === null ? null : say(v) }
-const BY_REPORT = { Europe: 'its yearly report' }
+const BY_REPORT = { Europe: 'its yearly report', 'South Korea': 'its reports at the regulator there' }
 const AT_HOME = { Taiwan: 'its exchange', ...BY_REPORT }
 const FILED = 'The company’s SEC filing'
 /** The SEC prints the closes of every US-listed share twice a month, two to six weeks late. They stand in where the others
@@ -152,7 +152,7 @@ const SIZES = [2, 5, 10, 20, 50, 100, 200, 500, 1000]
 /** The filters a reader can add, by what they are about. */
 const ADDED: Step[] = [
   added('Size', 'size', 'Market value', 'at the newest price', 10, level('≥', 'bn', billions, { from: 2, to: 1000, bar: 1, by: 1, stops: SIZES, marks: [2, 10, 50, 200].map(mark('bn', '$')).concat([[1000, '$1tn']]) }, { lead: '$' }), (v) => money(v * 1000),
-    { measure: 'All shares at the newest price', source: PRICED, home: { Taiwan: 'its exchange', Europe: 'fund reports and SEC prices' }, gap: 'The shares in its filing and those the funds report do not fit together, or it is a foreign company whose US share can stand for several of its own. Or its price has jumped in the last weeks, which can be a split, or CNBC and Yahoo do not agree on it' }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
+    { measure: 'All shares at the newest price', source: PRICED, home: { Taiwan: 'its exchange', Europe: 'the same, else fund reports and SEC prices', 'South Korea': 'the same, else fund reports' }, gap: 'The shares in its filing and those the funds report do not fit together, or it is a foreign company whose US share can stand for several of its own. Or its price has jumped in the last weeks, which can be a split, or CNBC and Yahoo do not agree on it' }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
   added('Profit', 'gross', 'Gross margin', 'past 12 months', 40, level('≥', '%', (c) => c.gross_margin_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100])), percent,
     { measure: 'What is left of sales after the cost of what was sold', source: FILED, home: AT_HOME, gap: APART }, { year: true, sourced: { key: 'margin', field: 'gross_margin_pct' } }),
   added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', source: FILED, home: BY_REPORT, gap: 'Its filing gives no operating profit. Not used for banks and insurers' }, { year: true }),
@@ -573,7 +573,7 @@ const reported = (from: SourceId) => from === 'filing' || from === 'funds' || fr
 const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)
 /** Google's code for an exchange outside the US whose tickers carry their market ("SU.PA"). It lists none for Oslo, Dublin
  *  and Athens. */
-const HOME_CODE: Record<string, string> = { TWSE: 'TPE', LSE: 'LON', 'EURONEXT PARIS': 'EPA', 'BORSA ITALIANA': 'BIT', BME: 'BME', 'EURONEXT AMSTERDAM': 'AMS', 'EURONEXT BRUSSELS': 'EBR', 'EURONEXT LISBON': 'ELI', 'NASDAQ STOCKHOLM': 'STO', 'NASDAQ COPENHAGEN': 'CPH', 'NASDAQ HELSINKI': 'HEL', VIENNA: 'VIE' }
+const HOME_CODE: Record<string, string> = { TWSE: 'TPE', LSE: 'LON', 'EURONEXT PARIS': 'EPA', 'BORSA ITALIANA': 'BIT', BME: 'BME', 'EURONEXT AMSTERDAM': 'AMS', 'EURONEXT BRUSSELS': 'EBR', 'EURONEXT LISBON': 'ELI', 'NASDAQ STOCKHOLM': 'STO', 'NASDAQ COPENHAGEN': 'CPH', 'NASDAQ HELSINKI': 'HEL', VIENNA: 'VIE', KRX: 'KRX', KOSDAQ: 'KOSDAQ' }
 /** The company's page on Google Finance, under the exchange codes Google lists. No link where the exchange is not
  *  known for certain. */
 export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>): string | null {

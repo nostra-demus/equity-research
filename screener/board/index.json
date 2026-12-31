@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:06:52Z",
+  "generated_at": "2026-12-31T08:38:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -196,6 +196,109 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-502",
+      "headline": "Rajesh Power Inks ₹3,436.74 Crore MoU With Gujarat, Wire-Free Cities & 3,000 Jobs On The Horizon",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/rajesh-power-inks-343674-crore-mou-with-gujarat-wire-free-cities-3000-jobs-on-the-horizon",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T07:49:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Rajesh Power signed a major infrastructure MoU worth ₹3,436.74 crore with the Gujarat government.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rajesh Power signed a major infrastructure MoU worth ₹3,436.74 crore with the Gujarat government.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rajesh Power",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-537",
+      "headline": "Sumitomo Mitsui Financial In Deal To Lift YES BANK Stake To At Least 62%; YES BANK Stock Drops",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sumitomo-mitsui-financial-deal-lift-yes-bank-stake-least-62-yes-bank-stock-drops",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T07:12:11Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Sumitomo Mitsui Financial is acquiring a controlling stake of at least 62% in YES BANK.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sumitomo Mitsui Financial is acquiring a controlling stake of at least 62% in YES BANK.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sumitomo Mitsui Financial",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "YES BANK",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1828,104 +1931,6 @@
         {
           "name": "Yes Bank",
           "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-089",
-      "headline": "Patanjali Foods stock sinks 23% amid concerns over buyback",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-stock-sinks-23-amid-concerns-over-buyback/articleshow/137185792.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:56:11Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Patanjali Foods stock dropped 23% due to concerns regarding its buyback process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Patanjali Foods stock dropped 23% due to concerns regarding its buyback process.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Patanjali Foods",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-484",
-      "headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T07:58:38Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Quess Corp Ltd",
-          "ticker": "539978",
           "listing_country": "IN"
         }
       ],
@@ -337730,78 +337735,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-efd5a3f6ec78",
-      "idea_version": "IDEAV-69fffb7fdfdc96c5",
-      "idea_version_started_at": "2026-12-28T08:58:36Z",
-      "ticker": "MTN",
-      "company": "MTN Group",
-      "exchange": "JSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The $540 million cash outlay for additional spectrum in Nigeria significantly increases capital expenditure, pressuring free cash flow and balance sheet leverage in a high-interest rate environment.",
-      "why_now": "The payment obligation was confirmed on 2026-12-28, creating an immediate liquidity drag.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a21fa7b3e726"
-      ],
-      "primary_source_event_id": "EVT-a21fa7b3e726",
-      "source_headlines": [
-        "MTN to Pay $540 Million for Additional Spectrum in Nigeria"
-      ],
-      "source_headline": "MTN to Pay $540 Million for Additional Spectrum in Nigeria",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-28/mtn-to-pay-540-million-for-additional-spectrum-in-nigeria",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T08:27:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T08:58:36Z",
-      "updated_at": "2026-12-28T08:58:36Z",
-      "decay_at": "2026-12-29T20:27:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -338084,77 +338017,6 @@
       "surfaced_at": "2026-12-29T02:46:48Z",
       "updated_at": "2026-12-29T02:46:48Z",
       "decay_at": "2026-12-30T14:30:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-f4a0ac692ffe",
-      "idea_version": "IDEAV-16b3c8f7b4057fc0",
-      "idea_version_started_at": "2026-12-28T08:58:36Z",
-      "ticker": "544066",
-      "company": "Sundaram-Clayton Ltd",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "SEBI's intervention regarding governance lapses in the appointment of the company secretary creates significant regulatory uncertainty and potential for management turnover or fines.",
-      "why_now": "The exchange issued a formal clarification request on 2026-12-28, and the company's pending response creates immediate headline risk.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bbe9bba31090"
-      ],
-      "primary_source_event_id": "EVT-bbe9bba31090",
-      "source_headlines": [
-        "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited."
-      ],
-      "source_headline": "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited.",
-      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=SUNCLAY&seq=106899877",
-      "source_name": "BSE / NSE Exchange Filing",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-28T08:37:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T08:58:36Z",
-      "updated_at": "2026-12-28T08:58:36Z",
-      "decay_at": "2026-12-29T20:37:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338674,9 +338536,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 538,
     "shown_count": 497,
-    "hidden_count": 43,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
         "total_count": 272,
@@ -338684,23 +338546,23 @@
         "hidden_count": 22
       },
       "short": {
-        "total_count": 271,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 19
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3211,
-      "oldest_retained_at": "2026-12-11T13:41:31Z",
+      "evicted_count": 3213,
+      "oldest_retained_at": "2026-12-11T15:15:46Z",
       "side_counts": {
         "long": {
           "evicted_count": 1999,
           "oldest_retained_at": "2026-12-17T04:20:48Z"
         },
         "short": {
-          "evicted_count": 1216,
-          "oldest_retained_at": "2026-12-11T13:41:31Z"
+          "evicted_count": 1218,
+          "oldest_retained_at": "2026-12-11T15:15:46Z"
         }
       }
     },
@@ -341824,8 +341686,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T20:37:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T08:37:23Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341899,8 +341761,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T20:27:28Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T08:37:23Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -375676,9 +375538,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13841,
-    "news_picked_today": 699,
-    "news_dropped_today": 8202
+    "news_seen_today": 14190,
+    "news_picked_today": 773,
+    "news_dropped_today": 8405
   },
   "book_momentum": {
     "live_count": 8,
