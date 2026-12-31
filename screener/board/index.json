@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-31T20:30:42Z",
+  "generated_at": "2026-12-31T20:32:42Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261231-733",
-      "headline": "Orient Cement Ltd (535754): Intimation of Record Date in the matter of Scheme of Amalgamation of Orient Cement Limited with Ambuja Cements Limited",
+      "inbox_id": "INB-20261231-762",
+      "headline": "ACC Limited: ACC Limited has informed the Exchange about Effectiveness of Scheme of Amalgamation of ACC Limited with Ambuja Cements Limited",
       "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9bcbd048-bf5e-4af2-9fa9-2aa0669041d5.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "url": "https://nsearchives.nseindia.in/corporate/ACC_1_01012027014858_ACC_Effectiveness_of_Scheme.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T19:42:12Z",
+      "found_at": "2026-12-31T20:19:24Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Orient Cement announced a record date for its merger with Ambuja Cements, a significant corporate restructuring event.",
+      "prelim_note": "The exchange filing says the scheme of amalgamation of ACC with Ambuja Cements has become effective, which completes a large merger.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Orient Cement announced a record date for its merger with Ambuja Cements, a significant corporate restructuring event.",
+      "triage_reason": "The exchange filing says the scheme of amalgamation of ACC with Ambuja Cements has become effective, which completes a large merger.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -26,7 +26,7 @@
         "event": 9,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -40,13 +40,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Orient Cement Ltd",
-          "ticker": "535754",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Ambuja Cements Limited",
-          "ticker": null,
+          "name": "ACC Limited",
+          "ticker": "ACC",
           "listing_country": "IN"
         }
       ],
@@ -333893,77 +333888,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e8bfbf10583a",
-      "idea_version": "IDEAV-1d19da716c792094",
-      "idea_version_started_at": "2026-12-30T10:35:21Z",
-      "ticker": "01608",
-      "company": "VPower Group",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "VPower Group has had winding-up petitions withdrawn, indicating a resolution to its distress.",
-      "why_now": "The withdrawal of petitions was announced today, December 30, 2026.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8e8424b47482"
-      ],
-      "primary_source_event_id": "EVT-8e8424b47482",
-      "source_headlines": [
-        "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS"
-      ],
-      "source_headline": "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000285.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-30T08:31:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T10:35:21Z",
-      "updated_at": "2026-12-30T10:35:21Z",
-      "decay_at": "2026-12-31T20:31:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0a413fed5537",
       "idea_version": "IDEAV-6abeb0ec0cc44b20",
       "idea_version_started_at": "2026-12-31T08:05:53Z",
@@ -336887,6 +336811,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e8bfbf10583a",
+      "idea_version": "IDEAV-1d19da716c792094",
+      "idea_version_started_at": "2026-12-30T10:35:21Z",
+      "ticker": "01608",
+      "company": "VPower Group",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "VPower Group has had winding-up petitions withdrawn, indicating a resolution to its distress.",
+      "why_now": "The withdrawal of petitions was announced today, December 30, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8e8424b47482"
+      ],
+      "primary_source_event_id": "EVT-8e8424b47482",
+      "source_headlines": [
+        "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS"
+      ],
+      "source_headline": "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000285.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-30T08:31:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T10:35:21Z",
+      "updated_at": "2026-12-30T10:35:21Z",
+      "decay_at": "2026-12-31T20:31:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -338694,14 +338689,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 558,
     "shown_count": 497,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       },
       "short": {
         "total_count": 280,
@@ -338725,6 +338720,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e8bfbf10583a",
+        "idea_version": "IDEAV-1d19da716c792094",
+        "idea_version_started_at": "2026-12-30T10:35:21Z",
+        "ticker": "01608",
+        "company": "VPower Group",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "VPower Group has had winding-up petitions withdrawn, indicating a resolution to its distress.",
+        "why_now": "The withdrawal of petitions was announced today, December 30, 2026.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8e8424b47482"
+        ],
+        "primary_source_event_id": "EVT-8e8424b47482",
+        "source_headlines": [
+          "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS"
+        ],
+        "source_headline": "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000285.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-30T08:31:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T10:35:21Z",
+        "updated_at": "2026-12-30T10:35:21Z",
+        "decay_at": "2026-12-31T20:31:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T20:31:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0e86fc174ccf",
         "idea_version": "IDEAV-88a99f79c7043be0",
@@ -370239,81 +370308,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-1d4479b8075a",
-        "idea_version": "IDEAV-408a487e90fb9900",
-        "idea_version_started_at": "2026-12-17T02:02:11Z",
-        "ticker": "SMCI",
-        "company": "Samsung Electronics",
-        "exchange": null,
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Samsung Electronics plans significant additional investment in US chip manufacturing, which is a positive development for the company.",
-        "why_now": "The company announced plans for nearly $96 billion in additional US chip investment on December 17, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4e501e5cc537"
-        ],
-        "primary_source_event_id": "EVT-4e501e5cc537",
-        "source_headlines": [
-          "Samsung Electronics plans nearly $96b in additional US chip investment in Texas"
-        ],
-        "source_headline": "Samsung Electronics plans nearly $96b in additional US chip investment in Texas",
-        "source_url": "https://www.koreaherald.com/article/10972249",
-        "source_name": "The Korea Herald — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T00:42:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T02:02:11Z",
-        "updated_at": "2026-12-17T02:02:11Z",
-        "decay_at": "2026-12-18T12:42:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T00:51:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-df7fd101fc49",
         "idea_version": "IDEAV-6711828670494489",
         "idea_version_started_at": "2026-12-17T02:02:11Z",
@@ -375688,7 +375682,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3833,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375707,9 +375701,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27103,
-    "news_picked_today": 1911,
-    "news_dropped_today": 18116
+    "news_seen_today": 27127,
+    "news_picked_today": 1918,
+    "news_dropped_today": 18133
   },
   "book_momentum": {
     "live_count": 8,
