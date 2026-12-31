@@ -1,7 +1,7 @@
 import { NEWS, STATE_DIR } from '../config'
 import type { CnbcRow } from './cnbc-quote'
 import { gateRow, listingCountry, type QuoteSubject } from './equity-quote'
-import { leaveAlone, leftAloneUntil } from './left-alone'
+import { isNo, isPage, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
 import { directorySuffixes, directoryTickerIdentityKey, normTicker } from './symbology'
 
 // Yahoo's price list, beside CNBC's: free, no key, up to twenty shares in one request, in every market.
@@ -12,7 +12,6 @@ import { directorySuffixes, directoryTickerIdentityKey, normTicker } from './sym
 // It has refused this kind of request before (cnbc-quote.ts says how), so a gap here is expected and is shown as one.
 
 export const YAHOO_PER_REQUEST = 20
-export const PLAIN_NAME = 'company-data-reader/1.0'
 export const buildYahooUrl = (symbols: string[]): string =>
   `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${symbols.map(encodeURIComponent).join(',')}&range=1d&interval=1d`
 
@@ -59,9 +58,6 @@ export function yahooSymbols(listing: QuoteSubject): string[] {
 
 // ---- one listing at a time, for market-price.ts ----
 
-/** An answer to a request that is no answer: any refusal, and a page where prices should be, such as one that asks for consent.
- *  404 only says that none of the shares in the request is known. */
-export const isNo = (status: number) => status >= 400 && status < 500 && status !== 404
 const KEPT_MS = 15 * 60_000
 /** What each way of asking has answered lately, so that a page somebody reloads does not ask again. */
 const answers = new WeakMap<typeof fetch, Map<string, { at: number; row: YahooRow | null }>>()
@@ -78,10 +74,10 @@ export async function yahooQuote(listing: QuoteSubject, deps: { fetchFn?: typeof
   if (wanted.length && !leftAloneUntil(dir, 'yahoo', now)) {
     try {
       const response = await ask(buildYahooUrl(wanted), { headers: { 'User-Agent': PLAIN_NAME, Accept: 'application/json' }, signal: AbortSignal.timeout(5000) })
-      const text = await response.text(); let json: unknown = null; let page = false
-      try { json = JSON.parse(text) } catch { page = response.ok }
-      if (page || isNo(response.status)) leaveAlone(dir, 'yahoo', now)
-      else if (response.ok || response.status === 404) { const rows = parseYahooRows(json); for (const s of wanted) kept.set(s, { at: now, row: rows.get(s) ?? null }) }
+      const text = await response.text(); let json: unknown
+      try { json = JSON.parse(text) } catch { /* a page or a mishap */ }
+      if (isNo(response.status) || response.ok && json === undefined && isPage(text)) leaveAlone(dir, 'yahoo', now)
+      else if (response.ok && json !== undefined || response.status === 400 || response.status === 404) { const rows = parseYahooRows(json); for (const s of wanted) kept.set(s, { at: now, row: rows.get(s) ?? null }) }
     } catch { /* No answer this time. There is a price from the other source, or none. */ }
   }
   for (const s of symbols) {

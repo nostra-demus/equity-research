@@ -254,7 +254,7 @@ await check('a price the second source disputes is shown but does not lift the v
 })
 await check('when there is no price the list says why and what to do', async () => {
   const helps = async (ticker: string, d: Deps) => priceGroup(await analyzeTicker(ticker, undefined, live(d)))?.helps ?? ''
-  assert.match(await helps('ACME', deps(null)), /did not answer/)
+  assert.match(await helps('ACME', deps(null)), /gave no price just now/)
   assert.match(await helps('ACME', deps([row({ name: 'Zenith Mining Corp' })])), /No free source/)
   pool('MYSTERY', { 'thoughts.txt': 'a note about nothing in particular' })
   assert.match(await helps('MYSTERY', deps([row()])), /Watchlist/)

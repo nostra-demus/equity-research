@@ -38,7 +38,7 @@ import { canonicalJsonText } from '../canonical-json'
 import { resolveDisplayFields } from '../ledger-corrections'
 import { swarmById, runRootForSubject } from '../swarms'
 import type { SwarmManifest } from '../types'
-import { BROWSER_UA, buildCnbcQuoteUrl, buildCnbcYearChartUrl, parseCnbcBars, parseCnbcRows, type CnbcBar, type CnbcRow } from './cnbc-quote'
+import { askCnbc, buildCnbcQuoteUrl, buildCnbcYearChartUrl, parseCnbcBars, parseCnbcRows, type CnbcBar, type CnbcDeps, type CnbcRow } from './cnbc-quote'
 
 // ---- public snapshot shapes (the /api/swarm/pulse contract) ----
 
@@ -137,7 +137,7 @@ export function loadPulseConfig(file: string): PulseSourcesConfig | null {
 
 export type CnbcQuote = Pick<CnbcRow, 'symbol' | 'last' | 'prevClose' | 'asOf' | 'name' | 'settlePrice' | 'settleDate' | 'expirationDate' | 'settled'>
 
-// The CNBC transport (URL shape, browser UA, comma-thousands parsing) is shared with the equity quote
+// The CNBC transport (URL shape, name, refusals, comma-thousands parsing) is shared with the equity quote
 // lane and lives in ONE place — news/cnbc-quote.ts. Re-exported here so this module's own public surface
 // (and its tests, and scripts/verify-pulse.ts) is unchanged.
 export { buildCnbcQuoteUrl } from './cnbc-quote'
@@ -391,17 +391,16 @@ function splitProfileSections(md: string): Map<string, string> {
 
 // ---- fetch hygiene (mirrors sources/gov-data.ts: abort timeout, one retry, never throws) ----
 
-// Per-host UAs: the .gov endpoint wants a descriptive UA with a contact (their API etiquette); the CNBC
-// call presents a browser-ish UA (BROWSER_UA, imported from the shared transport — CNBC's WAF
-// intermittently 403s non-browser UAs) and the CFTC call stays descriptive.
+// The .gov endpoint wants a descriptive name with a contact (their API etiquette). CNBC is asked by its own
+// transport (askCnbc), under a plain name.
 const PULSE_UA = 'nostra-demus-screener/1.0 (ceekay@muns.io)'
 
-async function fetchText(fetchFn: typeof fetch, url: string, timeoutMs: number, ua: string = PULSE_UA): Promise<string | null> {
+async function fetchText(fetchFn: typeof fetch, url: string, timeoutMs: number): Promise<string | null> {
   for (let attempt = 1; attempt <= 2; attempt++) {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), timeoutMs)
     try {
-      const res = await fetchFn(url, { headers: { 'user-agent': ua, accept: '*/*' }, signal: ctrl.signal })
+      const res = await fetchFn(url, { headers: { 'user-agent': PULSE_UA, accept: '*/*' }, signal: ctrl.signal })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       return await res.text()
     } catch {
@@ -522,17 +521,14 @@ const round2 = (n: number) => Math.round(n * 100) / 100
 // (network / HTTP / non-JSON / empty) keeps the WHOLE previous half untouched — timestamp included —
 // and the snapshot reports stale:true; a symbol missing (or unusable, e.g. a dead contract) inside a
 // GOOD batch is honest absence for that subject.
-async function refreshPrices(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
+async function refreshPrices(entry: CacheEntry, cfg: PulseSourcesConfig, cnbc: CnbcDeps & { now: () => Date }, timeoutMs: number): Promise<void> {
   const wanted = Object.entries(cfg.subjects).filter(([, s]) => s.cnbc)
-  const nowMs = now().getTime()
+  const nowMs = cnbc.now().getTime()
   if (!wanted.length) { entry.price = { at: nowMs, data: {} }; return } // nothing configured — absence, not failure
   const yearOut = (s: PulseSubjectSource) => (s.contractsPerYear ? yearOutSymbols(s.cnbc!, s.contractsPerYear) : [])
   const symbols = [...new Set(wanted.flatMap(([, s]) => [s.cnbc!, ...yearOut(s)]))].sort()
-  const text = await fetchText(fetchFn, buildCnbcQuoteUrl(symbols), timeoutMs, BROWSER_UA)
-  if (text === null) return // batch failed — keep the previous half (caller reports stale)
-  let quotes: Map<string, CnbcQuote>
-  try { quotes = parseCnbcQuotes(JSON.parse(text)) } catch { return } // not JSON — keep the previous half
-  if (!wanted.some(([, s]) => quotes.has(s.cnbc!))) return // 200 but nothing usable (shape change / block page) — keep the previous half
+  const quotes = parseCnbcQuotes(await askCnbc(buildCnbcQuoteUrl(symbols), timeoutMs, cnbc))
+  if (!wanted.some(([, s]) => quotes.has(s.cnbc!))) return // failed, refused, or nothing usable — keep the previous half (caller reports stale)
   const data: Record<string, PulsePrice> = {}
   for (const [subject, src] of wanted) {
     const q = quotes.get(src.cnbc!)
@@ -591,13 +587,11 @@ const atMost = (work: Promise<void>, ms: number): Promise<void> => new Promise((
 
 // One chart call per subject. A subject whose call fails keeps its last good closes; readTrend and
 // withSettledMove check their dates, so an old series drops out by itself instead of misleading.
-async function refreshHistory(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
-  const nowMs = now().getTime()
+async function refreshHistory(entry: CacheEntry, cfg: PulseSourcesConfig, cnbc: CnbcDeps & { now: () => Date }, timeoutMs: number): Promise<void> {
+  const nowMs = cnbc.now().getTime()
   entry.historyTriedAt = nowMs
   const fetched = await Promise.all(Object.entries(cfg.subjects).filter(([, s]) => s.cnbc).map(async ([subject, src]) => {
-    const text = await fetchText(fetchFn, buildCnbcYearChartUrl(src.cnbc!), timeoutMs, BROWSER_UA)
-    if (text === null) return [subject, []] as const
-    try { return [subject, parseCnbcBars(JSON.parse(text))] as const } catch { return [subject, []] as const }
+    return [subject, parseCnbcBars(await askCnbc(buildCnbcYearChartUrl(src.cnbc!), timeoutMs, cnbc))] as const
   }))
   const good = fetched.filter(([, bars]) => bars.length)
   if (good.length) entry.history = { at: nowMs, data: { ...entry.history.data, ...Object.fromEntries(good) } }
@@ -624,6 +618,7 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
     const stateDir = deps.stateDir ?? STATE_DIR
     const now = deps.now ?? (() => new Date())
     const fetchFn = deps.fetchFn ?? fetch
+    const cnbc = { fetchFn, now, stateDir }
     const cfg = loadPulseConfig(path.join(repoRoot, pulseRel))
     if (!cfg) return null
 
@@ -643,7 +638,7 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
     // back prices that are ready. A late answer is kept for the next call.
     if (historyDue && !entry.historyInflight) {
       const e = entry
-      e.historyInflight = refreshHistory(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs)
+      e.historyInflight = refreshHistory(e, cfg, cnbc, NEWS.pulseTimeoutMs)
         .then(() => persist(stateDir, manifest.id, e, false))
         .catch(() => {})
         .finally(() => { e.historyInflight = null })
@@ -654,7 +649,7 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
       if (!entry.inflight) {
         const e = entry
         const tasks: Promise<void>[] = []
-        if (priceStale) tasks.push(refreshPrices(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
+        if (priceStale) tasks.push(refreshPrices(e, cfg, cnbc, NEWS.pulseTimeoutMs))
         if (cotStale) tasks.push(refreshCot(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
         e.inflight = Promise.all(tasks)
           .then(() => persist(stateDir, manifest.id, e, deps.requirePriceHistory === true))
