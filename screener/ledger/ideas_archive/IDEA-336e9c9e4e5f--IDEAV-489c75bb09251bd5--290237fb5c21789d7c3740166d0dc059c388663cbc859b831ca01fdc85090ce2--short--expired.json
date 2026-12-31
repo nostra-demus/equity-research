@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-13T06:51:35Z",
+  "archived_at": "2026-12-31T19:34:06Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-173af2945d4d",
-    "idea_version": "IDEAV-bff7ba3096d963e1",
-    "idea_version_started_at": "2026-12-10T19:10:06Z",
-    "ticker": "MEI",
-    "company": "Methode Electronics",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-336e9c9e4e5f",
+    "idea_version": "IDEAV-489c75bb09251bd5",
+    "idea_version_started_at": "2026-12-28T19:28:38Z",
+    "ticker": "AYTU",
+    "company": "Aytu BioPharma, Inc.",
+    "exchange": "NASDAQ",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "short",
     "pair_with": null,
-    "reason": "The company cut its annual adjusted EBITDA outlook, reflecting significant margin pressure and operational headwinds.",
-    "why_now": "The guidance cut was announced on 2026-12-10.",
-    "conviction": 75,
+    "reason": "The filing of a 15-12G indicates the company is terminating the registration of its securities, signaling a potential delisting or significant distress.",
+    "why_now": "The filing was processed on 2026-12-28, creating an immediate liquidity and solvency risk for shareholders.",
+    "conviction": 85,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 67,
+    "trade_score": 75,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 21,
+      "evidence": 25,
+      "impact": 18,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -34,7 +34,6 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -47,30 +46,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-e1c027eb310c"
+      "EVT-a8555b824507"
     ],
-    "primary_source_event_id": "EVT-e1c027eb310c",
+    "primary_source_event_id": "EVT-a8555b824507",
     "source_headlines": [
-      "Methode Electronics Cuts Annual Adj. EBITDA Outlook; Shares Plunge In Overnight Trading"
+      "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)"
     ],
-    "source_headline": "Methode Electronics Cuts Annual Adj. EBITDA Outlook; Shares Plunge In Overnight Trading",
-    "source_url": "https://www.nasdaq.com/articles/methode-electronics-cuts-annual-adj-ebitda-outlook-shares-plunge-overnight-trading",
-    "source_name": "Nasdaq",
+    "source_headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+    "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
     "materiality_max": 100,
-    "newest_source_at": "2026-12-10T06:25:49Z",
+    "newest_source_at": "2026-12-28T18:46:09Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-10T04:24:24Z",
-    "updated_at": "2026-12-10T19:10:06Z",
-    "decay_at": "2026-12-11T18:25:49Z",
+    "surfaced_at": "2026-12-28T19:28:38Z",
+    "updated_at": "2026-12-28T19:28:38Z",
+    "decay_at": "2026-12-30T06:46:09Z",
     "status": "live",
     "promoted_signal_id": null
   }
