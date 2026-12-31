@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:33:13Z",
+  "generated_at": "2026-12-31T05:37:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1332,6 +1332,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-297",
+      "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/business/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/9407",
+      "source_name": "Emirates 24|7 — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Legislation to ban Chinese cars through at least 2042 represents a significant trade barrier and regulatory action impacting the automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Legislation to ban Chinese cars through at least 2042 represents a significant trade barrier and regulatory action impacting the automotive sector.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-259",
       "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
       "headline_en": null,
@@ -1816,55 +1859,6 @@
         {
           "name": "TCI Industries Ltd",
           "ticker": "532262",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-261",
-      "headline": "Damodar Industries Ltd-$ (521220): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Calves N Leaves Initiatives Pvt Ltd",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/521CD484_406F_4BF2_9C67_4D6EF5F7B9A2_103952.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T05:10:03Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Disclosure of substantial share acquisition by Calves N Leaves Initiatives Pvt Ltd in Damodar Industries Ltd.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of substantial share acquisition by Calves N Leaves Initiatives Pvt Ltd in Damodar Industries Ltd.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Damodar Industries Ltd",
-          "ticker": "521220",
           "listing_country": "IN"
         }
       ],
@@ -375464,9 +375458,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2392,
-    "news_picked_today": 346,
-    "news_dropped_today": 1923
+    "news_seen_today": 2409,
+    "news_picked_today": 353,
+    "news_dropped_today": 1933
   },
   "book_momentum": {
     "live_count": 8,
