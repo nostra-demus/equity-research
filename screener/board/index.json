@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-31T01:45:31Z",
+  "generated_at": "2026-12-31T01:54:12Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261231-082",
+      "headline": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T01:38:59Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Woolworths reports a $647 million cost impact from a cyber-attack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Woolworths reports a $647 million cost impact from a cyber-attack.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261231-057",
       "headline": "SIIC Environment’s controlling shareholder launches privatisation offer at HK$2 a share",
@@ -1646,6 +1695,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-081",
+      "headline": "US Federal Reserve December meeting minutes takeaways: Why policymakers believe more rate hikes may be needed in 2027?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/us-federal-reserve-december-meeting-minutes-takeaways-why-policymakers-believe-more-rate-hikes-may-be-needed-in-2027-11798678198017.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T01:49:31Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Fed minutes suggest potential for further rate hikes in 2027, impacting market expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Fed minutes suggest potential for further rate hikes in 2027, impacting market expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-006",
       "headline": "SMBC deal to help Yes Bank grow faster: CEO Vinay Tonse",
       "headline_en": null,
@@ -1847,98 +1939,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-055",
-      "headline": "RBI flags rising commission costs at private insurers",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-flags-rising-commission-costs-at-private-insurers/articleshow/137185400.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:07:36Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "RBI scrutiny on commission costs at private insurers could lead to margin pressure through regulatory intervention.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "RBI scrutiny on commission costs at private insurers could lead to margin pressure through regulatory intervention.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-060",
-      "headline": "한국앤컴퍼니그룹, 회장실 신설 '혁신 컨트롤타워' 기능 강화",
-      "headline_en": "Hankook & Company Group establishes chairman's office to strengthen 'innovation control tower' function",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285034",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:33:51Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Hankook & Company Group established a new chairman's office to strengthen management control.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Hankook & Company Group established a new chairman's office to strengthen management control.",
-      "region": "KR",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hankook & Company",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -330598,75 +330598,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-97deee094218",
-      "idea_version": "IDEAV-ebb616183b90873a",
-      "idea_version_started_at": "2026-12-29T13:57:53Z",
-      "ticker": "SPWH",
-      "company": "Sportsman's Warehouse Holdings, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The filing of a SC 14D9 indicates the company is formally responding to a tender offer, signaling an active M&A process that typically results in a premium to the current trading price.",
-      "why_now": "The SC 14D9 was filed today, December 29, 2026, initiating the formal tender offer response period.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 77,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-207d5b80cdd5"
-      ],
-      "primary_source_event_id": "EVT-207d5b80cdd5",
-      "source_headlines": [
-        "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)"
-      ],
-      "source_headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
-      "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T13:46:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T13:24:12Z",
-      "updated_at": "2026-12-29T13:57:53Z",
-      "decay_at": "2026-12-31T01:46:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-dcfe9d6c7478",
       "idea_version": "IDEAV-1688003631cdf3e8",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -333165,77 +333096,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1a1080e99f56",
-      "idea_version": "IDEAV-04c0967d67652296",
-      "idea_version_started_at": "2026-12-29T13:57:53Z",
-      "ticker": "01522",
-      "company": "BII Trans Tech",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has announced a discloseable transaction to acquire equity interests, which signals inorganic growth and potential earnings accretion.",
-      "why_now": "The acquisition was disclosed via HKEX filing on December 29, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2e22eb783bd0"
-      ],
-      "primary_source_event_id": "EVT-2e22eb783bd0",
-      "source_headlines": [
-        "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY"
-      ],
-      "source_headline": "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901501.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T13:46:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T13:57:53Z",
-      "updated_at": "2026-12-29T13:57:53Z",
-      "decay_at": "2026-12-31T01:46:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e8bfbf10583a",
       "idea_version": "IDEAV-1d19da716c792094",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -334528,6 +334388,75 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-97deee094218",
+      "idea_version": "IDEAV-ebb616183b90873a",
+      "idea_version_started_at": "2026-12-29T13:57:53Z",
+      "ticker": "SPWH",
+      "company": "Sportsman's Warehouse Holdings, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The filing of a SC 14D9 indicates the company is formally responding to a tender offer, signaling an active M&A process that typically results in a premium to the current trading price.",
+      "why_now": "The SC 14D9 was filed today, December 29, 2026, initiating the formal tender offer response period.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 77,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-207d5b80cdd5"
+      ],
+      "primary_source_event_id": "EVT-207d5b80cdd5",
+      "source_headlines": [
+        "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)"
+      ],
+      "source_headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
+      "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T13:46:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T13:24:12Z",
+      "updated_at": "2026-12-29T13:57:53Z",
+      "decay_at": "2026-12-31T01:46:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-336e9c9e4e5f",
       "idea_version": "IDEAV-489c75bb09251bd5",
       "idea_version_started_at": "2026-12-28T19:28:38Z",
@@ -335223,6 +335152,77 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:28:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1a1080e99f56",
+      "idea_version": "IDEAV-04c0967d67652296",
+      "idea_version_started_at": "2026-12-29T13:57:53Z",
+      "ticker": "01522",
+      "company": "BII Trans Tech",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has announced a discloseable transaction to acquire equity interests, which signals inorganic growth and potential earnings accretion.",
+      "why_now": "The acquisition was disclosed via HKEX filing on December 29, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2e22eb783bd0"
+      ],
+      "primary_source_event_id": "EVT-2e22eb783bd0",
+      "source_headlines": [
+        "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY"
+      ],
+      "source_headline": "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901501.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T13:46:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T13:57:53Z",
+      "updated_at": "2026-12-29T13:57:53Z",
+      "decay_at": "2026-12-31T01:46:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -337895,14 +337895,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 546,
     "shown_count": 497,
-    "hidden_count": 47,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 24
       },
       "short": {
         "total_count": 275,
@@ -337926,6 +337926,152 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-97deee094218",
+        "idea_version": "IDEAV-ebb616183b90873a",
+        "idea_version_started_at": "2026-12-29T13:57:53Z",
+        "ticker": "SPWH",
+        "company": "Sportsman's Warehouse Holdings, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The filing of a SC 14D9 indicates the company is formally responding to a tender offer, signaling an active M&A process that typically results in a premium to the current trading price.",
+        "why_now": "The SC 14D9 was filed today, December 29, 2026, initiating the formal tender offer response period.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 77,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-207d5b80cdd5"
+        ],
+        "primary_source_event_id": "EVT-207d5b80cdd5",
+        "source_headlines": [
+          "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)"
+        ],
+        "source_headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
+        "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T13:46:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T13:24:12Z",
+        "updated_at": "2026-12-29T13:57:53Z",
+        "decay_at": "2026-12-31T01:46:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T01:46:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1a1080e99f56",
+        "idea_version": "IDEAV-04c0967d67652296",
+        "idea_version_started_at": "2026-12-29T13:57:53Z",
+        "ticker": "01522",
+        "company": "BII Trans Tech",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has announced a discloseable transaction to acquire equity interests, which signals inorganic growth and potential earnings accretion.",
+        "why_now": "The acquisition was disclosed via HKEX filing on December 29, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2e22eb783bd0"
+        ],
+        "primary_source_event_id": "EVT-2e22eb783bd0",
+        "source_headlines": [
+          "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY"
+        ],
+        "source_headline": "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901501.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T13:46:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T13:57:53Z",
+        "updated_at": "2026-12-29T13:57:53Z",
+        "decay_at": "2026-12-31T01:46:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T01:46:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7be5a1652401",
         "idea_version": "IDEAV-ef302088dc473db7",
@@ -368320,154 +368466,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c3a9894c0130",
-        "idea_version": "IDEAV-90a2f0813aef2da5",
-        "idea_version_started_at": "2026-12-16T19:03:31Z",
-        "ticker": "03319",
-        "company": "A-Living Smart City Services Co Ltd",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is the subject of a voluntary conditional general cash offer and a proposed withdrawal of listing, which typically drives the stock price toward the offer price.",
-        "why_now": "The joint announcement was released on 2026-12-16, with trading resuming immediately.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 23,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4b9328fe5eed"
-        ],
-        "primary_source_event_id": "EVT-4b9328fe5eed",
-        "source_headlines": [
-          "A-LIVING (03319): JOINT ANNOUNCEMENT (1) PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED ON BEHALF OF THE OFFEROR TO ACQUIRE THE OFFER SHARES (2) PROPOSED WITHDRAWAL OF LISTING OF THE SHARES OF THE COMPANY (3) SPECIAL DEALS (4) ESTABLISHMENT OF THE INDEPENDENT BOARD COMMITTEE AND (5) RESUMPTION OF TRADING"
-        ],
-        "source_headline": "A-LIVING (03319): JOINT ANNOUNCEMENT (1) PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED ON BEHALF OF THE OFFEROR TO ACQUIRE THE OFFER SHARES (2) PROPOSED WITHDRAWAL OF LISTING OF THE SHARES OF THE COMPANY (3) SPECIAL DEALS (4) ESTABLISHMENT OF THE INDEPENDENT BOARD COMMITTEE AND (5) RESUMPTION OF TRADING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121601449.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T14:58:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T19:03:31Z",
-        "updated_at": "2026-12-16T19:03:31Z",
-        "decay_at": "2026-12-18T02:58:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T15:01:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-86382be1bfc4",
-        "idea_version": "IDEAV-280f0aa3711da437",
-        "idea_version_started_at": "2026-12-16T15:15:27Z",
-        "ticker": "JBL",
-        "company": "Jabil",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its fiscal year 2027 guidance, signaling stronger-than-expected demand and improved operational efficiency.",
-        "why_now": "The guidance update was released on December 16, 2026, triggering an immediate market reaction.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-491b2119b91e"
-        ],
-        "primary_source_event_id": "EVT-491b2119b91e",
-        "source_headlines": [
-          "Jabil Boosts FY27 Outlook; Stock Surges 13.3% - Update"
-        ],
-        "source_headline": "Jabil Boosts FY27 Outlook; Stock Surges 13.3% - Update",
-        "source_url": "https://www.nasdaq.com/articles/jabil-boosts-fy27-outlook-stock-surges-133-update",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T13:18:59Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T15:15:27Z",
-        "updated_at": "2026-12-16T15:15:27Z",
-        "decay_at": "2026-12-18T01:18:59Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T13:26:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fec1fab83fc8",
         "idea_version": "IDEAV-dfe58eceded8fc57",
         "idea_version_started_at": "2026-12-16T15:15:27Z",
@@ -374877,7 +374875,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3803,
-    "live_count": 56,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -374896,9 +374894,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 435,
-    "news_picked_today": 80,
-    "news_dropped_today": 355
+    "news_seen_today": 477,
+    "news_picked_today": 86,
+    "news_dropped_today": 391
   },
   "book_momentum": {
     "live_count": 8,
