@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:55:20Z",
+  "generated_at": "2026-12-31T23:56:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-762",
@@ -331767,6 +331767,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-dba8408df9af",
+      "idea_version": "IDEAV-f6aa30a5b1fcdf41",
+      "idea_version_started_at": "2026-12-31T23:55:45Z",
+      "ticker": "JBLU",
+      "company": "JetBlue Airways",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A sharp spike in oil prices directly increases jet fuel expenses, compressing profit margins for carriers that lack comprehensive hedge coverage.",
+      "why_now": "Happening now on December 31, 2026, as ongoing oil price volatility immediately impacts airline operating costs.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d87cc6f4a7a8"
+      ],
+      "primary_source_event_id": "EVT-d87cc6f4a7a8",
+      "source_headlines": [
+        "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins"
+      ],
+      "source_headline": "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins",
+      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-31-jetblue-falls-13-oil-spike-squeezes-airline-margins",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T23:19:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T23:55:45Z",
+      "updated_at": "2026-12-31T23:55:45Z",
+      "decay_at": "2027-01-02T11:19:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3e5e385d3ed1",
       "idea_version": "IDEAV-d7ba8912ca6c8980",
       "idea_version_started_at": "2026-12-31T03:26:28Z",
@@ -375444,8 +375515,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3834,
-    "live_count": 46,
+    "surfaced_total": 3835,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
