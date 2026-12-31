@@ -457,8 +457,8 @@ assert.deepEqual(['https://www.sec.gov/Archives/edgar/data/789019/00011931252643
 assert.equal(names(sortCompanies([co('SMALL', { return_pct: 30, market_cap_musd: 3000 }), co('LARGE', { return_pct: 30, market_cap_musd: 90_000 })], off(), 'fits', true)), 'LARGE SMALL')
 
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
-assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE'], ['SU.PA', 'Euronext Paris'], ['BT-A.L', 'LSE'], ['ATCO-A.ST', 'Nasdaq Stockholm']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
-  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE', 'SU:EPA', 'BT.A:LON', 'ATCO-A:STO'])
+assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE'], ['SU.PA', 'Euronext Paris'], ['BT-A.L', 'LSE'], ['ATCO-A.ST', 'Nasdaq Stockholm'], ['005930.KS', 'KRX'], ['247540.KQ', 'KOSDAQ']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
+  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE', 'SU:EPA', 'BT.A:LON', 'ATCO-A:STO', '005930:KRX', '247540:KOSDAQ'])
 assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null, null])
 
 // What ties a company to the theme.

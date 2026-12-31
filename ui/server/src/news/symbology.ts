@@ -59,7 +59,7 @@ export const normTicker = (t: unknown): string => String(t ?? '').trim().toUpper
 // so a class suffix never strips. Used to equate cross-spellings of the SAME listing (NHY vs NHY.OL).
 const EXCHANGE_SUFFIXES = new Set([
   'OL', 'ST', 'CO', 'HE', 'IC', // Nordics
-  'L', 'IL', 'PA', 'AS', 'BR', 'LS', 'MI', 'MC', 'DE', 'BE', 'DU', 'HM', 'HA', 'MU', 'SG', 'SW', 'VI', 'WA', 'PR', 'BD', 'AT', 'IS', // Europe (F excluded: collides with share-class-style suffixes rarely, kept simple below)
+  'L', 'IL', 'PA', 'AS', 'BR', 'LS', 'MI', 'MC', 'DE', 'BE', 'DU', 'HM', 'HA', 'MU', 'SG', 'SW', 'VI', 'WA', 'PR', 'BD', 'AT', 'IS', 'IR', // Europe (F excluded: collides with share-class-style suffixes rarely, kept simple below)
   'F', // Frankfurt
   'NS', 'BO', // India NSE / BSE
   'HK', 'T', 'SS', 'SZ', 'TW', 'TWO', 'KS', 'KQ', 'SI', 'KL', 'JK', 'BK', // Asia
@@ -83,7 +83,7 @@ export function baseTicker(t: unknown): string {
 // returned suffix. A saved suffix remains exact-only, and an unknown country never enables base matching.
 const DIRECTORY_SUFFIXES_BY_COUNTRY: Record<string, ReadonlySet<string>> = {
   NO: new Set(['OL']), SE: new Set(['ST']), DK: new Set(['CO']), FI: new Set(['HE']), IS: new Set(['IC']),
-  GB: new Set(['L', 'IL']), FR: new Set(['PA']), NL: new Set(['AS']), BE: new Set(['BR']), PT: new Set(['LS']),
+  GB: new Set(['L', 'IL']), FR: new Set(['PA']), NL: new Set(['AS']), BE: new Set(['BR']), PT: new Set(['LS']), IE: new Set(['IR']), GR: new Set(['AT']),
   IT: new Set(['MI']), ES: new Set(['MC']), DE: new Set(['DE', 'BE', 'DU', 'HM', 'HA', 'MU', 'F']),
   CH: new Set(['SW']), AT: new Set(['VI']), PL: new Set(['WA']), CZ: new Set(['PR']), HU: new Set(['BD']),
   TR: new Set(['IS']), IN: new Set(['NS', 'BO']), HK: new Set(['HK']), JP: new Set(['T']),

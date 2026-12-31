@@ -6,7 +6,7 @@ export const EXCHANGE_COUNTRY: [string, string][] = [
   ['tokyo', 'JP'], ['shanghai', 'CN'], ['shse', 'CN'], ['shenzhen', 'CN'], ['szse', 'CN'], ['hong kong', 'HK'], ['hkex', 'HK'], ['sehk', 'HK'],
   ['xetra', 'DE'], ['frankfurt', 'DE'], ['deutsche', 'DE'], ['euronext paris', 'FR'], ['paris', 'FR'],
   ['euronext amsterdam', 'NL'], ['amsterdam', 'NL'], ['euronext brussels', 'BE'], ['brussels', 'BE'],
-  ['euronext lisbon', 'PT'], ['lisbon', 'PT'], ['borsa italiana', 'IT'], ['milan', 'IT'],
+  ['euronext lisbon', 'PT'], ['lisbon', 'PT'], ['euronext dublin', 'IE'], ['dublin', 'IE'], ['borsa italiana', 'IT'], ['milan', 'IT'],
   ['madrid', 'ES'], ['bme', 'ES'], ['six', 'CH'], ['swiss', 'CH'], ['vienna', 'AT'], ['wiener', 'AT'],
   ['stockholm', 'SE'], ['copenhagen', 'DK'], ['helsinki', 'FI'], ['iceland', 'IS'],
   ['toronto', 'CA'], ['tsx', 'CA'], ['australian securities', 'AU'], ['asx', 'AU'], ['new zealand', 'NZ'], ['nzx', 'NZ'],
