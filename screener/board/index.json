@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:22:48Z",
+  "generated_at": "2026-12-31T12:27:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-628",
@@ -1857,6 +1857,57 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-663",
+      "headline": "Petronet Renews Force Majeure as Qatar LNG Supplies Uncertain",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/petronet-renews-force-majeure-as-qatar-lng-supplies-uncertain",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T12:12:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Petronet has renewed a force majeure notice on Qatar LNG supply, so contracted cargoes may not arrive; the headline gives no volume or duration figure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Petronet has renewed a force majeure notice on Qatar LNG supply, so contracted cargoes may not arrive; the headline gives no volume or duration figure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 9,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial",
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petronet LNG",
+          "ticker": "PETRONET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-267",
       "headline": "Crude Oil Prices Surge Over 3% To $87 As Trump Considers Fresh Military Strikes Against Iran",
       "headline_en": null,
@@ -1925,49 +1976,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-175",
-      "headline": "Middle East conflict: Trump ‘weighing fresh military strikes on Iran’ amid escalating Hormuz attacks",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/31/live-iran-war-trump-hormuz-attacks/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Potential military strikes on Iran represent a major geopolitical escalation that threatens regional stability and global energy supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential military strikes on Iran represent a major geopolitical escalation that threatens regional stability and global energy supply chains.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -375663,9 +375671,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18286,
-    "news_picked_today": 1330,
-    "news_dropped_today": 11650
+    "news_seen_today": 18324,
+    "news_picked_today": 1337,
+    "news_dropped_today": 11681
   },
   "book_momentum": {
     "live_count": 8,
