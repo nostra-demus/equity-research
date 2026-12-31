@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:36:51Z",
+  "generated_at": "2026-12-31T17:46:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-679",
@@ -595,6 +595,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-727",
+      "headline": "Concorde International H1 Net Loss Narrows; Shares Up",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/concorde-international-h1-net-loss-narrows-shares",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T16:31:03Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Concorde International reported a narrowing net loss for H1, which is a material financial performance update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Concorde International reported a narrowing net loss for H1, which is a material financial performance update.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Concorde International",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1958,55 +2007,6 @@
           "name": "Samsung SDI",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-093",
-      "headline": "Advocate Aurora Health agrees to $575M settlement in anticompetition class action",
-      "headline_en": null,
-      "url": "https://www.fiercehealthcare.com/providers/advocate-aurora-health-agrees-575m-settlement-anticompetition-class-action",
-      "source_name": "Fierce Healthcare",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T02:12:22Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Advocate Aurora Health agreed to a $575 million settlement in an anticompetition class action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Advocate Aurora Health agreed to a $575 million settlement in an anticompetition class action.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Advocate Aurora Health",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -375842,9 +375842,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 21455,
-    "news_picked_today": 1779,
-    "news_dropped_today": 14143
+    "news_seen_today": 21531,
+    "news_picked_today": 1787,
+    "news_dropped_today": 14211
   },
   "book_momentum": {
     "live_count": 8,
