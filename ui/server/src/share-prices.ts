@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { NEWS } from './config'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
@@ -36,8 +37,8 @@ const HOUR = 3_600_000
 const NO = /HTTP 4\d\d|with a page/
 /** After so many answers without one price, something is wrong with the service or with our questions. */
 const MOST_EMPTY = 3
-/** Prices older than this are no prices of now, whatever the source calls them. */
-const MOST_DAYS = 7
+/** Prices older than this are no prices of now, whatever the source calls them. The same limit as for single prices: a week. */
+const MOST_DAYS = NEWS.quoteMaxAgeDays
 type Row = Pick<CnbcRow, 'last' | 'currency' | 'name' | 'asOf' | 'dateOnly' | 'yearHigh'>
 const FEEDS: Record<PriceFeed, { url: string; most: number; symbols: (l: QuoteSubject) => string[]; address: (symbols: string[]) => string; rows: (json: unknown) => Map<string, Row> }> = {
   // CNBC writes a US class with a dot (BRK.B) and any other listing as its ticker and country (AAL-GB).

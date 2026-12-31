@@ -106,6 +106,7 @@ await check('Yahoo\'s own answer goes through the same gates, and a no is not as
   assert.deepEqual([good?.source, good?.price, good?.exchange, good?.as_of_is_close], ['Yahoo', 129.1, 'NYSE', true])
   for (const wrong of [{ longName: 'Zenith Mining Corp' }, { currency: 'CAD' }, { regularMarketTime: day - 30 * 86_400 }]) assert.equal((await marketPrice(ACME, answer({ ...meta, ...wrong }))).price, null, JSON.stringify(wrong))
   assert.equal((await marketPrice({ ...ACME, entryPrice: 1.3 }, answer(meta))).price, null, 'a price in the wrong unit')
+  assert.equal((await marketPrice(ACME, { ...answer({ ...meta, regularMarketTime: day - 4 * 86_400 }), maxAgeDays: 2 })).price, null, 'the limit on the age of a price holds for both sources')
   for (const no of [429, 403, '<html>Before you continue</html>']) {
     asked.length = 0
     const d = answer(no)

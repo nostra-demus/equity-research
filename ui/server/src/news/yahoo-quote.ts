@@ -1,4 +1,4 @@
-import { STATE_DIR } from '../config'
+import { NEWS, STATE_DIR } from '../config'
 import type { CnbcRow } from './cnbc-quote'
 import { gateRow, listingCountry, type QuoteSubject } from './equity-quote'
 import { leaveAlone, leftAloneUntil } from './left-alone'
@@ -86,7 +86,7 @@ export async function yahooQuote(listing: QuoteSubject, deps: { fetchFn?: typeof
   }
   for (const s of symbols) {
     const answer = lately(s); const row = answer?.row
-    const fits = row && gateRow(row, listing, now, deps.maxAgeDays ?? 7)
+    const fits = row && gateRow(row, listing, now, deps.maxAgeDays ?? NEWS.quoteMaxAgeDays)
     if (fits && fits.ok) return { price: fits.price, symbol: s, name: row.name, exchange: row.exchange, as_of: row.asOf!, as_of_is_close: row.dateOnly, retrieved_at: new Date(answer!.at).toISOString() }
   }
   return null
