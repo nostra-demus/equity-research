@@ -1,7 +1,6 @@
 ---
 name: management-governance-synthesis
-depends_on: [business-model, earnings]
-reads_from: [balance-sheet-survival]
+depends_on: [business-model, earnings, balance-sheet-survival]
 exact_resume: true
 description: Reads ALL upstream management-governance outputs and produces the final module report — Abstract, Verdict block (14 scores, the Non-Negotiable Gate, and a stewardship verdict), the assembled Governance Checklist (every registry item Green/Amber/Red/NA), People & Network Integrity summary, Specialist roll-up, Reconciliation, Score Cap application, Note to Final Synthesizer, and Simple Summary. The master synthesizer reads this as a module chapter and treats its governance verdict as primary (superseding the business-model quick-read).
 tools: Read, Glob, Grep, Bash
@@ -201,6 +200,19 @@ If specialists disagreed (e.g., good capital-allocation record but misaligned in
 
 **Guarantees to group or related entities, every run:** `09` flags them (A5-03) and `10` sizes them (A7a-06), side by side, and neither sees the other. Match them by entity and amount, count each once, and state any guarantee that appears in only one of the two. That mismatch is a finding: use the larger figure until it is explained.
 
+**Facts passed to an orb that could not receive them, every run (Hard Rule).** Orbs `02` to `06` and `08` to `12` run at the same time, after `01` and `07`. A fact one of them passes to another, or back to `07`, reaches nobody but you. Close each one here:
+
+| Passed by | The fact | Belongs to | Already in the owner's report? | Effect |
+|---|---|---|---|---|
+
+- `12` → `07`: an order, case or violation that names a director, officer or controller. Re-apply 07's grade for that person with the new fact, then the gate and the caps in Section 4. Show the new grade beside 07's in 5E, basis `12's sweep`.
+- `12` → `10`: a material case or demand the filings omit. Add its amount to the contingent-liability read.
+- `12` → `05`: a legal matter behind a large vote against (RF-SHR-001).
+- `08`, `10`, `11` → `09`: related-party audit remarks, capital commitments to related vendors, receivables or advances concentrated in related names.
+- `04` and `11`: pledged shares against borrowing that funds the controller's own aims (A14-01).
+
+The owner's row in 2B stays as written. A fact the owner does not have goes into the Red-Flag Register (5A), and the owner's score takes the more conservative reading in Section 4, with the source orb named. Match by name and amount and count each fact once. If nothing was passed, write "No facts were left unreceived."
+
 ## 4. Score Cap Application
 
 | Cap Trigger | Applies? | Affected Score | Cap / Floor | Pre-Cap Score | Applied Result | Reason / Evidence |
@@ -381,10 +393,11 @@ If any export cannot be produced, label it "pending" and say why — never omit 
 # SELF-CHECK
 
 - [ ] Every upstream specialist output was read and appears in Section 2.
+- [ ] Section 3 closed every fact one orb passed to another; a person-level hit from `12` was graded and run through the gate.
 - [ ] Section 2B carries EVERY registry item exactly once (count it against MODULE_RULES), with per-section counts and the coverage line; unanswered items say why.
 - [ ] The Non-Negotiable Gate is computed from its four defined conditions and stated at the top of the verdict block; a FAIL applies all three locks.
 - [ ] Checklist Risk is the MAX of the four inverted checklist risks — never their average.
-- [ ] Section 5E carries 07's per-person grades verbatim; a Disqualifying controller/KMP fed the gate.
+- [ ] Section 5E carries 07's per-person grades verbatim, with any grade Section 3 changed shown beside the original; a Disqualifying controller/KMP fed the gate.
 - [ ] Direction flags are correct: Governance risk, RPT & leakage risk, Contingent-liability risk, Accounting-forensics risk, and Legal & regulatory risk are inverted (higher = worse); the other scores are NOT inverted (higher = better).
 - [ ] The verdict is exactly one of the 6 defined categories.
 - [ ] The disqualifier-deference rule was applied (checked `business-model/01`; if flagged, reported verbatim, governance-risk floor 80, verdict capped).

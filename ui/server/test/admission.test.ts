@@ -92,7 +92,7 @@ try {
     }
   })
 
-  // D4 reject: catalyst needs all five; bss/mgmt-gov/valuation absent
+  // D4 reject: catalyst needs all six; competitive-intel and valuation absent
   check('D4 reject catalyst upstream_incomplete', () => {
     const d = admitRun(req('module', { coveredModules: ['catalyst'] }))
     assert.equal(d.ok, false)
@@ -187,16 +187,16 @@ try {
     assert.equal((d as any).reason, 'upstream-file-in-flight')
   })
 
-  // Exact one-module resumes claim optional cross-module folders as directory reads. Balance-sheet and
-  // governance are siblings in the hard DAG, so D3 cannot protect this read; D4b must hold it immutable
-  // in BOTH launch orders for the full lifetime of the paid governance child.
+  // Exact one-module resumes claim optional cross-module folders as directory reads. competitive-intel and
+  // balance-sheet are siblings in the hard DAG, so D3 cannot protect such a read; D4b must hold it immutable
+  // in BOTH launch orders for the full lifetime of the paid reader.
   check('D4b reject exact module reader while optional-input writer is live', () => {
     clearAll()
     const bssDir = abs(T, 'balance-sheet-survival')
     inflight('module', T, ['balance-sheet-survival'], [abs(T, 'balance-sheet-survival/05_x.md')])
     const d = admitRun(req('module', {
-      coveredModules: ['management-governance'],
-      writeTargetsAbs: [abs(T, 'management-governance/10_x.md')],
+      coveredModules: ['competitive-intel'],
+      writeTargetsAbs: [abs(T, 'competitive-intel/01_x.md')],
       readDepsAbs: [bssDir],
     }))
     assert.equal(d.ok, false)
@@ -207,7 +207,7 @@ try {
     clearAll()
     const bssDir = abs(T, 'balance-sheet-survival')
     inflight(
-      'module', T, ['management-governance'], [abs(T, 'management-governance/10_x.md')], [bssDir],
+      'module', T, ['competitive-intel'], [abs(T, 'competitive-intel/01_x.md')], [bssDir],
     )
     const d = admitRun(req('module', {
       coveredModules: ['balance-sheet-survival'],
@@ -215,6 +215,35 @@ try {
     }))
     assert.equal(d.ok, false)
     assert.equal((d as any).reason, 'upstream-file-in-flight')
+  })
+
+  // Governance reads the survival module's debt stack, so neither may start while the other is writing.
+  check('D3 reject management-governance while balance-sheet-survival in flight, in both orders', () => {
+    for (const [running, asked] of [
+      ['balance-sheet-survival', 'management-governance'], ['management-governance', 'balance-sheet-survival'],
+    ]) {
+      clearAll()
+      inflight('module', T, [running], [abs(T, `${running}/01_x.md`)])
+      const d = admitRun(req('module', { coveredModules: [asked], writeTargetsAbs: [abs(T, `${asked}/01_x.md`)] }))
+      assert.equal(d.ok, false)
+      assert.equal((d as any).reason, 'module-ancestry')
+    }
+  })
+
+  check('D4 reject management-governance until balance-sheet-survival has finished', () => {
+    clearAll()
+    const synthesis = abs(T, 'balance-sheet-survival/99_balance-sheet-survival-synthesis.md')
+    fs.rmSync(synthesis)
+    const specialist = writeFixture('balance-sheet-survival/01_capital-structure-and-leverage.md')
+    try {
+      const d = admitRun(req('module', { coveredModules: ['management-governance'] }))
+      assert.equal(d.ok, false)
+      assert.equal((d as any).code, 'upstream_incomplete')
+      assert.deepEqual((d as any).missing, ['balance-sheet-survival'], 'its specialist files alone are not a finished module')
+    } finally {
+      fs.rmSync(specialist)
+      writeFixture('balance-sheet-survival/99_balance-sheet-survival-synthesis.md')
+    }
   })
 
   // admit: siblings valuation + competitive-intel (deps complete, neither is an ancestor of the other).

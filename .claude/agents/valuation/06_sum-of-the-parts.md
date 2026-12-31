@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/06_sum-of-the-parts.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (net debt, shares for the equity bridge). Cross-module (strongly used): `business-model/03_segment-map.md` (segments, revenue/EBIT weights), `business-model/08_competitive-map.md` (segment comparables). Optionally `earnings/01_historical-financials.md` (segment EBIT detail).
+- `UPSTREAM_INPUTS` — `00_valuation-data-triage.md` (listing jurisdiction), `01_price-and-capital-structure.md` (net debt, shares for the equity bridge). Cross-module (strongly used): `business-model/03_segment-map.md` (segments, revenue/EBIT weights), `business-model/08_competitive-map.md` (segment comparables). Optionally `earnings/01_historical-financials.md` (segment EBIT detail).
 
 # PARTIAL-DATA RULE
 

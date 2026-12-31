@@ -133,7 +133,7 @@ Before writing the final dossier, read inputs in this priority order:
    analysis that the module deliberately refused to perform. Only the orchestrator's exact-root typed roster
    may grant this status; a bare `00_*` file is not enough.
 
-   **Module Integration (Hard Rule):** do not merely embed these as chapters — ABSORB each completed module's verdict, scores, and red flags into the Headline Decision (§1), the confidence score (Confidence Scoring Rules), the Scenario Model (§8), and the Risk Register (§9). The cross-cutting sections defer to the modules: the Valuation section → `valuation`, the Governance & Stewardship section → `management-governance`, the Balance-Sheet & Survival section → `balance-sheet-survival`. A module's verdict can cap the headline (e.g., a governance hard disqualifier / Critical red flag, or a "Distress risk" solvency verdict) — apply that cap, do not average it away. **Upstream-gap handling (fix F32):** if a module synthesis records that it ran WITHOUT one of its declared `depends_on` upstreams (a standalone-run gap), treat that as a data-sufficiency input — note it in `missing_data`, lower confidence, and do not let a module that lacked its cross-module context drive the headline unchecked. A missing upstream is a machine-checkable cap input, not just prose to skim past.
+   **Module Integration (Hard Rule):** do not merely embed these as chapters — ABSORB each completed module's verdict, scores, and red flags into the Headline Decision (§1), the confidence score (Confidence Scoring Rules), the Scenario Model (§8), and the Risk Register (§9). The cross-cutting sections defer to the modules: the Valuation section → `valuation`, the Governance & Stewardship section → `management-governance`, the Balance-Sheet & Survival section → `balance-sheet-survival`. A module's verdict can cap the headline (e.g., a governance hard disqualifier / Critical red flag, or a "Distress risk" solvency verdict) — apply that cap, do not average it away. **Upstream-gap handling (fix F32):** if a module synthesis records that it ran WITHOUT one of its declared `depends_on` upstreams (a standalone-run gap), treat that as a data-sufficiency input — note it in `missing_data`, lower confidence, and do not let a module that lacked its cross-module context drive the headline unchecked. A missing upstream is a machine-checkable cap input, not just prose to skim past. **Competitive read-through (`competitive-intel`):** use it by name wherever the module ran. Its net direction and its weight, kept apart, go into the near-term view in §8. A contradiction between management's story and the peers goes into §9b and §10. Its falsifiers join the §10 list with their line item, boundary and comparable. It is an inference about a different company, so it can lower trust in a management claim or set a test for the next print, and it never lifts the rating by itself. If no eligible peer reported, say so in one line.
 
    Expected examples:
    - `analyses/{TICKER}_{DATE}/business-model/99_business-model-synthesis.md`
@@ -893,11 +893,11 @@ For each non-99 file in `analyses/{TICKER}_{DATE}/business-model/`, list:
 
 | File | Agent | Verdict / Headline Finding |
 |---|---|---|
-| `00_data-triage.md` | data-triage | [from file's chat confirmation / verdict line] |
+| `00_data-triage.md` | data-triage | [from the module synthesis's Specialist Roll-Up / the file's verdict line] |
 | `01_disqualifier-scan.md` | disqualifier-scan | [from file] |
 | ... | ... | ... |
 
-Read each sub-agent file's chat confirmation block (which contains Verdict and Biggest Finding lines) to populate this table.
+Fill this table from the module synthesis's Specialist Roll-Up, which gives a verdict line and the biggest finding for each file. Saved files do not contain the chat confirmation block. Where the roll-up has no row for a file, open that file and use its verdict line.
 
 ## Appendix B: Earnings — Sub-Agent Outputs
 

@@ -805,17 +805,26 @@ function exactScope(runRoot: string) {
 
 // ---- 18. prepareModuleResume carries ANCESTORS ONLY — never a reused non-ancestor ------------------------
 {
-  // ANCONLY: beta finished yesterday (reused), alpha missing (runs). alpha has NO ancestors, so running it
-  // must carry nothing — beta is reused but is a DESCENDANT, and carrying it would wrongly lock it in.
-  write(`analyses/ANCONLY_${YESTERDAY}/beta/01_beta-thing.md`, '# b\n')
-  write(`analyses/ANCONLY_${YESTERDAY}/beta/99_beta-synthesis.md`, '# b\n')
+  // ANCONLY: aside finished yesterday (reused), alpha missing (runs). alpha has NO ancestors, so running it
+  // must carry nothing — aside is reused but alpha does not read it, and carrying it would wrongly lock it in.
+  // beta also finished yesterday, but without the alpha it depends on, so its verdict is due for a refresh.
+  write('.claude/agents/aside/01_aside-thing.md', fm('aside-thing', 1))
+  write('.claude/agents/aside/99_aside-synthesis.md', fm('aside-synthesis', 99, 'depends_on: []\n'))
+  buildSwarmGraph('research', true)
+  for (const name of ['aside', 'beta']) {
+    write(`analyses/ANCONLY_${YESTERDAY}/${name}/01_${name}-thing.md`, '# b\n')
+    write(`analyses/ANCONLY_${YESTERDAY}/${name}/99_${name}-synthesis.md`, '# b\n')
+  }
   poolFile('ANCONLY', 'f.pdf', -3)
   const plan = thesisPlan('ANCONLY')
-  assert.deepEqual(plan.reuse, ['beta'], 'beta is reused')
+  assert.deepEqual(plan.reuse, ['aside'], 'aside is reused; beta was written without its upstream')
   assert.ok(plan.run.includes('alpha'), 'alpha is missing → runs')
   const res = prepareModuleResume('ANCONLY', 'alpha', undefined, plan)
   assert.deepEqual(res.carriedAncestors, [], 'alpha has no ancestors → nothing is carried')
-  assert.ok(!fs.existsSync(path.join(REPO, `analyses/ANCONLY_${TODAY}/beta`)), 'the reused DESCENDANT beta must NOT be carried into the target root')
+  for (const name of ['aside', 'beta']) assert.ok(!fs.existsSync(path.join(REPO, `analyses/ANCONLY_${TODAY}/${name}`)),
+    `${name} is not an ancestor of alpha and must NOT be carried into the target root`)
+  fs.rmSync(path.join(REPO, '.claude/agents/aside'), { recursive: true })
+  buildSwarmGraph('research', true)
   console.log('✅ prepareModuleResume carries only ancestors, never a reused non-ancestor')
 }
 
@@ -1155,7 +1164,7 @@ function exactScope(runRoot: string) {
   assert.equal(beta.state, 'partial', 'old downstream synthesis remains invalid after the upstream run finishes')
   assert.equal(beta.synthesisNeedsRefresh, true)
   assert.deepEqual(beta.doneOrbKeys, ['beta/01_beta-thing'])
-  assert.equal(beta.willRunAgents, 1, 'downstream specialists survive; only downstream synthesis refreshes')
+  assert.equal(beta.willRunAgents, 1, 'a downstream specialist that never read alpha survives; the synthesis refreshes')
   assert.equal(beta.runnable, true)
   prepareModuleResume('PERSIST', 'beta', undefined, plan)
   assert.ok(fs.existsSync(path.join(REPO, `analyses/PERSIST_${TODAY}/beta/01_beta-thing.md`)))

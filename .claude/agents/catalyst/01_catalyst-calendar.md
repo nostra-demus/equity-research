@@ -33,7 +33,7 @@ You DO NOT:
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/catalyst/01_catalyst-calendar.md`, `DATE`
 - `UPSTREAM_INPUTS` — `00_catalyst-data-triage.md`.
-- Cross-module context: `<Dep> cross-module path:` sentences for earnings, balance-sheet-survival, management-governance, valuation, business-model (may be absent under a standalone run). `analyses/{TICKER}_{DATE}/competitive-intel/` is read directly when it holds a finished synthesis; if not, say so and go on.
+- Cross-module context: `<Dep> cross-module path:` sentences for earnings, balance-sheet-survival, management-governance, competitive-intel, valuation, business-model (may be absent under a standalone run). A module with no sentence has not finished: say so and go on, and never read its folder directly.
 
 # PARTIAL-DATA RULE
 

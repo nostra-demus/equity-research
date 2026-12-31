@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { REPO_ROOT } from '../src/config'
-import { buildSwarmGraph, downstreamCascade } from '../src/roster'
+import { buildSwarmGraph, downstreamCascade, moduleAncestors } from '../src/roster'
 import { specialistDependencies } from '../src/completion'
 import { loadCanonicalAgent } from '../src/providers/prompt-loader'
 
@@ -31,6 +31,7 @@ for (const module of graph.modules) {
   const synthesis = agents.find((agent) => agent.isSynthesis)!
   const synthesisBody = fs.readFileSync(path.join(AGENTS, `${synthesis.key}.md`), 'utf8')
   const rollUp = synthesisBody.split(/\r?\n/).filter((line) => /^\s*(\||-|\d+\.)/.test(line)).join('\n')
+  const finishedFirst = moduleAncestors(graph, module.name)
 
   for (const agent of agents) {
     const file = `${agent.nn}_${agent.slug}.md`
@@ -43,6 +44,15 @@ for (const module of graph.modules) {
       if (!fs.existsSync(path.join(AGENTS, target, `${stem}.md`))) {
         problems.push(`${agent.key} points at ${target}/${stem}, which does not exist`)
       }
+    }
+
+    //    And its module must be one this module waits for. In a full run two modules with no dependency
+    //    between them run side by side, so an orb that reads the other one gets a finished file, half a
+    //    module or nothing, depending on which was quicker that day. `reads_from` does not order them.
+    const asked = section(body, 'RUNTIME INPUTS') + section(body, 'WHAT TO READ')
+    for (const [, target] of asked.matchAll(new RegExp(`(?:^|[^\\w-])(${moduleNames.join('|')})/\\d\\d`, 'g'))) {
+      if (target === module.name || finishedFirst.has(target)) continue
+      problems.push(`${agent.key} reads ${target}, which ${module.name} does not wait for (add it to depends_on)`)
     }
     if (agent.isSynthesis) continue
 
@@ -66,6 +76,13 @@ for (const module of graph.modules) {
       const layer = layerOf.get(input)
       const problem = `${agent.key} reads ${input} but its UPSTREAM_INPUTS line does not name it`
       if (layer !== undefined && layer < agent.layer && !problems.includes(problem)) problems.push(problem)
+    }
+
+    //    So does the triage when a step only calls it "triage" or `00`.
+    const triage = [...layerOf.keys()].find((input) => input.startsWith('00_'))
+    if (triage && file !== triage && !deps.has(triage)
+      && /(?:from|per|and) (?:the )?(?:`00` )?triage\b|triage \(?`00`/i.test(body)) {
+      problems.push(`${agent.key} takes facts from ${triage} but its UPSTREAM_INPUTS line does not name it`)
     }
 
     // 3. What an orb waits for must finish first.
@@ -117,9 +134,11 @@ for (const key of ['valuation/04_intrinsic-dcf', 'valuation/05_reverse-dcf', 'va
   'earnings/02_revenue-drivers', 'synthesizer']) reads(key, '13_industry-and-growth-runway')
 reads('valuation/04_intrinsic-dcf', 'balance-sheet-survival/07_financial-institution-solvency')
 
-// Peers' report dates are an optional input: the catalyst module may use them but must never wait.
-const catalyst = graph.modules.find((module) => module.name === 'catalyst')!
-assert.deepEqual(catalyst.readsFrom, ['competitive-intel'])
-assert.ok(!catalyst.dependsOn.includes('competitive-intel'))
+// A module command may only hand its orbs a folder that holds a finished synthesis. Picking the newest folder
+// by name alone hands over a module that is still being written.
+for (const module of graph.modules) {
+  const command = fs.readFileSync(path.join(REPO_ROOT, '.claude/commands/research', `${module.name}.md`), 'utf8')
+  assert.ok(!/ls -1d [^\n]*\|\s*head/.test(command), `${module.name} picks an upstream folder without checking that it finished`)
+}
 
 console.log(`research handoffs hold across ${graph.modules.length} modules; new orbs discovered and wired`)

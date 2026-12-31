@@ -152,7 +152,7 @@ This module runs last under `/research:full` and reads every prior module. The o
 - **management-governance** — `05_board-and-shareholder-rights`, `02_capital-allocation-scorecard`, `01` (AGM votes, capital returns, M&A, succession)
 - **valuation** — `05_reverse-dcf`, `07_scenario-and-fair-value`, `08_strategic-rerating` (what's priced in; the re-rating trigger and its dated milestones)
 - **business-model** — `10_external-dependency`, `11_capital-allocation-governance`, `13_industry-and-growth-runway` (policy/regulatory/commodity catalysts; capital-return events; new industry capacity with start dates)
-- **competitive-intel** *(optional: declared as `reads_from`, so this module never waits for it)* — `00_competitive-intel-triage`, `03_readthrough-to-subject` (when each peer reports against this company's date, and which read-through its own print would confirm). Read it from `<RUN_ROOT>/competitive-intel/` when that folder holds a finished synthesis. Peers that report first are dated events for this stock.
+- **competitive-intel** *(declared in `depends_on`, so it has finished before this module starts)* — `00_competitive-intel-triage`, `03_readthrough-to-subject` (when each peer reports against this company's date, and which read-through its own print would confirm). Read it only when a `Competitive-intel cross-module path:` sentence is given. A folder without a finished `99` is not an input: say it was unavailable and go on. Peers that report first are dated events for this stock.
 
 If a cross-module file is missing, the affected agent proceeds independently and states:
 *"{module} cross-module input not available — proceeding on this module's own read of the data pool."*

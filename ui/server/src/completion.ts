@@ -48,7 +48,7 @@ import {
   readVerifiedOutputLineage, type OutputEvidenceLineageEntry,
 } from './evidence-lineage'
 import { runManifest } from './outputs'
-import { buildSwarmGraph, findRunRootForSubject, moduleAncestors, terminalModuleName, transitiveDownstreamModules } from './roster'
+import { buildSwarmGraph, findRunRootForSubject, hasFailFastModuleOutcome, moduleAncestors, terminalModuleName, transitiveDownstreamModules } from './roster'
 import { resolveInsideAnalyses, resolveInsideRuns, safeSubjectSegment } from './sandbox'
 import { RESEARCH_SWARM_ID, runRootForSubject, swarmById } from './swarms'
 import type { LaunchPreflight, ModuleNode } from './types'
@@ -660,6 +660,26 @@ export function specialistDependencies(module: ModuleNode, swarmId: string): Map
   return out
 }
 
+/** Which upstream MODULES each specialist reads, taken from its own prompt: a path into the module
+ *  (`<module>/NN_slug`) or the `<Module> cross-module path` sentence. The twin of `specialistDependencies`
+ *  for inputs that come from another module. A mention that is only a boundary note counts as a read: that
+ *  costs one extra orb, while a missed read would reuse a report written without its input. */
+function specialistUpstreamModules(module: ModuleNode, swarmId: string): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>()
+  const promptDir = modulePromptDir(module, swarmId)
+  if (!promptDir) return out
+  for (const file of specialistOutputFiles(module)) {
+    let body = ''
+    try { body = fs.readFileSync(path.join(promptDir, file), 'utf8') } catch { continue }
+    const reads = new Set(module.dependsOn.filter((name) => {
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      return new RegExp(`(^|[^A-Za-z0-9_-])${escaped}(/|\\s+cross-module)`, 'i').test(body)
+    }))
+    if (reads.size) out.set(file, reads)
+  }
+  return out
+}
+
 interface SpecialistFact {
   file: string
   abs: string
@@ -1199,6 +1219,7 @@ export function thesisPlan(
   const modules: ModulePlanEntry[] = []
   const synthesisMeta = new Map<string, { runRoot: string; sourceDate?: string; mtimeMs: number }>()
   const savedInputCandidates = new Map<string, SavedInputCandidate>()
+  const reusableFactsByModule = new Map<string, SpecialistFact[]>()
   for (const m of graph.modules) {
     const totalAgents = m.agentCount
     // Candidate folders holding this module, newest vintage first. For a non-dated swarm there is exactly
@@ -1258,6 +1279,7 @@ export function thesisPlan(
       if (!newerFreshPartialSupersedes) {
         const reusableFacts = staleReason ? structuralMerged.facts : freshMerged.facts
         const reusableKeys = staleReason ? [] : orbKeys(m.name, reusableFacts.map((fact) => fact.file))
+        if (!staleReason) reusableFactsByModule.set(m.name, reusableFacts)
         const state: ModuleState = refreshSynthesis ? 'partial' : staleReason ? 'stale' : 'done'
         // A whole-module `done`/`stale` entry is in-target only when its synthesis is physically there. A
         // sparse target folder containing a duplicate/backdated specialist does not satisfy the launcher's
@@ -1308,6 +1330,7 @@ export function thesisPlan(
       const base = legacyBase ?? freshPartial!
       const hadSynthesis = candidates.some((candidate) => hasAnySynthesis(path.join(REPO_ROOT, candidate.runRoot, m.name)))
       const doneKeys = orbKeys(m.name, freshMerged.facts.map((fact) => fact.file))
+      reusableFactsByModule.set(m.name, freshMerged.facts)
       modules.push({
         module: m.name,
         state: 'partial',
@@ -1365,24 +1388,60 @@ export function thesisPlan(
   // read the older upstream. Different source dates are authoritative; same-day mtimes are compared only
   // inside today's physical run root, where write order is meaningful (git checkout mtimes elsewhere are not).
   const moduleByName = new Map(modules.map((entry) => [entry.module, entry]))
+  type Produced = { runRoot?: string; sourceDate?: string; mtimeMs: number }
+  const newerThan = (upstream: Produced, reader: Produced): boolean => {
+    if (upstream.sourceDate && reader.sourceDate && upstream.sourceDate !== reader.sourceDate) {
+      return upstream.sourceDate > reader.sourceDate
+    }
+    return upstream.runRoot === targetRunRoot && reader.runRoot === targetRunRoot && upstream.mtimeMs > reader.mtimeMs
+  }
+  // An unfinished upstream that this plan will run. Everything downstream was written without it. Two cases
+  // do not count: an exact one-module run (it runs no upstream), and an upstream whose reused triage already
+  // stopped it as Insufficient (the chain treats that as its final outcome, so nothing new will arrive).
+  const willArrive = (name: string): boolean => {
+    const entry = moduleByName.get(name)
+    if (exactTarget || !entry || (entry.state !== 'missing' && entry.state !== 'partial')) return false
+    if (entry.staleReason) return true
+    const node = graph.modules.find((candidate) => candidate.name === name)
+    return ![targetRunRoot, ...(entry.resumeFromRunRoots ?? [])].some((root) =>
+      hasFailFastModuleOutcome(path.join(REPO_ROOT, root, name), node))
+  }
   for (const m of graph.modules) {
     const entry = moduleByName.get(m.name)
     const ownMeta = synthesisMeta.get(m.name)
-    if (!entry || entry.state !== 'done' || !ownMeta) continue
-    const newerUpstream = m.dependsOn.some((depName) => {
-      const dep = moduleByName.get(depName)
-      const depMeta = synthesisMeta.get(depName)
-      if (!dep || dep.state !== 'done' || !depMeta) return false
-      if (depMeta.sourceDate && ownMeta.sourceDate && depMeta.sourceDate !== ownMeta.sourceDate) {
-        return depMeta.sourceDate > ownMeta.sourceDate
-      }
-      return depMeta.runRoot === targetRunRoot && ownMeta.runRoot === targetRunRoot && depMeta.mtimeMs > ownMeta.mtimeMs
-    })
-    if (!newerUpstream) continue
-    entry.state = 'partial'
-    entry.synthesisNeedsRefresh = true
+    if (!entry || entry.staleReason || (entry.state !== 'done' && entry.state !== 'partial')) continue
+    const newerFor = (reader: Produced): Set<string> => new Set(m.dependsOn.filter((name) => {
+      const produced = moduleByName.get(name)?.state === 'done' ? synthesisMeta.get(name) : undefined
+      return willArrive(name) || (produced !== undefined && newerThan(produced, reader))
+    }))
+    if (entry.state === 'done' && (!ownMeta || newerFor(ownMeta).size === 0)) continue
+
+    // The specialists that read the changed upstream read its old version, or nothing at all when it was
+    // absent. Refreshing only the 99 would rebuild the verdict on those old reads, so they run again too,
+    // together with every specialist in this module that reads one of them.
+    const reads = specialistUpstreamModules(m, swarmId)
+    const outdated = new Set((reusableFactsByModule.get(m.name) ?? [])
+      .filter((fact) => {
+        const newer = newerFor(fact)
+        return [...(reads.get(fact.file) ?? [])].some((name) => newer.has(name))
+      })
+      .map((fact) => fact.file))
+    const inModule = specialistDependencies(m, swarmId)
+    for (let before = -1; before !== outdated.size;) {
+      before = outdated.size
+      for (const [file, deps] of inModule) if ([...deps].some((dep) => outdated.has(dep))) outdated.add(file)
+    }
+    if (entry.state === 'partial' && outdated.size === 0) continue
+    const outdatedKeys = new Set(orbKeys(m.name, [...outdated]))
+    entry.doneOrbKeys = entry.doneOrbKeys.filter((key) => !outdatedKeys.has(key))
+    entry.doneAgents = entry.doneOrbKeys.length
+    if (entry.state === 'done') {
+      entry.state = 'partial'
+      entry.synthesisNeedsRefresh = true
+      entry.resumeFromRunRoots = entry.copyFromRunRoot ? [entry.copyFromRunRoot] : undefined
+    }
+    if (entry.doneOrbKeys.length === 0) entry.resumeFromRunRoots = undefined
     entry.willRunAgents = Math.max(1, entry.totalAgents - entry.doneAgents)
-    entry.resumeFromRunRoots = entry.copyFromRunRoot ? [entry.copyFromRunRoot] : undefined
   }
 
   let mustReuse = modules

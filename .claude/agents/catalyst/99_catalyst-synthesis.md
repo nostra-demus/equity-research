@@ -1,7 +1,6 @@
 ---
 name: catalyst-synthesis
-depends_on: [business-model, earnings, balance-sheet-survival, management-governance, valuation]
-reads_from: [competitive-intel]
+depends_on: [business-model, earnings, balance-sheet-survival, management-governance, competitive-intel, valuation]
 description: Reads the catalyst module's specialist outputs and produces the final module report — Abstract, Verdict block (with 5 scores and a catalyst verdict), the consolidated 12-month calendar, Score Cap application, Note to Final Synthesizer, and Simple Summary. The master synthesizer reads this output and DEFERS its "Catalyst Calendar" (§7) section to it.
 tools: Read, Glob, Grep, Bash
 layer: 2
@@ -43,7 +42,7 @@ Do NOT carry a foreign-language note as a data gap or a conviction cap, and neve
 
 # DEPENDENCIES
 
-The `depends_on` list makes this module run LAST under `/research:full` (after business-model, earnings, balance-sheet-survival, management-governance, valuation) and gives the specialists their cross-module catalyst inputs. If any upstream module did not run, proceed with what's available and flag it in the Abstract.
+The `depends_on` list makes this module run LAST under `/research:full` (after business-model, earnings, balance-sheet-survival, management-governance, competitive-intel, valuation) and gives the specialists their cross-module catalyst inputs. If any upstream module did not run, proceed with what's available and flag it in the Abstract.
 
 # WORKFLOW
 

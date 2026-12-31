@@ -63,7 +63,8 @@ export interface ModuleNode {
   order: number
   dependsOn: string[]
   /** Optional cross-module reads. They affect staged input provenance for a module-only run, but never block
-   * scheduling or create downstream invalidation when absent. Self-declared as `reads_from` on the 99. */
+   * scheduling or create downstream invalidation when absent. In a full run the reader can start before they
+   * finish, so an input an orb really uses belongs in `depends_on`. Self-declared as `reads_from` on the 99. */
   readsFrom?: string[]
   /** The module command honors the immutable-root/current-input contract for smart partial heading runs. */
   exactResume?: boolean

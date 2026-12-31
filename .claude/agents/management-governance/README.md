@@ -25,14 +25,14 @@ It does NOT value the company (that's **valuation**), forecast earnings (that's 
 /research:management-governance TICKER
 ```
 
-Under the master command it runs after business-model and earnings:
+Under the master command it runs after business-model, earnings and balance-sheet-survival:
 
 ```
 /research:full TICKER
   → /research:business-model TICKER
   → /research:earnings TICKER
   → /research:balance-sheet-survival TICKER
-  → /research:management-governance TICKER   (this module — reads business-model + earnings)
+  → /research:management-governance TICKER   (this module — reads business-model, earnings and balance-sheet-survival)
   → /research:valuation TICKER
   → invokes .claude/agents/synthesizer.md
 ```
@@ -69,7 +69,7 @@ The master synthesizer reads `99_management-governance-synthesis.md` as a module
 
 - business-model: `11_capital-allocation-governance` (the quick-read this deepens & supersedes), `01_disqualifier-scan` (hard disqualifiers — reference only), `12_red-flags-sweep`, `02_business-identity`
 - earnings: `06_earnings-quality` (non-GAAP aggressiveness as a candor signal), `04_guidance-consensus` (guidance track record), `01_historical-financials` (the multi-year baseline for the forensic batteries)
-- balance-sheet-survival: `05_off-balance-sheet-and-contingencies` (solvency-lens contingencies — 10 reads it, adds the governance lens), `01_capital-structure-and-leverage` (the debt stack for the leverage-hygiene items)
+- balance-sheet-survival: `05_off-balance-sheet-and-contingencies` (solvency-lens contingencies — 10 reads it, adds the governance lens), `01_capital-structure-and-leverage` (the debt stack for the leverage-hygiene items, and the lender roster for 12). Declared in `depends_on`; a folder without its finished `99` is treated as absent (the Finished-upstream rule in MODULE_RULES)
 
 If an upstream module hasn't run, each affected agent proceeds independently and flags it.
 

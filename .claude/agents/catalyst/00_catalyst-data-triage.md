@@ -116,7 +116,7 @@ The pool may carry externally sourced research under `DATA_PATH/external/<provid
 | management-governance | | AGM / capital return / M&A / succession |
 | valuation | | re-rating trigger / what's priced in |
 | business-model | | policy / regulatory / commodity / capital-return |
-| competitive-intel *(optional)* | | peers' report dates before this company's |
+| competitive-intel | | peers' report dates before this company's |
 
 ## 3. Triage Verdict
 
