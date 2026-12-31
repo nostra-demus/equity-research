@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:34:23Z",
+  "generated_at": "2026-12-31T06:39:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -192,6 +192,55 @@
           "name": "Samsung SDI",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-400",
+      "headline": "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ameren-missouri-files-three-fuel-cell-facilities-totaling-157-mw",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T06:11:13Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Ameren Missouri has filed for three fuel cell facilities totaling 157 MW, a named capacity investment; the filing does not give cost in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ameren Missouri has filed for three fuel cell facilities totaling 157 MW, a named capacity investment; the filing does not give cost in the headline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 17,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ameren Corporation",
+          "ticker": "AEE",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1099,6 +1148,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-388",
+      "headline": "Prestige Estates Projects Limited: Prestige Estates Projects Limited has informed the Exchange regarding Acquisition of to be incorporated companies",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_3661_WebXMLFile_20261231_120410593.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T06:34:11Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Prestige Estates Projects Limited is acquiring companies to be incorporated, indicating expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Prestige Estates Projects Limited is acquiring companies to be incorporated, indicating expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Prestige Estates Projects Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-267",
       "headline": "Crude Oil Prices Surge Over 3% To $87 As Trump Considers Fresh Military Strikes Against Iran",
       "headline_en": null,
@@ -1400,6 +1498,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-394",
+      "headline": "HDB Financial Services Limited: HDB Financial Services Limited has informed the Exchange regarding allotment of 16000 securities pursuant to Non Convertible Securities at its meeting held on December 31, 2026",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/HDBF_31122026115926_Intimation_under_Regulation_30_-_Allotment_of_NCDs.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T06:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "HDB Financial Services has allotted 16000 non-convertible securities, impacting its debt profile.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "HDB Financial Services has allotted 16000 non-convertible securities, impacting its debt profile.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HDB Financial Services Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-164",
       "headline": "Raymond Limited: Raymond Limited has informed the Exchange about Acquisition",
       "headline_en": null,
@@ -1640,6 +1787,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-397",
+      "headline": "Sahajanand Medical Technologies Ltd (545001): Sahajanand Medical Technologies Limited has informed the Exchange about the receipt of a Demand order in Form GST DRC-07 dated December 30, 2026, under section 73 of the Karnataka Goods and Services Tax Act, 2017/ Central Goods and Services Tax Act, 2017/ Integrated Goods and Services Tax Act, 2017 by the Office of the Deputy Commissioner, DGSTO-2, Bengaluru, Karnataka.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b7cdcee4-a353-457d-a8b3-e803f6326f04.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T06:32:23Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Sahajanand Medical Technologies received a GST demand order, representing a potential financial liability.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sahajanand Medical Technologies Ltd",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-213",
       "headline": "Rama Steel Tubes Ltd (539309): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Naresh Kumar Bansal",
       "headline_en": null,
@@ -1724,187 +1920,6 @@
       "event_types": [
         "regulatory",
         "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-339",
-      "headline": "Copper surges as Trump imposes 15% tariff and signs Chinese car ban into law",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/business/markets/2026/12/31/copper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law/",
-      "source_name": "The National — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T06:00:44Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The imposition of a 15% tariff on copper and a ban on Chinese cars constitutes a major trade shock affecting global supply chains and commodity pricing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The imposition of a 15% tariff on copper and a ban on Chinese cars constitutes a major trade shock affecting global supply chains and commodity pricing.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-322",
-      "headline": "Trump imposes 15% tariff on refined copper imports from January 1",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/trump-imposes-15-tariff-on-refined-copper-imports-from-january-1",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:42:42Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The imposition of a 15% tariff on refined copper imports represents a significant trade policy shift that will impact global commodity pricing and supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The imposition of a 15% tariff on refined copper imports represents a significant trade policy shift that will impact global commodity pricing and supply chains.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-311",
-      "headline": "Raymond shares jump 3% on German acquisition, eye entry into €350 million Airbus tender market",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/raymond-shares-jump-3-on-german-acquisition-eye-entry-into-350-million-airbus-tender-market/articleshow/137189160.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:32:20Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Raymond is acquiring a German entity to enter a €350 million market segment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Raymond is acquiring a German entity to enter a €350 million market segment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Raymond",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-282",
-      "headline": "Trump signs bill banning Chinese car sales in US until at least 2042",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:15:51Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "A legislative ban on Chinese car sales in the US represents a major trade barrier and supply chain disruption for the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A legislative ban on Chinese car sales in the US represents a major trade barrier and supply chain disruption for the automotive sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
       ],
       "issuer_linkage": "sector",
       "companies": [],
@@ -375580,9 +375595,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5201,
-    "news_picked_today": 469,
-    "news_dropped_today": 3852
+    "news_seen_today": 5258,
+    "news_picked_today": 490,
+    "news_dropped_today": 3888
   },
   "book_momentum": {
     "live_count": 8,
