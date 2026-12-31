@@ -1,0 +1,120 @@
+// The newest prices of a list of companies (share-prices.ts, news/yahoo-quote.ts): asked for in as few requests as a source
+// allows, under a plain name, and kept only where they fit the company. A no from a source ends the read and is not worked
+// around. Stubbed answers; no network. Run: npx tsx test/share-prices.test.ts
+process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import type { QuoteSubject } from '../src/news/equity-quote'
+import { buildYahooUrl, parseYahooRows, yahooSymbols } from '../src/news/yahoo-quote'
+import { createSharePrices, newestPrice, sameMoment, type PriceFeed, type SharePrices } from '../src/share-prices'
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'share-prices-'))
+const warn = console.warn; console.warn = () => {}
+const NOW = Date.parse('2026-12-31T08:00:00Z')
+const CLOSE = Date.parse('2026-12-30T21:00:01Z') / 1000
+const us = (ticker: string, companyName: string, entryPrice: number | null = null): QuoteSubject => ({ ticker, currency: 'USD', companyName, entryPrice })
+
+{ // How Yahoo writes a listing.
+  const of = (ticker: string, exchange: string | null, currency: string | null = null) => yahooSymbols({ ticker, exchange, currency })
+  assert.deepEqual(of('BRK.B', null, 'USD'), ['BRK-B'])
+  assert.deepEqual(of('AAL', 'London Stock Exchange'), ['AAL.L'])
+  assert.deepEqual(of('SU.PA', 'Euronext Paris'), ['SU.PA'], 'a ticker that carries its market stays as it is')
+  assert.deepEqual(of('700', 'Hong Kong Stock Exchange'), ['0700.HK'])
+  assert.deepEqual(of('247540', 'KOSDAQ', 'KRW'), ['247540.KQ'])
+  assert.deepEqual(of('005930', null, 'KRW'), ['005930.KS', '005930.KQ'], 'the main market first where nothing says which')
+  assert.deepEqual(of('SU', null, 'EUR'), [], 'euros alone name no country')
+  assert.deepEqual(of('A&B?x=1', null, 'USD'), [])
+  assert.ok(buildYahooUrl(['BRK-B', 'AAL.L']).includes('symbols=BRK-B,AAL.L&'))
+}
+
+const meta = (symbol: string, price: number, more: Record<string, unknown> = {}) => ({ symbol, regularMarketPrice: price, regularMarketTime: CLOSE, currency: 'USD', longName: `${symbol} Holdings Inc`, fullExchangeName: 'NYSE',
+  currentTradingPeriod: { regular: { start: CLOSE - 23_401, end: CLOSE - 1 } }, fiftyTwoWeekHigh: price * 1.25, ...more })
+const spark = (...found: ReturnType<typeof meta>[]) => ({ spark: { result: found.map((m) => ({ symbol: m.symbol, response: [{ meta: m }] })), error: null } })
+{ // What Yahoo answers with.
+  const rows = parseYahooRows(spark(meta('AAA', 20), meta('BBB', 0), meta('CCC', 5, { regularMarketTime: CLOSE - 3600 })))
+  assert.deepEqual([...rows.keys()], ['AAA', 'CCC'], 'no price is no answer')
+  assert.deepEqual([rows.get('AAA')!.dateOnly, rows.get('CCC')!.dateOnly, rows.get('AAA')!.asOf, rows.get('AAA')!.yearHigh], [true, false, '2026-12-30T21:00:01.000Z', 25])
+  for (const junk of [null, 'x', {}, { spark: { result: [null, { response: [] }] } }]) assert.equal(parseYahooRows(junk).size, 0)
+}
+
+let files = 0
+const reader = (feed: PriceFeed, listings: QuoteSubject[], answer: (symbols: string[], url: string) => unknown, file = path.join(dir, `${files++}.json`), now = NOW) => {
+  const asked: string[][] = []
+  const store = createSharePrices(file, feed, { name: 'US share prices, newest', listings: async () => listings, counts: { screened: 'all' } }, { now: () => now, wait: async () => {},
+    fetchJson: async (url: string) => { const symbols = decodeURIComponent(new URL(url).searchParams.get('symbols')!).split(feed === 'cnbc' ? '|' : ','); asked.push(symbols); return answer(symbols, url) } })
+  return { file, asked, run: async () => { await store.read(); await store.settled(); const got = await store.read(); const status = store.status(); const rows = store.rows(); await store.close(); return { got, status, rows } } }
+}
+
+{ // Forty-five companies are three requests to Yahoo. Only what fits is kept.
+  const many = Array.from({ length: 45 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`))
+  const all = reader('yahoo', many, (symbols) => spark(...symbols.map((s) => meta(s, 20))))
+  const { got, status } = await all.run()
+  assert.deepEqual([all.asked.map((a) => a.length), Object.keys(got!.prices).length, status.state, status.error], [[20, 20, 5], 45, 'read', null])
+  assert.deepEqual(got!.prices.T0, { price: 20, at: '2026-12-30T21:00:01.000Z', close: true, high: 25 })
+
+  const mixed = reader('yahoo', [us('AAA', 'AAA Holdings Inc', 19), us('BBB', 'Zenith Mining Corp'), us('CCC', 'CCC Holdings Inc'), us('DDD', 'DDD Holdings Inc'), us('EEE', 'EEE Holdings Inc', 2000), us('FFF', 'FFF Holdings Inc')],
+    () => spark(meta('AAA', 20), meta('BBB', 20), meta('CCC', 20, { currency: 'CAD' }), meta('DDD', 20, { regularMarketTime: CLOSE - 9 * 86_400 }), meta('EEE', 20)))
+  const kept = await mixed.run()
+  assert.deepEqual(Object.keys(kept.got!.prices), ['AAA'], 'not another company, currency, week or unit, and an unknown ticker is just not there')
+  assert.equal(kept.status.error, null)
+}
+
+{ // A list from other markets: London gives pence, and a Korean share may stand on either of two markets.
+  const home = reader('yahoo', [{ ticker: 'AAL.L', exchange: 'London Stock Exchange', currency: 'GBP' }, { ticker: 'SU.PA', exchange: 'Euronext Paris', currency: 'EUR' }, { ticker: '247540', currency: 'KRW' }],
+    () => spark(meta('AAL.L', 3100, { currency: 'GBp', fiftyTwoWeekHigh: 3500 }), meta('SU.PA', 240, { currency: 'EUR' }), meta('247540.KQ', 150_000, { currency: 'KRW' })))
+  const { got } = await home.run()
+  assert.deepEqual(home.asked, [['AAL.L', 'SU.PA', '247540.KS', '247540.KQ']])
+  assert.deepEqual([got!.prices['AAL.L'].price, got!.prices['AAL.L'].high, got!.prices['SU.PA'].price, got!.prices['247540'].price], [31, 35, 240, 150_000])
+}
+
+{ // CNBC: fifty at a time, a class with a dot, another market by its country.
+  const cnbc = reader('cnbc', [us('BRK-B', 'Berkshire Hathaway'), { ticker: 'AAL', exchange: 'London Stock Exchange', currency: 'GBP' }], () => ({ FormattedQuoteResult: { FormattedQuote: [
+    { symbol: 'BRK.B', name: 'Berkshire Hathaway Inc', last: '510.25', last_time: '2026-12-30', currencyCode: 'USD', FundamentalData: { yrhiprice: '542.07' } },
+    { symbol: 'AAL-GB', name: 'Anglo American PLC', last: '3,100.00', last_time: '2026-12-30', currencyCode: 'GBp' }] } }))
+  const { got } = await cnbc.run()
+  assert.deepEqual(cnbc.asked, [['BRK.B', 'AAL-GB']])
+  assert.deepEqual([got!.prices['BRK-B'].price, got!.prices['BRK-B'].high, got!.prices['BRK-B'].close, got!.prices.AAL.price, got!.prices.AAL.high], [510.25, 542.07, true, 31, undefined])
+}
+
+{ // A no at once: one request, no prices, and the row in the list of sources says it. The file of the day before stays.
+  const two = [us('AAA', 'AAA Holdings Inc'), ...Array.from({ length: 25 }, (_, i) => us(`T${i}`, `T${i} Holdings Inc`))]
+  const refuse = () => { throw new Error('HTTP 429 from query1.finance.yahoo.com') }
+  const no = reader('yahoo', two, refuse)
+  const first = await no.run()
+  assert.deepEqual([no.asked.length, first.got, first.status.state], [1, null, 'failed'])
+  assert.match(first.status.error!, /429/); assert.match(first.rows[0].reason!, /429/)
+  const good = reader('yahoo', two, (symbols) => spark(...symbols.map((s) => meta(s, 20)))); await good.run()
+  const later = reader('yahoo', two, refuse, good.file, NOW + 13 * 3_600_000)
+  const kept = await later.run()
+  assert.deepEqual([later.asked.length, Object.keys(kept.got!.prices).length, kept.got!.prices.AAA.at], [1, 26, '2026-12-30T21:00:01.000Z'])
+  assert.match(kept.status.error!, /429/)
+  // A no half way: what was read is new, the rest keeps its last price and day, and the row says how many were not asked for.
+  let calls = 0
+  const half = reader('yahoo', two, (symbols) => { if (calls++) refuse(); return spark(...symbols.map((s) => meta(s, 22, { regularMarketTime: CLOSE + 86_400 }))) }, good.file, NOW + 26 * 3_600_000)
+  const part = await half.run()
+  assert.deepEqual([part.got!.prices.AAA.price, part.got!.prices.T24.price, part.got!.prices.T24.at.slice(0, 10)], [22, 20, '2026-12-30'])
+  assert.match(part.status.error ?? part.rows[0].reason ?? '', /6 of 26 shares were not asked for/)
+  // An answer with nothing in it is no reason to forget what was known.
+  const empty = await reader('yahoo', two, () => ({ spark: { result: [] } })).run()
+  assert.deepEqual([empty.got, empty.status.state], [null, 'failed'])
+}
+
+{ // The newest of the two, and what the other one says about the same moment.
+  const read = (p: Partial<SharePrices['prices'][string]> & { price: number }): SharePrices => ({ version: 1, retrieved_at: '', prices: { AAA: { at: '2026-12-30T21:00:00.000Z', close: true, ...p } } })
+  const newest = (cnbc: SharePrices | null, yahoo: SharePrices | null) => newestPrice('AAA', { cnbc, yahoo }, NOW)
+  assert.deepEqual([newest(read({ price: 20 }), read({ price: 20.1 }))?.from, newest(read({ price: 20 }), read({ price: 20.1 }))?.other?.agrees], ['cnbc', true])
+  assert.equal(newest(read({ price: 20 }), read({ price: 22 }))?.other?.agrees, false)
+  const older = newest(read({ price: 20, at: '2026-12-29T21:00:00.000Z' }), read({ price: 22 }))
+  assert.deepEqual([older?.from, older?.price, older?.other], ['yahoo', 22, undefined], 'the newer day, and two days are not compared')
+  assert.equal(newest(null, read({ price: 22 }))?.from, 'yahoo')
+  assert.equal(newest(read({ price: 20, at: '2026-12-20T21:00:00.000Z' }), null), null, 'a price of eleven days ago is no price of now')
+  assert.equal(newest(null, null), null)
+  const at = (t: string, close?: boolean) => ({ at: `2026-12-30T${t}:00.000Z`, close })
+  assert.deepEqual([sameMoment(at('15:00'), at('16:30')), sameMoment(at('15:00'), at('18:00')), sameMoment(at('15:00'), at('21:00', true))], [true, false, true])
+}
+
+console.warn = warn
+fs.rmSync(dir, { recursive: true, force: true })
+console.log('share-prices: symbols, requests, gates, pence, a no, half a read, the newest of two')

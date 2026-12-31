@@ -10,8 +10,9 @@ import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model
 import type { WindowNews } from './universe-events'
 import type { SourceStatusRow } from '../../shared/source-status'
 import type { InvestorTheme } from '../../shared/theme-board'
-import { CLAIM_BY, LINK_KINDS, newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { CLAIM_BY, LINK_KINDS, newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type SharePriceNow, type SourceId, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
+import { newestPrice, type PriceFeed, type SharePrices } from './share-prices'
 import { insiderTrades, type InsiderTrades, type SecInsiders } from './sec-insiders'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
@@ -117,7 +118,9 @@ const FRESH_PRICE_MS = 48 * 60 * 60_000
  *  change is held against the price it leads to, because +200% and +210% are nearly the same price. */
 const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growth: 3, owners: 10 } as const
 const apart = (key: keyof typeof APART, a: number, b: number) => Math.abs(a - b) / (key === 'size' || key === 'sales' ? Math.abs(a) : key === 'price' ? 100 + a : 1)
-type Read = { value: number; at: string }
+type Read = { value: number; at: string
+  /** Who gives it, where that is not the official source for its kind, and what a second one of the same rank says. */
+  from?: SourceId; second?: { value: number; at: string; from: SourceId; agrees: boolean } }
 /** One number from two sources. The official one goes first; `lead` names the other one where every company of a list must
  *  be measured the same way. The other fills in when the first has nothing. Two readings of different quarters are never
  *  held against each other: the newer one stands alone. Only an amount stays with its lead, because a rank needs one measure. */
@@ -128,8 +131,9 @@ function settle(key: Sourced & keyof typeof APART, official: Read | null, finviz
   const first = finviz && (!official || newer || leads) ? 'finviz' : officialFor(key)
   const [used, other] = first === 'finviz' ? [finviz, official] : [official, finviz]
   if (!used) return { value: null }
-  const source: ScreenSource = { from: first, at: used.at.slice(0, 10) }
+  const source: ScreenSource = { from: used.from ?? first, at: used.at.slice(0, 10) }
   if (other && !older && !newer) Object.assign(source, { agrees: apart(key, used.value, other.value) <= APART[key], other: round(other.value), other_at: other.at.slice(0, 10) })
+  else if (used.second) Object.assign(source, { agrees: used.second.agrees, other: round(used.second.value), other_at: used.second.at.slice(0, 10), other_from: used.second.from })
   return { value: used.value, source }
 }
 /** The change over a year from the SEC's close of a year ago to a price of today. A split in between shows as a jump, and
@@ -153,7 +157,7 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = [], insiders: Map<string, InsiderTrades> | null = null): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = [], insiders: Map<string, InsiderTrades> | null = null, feeds: Partial<Record<PriceFeed, SharePrices | null>> = {}): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both, or the one
   // the funds hold more of where no trading is known, and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
@@ -190,14 +194,28 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const price = n('price')
     const line = market?.lines[marketSymbol(row.ticker)]
     const reports = market?.funds
-    // The newest close in the SEC's files, on all shares of the company. Only for one that files like an American company:
+    // The newest price: of the last session, or the SEC's newest close where neither CNBC nor Yahoo has one. The shares of the
+    // filing and the closes of a year ago belong to the share as the SEC last saw it. After a jump since then that can be a
+    // split, nobody can say from here what they are worth: the price is shown, and nothing is worked out from it.
+    const seen = line && recentClose(line, now) ? line : undefined
+    const live = newestPrice(row.ticker, feeds, now)
+    const jumped = !!live && !!seen && splitIn(seen.last[1], live.price) !== 1
+    const today = !seen || jumped ? null : live ? { value: live.price, at: live.at, from: live.from as SourceId, other: live.other } : { value: seen.last[1], at: seen.last[0], from: 'closes' as const, other: undefined }
+    /** A number that turns on the price, and the same one at the other source's price. */
+    const priced = (make: (price: number) => number): Read | null => today && { value: make(today.value), at: today.at, from: today.from, ...(today.other ? { second: { value: make(today.other.price), at: today.other.at, from: today.other.from, agrees: today.other.agrees } } : {}) }
+    const share_price: SharePriceNow | null = live ? { value: round(live.price, 2), at: live.at, from: live.from, ...(live.close ? { close: true as const } : {}), ...(live.other && !live.other.agrees ? { other: { value: round(live.other.price, 2), from: live.other.from } } : {}) }
+      : seen ? { value: seen.last[1], at: seen.last[0], from: 'closes', close: true } : null
+    // That price on all shares of the company. Only for one that files like an American company:
     // the US share of the others can stand for several of their own.
     const part = who.files_10k ? heldPart(book, group.map((g) => market?.lines[marketSymbol(g.ticker)]), line, now) : null
     const whole = part !== null
-    const size = take('size', whole ? { value: line!.last[1] * book!.shares! / 1e6, at: line!.last[0] } : null, r('marketCap'), 'finviz', ANY_DAY)
+    const size = take('size', whole ? priced((price) => price * book!.shares! / 1e6) : null, r('marketCap'), 'finviz', ANY_DAY)
     // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
-    const year = line?.before && recentClose(line, now) ? { value: (line.last[1] / line.before[1] - 1) * 100, at: line.last[0] } : null
+    // A year before today's price, or else before the SEC's newest close.
+    const since = today && live ? yearChange(line, today, null) : null
+    const from = since && today!.value / (1 + since.value / 100)
+    const year = from ? priced((price) => (price / from - 1) * 100) : seen?.before && !jumped ? { value: (seen.last[1] / seen.before[1] - 1) * 100, at: seen.last[0] } : null
     const change = take('price', yearChange(line, r('price'), r('perf52w')) ?? year, r('perf52w'), 'finviz', ANY_DAY)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
@@ -247,16 +265,19 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       const put = (id: MoreId, v: number | null | undefined, at: string, places = 1) => { if (v !== null && v !== undefined && Number.isFinite(v)) { values[id] = round(v, places); read[id] = at } }
       const full = book?.year; const yielded = (cash: number | undefined) => (cash !== undefined && size ? cash / (size * 1e6) * 100 : null)
       // Declared on one share, it stands against the price of one, unless a split came in between.
-      const one = full?.per_share !== undefined && whole && !(line!.jump && line!.jump > full.end) ? full.per_share / line!.last[1] * 100 : null
+      const one = full?.per_share !== undefined && whole && today && !(line!.jump && line!.jump > full.end) ? full.per_share / today.value * 100 : null
       if (full) put('dividend', yielded(full.dividends) ?? one, full.end)
       if (book && !financial) {
         put('operating_margin', of(book.operating_income, book.sales), book.end)
         if (book.debt !== undefined && book.equity && book.equity > 0) put('debt', book.debt / book.equity, book.end, 2)
         if (full) put('cash_yield', yielded(full.free_cash), full.end)
       }
-      if (line?.high && recentClose(line, now)) put('below_high', (1 - line.last[1] / line.high[1]) * 100, line.last[0])
+      // The feed's own high of the year, where it holds the one the SEC's closes show. Without it, both numbers are the SEC's.
+      const high = seen?.high && !jumped ? live?.high && live.high >= seen.high[1] * 0.98 ? live : 'closes' : null
+      if (high === 'closes') put('below_high', (1 - seen!.last[1] / seen!.high![1]) * 100, seen!.last[0])
+      else if (high) put('below_high', (1 - high.price / high.high!) * 100, high.at.slice(0, 10))
       const days = Object.values(read).sort()
-      return days.length ? { from: 'filing', at: days[0], values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(values.below_high === undefined ? {} : { by: { below_high: 'closes' } }) } : null
+      return days.length ? { from: 'filing', at: days[0], values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(high ? { by: { below_high: high === 'closes' ? 'closes' : high.from } } : {}) } : null
     }
     // For the filters a reader can add. A bank's debt is its stock in trade and its cash flow is its customers' money,
     // so neither says anything there. Finviz leaves a price to cash flow empty where the company spends more than it earns.
@@ -281,7 +302,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       ticker: row.ticker, name: row.company, industry, country: who.country, ...(who.american ? { american: true as const } : {}),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
       exchange: who.exchange ?? filed?.exchange ?? null, covered: true, sources,
-      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
+      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, share_price, market_cap_musd: size === null ? null : round(size, 1), sales_musd: sales === null ? null : round(sales, 0),
       return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
@@ -451,7 +472,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
 const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
 const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test(exchange ?? '')
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
-const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
+const NOTHING = { sources: {}, filing: null, share_price: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_trades: null,
   institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null }
 
@@ -500,6 +521,8 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   filings: () => Promise<FilingFacts | null>
   market?: () => Promise<SecMarket | null>
   insiders?: () => Promise<SecInsiders | null>
+  /** The newest price of each US-listed company, from each source that has them. */
+  prices?: () => Promise<Partial<Record<PriceFeed, SharePrices | null>>>
   /** The markets read at home, by name: the companies of each (none: not read yet) and how its reading goes. */
   home?: Record<string, { read: () => Promise<{ companies: HomeCompany[] } | null>; status?: () => SourceStatus }>
   /** One row for every source behind the numbers, as the readers tell it. `listed`: the US list, once there is one. */
@@ -516,10 +539,10 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   let broken = false
   const refresh = async () => {
     const began = Date.now()
-    const [universe, filings, market, insiders, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null, deps.insiders?.() ?? null,
+    const [universe, filings, market, insiders, prices, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null, deps.insiders?.() ?? null, deps.prices?.() ?? {},
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, source]) => { const companies = (await source.read())?.companies; return { name, companies: companies?.length ? companies : null, status: source.status?.() } }))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
-    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? []), insiders && insiderTrades(insiders, Date.now())),
+    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? []), insiders && insiderTrades(insiders, Date.now()), prices),
       scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null, ...(m.status && m.status.state !== 'read' && !(m.status.state === 'reading' && m.status.whole) ? { reading: { step: m.status.step, failed: !!m.status.error && m.status.state !== 'reading', retry_at: m.status.retry_at } } : {}) })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}), ...(universe.listed ? { listed: universe.listed } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false

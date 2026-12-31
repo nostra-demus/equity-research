@@ -143,6 +143,8 @@ await check('resolveUnits normalises self-declared pence to pounds; leaves every
   assert.deepEqual(resolveUnits('GBX'), { currency: 'GBP', divisor: 100 })
   assert.deepEqual(resolveUnits('GBP'), { currency: 'GBP', divisor: 1 })
   assert.deepEqual(resolveUnits('USD'), { currency: 'USD', divisor: 1 })
+  // Yahoo's way of saying cents and agorot.
+  assert.deepEqual([resolveUnits('ZAc'), resolveUnits('ILA'), resolveUnits('ZAR')], [{ currency: 'ZAR', divisor: 100 }, { currency: 'ILS', divisor: 100 }, { currency: 'ZAR', divisor: 1 }])
   // Agorot are quoted under a plain "ILS" with NOTHING on the row to declare them, so they are
   // deliberately not special-cased here — the plausibility gate is what stops that one.
   assert.deepEqual(resolveUnits('ILS'), { currency: 'ILS', divisor: 1 })

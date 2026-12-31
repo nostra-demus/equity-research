@@ -1,7 +1,8 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
 import { createFilingFacts, createForeignFilings, withForeign } from './filing-facts'
-import { createSecMarket } from './sec-market'
+import { createSecMarket, marketSymbol } from './sec-market'
+import { createSharePrices, type PriceFeed } from './share-prices'
 import { createSecCompanies, usList } from './sec-companies'
 import { createSecInsiders } from './sec-insiders'
 import { createTaiwanFacts } from './taiwan-facts'
@@ -6938,9 +6939,14 @@ const secCompanies = createSecCompanies(path.join(STATE_DIR, 'sec-companies.json
 const secInsiders = createSecInsiders(path.join(STATE_DIR, 'sec-insiders.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
-const dailyReaders = [filingFacts, foreignFilings, secMarket, secCompanies, secInsiders, taiwanFacts, europeFacts]
+// The newest price of each company on the US list. The SEC's own close, two to six weeks old, tells a price in the wrong unit
+// or of another company from a real one.
+const usListings = async () => { const [{ rows }, market] = await Promise.all([universeModel.companies(), secMarket.read()]); return rows.map((r) => ({ ticker: r.ticker, currency: 'USD', companyName: r.company, entryPrice: market?.lines[marketSymbol(r.ticker)]?.last[1] ?? null })) }
+const usPrices = (feed: PriceFeed, source: string) => createSharePrices(path.join(STATE_DIR, `us-prices-${feed}.json`), feed, { name: `US share prices, newest (${source})`, listings: usListings, counts: { screened: 'all' } })
+const [cnbcPrices, yahooPrices] = [usPrices('cnbc', 'CNBC'), usPrices('yahoo', 'Yahoo')]
+const dailyReaders = [filingFacts, foreignFilings, ...(NEWS.quoteEnabled ? [cnbcPrices, yahooPrices] : []), secMarket, secCompanies, secInsiders, taiwanFacts, europeFacts]
 registerFilingLinks(app)
-registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, insiders: secInsiders.read, home: { Taiwan: taiwanFacts, Europe: europeFacts }, sources: (listed) => dailyReaders.flatMap((reader) => reader.rows(listed)) })
+registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, insiders: secInsiders.read, prices: async () => (NEWS.quoteEnabled ? { cnbc: await cnbcPrices.read(), yahoo: await yahooPrices.read() } : {}), home: { Taiwan: taiwanFacts, Europe: europeFacts }, sources: (listed) => dailyReaders.flatMap((reader) => reader.rows(listed)) })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })
 
