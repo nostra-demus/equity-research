@@ -269,6 +269,8 @@ from sector_valuation_checks import SECTOR_DATE, _FIN_INSTITUTION_FORBIDDEN, SEC
 from sector_valuation_checks import BJ_DATE, eval_bj_quality_double_count
 # Check BN (§9 base rate must match the claim's unit, reverse-DCF) — same valuation-orb module, same callers.
 from sector_valuation_checks import BN_DATE, eval_bn_reverse_dcf_base_rate_unit
+# Check BX (check W cannot be passed by a blank field or a relabel) — same module, same callers.
+from sector_valuation_checks import BX_DATE, eval_bx_sector_method_inputs
 
 def _bn_input(run):
     """valuation/05_reverse-dcf.md markdown or None, for check BN."""
@@ -820,6 +822,57 @@ if scope=="selftest":
         h=W(bt,pvm); got=("na" if h is None else ("fail" if h else "clean")); ok=(got==exp)
         if not ok: bad+=1
         print(f"  [{'ok' if ok else 'XX'}] W({bt!r},{pvm!r}) -> {got}"+(f" {h}" if h else "")+("" if ok else f"  EXPECTED {exp}"))
+    # BX — W's blank-field and relabel escapes. No committed run reaches BX_DATE, so drive every branch.
+    def _bxt(cell): return f"| Item | Present | Evidence | Why |\n|---|---|---|---|\n| Business type track (Operating / Financial / REIT / Commodity / Holding co.) | {cell} | x | y |\n"
+    def _bxr(bt="Generic operating company",pvm="FCFF DCF",**kw): return dict({"decision":"Watchlist","business_type":bt,"primary_valuation_method":pvm},**kw)
+    def _bxs(bt="Financial",basis="equity",mb="NTM P/E",wacc=None,member=None,kind="applied"): return {"business_type":bt,"basis":basis,
+        "scenarios":[{"label":"base","basis":basis,"multiple":9.0,"metric_basis":"NTM","multiple_basis":mb,"set_membership":member,"multiple_kind":kind}],
+        "method_weights":{"peers":0.4,"dcf":0.6},"discount_rate":{"cost_of_equity":0.12,"wacc":wacc}}
+    _OP,_FIN,_RT=_bxt("Y — Operating"),_bxt("**Y — FINANCIAL (bank)**"),_bxt("Y — REIT")
+    bxcases=[  # (date, record, business-model/02 text, valuation/00 text, sidecar, expect: None|[]|[substr,...])
+        (BX_DATE,_bxr(),"id",_OP,None,[]),
+        ("2027-01-01",_bxr(bt=""),"id",_OP,None,None),                                            # predates BX_DATE
+        (BX_DATE,_bxr(bt="",pvm="",decision="Insufficient Data — Refuse To Rate"),"id",_OP,None,None),
+        (BX_DATE,None,"id",_OP,None,None),
+        (BX_DATE,_bxr(bt="",pvm=""),None,None,None,None),                                         # neither module ran
+        # blanks (issue #751)
+        (BX_DATE,_bxr(bt=""),"id",_OP,None,["business_type='' names no business type"]),
+        (BX_DATE,_bxr(bt=None),"id",_OP,None,["business_type=None"]),
+        (BX_DATE,_bxr(bt="N/A"),"id",_OP,None,["business_type='N/A'"]),
+        (BX_DATE,_bxr(bt=["Bank / lender"]),"id",_OP,None,["names no business type"]),            # non-string: a finding, not a crash
+        (BX_DATE,_bxr(pvm="—"),"id",_OP,None,["primary_valuation_method='—' names no method"]),
+        (BX_DATE,_bxr(pvm=""),"id",None,None,[]),                                                 # valuation did not run: "" is allowed
+        (BX_DATE,_bxr(bt=""),None,_OP,None,[]),                                                   # 02 did not run
+        (BX_DATE,_bxr(pvm="NAV + DDM on FFO/AFFO"),"id",_RT,None,[]),                             # 'NA…' is not 'N/A'
+        (BX_DATE,_bxr(pvm="FCFF DCF cross-check"),"id",_OP,None,["names only cross-checks"]),
+        # a label W does not recognise (issue #750)
+        (BX_DATE,_bxr(bt="Digital financial-services platform",pvm="EV/EBITDA vs peers"),"id",_FIN,None,["§16 valuation method: 00_valuation-data-triage.md classifies the company as Financial"]),
+        (BX_DATE,_bxr(bt="Multifamily housing owner",pvm="FCFF DCF"),"id",_RT,None,["classifies the company as REIT"]),
+        (BX_DATE,_bxr(pvm="EV/Sales"),"id",_bxt("Y"),_bxs(),["valuation_summary.json classifies the company as Financial"]),
+        (BX_DATE,_bxr(pvm="EV/Sales"),"id",_FIN,_bxs(),["00_valuation-data-triage.md and valuation_summary.json classify"]),
+        (BX_DATE,_bxr(pvm="EV/Sales"),"id",_OP,_bxs(),["valuation_summary.json classifies"]),     # the two disagree: the stricter binds
+        (BX_DATE,_bxr(pvm="Residual income; FCFF DCF not applicable"),"id",_FIN,_bxs(),[]),
+        (BX_DATE,_bxr(bt="Bank / lender",pvm="FCFF DCF"),"id",_FIN,None,[]),                      # check W already reports this one
+        (BX_DATE,_bxr(bt="Asset manager / exchange",pvm="EV/EBITDA on AUM-driven earnings"),"Applicable overlay: **Asset manager / exchange**.",_FIN,None,[]),
+        # the exemption is business-model/02's to give, not the record label's
+        (BX_DATE,_bxr(bt="Digital foreign exchange platform",pvm="EV/EBITDA"),"Applicable overlay: **Bank / lender**.",_FIN,None,["classifies the company as Financial"]),
+        (BX_DATE,_bxr(bt="Asset manager / exchange",pvm="EV/EBITDA"),"The Asset manager / exchange row does not apply.",_FIN,None,["classifies the company as Financial"]),
+        # the method label is fine but the value was built another way
+        (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(basis="ev",mb="NTM EV/EBITDA"),["'base' case in valuation_summary.json is priced on an enterprise-value multiple"]),
+        (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(basis="ev",mb="NTM EV/EBITDA",member="sensitivity"),[]),
+        (BX_DATE,_bxr(bt="REIT / real estate",pvm="NAV"),"id",_RT,_bxs(bt="REIT",basis="ev",mb="EV/EBITDA",kind="implied"),[]),  # quoted, not used
+        (BX_DATE,_bxr(bt="REIT / real estate",pvm="NAV"),"id",_RT,_bxs(bt="REIT",basis="ev",mb="NOI capitalised at the market cap rate"),[]),
+        (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(wacc=0.09),[]),                # a recorded WACC is not proof it was used
+        # which track is read
+        (BX_DATE,_bxr(),"id",_bxt("Y | Operating developer — not a financial or REIT"),None,[]),  # a denial in prose is not an answer
+        (BX_DATE,_bxr(),"id",_bxt("Y"),_bxs(bt="Marketplace"),["valuation_summary.json: business_type='Marketplace' is not one of"]),
+        (BX_DATE,_bxr(),"id",_OP,{"scenarios":["x"],"discount_rate":[],"method_weights":None},[]),
+    ]
+    for dt_,rec_,id_,tr_,sc_,exp in bxcases:
+        got=eval_bx_sector_method_inputs(dt_,rec_,id_,tr_,sc_)
+        ok=(got is None) if exp is None else (isinstance(got,list) and len(got)==len(exp) and all(any(x in g for g in got) for x in exp))
+        if not ok: bad+=1
+        print(f"  [{'ok' if ok else 'XX'}] BX({dt_!r}, expect={exp}) -> {got}")
     # check X — the golden suite can't reach it (every committed fixture predates the floor → always N/A),
     # so drive the full date / basket / verdict gate here: conviction + acceptable verdict PASSes; conviction
     # + "Material issues"/"Failed"/blank/wrong-case FAILs; non-conviction, no-report, and pre-floor are N/A.
@@ -5401,6 +5454,18 @@ for drp in runs:
                 "; ".join(det_w) or f"business_type={bt!r}; primary_valuation_method={pvm!r} — no forbidden method detected")
     else:
         add("W_sector_valuation",True,f"run predates the sector-valuation gate ({ddte}) — N/A",na=True)
+    # BX — check W's inputs are present, and its rule also binds the valuation module's own classification
+    #   (forward-looking; landing BX_DATE). See the BX block in scripts/sector_valuation_checks.py.
+    try:
+        with open(os.path.join(run,"valuation","valuation_summary.json"),encoding="utf-8") as _bxf: _bx_sc=json.load(_bxf)
+    except (OSError,ValueError): _bx_sc=None  # an unreadable sidecar is check AP's finding
+    bxresult=eval_bx_sector_method_inputs(ddte,d,_read_specialist_text("business-model","02_"),_read_specialist_text("valuation","00_"),_bx_sc)
+    if bxresult is None:
+        add("BX_sector_method_inputs",True,f"run predates the gate ({ddte}), refuses to rate, or ran neither module — N/A",na=True)
+    elif bxresult:
+        add("BX_sector_method_inputs",False,"; ".join(bxresult))
+    else:
+        add("BX_sector_method_inputs",True,"business type and method are stated, and the method is valid for the valuation module's own classification")
     # Y §11 data-sufficiency ↔ decision cap — always-apply (CLAUDE.md §11, no landing date). Logic +
     # thresholds live in eval_y_data_sufficiency / the constants above (hoisted module-level so
     # `eval.py selftest` covers them). The committed fixtures (score 68-69, Watchlist/Avoid) pass trivially.
@@ -6221,6 +6286,13 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bw_forecast_w
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BW", "expected_release"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BW", "expected_release"]
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"].append("expected_release")
+# Check BX: detector, live wiring, the "no relabelling" repair rule, and the triage row the detector reads.
+FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BX_sector_method_inputs", "eval_bx_sector_method_inputs", "bxcases"]
+FRAMEWORK_CONTRACTS["scripts/sector_valuation_checks.py"] += ["BX_DATE", "eval_bx_sector_method_inputs", "valuation_track"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bx_sector_method_inputs(_live_date", "is not cleared by relabelling"]
+FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BX"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BX"]
+FRAMEWORK_CONTRACTS.setdefault(".claude/agents/valuation/00_valuation-data-triage.md", []).append("Check BX reads this word")
 # Check BU: detector, live wiring, and the authoring rule whose "if available" wording caused the blank benchmarks.
 FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BU_benchmark_measurable", "eval_bu_benchmark_measurable", "bucases"]
 FRAMEWORK_CONTRACTS["scripts/calibration_gate_checks.py"] += ["BU_DATE", "eval_bu_benchmark_measurable"]
