@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:56:41Z",
+  "generated_at": "2026-12-31T15:01:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-679",
@@ -1961,37 +1961,37 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-641",
-      "headline": "Larsen & Toubro Limited: Larsen & Toubro Limited has informed the Exchange about Completion of Business Transfer Agreement with Vyoma.AI Limited (Vyoma), Wholly owned Subsidiary of the Company and Share Purchase Agreement towards sale of entire stake held in L&T Network Services Private Limited (LTNSPL) to Vyoma",
+      "inbox_id": "INB-20261231-680",
+      "headline": "ECA2026-1015 - Information Regarding the Merger of CCC Intelligent Solutions Holdings Inc. (CCC)",
       "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/PAM_31122026170608_Intimation311226.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-1015",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T11:36:59Z",
+      "found_at": "2026-12-31T19:00:00Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company completed a business transfer and stake sale, representing a significant strategic restructuring.",
+      "prelim_note": "Information regarding the merger of CCC Intelligent Solutions Holdings Inc.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "The company completed a business transfer and stake sale, representing a significant strategic restructuring.",
-      "region": "IN",
+      "triage_reason": "Information regarding the merger of CCC Intelligent Solutions Holdings Inc.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 8,
         "scope": 5,
         "event": 9,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "primary_filing",
         "event_id": "mna",
-        "size_bucket": "mega"
+        "size_bucket": "large"
       },
       "event_types": [
         "mna"
@@ -1999,12 +1999,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Larsen & Toubro Limited",
+          "name": "CCC Intelligent Solutions Holdings Inc.",
           "ticker": null,
-          "listing_country": "IN"
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "mega",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331588,76 +331588,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-2d8c445be76c",
-      "idea_version": "IDEAV-e5c9c83aace155f3",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "035420.KS",
-      "company": "Naver",
-      "exchange": "Korea",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "South Korea's regulatory body has blocked Naver's proposed takeover of a top crypto exchange, which represents a significant setback for its expansion plans in the digital asset space.",
-      "why_now": "The regulatory block was announced today.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9daabb096824"
-      ],
-      "primary_source_event_id": "EVT-9daabb096824",
-      "source_headlines": [
-        "South Korea Blocks Naver’s Takeover of Top Crypto Exchange"
-      ],
-      "source_headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
-      "source_name": "Bloomberg",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-30T03:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T03:29:28Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ddcb50900d52",
       "idea_version": "IDEAV-96d62956190bc99f",
       "idea_version_started_at": "2026-12-31T07:05:07Z",
@@ -335450,6 +335380,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-2d8c445be76c",
+      "idea_version": "IDEAV-e5c9c83aace155f3",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "035420.KS",
+      "company": "Naver",
+      "exchange": "Korea",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "South Korea's regulatory body has blocked Naver's proposed takeover of a top crypto exchange, which represents a significant setback for its expansion plans in the digital asset space.",
+      "why_now": "The regulatory block was announced today.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9daabb096824"
+      ],
+      "primary_source_event_id": "EVT-9daabb096824",
+      "source_headlines": [
+        "South Korea Blocks Naver’s Takeover of Top Crypto Exchange"
+      ],
+      "source_headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
+      "source_name": "Bloomberg",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-30T03:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T03:29:28Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b2e158570d6f",
       "idea_version": "IDEAV-d46baf5dd9afcf0e",
       "idea_version_started_at": "2026-12-29T21:53:43Z",
@@ -338757,9 +338757,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -338767,9 +338767,9 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -338788,6 +338788,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-2d8c445be76c",
+        "idea_version": "IDEAV-e5c9c83aace155f3",
+        "idea_version_started_at": "2026-12-30T03:29:28Z",
+        "ticker": "035420.KS",
+        "company": "Naver",
+        "exchange": "Korea",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "South Korea's regulatory body has blocked Naver's proposed takeover of a top crypto exchange, which represents a significant setback for its expansion plans in the digital asset space.",
+        "why_now": "The regulatory block was announced today.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9daabb096824"
+        ],
+        "primary_source_event_id": "EVT-9daabb096824",
+        "source_headlines": [
+          "South Korea Blocks Naver’s Takeover of Top Crypto Exchange"
+        ],
+        "source_headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
+        "source_name": "Bloomberg",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-30T03:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T03:29:28Z",
+        "updated_at": "2026-12-30T03:29:28Z",
+        "decay_at": "2026-12-31T15:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T15:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-714ea553d035",
         "idea_version": "IDEAV-a066be821de66948",
@@ -375670,86 +375743,12 @@
         "archived_at": "2026-12-15T02:57:53Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ebfbd0cbbc7c",
-        "idea_version": "IDEAV-b910026f1411ab49",
-        "idea_version_started_at": "2026-12-12T04:26:21Z",
-        "ticker": "MSFT",
-        "company": "Microsoft",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "OpenAI, a key AI partner, missed its product revenue targets by a significant margin, suggesting potential headwinds for its major investors and collaborators.",
-        "why_now": "Report indicates OpenAI missed product revenue goals, with the news surfacing on December 12, 2026.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e84a7df8fa7a"
-        ],
-        "primary_source_event_id": "EVT-e84a7df8fa7a",
-        "source_headlines": [
-          "OpenAI Misses Product Revenue Goal By 42%, Report Says"
-        ],
-        "source_headline": "OpenAI Misses Product Revenue Goal By 42%, Report Says",
-        "source_url": "https://www.ndtvprofit.com/business/openai-misses-product-revenue-goal-by-42-report-says-12452815#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T02:44:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T04:26:21Z",
-        "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T14:44:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T03:16:33Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3830,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375768,9 +375767,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19889,
-    "news_picked_today": 1598,
-    "news_dropped_today": 12843
+    "news_seen_today": 19920,
+    "news_picked_today": 1603,
+    "news_dropped_today": 12869
   },
   "book_momentum": {
     "live_count": 8,
