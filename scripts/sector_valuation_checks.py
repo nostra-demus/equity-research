@@ -169,12 +169,13 @@ def eval_w_sector_valuation(business_type, primary_valuation_method):
 # BX therefore judges the call against facts the master does not write. The valuation module classifies the
 # company itself, in a closed five-word vocabulary, before any value exists: the "Business type track" row of
 # 00_valuation-data-triage.md, and `business_type` in valuation_summary.json. Where either says Financial or
-# REIT, the Method Map (valuation/MODULE_RULES.md) binds whatever the record's label says, and two facts in
-# the sidecar show what the value was really built on: a weighted case multiplied on EBITDA / EBIT / sales at
-# enterprise level, and (Financial only) a weighted DCF discounted at a WACC instead of a cost of equity.
+# REIT, the Method Map (valuation/MODULE_RULES.md) binds whatever the record's label says, and the sidecar
+# shows what the levels were really built on: a weighted case multiplied on EBITDA / EBIT / sales at
+# enterprise level is an operating-company value under any name.
 #
 # Deliberately NOT judged: whether the classification is right, a label that merely differs from the track,
-# and FCFF used on a REIT but described as something else (a REIT sidecar can carry a WACC as context).
+# and an FCFF DCF described as something else: the sidecar records rates, not which one the model discounted
+# at, so a WACC sitting beside a cost of equity proves nothing.
 BX_DATE = "2027-01-02"
 _BX_TRACK_FORBIDDEN = {"financial": _FIN_INSTITUTION_FORBIDDEN, "reit": _REIT_FORBIDDEN}
 _BX_TRACKS = ("operating", "financial", "reit", "commodity", "holding")
@@ -280,12 +281,6 @@ def eval_bx_sector_method_inputs(judged_date, record, identity_md, triage_md, si
             if (s.get("basis") or sidecar.get("basis")) == "ev" and _BX_EV_METRIC.search(basis):
                 out.append(f"§16 valuation method: {who}, but the {s.get('label')!r} case in valuation_summary.json is "
                            f"priced on an enterprise-value multiple ({basis})")
-        rates, weights = sidecar.get("discount_rate"), sidecar.get("method_weights")
-        if track == "financial" and isinstance(rates, dict) and isinstance(weights, dict):
-            wacc, w = rates.get("wacc"), weights.get("dcf")
-            if _bx_num(wacc) and _bx_num(w) and w > 0 and wacc != rates.get("cost_of_equity"):
-                out.append(f"§16 valuation method: {who}, but the weighted DCF in valuation_summary.json is discounted "
-                           f"at a WACC ({wacc}) — a lender's or insurer's equity is valued directly at its cost of equity")
     return out
 
 
