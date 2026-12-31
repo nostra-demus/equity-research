@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T16:21:37Z",
+  "generated_at": "2026-12-31T16:36:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-679",
@@ -438,6 +438,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-712",
+      "headline": "‎NDMC finalizes arrangement of $5.3B int’l syndicated loan",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1964998",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T19:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "NDMC has finalized a $5.3 billion international syndicated loan, representing a major capital structure event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NDMC has finalized a $5.3 billion international syndicated loan, representing a major capital structure event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NDMC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,55 +2002,6 @@
           "name": "David Jones",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-082",
-      "headline": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:38:59Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Woolworths reports a $647 million cost impact from a cyber-attack.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Woolworths reports a $647 million cost impact from a cyber-attack.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -334172,78 +334172,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-81f2ba838519",
-      "idea_version": "IDEAV-fc41d5f4f1cd8101",
-      "idea_version_started_at": "2026-12-30T05:09:35Z",
-      "ticker": "IRFC",
-      "company": "Indian Railway Finance Corporation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company faces a significant reduction in a tax liability claim from ₹397 crore to ₹50,000, directly improving its net cash position and removing a major regulatory overhang.",
-      "why_now": "The news broke on 2026-12-30, ahead of the 2027 Budget, providing an immediate catalyst for a re-rating.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8038df276c87"
-      ],
-      "primary_source_event_id": "EVT-8038df276c87",
-      "source_headlines": [
-        "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?"
-      ],
-      "source_headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
-      "source_url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
-      "source_name": "Mint",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-30T04:32:43Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T05:09:35Z",
-      "updated_at": "2026-12-30T05:09:35Z",
-      "decay_at": "2026-12-31T16:32:43Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-76be0086bcc8",
       "idea_version": "IDEAV-ce8de0a18318232b",
       "idea_version_started_at": "2026-12-30T07:26:13Z",
@@ -337593,6 +337521,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-81f2ba838519",
+      "idea_version": "IDEAV-fc41d5f4f1cd8101",
+      "idea_version_started_at": "2026-12-30T05:09:35Z",
+      "ticker": "IRFC",
+      "company": "Indian Railway Finance Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company faces a significant reduction in a tax liability claim from ₹397 crore to ₹50,000, directly improving its net cash position and removing a major regulatory overhang.",
+      "why_now": "The news broke on 2026-12-30, ahead of the 2027 Budget, providing an immediate catalyst for a re-rating.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8038df276c87"
+      ],
+      "primary_source_event_id": "EVT-8038df276c87",
+      "source_headlines": [
+        "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?"
+      ],
+      "source_headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
+      "source_url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
+      "source_name": "Mint",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-30T04:32:43Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T05:09:35Z",
+      "updated_at": "2026-12-30T05:09:35Z",
+      "decay_at": "2026-12-31T16:32:43Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-60e8fc353a88",
       "idea_version": "IDEAV-5676d01cff726b8c",
       "idea_version_started_at": "2026-12-29T02:46:48Z",
@@ -338827,14 +338827,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 497,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       },
       "short": {
         "total_count": 281,
@@ -338858,6 +338858,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-81f2ba838519",
+        "idea_version": "IDEAV-fc41d5f4f1cd8101",
+        "idea_version_started_at": "2026-12-30T05:09:35Z",
+        "ticker": "IRFC",
+        "company": "Indian Railway Finance Corporation",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company faces a significant reduction in a tax liability claim from ₹397 crore to ₹50,000, directly improving its net cash position and removing a major regulatory overhang.",
+        "why_now": "The news broke on 2026-12-30, ahead of the 2027 Budget, providing an immediate catalyst for a re-rating.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8038df276c87"
+        ],
+        "primary_source_event_id": "EVT-8038df276c87",
+        "source_headlines": [
+          "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?"
+        ],
+        "source_headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
+        "source_url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
+        "source_name": "Mint",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-30T04:32:43Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T05:09:35Z",
+        "updated_at": "2026-12-30T05:09:35Z",
+        "decay_at": "2026-12-31T16:32:43Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T16:32:43Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e4878a658d1f",
         "idea_version": "IDEAV-cde2ba7b0abc1b1c",
@@ -370224,79 +370299,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-b1db4cfd6b4d",
-        "idea_version": "IDEAV-006d1821b3c0f7d5",
-        "idea_version_started_at": "2026-12-17T01:43:01Z",
-        "ticker": "RYCEY",
-        "company": "Rolls-Royce Holdings",
-        "exchange": "OQX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company was awarded a 600 million pound contract for Royal Navy submarine reactors, bolstering its long-term defense order book.",
-        "why_now": "The contract win was announced on December 16, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-696bfee21b19"
-        ],
-        "primary_source_event_id": "EVT-696bfee21b19",
-        "source_headlines": [
-          "Rolls Royce Wins 600 Million Pound Submarine Reactor Contract With The Royal Navy"
-        ],
-        "source_headline": "Rolls Royce Wins 600 Million Pound Submarine Reactor Contract With The Royal Navy",
-        "source_url": "https://www.nasdaq.com/articles/rolls-royce-wins-600-million-pound-submarine-reactor-contract-royal-navy",
-        "source_name": "Nasdaq",
-        "materiality_max": 88,
-        "newest_source_at": "2026-12-16T23:20:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T01:43:01Z",
-        "updated_at": "2026-12-17T01:43:01Z",
-        "decay_at": "2026-12-18T11:20:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T00:05:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-4b7517872828",
         "idea_version": "IDEAV-fa3675cfb706fbc1",
         "idea_version_started_at": "2026-12-17T01:19:25Z",
@@ -375816,7 +375818,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3831,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375835,9 +375837,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20747,
-    "news_picked_today": 1694,
-    "news_dropped_today": 13557
+    "news_seen_today": 20866,
+    "news_picked_today": 1715,
+    "news_dropped_today": 13655
   },
   "book_momentum": {
     "live_count": 8,
