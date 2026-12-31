@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:12:44Z",
+  "generated_at": "2026-12-31T15:22:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-679",
@@ -389,6 +389,109 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-681",
+      "headline": "Cupid expects Q3 revenue to cross Rs 281 crore, sees FY27 guidance comfortably exceeded",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/cupid-expects-q3-revenue-to-cross-rs-281-crore-sees-fy27-guidance-comfortably-exceeded/articleshow/137204233.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T15:05:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Cupid expects Q3 revenue to exceed 281 crore and FY27 guidance to be exceeded.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cupid expects Q3 revenue to exceed 281 crore and FY27 guidance to be exceeded.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-686",
+      "headline": "Broadcom Is Reportedly Lending Oracle Up to $15.7 Billion",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/31/broadcom-is-reportedly-lending-oracle-up-to-15-7-billion/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T14:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Broadcom is reportedly lending Oracle $15.7 billion, a significant capital transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadcom is reportedly lending Oracle $15.7 billion, a significant capital transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1904,104 +2007,6 @@
           "name": "Woolworths",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-033",
-      "headline": "Karnataka inks pact with JSW for 1,600 MW thermal plant in Chhattisgarh",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/karnataka/karnataka-inks-pact-with-jsw-for-1600-mw-thermal-plant-in-chhattisgarh-4273038",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:20:17Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "JSW Energy signed a pact to develop a 1,600 MW thermal power plant, representing a major capital expenditure project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "JSW Energy signed a pact to develop a 1,600 MW thermal power plant, representing a major capital expenditure project.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JSW Energy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-680",
-      "headline": "ECA2026-1015 - Information Regarding the Merger of CCC Intelligent Solutions Holdings Inc. (CCC)",
-      "headline_en": null,
-      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-1015",
-      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T19:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Information regarding the merger of CCC Intelligent Solutions Holdings Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Information regarding the merger of CCC Intelligent Solutions Holdings Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CCC Intelligent Solutions Holdings Inc.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -331728,76 +331733,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3bb4c249dc6a",
-      "idea_version": "IDEAV-1f57a429720225e7",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "GOOGL",
-      "company": "Alphabet",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Google Gemini AI code was stolen in a cyberattack, exposing sensitive intellectual property and raising concerns about the security of Alphabet's AI development.",
-      "why_now": "The cyberattack and code theft were reported today.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2fd0c9ac1876"
-      ],
-      "primary_source_event_id": "EVT-2fd0c9ac1876",
-      "source_headlines": [
-        "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
-      ],
-      "source_headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
-      "source_url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-30T03:21:06Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/GOOGL_2026-11-03",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-30T01:54:34Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:21:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-aef165ca8deb981e",
       "idea_version_started_at": "2026-12-31T04:16:29Z",
@@ -335447,6 +335382,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3bb4c249dc6a",
+      "idea_version": "IDEAV-1f57a429720225e7",
+      "idea_version_started_at": "2026-12-30T03:29:28Z",
+      "ticker": "GOOGL",
+      "company": "Alphabet",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Google Gemini AI code was stolen in a cyberattack, exposing sensitive intellectual property and raising concerns about the security of Alphabet's AI development.",
+      "why_now": "The cyberattack and code theft were reported today.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2fd0c9ac1876"
+      ],
+      "primary_source_event_id": "EVT-2fd0c9ac1876",
+      "source_headlines": [
+        "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
+      ],
+      "source_headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
+      "source_url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-30T03:21:06Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/GOOGL_2026-11-03",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-30T01:54:34Z",
+      "updated_at": "2026-12-30T03:29:28Z",
+      "decay_at": "2026-12-31T15:21:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b9aeb42ab704",
       "idea_version": "IDEAV-eee3dfe84eab98da",
       "idea_version_started_at": "2026-12-29T17:38:04Z",
@@ -338757,9 +338762,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 497,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -338767,9 +338772,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -338788,6 +338793,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3bb4c249dc6a",
+        "idea_version": "IDEAV-1f57a429720225e7",
+        "idea_version_started_at": "2026-12-30T03:29:28Z",
+        "ticker": "GOOGL",
+        "company": "Alphabet",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Google Gemini AI code was stolen in a cyberattack, exposing sensitive intellectual property and raising concerns about the security of Alphabet's AI development.",
+        "why_now": "The cyberattack and code theft were reported today.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2fd0c9ac1876"
+        ],
+        "primary_source_event_id": "EVT-2fd0c9ac1876",
+        "source_headlines": [
+          "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
+        ],
+        "source_headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
+        "source_url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-30T03:21:06Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/GOOGL_2026-11-03",
+          "latest_decision": "Watchlist",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-30T01:54:34Z",
+        "updated_at": "2026-12-30T03:29:28Z",
+        "decay_at": "2026-12-31T15:21:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T15:21:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-98667b656980",
         "idea_version": "IDEAV-75ad4736650351f0",
@@ -375669,87 +375747,12 @@
         "archived_at": "2026-12-15T03:16:33Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-7383be176336",
-        "idea_version": "IDEAV-6106441b7cc66c03",
-        "idea_version_started_at": "2026-12-12T04:26:21Z",
-        "ticker": "MYSI",
-        "company": "My Size, Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company received a Nasdaq notice regarding minimum bid price deficiencies, indicating a risk of delisting if not addressed.",
-        "why_now": "Nasdaq notice received on December 12, 2026, presents an immediate regulatory risk.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-200427a4e129"
-        ],
-        "primary_source_event_id": "EVT-200427a4e129",
-        "source_headlines": [
-          "My Size, Inc. Receives Nasdaq Notice Regarding Minimum Bid Price Deficiencies and Requests Hearing"
-        ],
-        "source_headline": "My Size, Inc. Receives Nasdaq Notice Regarding Minimum Bid Price Deficiencies and Requests Hearing",
-        "source_url": "https://www.nasdaq.com/articles/my-size-inc-receives-nasdaq-notice-regarding-minimum-bid-price-deficiencies-and-requests",
-        "source_name": "Nasdaq",
-        "materiality_max": 84,
-        "newest_source_at": "2026-12-12T03:08:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T04:26:21Z",
-        "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T15:08:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T03:16:33Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3830,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375768,9 +375771,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20060,
-    "news_picked_today": 1615,
-    "news_dropped_today": 12997
+    "news_seen_today": 20162,
+    "news_picked_today": 1623,
+    "news_dropped_today": 13091
   },
   "book_momentum": {
     "live_count": 8,
