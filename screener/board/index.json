@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:23:59Z",
+  "generated_at": "2026-12-31T01:26:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-057",
@@ -330857,6 +330857,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-6d86db1dd62a",
+      "idea_version": "IDEAV-f48c76ab7ce4eab7",
+      "idea_version_started_at": "2026-12-31T01:24:43Z",
+      "ticker": "CNTY",
+      "company": "Century Casinos",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Co-founder Peter Hoetzinger filed a Schedule 13D indicating a new active stake position, creating potential catalyst for strategic changes or governance turnaround.",
+      "why_now": "Schedule 13D primary filing published on December 31, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 71,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3035e2034dca",
+        "EVT-3189094a0477"
+      ],
+      "primary_source_event_id": "EVT-3035e2034dca",
+      "source_headlines": [
+        "SCHEDULE 13D - HOETZINGER PETER (0001169861) (Filed by)",
+        "SCHEDULE 13D - CENTURY CASINOS INC /CO/ (0000911147) (Subject)"
+      ],
+      "source_headline": "SCHEDULE 13D - HOETZINGER PETER (0001169861) (Filed by)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1169861/000091191626000083/0000911916-26-000083-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-31T00:43:10Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T01:24:43Z",
+      "updated_at": "2026-12-31T01:24:43Z",
+      "decay_at": "2027-01-01T12:43:10Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5dc59772f97e",
       "idea_version": "IDEAV-df259dc0869eb835",
       "idea_version_started_at": "2026-12-30T17:39:24Z",
@@ -331695,6 +331766,150 @@
       "surfaced_at": "2026-12-30T02:13:34Z",
       "updated_at": "2026-12-30T02:13:34Z",
       "decay_at": "2026-12-31T13:59:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-233cdad20081",
+      "idea_version": "IDEAV-3b9248656c5b5895",
+      "idea_version_started_at": "2026-12-31T01:24:43Z",
+      "ticker": "WOW",
+      "company": "Woolworths Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major cyberattack wiped out $1 billion in top-line retail sales, directly eroding revenue and immediate quarterly profit margins.",
+      "why_now": "Reported on December 31, 2026, detailing severe operational dislocation and top-line hit.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9d00cca94627"
+      ],
+      "primary_source_event_id": "EVT-9d00cca94627",
+      "source_headlines": [
+        "Woolworths says cyberattack wiped out $1b in sales"
+      ],
+      "source_headline": "Woolworths says cyberattack wiped out $1b in sales",
+      "source_url": "https://www.afr.com/companies/retail/woolworths-says-cyberattack-wiped-out-1b-in-sales-20261231-p61phy?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T00:39:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T01:24:43Z",
+      "updated_at": "2026-12-31T01:24:43Z",
+      "decay_at": "2027-01-01T12:39:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-a9b022d921d6",
+      "idea_version": "IDEAV-909dfd52b8be2d93",
+      "idea_version_started_at": "2026-12-31T01:24:43Z",
+      "ticker": "JSWENERGY",
+      "company": "JSW Energy",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a pact for a 1,600 MW thermal power plant in Chhattisgarh expands power generation capacity and locks in long-term earnings potential.",
+      "why_now": "Pact signing announced on December 31, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d065b6227b9c"
+      ],
+      "primary_source_event_id": "EVT-d065b6227b9c",
+      "source_headlines": [
+        "Karnataka inks pact with JSW for 1,600 MW thermal plant in Chhattisgarh"
+      ],
+      "source_headline": "Karnataka inks pact with JSW for 1,600 MW thermal plant in Chhattisgarh",
+      "source_url": "https://www.deccanherald.com/india/karnataka/karnataka-inks-pact-with-jsw-for-1600-mw-thermal-plant-in-chhattisgarh-4273038",
+      "source_name": "Deccan Herald",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T00:20:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T01:24:43Z",
+      "updated_at": "2026-12-31T01:24:43Z",
+      "decay_at": "2027-01-01T12:20:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -334212,6 +334427,78 @@
       "surfaced_at": "2026-12-30T01:54:34Z",
       "updated_at": "2026-12-30T01:54:34Z",
       "decay_at": "2026-12-31T12:30:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-a025b73a32d6",
+      "idea_version": "IDEAV-a5ec507a4837c9e0",
+      "idea_version_started_at": "2026-12-31T01:24:43Z",
+      "ticker": "TATAMOTORS",
+      "company": "Tata Motors",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The launch of the flagship seven-seater Safari EV bolsters Tata's dominant EV portfolio and high-margin SUV segment in India.",
+      "why_now": "Product arrival slated for January 2027.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d453b50be74b"
+      ],
+      "primary_source_event_id": "EVT-d453b50be74b",
+      "source_headlines": [
+        "600km range, 390hp power, triple screens: Tata's seven-seater Safari EV could arrive in January"
+      ],
+      "source_headline": "600km range, 390hp power, triple screens: Tata's seven-seater Safari EV could arrive in January",
+      "source_url": "https://www.businesstoday.in/latest/photo/600km-range-390hp-power-triple-screens-tatas-seven-seater-safari-ev-could-arrive-in-january-576430-2026-12-31?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 83,
+      "newest_source_at": "2026-12-31T00:30:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T01:24:43Z",
+      "updated_at": "2026-12-31T01:24:43Z",
+      "decay_at": "2027-01-01T12:30:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -374566,8 +374853,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3799,
-    "live_count": 52,
+    "surfaced_total": 3803,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
