@@ -159,26 +159,31 @@ export function accountsOf(code: string, sheets: Sheets): Accounts | null {
     // A company without a year before is new, and its first year can be a few weeks long.
     if (!full || PROFIT.every((name) => (full.items[name]?.[1] ?? null) === null)) continue
     const since = income.find((k) => k[5] !== '4' && has(k) && days(full.end, get(k, 'PL')!.end) > 80 && days(full.end, get(k, 'PL')!.end) < 290)
-    /** One line under the first of its names that every report in it has: the year alone, or the past 12 months. */
-    const line = (names: string[], kind: Kind, later: string | undefined): Year | undefined => {
-      const before = later && get(yearBefore(later), kind)
+    /** One line under the first of its names that every report in it has: the year alone, or the past 12 months. Money that
+     *  goes out (`paid`) has a minus in one file and none in the next, also for one company, so its sign says nothing. */
+    const line = (names: string[], kind: Kind, later: string | undefined, paid = false): Year | undefined => {
+      const items = (part: Part | undefined, name: string) => { const v = part?.items[name]; return v && paid ? v.map((n) => n && Math.abs(n)) as Four : v }
+      const before = later ? get(yearBefore(later), kind) : undefined
       for (const name of names) {
-        const all = get(year, kind)?.items[name]; const now = get(later, kind)?.items[name]
+        const all = items(get(year, kind), name); const now = items(get(later, kind), name)
         const whole = all?.[0] ?? null
         if (whole === null) continue
         if (!later) return { now: whole, ...(all![1] === null ? {} : { prior: all![1] }) }
-        const prior = now?.[1] ?? (before && Math.abs(days(before.end, get(later, kind)?.end ?? '') - 365) < 5 ? before.items[name]?.[0] : null) ?? null
-        if (now && now[0] !== null && prior !== null) return { now: whole + now[0] - prior }
+        const prior = now?.[1] ?? (before && Math.abs(days(before.end, get(later, kind)?.end ?? '') - 365) < 5 ? items(before, name)?.[0] : null) ?? null
+        if (!now || now[0] === null || prior === null) continue
+        const sum = whole + now[0] - prior
+        // Less than nothing was paid: last year's months were counted in another way than its whole.
+        if (!paid || sum >= 0) return { now: sum }
       }
       return undefined
     }
     const later = line(PROFIT, 'PL', since) ? since : undefined
     const newest = get(later, 'PL')
-    const of = (names: string[], kind: Kind) => line(names, kind, later)
+    const of = (names: string[], kind: Kind, paid = false) => line(names, kind, later, paid)
     const balance = get(later, 'BS') ?? get(year, 'BS')
     const last = (names: string[]) => { const v = names.map((name) => balance?.items[name]?.[0] ?? null).find((v) => v !== null); return typeof v === 'number' ? { now: v } : undefined }
-    const sales = full.money ? undefined : of(REVENUE, 'PL'); const cost = of(COST, 'PL')
-    const plant = of(PLANT, 'CF')
+    const sales = full.money ? undefined : of(REVENUE, 'PL'); const cost = of(COST, 'PL', true)
+    const plant = of(PLANT, 'CF', true)
     const sold = !full.money && newest ? newest.items[REVENUE[0]] : undefined
     // In a first quarter the three months are the whole year so far.
     const [three, three_before] = !sold ? [null, null] : sold[2] !== null || later![5] !== '1' ? [sold[2], sold[3]] : [sold[0], sold[1]]
@@ -189,8 +194,8 @@ export function accountsOf(code: string, sheets: Sheets): Accounts | null {
     const end = newest?.end ?? full.end
     const book = {
       start: new Date(Date.parse(end) - 364 * DAY_MS).toISOString().slice(0, 10), end, currency: full.currency, shares, sales,
-      gross: of(GROSS, 'PL') ?? (sales && cost ? { now: sales.now - Math.abs(cost.now) } : undefined), operating: of(OPERATING, 'PL'), profit: of(PROFIT, 'PL'),
-      equity: last(EQUITY), later: last(LATER), cash: of(CASH, 'CF'), capex: plant && { now: Math.abs(plant.now) + Math.abs(of(RIGHTS, 'CF')?.now ?? 0) }, dividends: of(DIVIDENDS, 'CF'),
+      gross: of(GROSS, 'PL') ?? (sales && cost ? { now: sales.now - cost.now } : undefined), operating: of(OPERATING, 'PL'), profit: of(PROFIT, 'PL'),
+      equity: last(EQUITY), later: last(LATER), cash: of(CASH, 'CF'), capex: plant && { now: plant.now + (of(RIGHTS, 'CF', true)?.now ?? 0) }, dividends: of(DIVIDENDS, 'CF', true),
       ...(newest ? { months: three !== null && three_before !== null ? { now: three, prior: three_before } : null } : {}),
     }
     return { book: Object.fromEntries(Object.entries(book).filter(([, v]) => v !== undefined)) as unknown as Book, ...(newest && before ? { before } : {}) }
