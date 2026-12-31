@@ -825,8 +825,8 @@ if scope=="selftest":
     # BX — W's blank-field and relabel escapes. No committed run reaches BX_DATE, so drive every branch.
     def _bxt(cell): return f"| Item | Present | Evidence | Why |\n|---|---|---|---|\n| Business type track (Operating / Financial / REIT / Commodity / Holding co.) | {cell} | x | y |\n"
     def _bxr(bt="Generic operating company",pvm="FCFF DCF",**kw): return dict({"decision":"Watchlist","business_type":bt,"primary_valuation_method":pvm},**kw)
-    def _bxs(bt="Financial",basis="equity",mb="NTM P/E",wacc=None,w=0.6,member=None): return {"business_type":bt,"basis":basis,
-        "scenarios":[{"label":"base","basis":basis,"multiple":9.0,"metric_basis":"NTM","multiple_basis":mb,"set_membership":member}],
+    def _bxs(bt="Financial",basis="equity",mb="NTM P/E",wacc=None,w=0.6,member=None,kind="applied"): return {"business_type":bt,"basis":basis,
+        "scenarios":[{"label":"base","basis":basis,"multiple":9.0,"metric_basis":"NTM","multiple_basis":mb,"set_membership":member,"multiple_kind":kind}],
         "method_weights":{"peers":0.4,"dcf":w},"discount_rate":{"cost_of_equity":0.12,"wacc":wacc}}
     _OP,_FIN,_RT=_bxt("Y — Operating"),_bxt("**Y — FINANCIAL (bank)**"),_bxt("Y — REIT")
     bxcases=[  # (date, record, business-model/02 text, valuation/00 text, sidecar, expect: None|[]|[substr,...])
@@ -853,10 +853,14 @@ if scope=="selftest":
         (BX_DATE,_bxr(pvm="EV/Sales"),"id",_OP,_bxs(),["valuation_summary.json classifies"]),     # the two disagree: the stricter binds
         (BX_DATE,_bxr(pvm="Residual income; FCFF DCF not applicable"),"id",_FIN,_bxs(),[]),
         (BX_DATE,_bxr(bt="Bank / lender",pvm="FCFF DCF"),"id",_FIN,None,[]),                      # check W already reports this one
-        (BX_DATE,_bxr(bt="Asset manager / exchange",pvm="EV/EBITDA on AUM-driven earnings"),"id",_FIN,None,[]),
+        (BX_DATE,_bxr(bt="Asset manager / exchange",pvm="EV/EBITDA on AUM-driven earnings"),"Applicable overlay: **Asset manager / exchange**.",_FIN,None,[]),
+        # the exemption is business-model/02's to give, not the record label's
+        (BX_DATE,_bxr(bt="Digital foreign exchange platform",pvm="EV/EBITDA"),"Applicable overlay: **Bank / lender**.",_FIN,None,["classifies the company as Financial"]),
+        (BX_DATE,_bxr(bt="Asset manager / exchange",pvm="EV/EBITDA"),"The Asset manager / exchange row does not apply.",_FIN,None,["classifies the company as Financial"]),
         # the method label is fine but the value was built another way
         (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(basis="ev",mb="NTM EV/EBITDA"),["'base' case in valuation_summary.json is priced on an enterprise-value multiple"]),
         (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(basis="ev",mb="NTM EV/EBITDA",member="sensitivity"),[]),
+        (BX_DATE,_bxr(bt="REIT / real estate",pvm="NAV"),"id",_RT,_bxs(bt="REIT",basis="ev",mb="EV/EBITDA",kind="implied"),[]),  # quoted, not used
         (BX_DATE,_bxr(bt="REIT / real estate",pvm="NAV"),"id",_RT,_bxs(bt="REIT",basis="ev",mb="NOI capitalised at the market cap rate"),[]),
         (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(wacc=0.09),["discounted at a WACC (0.09)"]),
         (BX_DATE,_bxr(bt="Bank / lender",pvm="DDM"),"id",_FIN,_bxs(wacc=0.09,w=0),[]),            # an unweighted DCF prices nothing

@@ -181,8 +181,12 @@ _BX_TRACKS = ("operating", "financial", "reit", "commodity", "holding")
 _BX_TRACK_ROW = re.compile(r"^\s*\|[\s*]*business type track\b[^|]*\|([^|]*)\|", re.I | re.M)
 _BX_TRACK_CELL = re.compile(r"^y(?:es)?\s*[—–:-]\s*(" + "|".join(_BX_TRACKS) + r")\b", re.I)
 _BX_PLACEHOLDER = re.compile(r"^(?:(?:n\s*/?\s*a|tbd|unknown|null|none|not)\b|[\W_]+$)", re.I)
-# SECTOR_OVERLAYS.md gives this row EV/EBITDA; the Method Map's "Financial" row is "bank / insurer".
-_BX_FEE_BUSINESS = re.compile(r"\basset manager\b|\bexchange\b", re.I)
+# SECTOR_OVERLAYS.md gives its "Asset manager / exchange" row EV/EBITDA; the Method Map's "Financial" row is
+# "bank / insurer". The exemption is read from business-model/02's own overlay choice, never from the record's
+# label: a lender labelled "Digital foreign exchange platform" would otherwise exempt itself. The row's full
+# name is required, in a sentence that does not deny it ("no row matches: ... asset manager and pharma").
+_BX_FEE_ROW = re.compile(r"\basset manager\s*/\s*exchange\b", re.I)
+_BX_DENIAL = re.compile(r"\b(?:no|not|nor|neither|none|never|unlike|rather than|instead of)\b", re.I)
 _BX_EV_METRIC = re.compile(r"ebit|\bsales\b|\brevenues?\b", re.I)
 
 
@@ -199,6 +203,12 @@ def valuation_track(triage_md, sidecar):
     if isinstance(bt, str) and bt.strip().lower() in _BX_TRACKS:
         out["valuation_summary.json"] = bt.strip().lower()
     return out
+
+
+def _bx_fee_business(identity_md):
+    return isinstance(identity_md, str) and any(
+        _BX_FEE_ROW.search(sentence) and not _BX_DENIAL.search(sentence)
+        for sentence in re.split(r"\n|(?<=[.;])\s", identity_md))
 
 
 def _bx_num(x):
@@ -247,7 +257,7 @@ def eval_bx_sector_method_inputs(judged_date, record, identity_md, triage_md, si
         out.append(f"valuation_summary.json: business_type={sidecar.get('business_type')!r} is not one of Operating / "
                    f"Financial / REIT / Commodity / Holding, and 00_valuation-data-triage.md does not name one either")
     bound = {t: [src for src, tt in tracks.items() if tt == t] for t in _BX_TRACK_FORBIDDEN if t in tracks.values()}
-    if "financial" in bound and _BX_FEE_BUSINESS.search(label.split("(", 1)[0]):
+    if "financial" in bound and _bx_fee_business(identity_md):
         del bound["financial"]
     already = set(eval_w_sector_valuation(label, method) or [])  # W reports these itself
     norm = re.sub(r"[^a-z0-9]+", "", headline_method(method).lower())
@@ -261,7 +271,10 @@ def eval_bx_sector_method_inputs(judged_date, record, identity_md, triage_md, si
             continue
         cases = sidecar.get("scenarios")
         for s in cases if isinstance(cases, list) else []:
-            if not isinstance(s, dict) or s.get("set_membership") == "sensitivity" or not _bx_num(s.get("multiple")):
+            # An `implied` multiple only describes a level derived another way (schema `multiple_kind`), so a
+            # REIT's NAV case may quote its EV/EBITDA; only a multiple that built the level is judged.
+            if (not isinstance(s, dict) or s.get("set_membership") == "sensitivity"
+                    or s.get("multiple_kind") == "implied" or not _bx_num(s.get("multiple"))):
                 continue
             basis = " / ".join(s[k] for k in ("metric_basis", "multiple_basis") if isinstance(s.get(k), str))
             if (s.get("basis") or sidecar.get("basis")) == "ev" and _BX_EV_METRIC.search(basis):
