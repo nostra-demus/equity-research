@@ -65,6 +65,8 @@ export interface CnbcRow {
   marketStatus: string | null
   /** CNBC's own `realTime` flag ("true"/"false") — false means an exchange-delayed feed. */
   realTime: boolean | null
+  /** The highest price of the past 52 weeks, where CNBC gives one. */
+  yearHigh?: number | null
   /** Futures only: the latest official settlement and the date it belongs to. */
   settlePrice: number | null
   settleDate: string | null
@@ -137,6 +139,7 @@ export function parseCnbcRows(json: unknown): Map<string, CnbcRow> {
       exchange: str(r?.exchange),
       marketStatus: str(r?.curmktstatus)?.toUpperCase() ?? null,
       realTime: rt === null ? null : rt.toLowerCase() === 'true',
+      yearHigh: num(r?.FundamentalData?.yrhiprice ?? r?.yrhiprice),
       settlePrice: num(r?.settlePrice),
       settleDate: isoDay(r?.settleDate),
       expirationDate: isoDay(r?.expiration_date),

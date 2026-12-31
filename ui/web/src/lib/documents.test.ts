@@ -36,12 +36,12 @@ assert.equal(documentAge(12), '1 year old')
 assert.equal(documentAge(null), '')
 
 const quote = { exchange: 'NYSE', currency: 'USD', price: 129.4, as_of: '2026-12-29T00:00:00.000Z', as_of_is_close: true, delayed: false,
-  source: 'CNBC', retrieved_at: '2026-12-30T09:12:00.000Z', stale: false, check: { source: 'Finviz', price: 129.1, agrees: true } }
+  source: 'CNBC', retrieved_at: '2026-12-30T09:12:00.000Z', stale: false, check: { source: 'Yahoo', price: 129.1, agrees: true } }
 assert.deepEqual([livePriceRow(quote).price, livePriceRow(quote).when, livePriceRow(quote).doubt], ['$129.40', 'NYSE · 29 Dec close', null])
-assert.match(livePriceRow(quote).source, /^CNBC, read .*Finviz shows \$129\.10\.$/, 'where it came from is the tooltip')
-assert.equal(livePriceRow({ ...quote, check: { source: 'Finviz', price: 1.29, agrees: false } }).doubt, 'Finviz shows $1.29')
+assert.match(livePriceRow(quote).source, /^CNBC, read .*Yahoo shows \$129\.10\.$/, 'where it came from is the tooltip')
+assert.equal(livePriceRow({ ...quote, check: { source: 'Yahoo', price: 1.29, agrees: false } }).doubt, 'Yahoo shows $1.29')
 assert.match(livePriceRow({ ...quote, stale: true }).doubt!, /did not answer/)
-assert.match(livePriceRow({ ...quote, as_of: null, source: 'Finviz' }).when, /^NYSE · read /, 'a source that states no time is dated by when it was read')
+assert.match(livePriceRow({ ...quote, as_of: null, source: 'Yahoo' }).when, /^NYSE · read /, 'a source that states no time is dated by when it was read')
 assert.match(livePriceRow({ ...quote, as_of: '2026-12-30T15:00:00.000Z', as_of_is_close: false, delayed: true }).when, /, delayed$/)
 
 console.log('documents list: bands, counts, ages and the progress bar passed')

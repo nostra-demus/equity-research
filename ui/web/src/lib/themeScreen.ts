@@ -9,7 +9,8 @@
 // A step is named after the number it tests. The framework's own word for it ("Moat") stands beside that, never instead.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { LINK_KINDS, MORE_IDS, SOURCED, newsSays, otherSource, readLink, type LinkKind, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenLink, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced, type ThemeScreenRead } from '../../../shared/theme-screen'
+import { stampInstant } from './format'
+import { LINK_KINDS, MORE_IDS, PRICE_SOURCES, SOURCED, newsSays, otherSource, readLink, type LinkKind, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenLink, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced, type ThemeScreenRead } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
@@ -96,8 +97,9 @@ const shown = (at: Level['at'], say: (v: number) => string) => (c: ScreenCompany
 const BY_REPORT = { Europe: 'its yearly report' }
 const AT_HOME = { Taiwan: 'its exchange', ...BY_REPORT }
 const FILED = 'The company’s SEC filing'
-/** The SEC prints the closes of every US-listed share twice a month, two to six weeks late. */
-const PRICED = 'The company’s SEC filing, at the newest share price in the SEC’s files, which is two to six weeks old'
+/** The SEC prints the closes of every US-listed share twice a month, two to six weeks late. They stand in where the others
+ *  have no price. */
+const PRICED = 'The company’s SEC filing, at the newest share price from CNBC or Yahoo. Where neither has one, at the SEC’s, which is two to six weeks old'
 /** For a number that only Finviz had: its pages are closed to programs, and no free source we may read has it. */
 export const NONE_NOW = 'None now. Finviz is closed to programs, and we found no other free source'
 const APART = 'No number, or two sources that fall on different sides of the level'
@@ -131,7 +133,7 @@ const FRAMEWORK: Step[] = [
     rule: { measure: 'What the newest reports on results and outlook say. Results are not held against what management promised', source: 'Our news archive', gap: 'No such news, or good and bad within a week' },
     test: (c) => { const n = newsSays(c.guidance); return n === 'positive' ? 'pass' : n === 'negative' ? 'fail' : 'unknown' }, show: (c) => { const n = newsSays(c.guidance); return n && { positive: 'Good', negative: 'Bad', mixed: 'Mixed' }[n] } },
   { id: 'discovered', idea: 'Discovered', label: 'Share price change', basis: 'past 12 months', usual: 50, on: false, sourced: { key: 'price', field: 'price_change_1y_pct' },
-    rule: { measure: 'The newest share price in the SEC’s files, two to six weeks old', against: 'The price a year before that', source: 'The SEC’s list of late settlements, which prints each share’s close', gap: 'No price a year apart, or a jump that can be a split' },
+    rule: { measure: 'The newest share price', against: 'The close a year before that', source: 'The newest from CNBC or Yahoo. Where neither has one, the SEC’s, which is two to six weeks old. The close of a year ago is the SEC’s', gap: 'No price a year apart, a jump that can be a split, or CNBC and Yahoo do not agree on the price' },
     level: level('≤', '%', (c) => c.price_change_1y_pct, axis('%', -50, 150, 10, [-50, 0, 50, 100, 150], 5), { either: true }), show: shown((c) => c.price_change_1y_pct, (v) => signed(v)) },
   { id: 'capacity', idea: 'Capacity', label: 'Plant and equipment', basis: 'book value, on a year ago', usual: 10, on: false,
     rule: { measure: 'Net book value: what was paid, less wear. Not a measure of capacity. Buying another company or higher prices raise it too', against: 'The same line a year before', source: 'The company’s SEC filing only', gap: 'Its filings give no such figure' },
@@ -150,7 +152,7 @@ const SIZES = [2, 5, 10, 20, 50, 100, 200, 500, 1000]
 /** The filters a reader can add, by what they are about. */
 const ADDED: Step[] = [
   added('Size', 'size', 'Market value', 'at the newest price', 10, level('≥', 'bn', billions, { from: 2, to: 1000, bar: 1, by: 1, stops: SIZES, marks: [2, 10, 50, 200].map(mark('bn', '$')).concat([[1000, '$1tn']]) }, { lead: '$' }), (v) => money(v * 1000),
-    { measure: 'All shares at the newest price. For the US it is two to six weeks old', source: PRICED, home: { Taiwan: 'its exchange', Europe: 'fund reports and SEC prices' }, gap: 'The shares in its filing and those the funds report do not fit together, or it is a foreign company whose US share can stand for several of its own' }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
+    { measure: 'All shares at the newest price', source: PRICED, home: { Taiwan: 'its exchange', Europe: 'fund reports and SEC prices' }, gap: 'The shares in its filing and those the funds report do not fit together, or it is a foreign company whose US share can stand for several of its own. Or its price has jumped in the last weeks, which can be a split, or CNBC and Yahoo do not agree on it' }, { sourced: { key: 'size', field: 'market_cap_musd' } }),
   added('Profit', 'gross', 'Gross margin', 'past 12 months', 40, level('≥', '%', (c) => c.gross_margin_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100])), percent,
     { measure: 'What is left of sales after the cost of what was sold', source: FILED, home: AT_HOME, gap: APART }, { year: true, sourced: { key: 'margin', field: 'gross_margin_pct' } }),
   added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', source: FILED, home: BY_REPORT, gap: 'Its filing gives no operating profit. Not used for banks and insurers' }, { year: true }),
@@ -169,7 +171,7 @@ const ADDED: Step[] = [
     { measure: 'What the funds that report to the SEC hold, those with $100m or more', source: 'The funds’ quarterly reports to the SEC, on the shares in the company’s filing', gap: 'The two counts of its shares do not fit together' }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
   added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
   added('Market view', 'target', 'Analysts’ price target', 'against the price last read', 15, level('≥', '%', more('target'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'The average target of the analysts who follow it', against: 'The share price on the day it was read' }),
-  added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the newest close is under the highest one of the 52 weeks to it', source: 'The closing prices in the SEC’s files. The newest is two to six weeks old', gap: 'Its price moved by a fifth or more at once, which can be a split, or those files miss two weeks of closes' }),
+  added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the newest price is under the highest of the past 52 weeks', source: 'CNBC or Yahoo, for both prices. Where neither has them, the closes in the SEC’s files, the newest two to six weeks old', gap: 'Its price moved by a fifth or more at once, which can be a split, CNBC and Yahoo do not agree on it, or the SEC’s files miss two weeks of closes' }),
   { id: 'legal', group: 'News', label: 'Lawsuits and regulators', basis: 'past 90 days', usual: 0, on: false, kinds: NEWS_KINDS,
     rule: { measure: 'Important bad reports on lawsuits, investigations and regulators. A new rule for its industry counts too, so a report here is a risk, not proof of wrongdoing', source: 'Our news archive', gap: 'No important news on the company, or a report that does not say if it is good or bad for it' },
     test: (c) => badNews(c.legal, c), show: (c) => badCount(c.legal, c) },
@@ -527,7 +529,7 @@ export function sourcesOf(step: Step, companies: ScreenCompany[]): { from: Sourc
 }
 /** What the days of a source are. Finviz shows a number of the accounts without the period it is about. */
 export function spanWords({ from, first, last }: { from: SourceId; first: string; last: string }, step: Step): string {
-  const what: Record<SourceId, string> = { filing: 'periods ending', annual: 'years ending', funds: 'quarters ending', twse: 'to', closes: 'prices of', finviz: 'read', insiders: 'the year to' }
+  const what: Record<SourceId, string> = { filing: 'periods ending', annual: 'years ending', funds: 'quarters ending', twse: 'to', closes: 'prices of', cnbc: 'prices of', yahoo: 'prices of', finviz: 'read', insiders: 'the year to' }
   return `${what[from]} ${first === last ? fullDay(first) : `${fullDay(first)} to ${fullDay(last)}`}${from === 'finviz' && step.year ? ', period not given' : ''}`
 }
 const fullDay = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -562,8 +564,8 @@ export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_00
 const amount = (v: number, currency?: string) => { const text = v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000); return currency ? `${currency} ${text.slice(1)}` : text }
 
 /** What each source is called: as the name under a number, and in front of a second one. */
-export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', insiders: 'Insider reports', finviz: 'Finviz', twse: 'Taiwan Stock Exchange', annual: 'Yearly report' }
-const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', insiders: 'its insiders’ own reports say', finviz: 'Finviz says', twse: 'its exchange says', annual: 'its yearly report says' }
+export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', insiders: 'Insider reports', finviz: 'Finviz', twse: 'Taiwan Stock Exchange', annual: 'Yearly report', cnbc: 'CNBC', yahoo: 'Yahoo' }
+const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', insiders: 'its insiders’ own reports say', finviz: 'Finviz says', twse: 'its exchange says', annual: 'its yearly report says', cnbc: 'CNBC says', yahoo: 'Yahoo says' }
 /** These say what they say to the end of a period, the others on a day. */
 const reported = (from: SourceId) => from === 'filing' || from === 'funds' || from === 'insiders' || from === 'annual'
 
@@ -595,6 +597,24 @@ function basisOf(step: Step, s: Pick<ScreenSource, 'from' | 'at'> | null): strin
 /** What stretch of time the sales growth is about. The Taiwan exchange counts sales from January on. */
 const salesOf = (s?: ScreenSource) => (s?.from === 'twse' ? `Sales January to ${new Date(`${s.at}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}` : s?.from === 'annual' ? 'Yearly sales' : 'Latest quarter’s sales')
 
+/** The share price on a card: the price, who gives it and of when, and a second source that says something else. A close
+ *  belongs to its own day, a price from the open market is told in the reader's time. */
+export function sharePrice(c: ScreenCompany): { price: string; source: string; other: string | null } | null {
+  const p = c.share_price
+  if (!p) return null
+  const dollars = (v: number) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const when = p.close ? `close of ${fullDay(p.at)}` : stampInstant(p.at)
+  return { price: dollars(p.value), source: `${SOURCE_NAME[p.from]}, ${when}${p.from === 'closes' ? '. No newer price' : ''}`, other: p.other ? `${SOURCE_NAME[p.other.from]} shows ${dollars(p.other.value)}` : null }
+}
+
+/** How many share prices of a list are old ones, because the sources of the newest price had none. '': none of them. */
+export function oldPrices(companies: ScreenCompany[]): string {
+  const priced = companies.filter((c) => c.share_price); const old = priced.filter((c) => c.share_price!.from === 'closes').length
+  if (!old) return ''
+  const all = old === priced.length
+  return `${all ? 'US share prices are' : `${old} of ${priced.length} US share prices ${old === 1 ? 'is' : 'are'}`} two to six weeks old, from the SEC’s files: CNBC and Yahoo gave none${all ? '' : old === 1 ? ' for it' : ' for them'}.`
+}
+
 /** Opens the report itself. The SEC's number files name only the filing, so our server looks up the report in it. */
 export function reportLink(url: string): string {
   const at = /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/(\d+)\/(\d{10})(\d{2})(\d{6})\//.exec(url)
@@ -615,7 +635,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
   /** A source with its day: the end of a quarter in full, the day of a read without the year. */
   const named = ({ from, at }: Pick<ScreenSource, 'from' | 'at'>) => (reported(from) ? `${SOURCE_NAME[from].toLowerCase()} to ${day(at)}` : `${SOURCE_NAME[from]}, ${from === 'finviz' ? 'read ' : ''}${day(at).slice(0, -5)}`)
   /** The other source's number, where the two are apart. `told` asks for it anyway. */
-  const versus = (key: Sourced, s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${SOURCE_SAYS[otherSource(key, s.from)]} ${say(s.other)}`] : [])
+  const versus = (key: Sourced, s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${SOURCE_SAYS[otherSource(key, s)]} ${say(s.other)}`] : [])
   const noted = (text: string, notes: string[]) => (notes.length ? `${text} (${notes.join(', ')})` : text)
   /** A second number in the same answer: behind the first one where one source gives both, else on its own line. */
   const also = (text: string | false, key: Sourced, first: Sourced, say: (v: number) => string): { rest: string; second?: Answer['second'] } => {
@@ -648,7 +668,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
         const own = from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${summed}${margin.rest}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent)
         return { ...base, ...own, ...(sum?.year && own.links ? { links: [...own.links, { url: reportLink(sum.year.url), label: `Year to ${day(sum.year.end)}` }] } : {}), ...(margin.second ? { second: margin.second } : {}) } }
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
-      case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings', c.sources.earnings?.from === 'filing' && c.sources.size?.from === 'closes' ? `, at the price of ${day(c.sources.size.at)}` : '') }
+      case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings', c.sources.earnings?.from === 'filing' && c.sources.size && PRICE_SOURCES.includes(c.sources.size.from) ? `, at the price of ${day(c.sources.size.at)}` : '') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }
       case 'scale': { if (c.sales_growth_pct === null) return none
         const five = also(c.sales_growth_5y_pct !== null && `${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth5?.from === 'filing' ? ` to ${day(c.sources.growth5.at)}` : ''}`, 'growth5', 'growth', signed)
@@ -680,12 +700,12 @@ export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Se
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const linked = hasLinks(list)
   const ties = (c: ScreenCompany) => { const link = linkNow(c, groups, picks); return [LINK_LABEL[link.kind], link.url ?? link.also?.url ?? null] }
-  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', ...(linked ? ['Link to the theme', 'Evidence link'] : []), 'Filters passed', 'Filters not known', 'Filters in the list', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
+  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', ...(linked ? ['Link to the theme', 'Evidence link'] : []), 'Filters passed', 'Filters not known', 'Filters in the list', 'Share price (USD)', 'Share price of', 'Share price source', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
     'Sales growth % on a year ago', 'Order book growth %', 'Bad governance reports, 90 days', 'Bad reports on lawsuits and regulators, 90 days', 'Latest results or outlook news', 'Share price change 1 year %', 'Plant and equipment growth %', ...EXTRA.map((s) => `${s.label}${s.level!.unit === '%' ? ' %' : ''}`), ...SOURCED.map((key) => `Source: ${key}`)]
   const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${reported(s.from) ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const reports = (bad: ScreenNews[] | null, c: ScreenCompany) => (c.in_news || bad?.length ? bad?.length ?? null : null)
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
-    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), ...(linked ? ties(c) : []), s.passed, s.unknown, s.of, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
+    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), ...(linked ? ties(c) : []), s.passed, s.unknown, s.of, c.share_price?.value ?? null, c.share_price ? (c.share_price.close ? c.share_price.at.slice(0, 10) : c.share_price.at) : null, c.share_price ? SOURCE_NAME[c.share_price.from] : null, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), reports(c.red_flags, c), reports(c.legal, c), n, c.price_change_1y_pct, growth(c.plant), ...EXTRA.map((s) => s.level!.at(c)), ...SOURCED.map((key) => source(c.sources[key]))] })
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n')
 }

@@ -47,13 +47,17 @@ export interface ScreenNewsRead { state: 'read' | 'reading' | 'old' | 'failed'; 
 export interface ScreenFiling { now: number; prior: number; end: string; url: string; currency?: string }
 
 /** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes,
- *  the reports of its own insiders, Finviz, the Taiwan Stock Exchange for a company listed only there, or a European company's yearly report. A US number
- *  has at most two: Finviz, and the official one for its kind (`officialFor`). One from another market has one. */
-export const SOURCE_IDS = ['filing', 'funds', 'closes', 'insiders', 'finviz', 'twse', 'annual'] as const
+ *  the reports of its own insiders, Finviz, the Taiwan Stock Exchange for a company listed only there, a European company's yearly report, or
+ *  CNBC and Yahoo for the newest share price. A US number has at most two: Finviz, and the official one for its kind
+ *  (`officialFor`), or CNBC and Yahoo for what turns on the price. One from another market has one. */
+export const SOURCE_IDS = ['filing', 'funds', 'closes', 'insiders', 'finviz', 'twse', 'annual', 'cnbc', 'yahoo'] as const
+/** Those that give a share price of a US-listed company. */
+export const PRICE_SOURCES: readonly SourceId[] = ['cnbc', 'yahoo', 'closes']
 export type SourceId = typeof SOURCE_IDS[number]
 /** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
- *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
-export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; other?: number; other_at?: string }
+ *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same.
+ *  `other_from`: who says it, where it is not the one `otherSource` names. */
+export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; other?: number; other_at?: string; other_from?: SourceId }
 export const SOURCED = ['size', 'sales', 'growth', 'growth5', 'return', 'margin', 'earnings', 'owners', 'price', 'trades'] as const
 export type Sourced = typeof SOURCED[number]
 export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'trades' ? 'insiders' : key === 'price' || key === 'size' ? 'closes' : 'filing')
@@ -65,7 +69,10 @@ export type MoreId = typeof MORE_IDS[number]
  *  where they were not all read together. `old`: the day of a number that was read too long ago to be used, and is left out. */
 export interface ScreenMore { from: SourceId; by?: Partial<Record<MoreId, SourceId>>; at: string; values: Partial<Record<MoreId, number>>; read?: Partial<Record<MoreId, string>>; old?: Partial<Record<MoreId, string>> }
 /** The source behind `other`. */
-export const otherSource = (key: Sourced, from: SourceId): SourceId => (from === 'finviz' ? officialFor(key) : 'finviz')
+export const otherSource = (key: Sourced, s: Pick<ScreenSource, 'from' | 'other_from'>): SourceId => s.other_from ?? (s.from === 'finviz' ? officialFor(key) : 'finviz')
+/** The newest price of one share, in dollars. `at`: the source's own time. `close`: a finished session's close. `other`: what a
+ *  second source says about the same moment, where the two are more than 5% apart. */
+export interface SharePriceNow { value: number; at: string; from: SourceId; close?: true; other?: { value: number; from: SourceId } }
 
 /** What ties a company to a row of the theme, the strongest first. `named`: a source of the theme names it. `page`: a page
  *  somebody opened shows it. `part`: it shows some of it. `industry`: the row means the whole industry, so nobody looked at
@@ -120,6 +127,8 @@ export interface ScreenCompany {
     /** The dollars behind `return_pct`, where the filing gives it. No `debt` for banks and insurers. `year`: the yearly
      *  report that the twelve months of income start from, where the newest filing does not state them itself. */
     return_of?: { income: number; equity: number; debt?: number; year?: { end: string; url: string } } } | null
+  /** Absent from an older engine. null: no source has one. */
+  share_price?: SharePriceNow | null
   market_cap_musd: number | null
   /** A year's sales, the measure the industry is ranked on. */
   sales_musd: number | null
@@ -222,7 +231,11 @@ const isFiling = (v: unknown): v is ScreenFiling => {
 
 const isSource = (v: unknown): v is ScreenSource => {
   const s = v as ScreenSource | null
-  return !!s && SOURCE_IDS.includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other) && text(s.other_at))
+  return !!s && SOURCE_IDS.includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other) && text(s.other_at)) && (s.other_from === undefined || SOURCE_IDS.includes(s.other_from))
+}
+const isPriceNow = (v: unknown): v is SharePriceNow => {
+  const p = v as SharePriceNow | null
+  return !!p && typeof p.value === 'number' && p.value > 0 && text(p.at) && SOURCE_IDS.includes(p.from) && (p.other === undefined || !!p.other && typeof p.other.value === 'number' && SOURCE_IDS.includes(p.other.from))
 }
 
 const isMore = (v: unknown): v is ScreenMore => {
@@ -252,7 +265,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
     && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url) && (c.filing.return_of === undefined || !!c.filing.return_of && [c.filing.return_of.income, c.filing.return_of.equity, c.filing.return_of.debt ?? 0].every(Number.isFinite) && (c.filing.return_of.year === undefined || text(c.filing.return_of.year?.end) && link(c.filing.return_of.year.url))))
-    && (c.more === null || isMore(c.more)) && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
+    && (c.share_price === undefined || c.share_price === null || isPriceNow(c.share_price)) && (c.more === null || isMore(c.more)) && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
     && (c.insider_trades === null || Number.isInteger(c.insider_trades?.bought) && Number.isInteger(c.insider_trades?.sold))
     && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
 }
