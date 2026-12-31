@@ -4,9 +4,16 @@ import path from 'node:path'
 import { createInflateRaw } from 'node:zlib'
 
 // The lines of a text file inside a zip, one after the other, so a file of half a gigabyte never sits in memory. Only
-// what the SEC's data sets need: plain and deflated entries, no encryption, nothing over 4 GB.
+// what the data sets we read need: plain and deflated entries, no encryption, nothing over 4 GB.
 
 interface Entry { name: string; method: number; packed: number; size: number; at: number }
+
+/** South Korea's files, and the names of the files in the zip, are in the older Korean encoding. A tab, a line end and a
+ *  digit are the same single byte in it, so a line can be cut first and turned into letters after. */
+const korean = new TextDecoder('euc-kr')
+export const fromKorean = (bytes: string): string => korean.decode(Buffer.from(bytes, 'latin1'))
+const letters = new TextDecoder('utf-8', { fatal: true })
+const named = (bytes: Buffer): string => { try { return letters.decode(bytes) } catch { return korean.decode(bytes) } }
 
 async function entries(file: string): Promise<Entry[]> {
   const handle = await fs.open(file, 'r')
@@ -24,16 +31,19 @@ async function entries(file: string): Promise<Entry[]> {
       if (directory.readUInt16LE(p + 8) & 1 || [packed, full, at].includes(0xffffffff)) throw new Error('A zip file of an unexpected kind.')
       const local = await read(at, 30)
       if (local.length < 30 || local.readUInt32LE(0) !== 0x04034b50) throw new Error('A damaged zip file.')
-      found.push({ name: directory.toString('utf8', p + 46, p + 46 + name), method: directory.readUInt16LE(p + 10), packed, size: full, at: at + 30 + local.readUInt16LE(26) + local.readUInt16LE(28) })
+      found.push({ name: named(directory.subarray(p + 46, p + 46 + name)), method: directory.readUInt16LE(p + 10), packed, size: full, at: at + 30 + local.readUInt16LE(26) + local.readUInt16LE(28) })
       p += 46 + name + extra + comment
     }
     return found
   } finally { await handle.close() }
 }
 
+/** The bare names of the files in the zip. */
+export const zipNames = async (file: string): Promise<string[]> => (await entries(file)).map((e) => path.posix.basename(e.name))
+
 /** Every line of the one file in the zip that `wanted` names, by its bare name. `check` runs between pieces and may throw. */
-export async function zipLines(file: string, wanted: RegExp, line: (text: string) => void, check: () => void = () => {}): Promise<void> {
-  const entry = (await entries(file)).find((e) => wanted.test(path.posix.basename(e.name)))
+export async function zipLines(file: string, wanted: RegExp | string, line: (text: string) => void, check: () => void = () => {}): Promise<void> {
+  const entry = (await entries(file)).find((e) => { const name = path.posix.basename(e.name); return typeof wanted === 'string' ? name === wanted : wanted.test(name) })
   if (!entry) throw new Error('The zip file does not hold the expected file.')
   if (entry.method !== 0 && entry.method !== 8) throw new Error('A zip file of an unexpected kind.')
   if (!entry.packed) return

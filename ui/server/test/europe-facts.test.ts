@@ -9,12 +9,13 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { EUROPE, FUND_HOLDINGS_PAGE, RATE_PAGES, createEuropeFacts, europeCompanies, filingsIndex, holdingSets, isLei, newestFilings, priceNow, readBook, readHoldings, type Account, type HeldShare } from '../src/europe-facts'
+import { EUROPE, EUROPE_LISTINGS, FUND_HOLDINGS_PAGE, RATE_PAGES, createEuropeFacts, europeCompanies, filingsIndex, holdingSets, isLei, newestFilings, priceNow, readBook, readHoldings, type Account, type HeldShare } from '../src/europe-facts'
 import { DOLLAR, inDollars } from '../src/fed-rates'
 import { CLOSES_PAGE, type Close } from '../src/sec-market'
 import { companyFacts } from '../src/theme-screen'
 import type { SourceStatus } from '../src/source-store'
 import type { SourceStatusRow } from '../../shared/source-status'
+import { yahooSymbols } from '../src/news/yahoo-quote'
 import { zip } from './zip-file'
 
 const now = Date.parse('2026-12-30T08:00:00Z')
@@ -30,6 +31,7 @@ const RR_LEI = '213800EC7997ZBLZJH69'; const SU_LEI = '969500A1YF1XUYYXS284'
   for (const c of EUROPE) assert.ok(isin(c.isin) && c.name && c.industry && /^[A-Z0-9-]+\.(L|PA|MI|MC|AS|BR|LS|IR|ST|CO|HE|OL|VI|AT)$/.test(c.ticker) && (!c.us || /^[A-Z]{4,5}$/.test(c.us)), JSON.stringify(c))
   for (const key of ['ticker', 'isin', 'name', 'us'] as const) { const all = EUROPE.flatMap((c) => c[key] ?? []); assert.equal(new Set(all).size, all.length, `every ${key} once`) }
   assert.ok(EUROPE.length > 300)
+  for (const l of EUROPE_LISTINGS) assert.deepEqual(yahooSymbols(l), [l.ticker], 'every market has its symbol, Dublin and Athens too')
   assert.equal(EUROPE.find((c) => c.ticker === 'RR.L')!.isin, RR); assert.equal(EUROPE.find((c) => c.ticker === 'SU.PA')!.isin, SU)
   assert.deepEqual([RR_LEI, SU_LEI, '213800EC7997ZBLZJH68', '', 'N/A'].map(isLei), [true, true, false, false, false])
 }
@@ -122,6 +124,10 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
   })
   assert.equal(Math.round(one.market_cap_musd), 151_250, '550 million shares at $275')
   const joined = companyFacts([], null, now, null, [one]).get('SU.PA')!; assert.deepEqual([joined.filing, joined.covered, joined.sales_rank, joined.forward_pe, joined.debt_to_equity], [{ end: at, url: 'p' }, true, 1, null, 0.4], 'in the screen with its report to open')
+  // A newer price from the home exchange goes first. One that may be from after a split does not.
+  const home = (price: number, currency = 'EUR') => { const { market_cap_musd, sources } = europeCompanies(parts(), rates, now, su, () => ({ day: '2026-12-29', price, currency, from: 'cnbc' })).companies[0]; return [Math.round(market_cap_musd / one.market_cap_musd * 100), sources.size] }
+  const euros = 275 / 1.2
+  assert.deepEqual([home(euros * 1.1), home(euros / 2), home(euros, 'CHF')], [[110, { from: 'cnbc', at: '2026-12-29' }], [100, one.sources.size], [100, one.sources.size]])
   const why = (over: Parameters<typeof parts>[0]) => europeCompanies(parts(over), rates, now, su).left_out['SU.PA']
   assert.match(why({ prices: [['2026-03-31', 240], ['2026-04-30', 240], ['2026-06-30', 122]] }), /split/, 'two for one since the report')
   assert.equal(why({ prices: [['2026-02-28', 480], ['2026-03-31', 240], ['2026-06-30', 250]] }), undefined, 'a split before the report is in its share count')
@@ -189,6 +195,9 @@ try {
   assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, status.retry_at, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA (HTTP 429).', new Date(clock + 6 * 3_600_000).toISOString(), second.retrieved_at])
   down = null; fault = 'HTTP 503'; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
   const fifth = (await run())!; assert.deepEqual([status.state, status.whole, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', true, null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8')); fs.writeFileSync(file, JSON.stringify({ ...saved, held: { ...saved.held, list: 'before a share was added' } })); clock += 24 * 3_600_000; asked.length = 0
+  const again = (await run())!
+  assert.deepEqual([asked.filter((u) => /nport\.zip$/.test(u)).length, again.held.shares[SU].prices.length], [3, 4], 'a longer list of shares: the files are read again for the new ones, and nothing is lost')
   console.warn = warn
   fs.writeFileSync(file, '{"version":1}'); down = /h10/; console.warn = () => {}
   assert.equal(await run(), null, 'a damaged file is not used'); console.warn = warn
