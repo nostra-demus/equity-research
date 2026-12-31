@@ -8,7 +8,7 @@ export function zip(files: Record<string, string>, stored = false): Buffer {
     const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(name.length, 26); local.writeUInt16LE(4, 28)
     const entry = Buffer.alloc(46); entry.writeUInt32LE(0x02014b50, 0); entry.writeUInt16LE(stored ? 0 : 8, 10)
     entry.writeUInt32LE(packed.length, 20); entry.writeUInt32LE(plain.length, 24); entry.writeUInt16LE(name.length, 28); entry.writeUInt32LE(at, 42)
-    parts.push(local, Buffer.from(name), Buffer.alloc(4), packed); directory.push(entry, Buffer.from(name))
+    parts.push(local, Buffer.from(name, 'latin1'), Buffer.alloc(4), packed); directory.push(entry, Buffer.from(name, 'latin1'))
     at += 34 + name.length + packed.length
   }
   const size = directory.reduce((n, b) => n + b.length, 0)

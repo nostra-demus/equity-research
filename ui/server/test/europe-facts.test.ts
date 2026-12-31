@@ -122,6 +122,10 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
   })
   assert.equal(Math.round(one.market_cap_musd), 151_250, '550 million shares at $275')
   const joined = companyFacts([], null, now, null, [one]).get('SU.PA')!; assert.deepEqual([joined.filing, joined.covered, joined.sales_rank, joined.forward_pe, joined.debt_to_equity], [{ end: at, url: 'p' }, true, 1, null, 0.4], 'in the screen with its report to open')
+  // A newer price from the home exchange goes first. One that may be from after a split does not.
+  const home = (price: number, currency = 'EUR') => { const { market_cap_musd, sources } = europeCompanies(parts(), rates, now, su, () => ({ day: '2026-12-29', price, currency, from: 'cnbc' })).companies[0]; return [Math.round(market_cap_musd / one.market_cap_musd * 100), sources.size] }
+  const euros = 275 / 1.2
+  assert.deepEqual([home(euros * 1.1), home(euros / 2), home(euros, 'CHF')], [[110, { from: 'cnbc', at: '2026-12-29' }], [100, one.sources.size], [100, one.sources.size]])
   const why = (over: Parameters<typeof parts>[0]) => europeCompanies(parts(over), rates, now, su).left_out['SU.PA']
   assert.match(why({ prices: [['2026-03-31', 240], ['2026-04-30', 240], ['2026-06-30', 122]] }), /split/, 'two for one since the report')
   assert.equal(why({ prices: [['2026-02-28', 480], ['2026-03-31', 240], ['2026-06-30', 250]] }), undefined, 'a split before the report is in its share count')
