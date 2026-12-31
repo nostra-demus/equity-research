@@ -81,7 +81,8 @@ export function scoreDate(data, win, lose, seed = 20261231, draws = 10000) {
     const ranked = [...INDUSTRIES].sort((a, b) => data[b].before12 - data[a].before12)
     out[key + (equal ? '_equal' : '')] = { winners: round(group(data, win, key, equal)), losers: round(group(data, lose, key, equal)), market: round(market), gap: round(mine),
       beats_random_pct: mine === null ? null : round(worse / draws * 100),
-      last_year_gap: mine === null ? null : round(gap(data, ranked.slice(0, win.length), lose.length ? ranked.slice(-lose.length) : [], key, equal)) }
+      last_year_gap: mine === null ? null : round(gap(data, ranked.slice(0, win.length), lose.length ? ranked.slice(-lose.length) : [], key, equal)),
+      opposite_of_last_year_gap: mine === null ? null : round(gap(data, win.length ? ranked.slice(-win.length) : [], ranked.slice(0, lose.length), key, equal)) }
   }
   const middle = [...INDUSTRIES].map((i) => data[i].next12).sort((a, b) => a - b)[24]
   return { ...out, winners_above_middle: `${win.filter((i) => data[i].next12 > middle).length} of ${win.length}`, losers_below_middle: `${lose.filter((i) => data[i].next12 < middle).length} of ${lose.length}` }
@@ -101,7 +102,7 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('score.mjs')) 
     }
     if (!returns) return { dates: results }
     const done = Object.values(results).map((r) => r.result); const gaps = done.map((r) => r.next12.gap); const share = done.map((r) => r.next12.beats_random_pct ?? 0)
-    const summary = { dates: done.length, dates_with_a_number: gaps.filter((g) => g !== null).length, winners_beat_losers: gaps.filter((g) => g > 0).length, average_share_of_random_pairs_beaten: round(share.reduce((s, x) => s + x, 0) / share.length) }
+    const summary = { dates: done.length, dates_with_a_number: gaps.filter((g) => g !== null).length, winners_beat_losers: gaps.filter((g) => g > 0).length, average_share_of_random_pairs_beaten: round(share.reduce((s, x) => s + x, 0) / share.length), the_same_without_dates_that_have_no_number: round(share.reduce((s, x) => s + x, 0) / gaps.filter((g) => g !== null).length) }
     summary.verdict = summary.winners_beat_losers >= 5 && summary.average_share_of_random_pairs_beaten >= 75 ? 'passes the bar set beforehand' : 'no evidence that it adds anything'
     return { summary, dates: results }
   }
