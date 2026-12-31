@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:11:11Z",
+  "generated_at": "2026-12-31T10:16:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-540",
@@ -245,6 +245,61 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-609",
+      "headline": "Japan’s SMBC takes control of Yes Bank in a record $7.5 billion bet on India’s booming financial sector",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/31/smbc-yes-bank-takeover-india-record-deal/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T09:13:40Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Japan's SMBC takes control of Yes Bank in a deal worth $7.5 billion, a named deal value for a control stake in a listed Indian bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Japan's SMBC takes control of Yes Bank in a deal worth $7.5 billion, a named deal value for a control stake in a listed Indian bank.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sumitomo Mitsui Banking Corp (SMBC)",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1902,55 +1957,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-394",
-      "headline": "HDB Financial Services Limited: HDB Financial Services Limited has informed the Exchange regarding allotment of 16000 securities pursuant to Non Convertible Securities at its meeting held on December 31, 2026",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/HDBF_31122026115926_Intimation_under_Regulation_30_-_Allotment_of_NCDs.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "HDB Financial Services has allotted 16000 non-convertible securities, impacting its debt profile.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "HDB Financial Services has allotted 16000 non-convertible securities, impacting its debt profile.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HDB Financial Services Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -334185,77 +334191,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a2d919a5299d",
-      "idea_version": "IDEAV-8fce159c25e906ac",
-      "idea_version_started_at": "2026-12-30T00:29:55Z",
-      "ticker": "0910",
-      "company": "China Sandi Holdings Ltd",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive 3-for-1 rights issue on a fully underwritten basis combined with convertible bond restructuring will cause severe equity dilution for existing shareholders.",
-      "why_now": "Trading is set to resume following the announcement of the restructuring and rights issue on December 29, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-af20fd215979"
-      ],
-      "primary_source_event_id": "EVT-af20fd215979",
-      "source_headlines": [
-        "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING"
-      ],
-      "source_headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-29T22:12:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T00:29:55Z",
-      "updated_at": "2026-12-30T00:29:55Z",
-      "decay_at": "2026-12-31T10:12:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b0571f5b9dc2",
       "idea_version": "IDEAV-88b5131227728c5f",
       "idea_version_started_at": "2026-12-30T05:26:03Z",
@@ -337968,6 +337903,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a2d919a5299d",
+      "idea_version": "IDEAV-8fce159c25e906ac",
+      "idea_version_started_at": "2026-12-30T00:29:55Z",
+      "ticker": "0910",
+      "company": "China Sandi Holdings Ltd",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A massive 3-for-1 rights issue on a fully underwritten basis combined with convertible bond restructuring will cause severe equity dilution for existing shareholders.",
+      "why_now": "Trading is set to resume following the announcement of the restructuring and rights issue on December 29, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-af20fd215979"
+      ],
+      "primary_source_event_id": "EVT-af20fd215979",
+      "source_headlines": [
+        "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING"
+      ],
+      "source_headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-29T22:12:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T00:29:55Z",
+      "updated_at": "2026-12-30T00:29:55Z",
+      "decay_at": "2026-12-31T10:12:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0215ea4eddcd",
       "idea_version": "IDEAV-1f50d240b97b7072",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -338626,9 +338632,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 541,
     "shown_count": 497,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
         "total_count": 273,
@@ -338636,9 +338642,9 @@
         "hidden_count": 23
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -338657,6 +338663,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a2d919a5299d",
+        "idea_version": "IDEAV-8fce159c25e906ac",
+        "idea_version_started_at": "2026-12-30T00:29:55Z",
+        "ticker": "0910",
+        "company": "China Sandi Holdings Ltd",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A massive 3-for-1 rights issue on a fully underwritten basis combined with convertible bond restructuring will cause severe equity dilution for existing shareholders.",
+        "why_now": "Trading is set to resume following the announcement of the restructuring and rights issue on December 29, 2026.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-af20fd215979"
+        ],
+        "primary_source_event_id": "EVT-af20fd215979",
+        "source_headlines": [
+          "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING"
+        ],
+        "source_headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-29T22:12:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T00:29:55Z",
+        "updated_at": "2026-12-30T00:29:55Z",
+        "decay_at": "2026-12-31T10:12:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T10:12:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b2e158570d6f",
         "idea_version": "IDEAV-d46baf5dd9afcf0e",
@@ -375530,85 +375610,12 @@
         "archived_at": "2026-12-15T00:22:38Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-67189c69221a",
-        "idea_version": "IDEAV-cb8731a22603867c",
-        "idea_version_started_at": "2026-12-11T22:48:59Z",
-        "ticker": "HOG",
-        "company": "Harley-Davidson",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The bankruptcy of the LiveWire electric bike spinoff represents a significant capital loss and the failure of a core strategic growth initiative for the parent company.",
-        "why_now": "The bankruptcy filing was reported on December 11, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c7f73f366c9a"
-        ],
-        "primary_source_event_id": "EVT-c7f73f366c9a",
-        "source_headlines": [
-          "Harley-Davidson's LiveWire Electric Bike Spinoff Goes Bankrupt"
-        ],
-        "source_headline": "Harley-Davidson's LiveWire Electric Bike Spinoff Goes Bankrupt",
-        "source_url": "https://www.carscoops.com/2344085/harley-davidson-livewire-bankruptcy/",
-        "source_name": "Carscoops",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T21:40:18Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T19:46:32Z",
-        "updated_at": "2026-12-11T22:48:59Z",
-        "decay_at": "2026-12-13T09:40:18Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T22:26:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3824,
-    "live_count": 70,
+    "live_count": 69,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375627,9 +375634,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16349,
-    "news_picked_today": 969,
-    "news_dropped_today": 10074
+    "news_seen_today": 16395,
+    "news_picked_today": 978,
+    "news_dropped_today": 10111
   },
   "book_momentum": {
     "live_count": 8,
