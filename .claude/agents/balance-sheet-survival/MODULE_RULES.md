@@ -51,7 +51,7 @@ This module's default metrics (debt/EBITDA, coverage, covenant headroom) assume 
 
 **Triage `00` writes the framework on one line — `Solvency framework: Standard`, `Solvency framework: Financial` or `Solvency framework: Mixed` — and every later agent reads it before doing anything else.** The classified business type in `business-model/02_business-identity.md` decides it (`Bank / lender` and `Insurer` are Financial); if that file is absent, triage classifies from the filings and says so.
 
-What each agent does under **Financial** (under **Mixed**, `07` covers the finance arm and everyone else covers the industrial business):
+What each agent does under **Financial** (under **Mixed**, `07` covers the finance arm in full, its own debt, maturities, commitments and covenants included, and everyone else covers the industrial business):
 
 | Agent | Under the Financial framework |
 |---|---|
@@ -78,7 +78,7 @@ What each agent does under **Financial** (under **Mixed**, `07` covers the finan
 
 | Score | Reads as |
 |---|---|
-| Solvency strength | Distance of the tightest capital ratio from its all-in requirement, weighed with asset quality and loss coverage |
+| Solvency strength | Distance of the tightest capital ratio (smallest gap in currency, each on its own denominator) from its all-in requirement, weighed with asset quality and loss coverage |
 | Liquidity runway | LCR / NSFR (or the asset-liability maturity table), deposit stability, liquid assets against uninsured or short-term funding |
 | Refinancing risk *(inverted)* | Reliance on market funding that must be rolled over, and its cost against the yield earned |
 | Covenant headroom | Distance of the tightest regulatory ratio from the level that triggers restrictions or intervention |
@@ -92,6 +92,8 @@ What each agent does under **Financial** (under **Mixed**, `07` covers the finan
 - **Stretched:** falls below the bare minimum in the combined case, or depends on short-term market funding it may not be able to roll, or runs a liquidity ratio at or below its requirement.
 - **Distress risk:** below a regulatory minimum today or in the moderate credit case, under formal supervisory restriction for capital or liquidity, or unable to meet the deposit outflow case from liquid assets.
 - **Insufficient data:** neither capital against its requirement nor asset quality is disclosed.
+
+**For an insurer** read "severe credit case" as the largest catastrophe loss or the worst reserve strengthening on record, "bare minimum" as the level at which the supervisor steps in, "deposit outflow" as policies surrendered within 12 months, and "asset quality" as reserve adequacy. Bank measures (bad loans, LCR, NSFR, uninsured deposits, held-to-maturity losses, the loan book's age) do not apply to an insurer, so their caps never fire for one. Its own two caps are in the Score-Cap table.
 
 ---
 
@@ -284,10 +286,12 @@ When data is missing or weak, these hard caps override an agent's own scoring. T
 | HoldCo has material debt but upstreaming constraints unclear | Solvency strength max 70 |
 | *Financial framework:* capital ratio or its requirement not disclosed | Solvency strength and Covenant headroom = "Not assessable"; Overall usefulness max 60 |
 | *Financial framework:* no bad-loan and provision data (insurer: no reserve-development data) | Solvency strength max 50; Downside resilience = "Not assessable" |
-| *Financial framework:* no LCR / NSFR and no asset-liability maturity table | Liquidity runway max 50 |
-| *Financial framework:* uninsured or short-term funding share not disclosed | Liquidity runway max 65 |
-| *Financial framework:* material held-to-maturity securities with no fair value disclosed | Solvency strength max 70 |
-| *Financial framework:* loan book has not been through a full credit cycle (new lender, or a book mostly built since the last downturn) | Downside resilience max 60 |
+| *Financial framework, bank or lender:* no LCR / NSFR and no asset-liability maturity table | Liquidity runway max 50 |
+| *Financial framework, insurer:* no disclosure of liquid assets against policy values that can be surrendered (life) or against claims due within 12 months (non-life) | Liquidity runway max 50 |
+| *Financial framework, bank or lender:* uninsured or short-term funding share not disclosed | Liquidity runway max 65 |
+| *Financial framework, bank or lender:* material held-to-maturity securities with no fair value disclosed | Solvency strength max 70 |
+| *Financial framework, bank or lender:* loan book has not been through a full credit cycle (new lender, or a book mostly built since the last downturn) | Downside resilience max 60 |
+| *Financial framework, insurer:* catastrophe exposure after reinsurance not disclosed, where the company writes property or other catastrophe lines | Downside resilience max 60 |
 
 If multiple caps affect the same score, use the most restrictive. The rows about EBITDA, covenants, maturities and cash flow do not fire for a metric this framework marks "Not applicable": a metric that does not fit the business is not missing data. The *Financial framework* rows replace them.
 

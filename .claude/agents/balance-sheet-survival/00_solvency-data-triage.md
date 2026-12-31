@@ -74,7 +74,7 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 
 **Under the Financial framework (bank, insurer, balance-sheet lender) use this rule instead.** A missing debt note, covenant or EBITDA figure is not a gap here.
 
-- **Sufficient:** a recent balance sheet AND the capital ratios with the requirement they are measured against AND asset quality (bad loans and provisions; for an insurer, claims reserves and their development) AND a funding or liquidity read (deposit mix, LCR / NSFR, or the asset-liability maturity table).
+- **Sufficient:** a recent balance sheet AND the capital ratios with the requirement they are measured against AND asset quality (bad loans and provisions; for an insurer, claims reserves and their development) AND a funding or liquidity read (deposit mix, LCR / NSFR, or the asset-liability maturity table; for an insurer, liquid assets against surrender values or claims due).
 - **Partial:** the balance sheet is present with capital OR asset quality, but one or more of the four is missing. State which *Financial framework* caps from `MODULE_RULES.md` will apply.
 - **Insufficient:** no balance sheet, or neither capital against its requirement nor asset quality is disclosed anywhere in the pool. The business type alone never produces this verdict.
 
@@ -171,10 +171,12 @@ Set these so later agents apply the right Jurisdiction-Aware Sourcing (MODULE_RU
 | No EBITDA base | | 06 | stress test not runnable |
 | *Financial:* no capital ratio against its requirement | | 07, 06 | solvency strength and headroom not assessable; usefulness max 60 |
 | *Financial:* no bad-loan / provision (or reserve) data | | 07, 06 | solvency max 50; downside resilience not assessable |
-| *Financial:* no LCR / NSFR / maturity table | | 07 | liquidity runway max 50 |
-| *Financial:* uninsured or short-term funding share undisclosed | | 07 | liquidity runway max 65 |
+| *Bank or lender:* no LCR / NSFR / maturity table | | 07 | liquidity runway max 50 |
+| *Insurer:* no liquid assets against surrender values or claims due within 12 months | | 07 | liquidity runway max 50 |
+| *Bank or lender:* uninsured or short-term funding share undisclosed | | 07 | liquidity runway max 65 |
+| *Insurer:* catastrophe exposure after reinsurance undisclosed, where it writes such lines | | 07, 06 | downside resilience max 60 |
 
-Under the Financial framework the first six rows read "N/A (metric does not apply)"; under the Standard framework the last four do.
+Under the Financial framework the first six rows read "N/A (metric does not apply)"; under the Standard framework the last six do. A bank or lender writes N/A on the insurer rows, and an insurer on the bank rows.
 
 ## 6. Sufficiency Verdict
 

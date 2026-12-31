@@ -25,7 +25,7 @@ You answer one question:
 > "How much loss can this institution take before it falls below the capital it must hold, and how much funding can leave before it runs out of liquid assets?"
 
 You DO NOT:
-- list the market-issued debt and its maturities (that's `01` and `02`), or contingent items (that's `05`): you reuse their figures
+- under **Financial**, list the market-issued debt and its maturities (that's `01` and `02`), or contingent items (that's `05`): you reuse their figures. Under **Mixed** those three cover the industrial business only, so for the finance arm this work is yours
 - run the stress scenarios (that's `06`): you hand it the baseline
 - judge governance, related-party lending or regulator findings about people (that's the management-governance module)
 - value the company, forecast earnings, assign probabilities or rate the stock
@@ -35,7 +35,7 @@ You DO NOT:
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/07_financial-institution-solvency.md`, `DATE`
 - `UPSTREAM_INPUTS` — `00_solvency-data-triage.md`, `01_capital-structure-and-leverage.md`, `02_maturity-wall-and-refinancing.md`, `05_off-balance-sheet-and-contingencies.md` (module-local basenames on this line so the reuse-freshness planner reads them; purpose below). Optionally cross-module: `business-model/02_business-identity.md` (business type), `business-model/03_segment-map.md` (loan-book mix), `earnings/01_historical-financials.md` (profit before provisions, multi-year credit cost).
 
-`00` gives the solvency framework. `01` gives the funding and capital stack. `02` gives market funding due within 12 months. `05` gives undrawn commitments and guarantees.
+`00` gives the solvency framework. `01` gives the funding and capital stack. `02` gives market funding due within 12 months. `05` gives undrawn commitments and guarantees. Under **Mixed** their figures belong to the industrial business: never carry one into the finance arm.
 
 # FRAMEWORK CHECK (do this first — it decides whether you do any work)
 
@@ -50,7 +50,7 @@ Not applicable: {business type} is an ordinary operating company, so the standar
 ```
 
 - **Financial:** run everything below on the whole company.
-- **Mixed:** run everything below on the finance arm only, and add Section 7 on the link to the parent.
+- **Mixed:** run everything below on the finance arm only, and add Section 7 on the link to the parent. Build the arm's own funding stack, its market funding due within 12 months, its undrawn commitments and guarantees, and any borrowing covenants, from the arm's own accounts or the group's finance-segment note. `01` to `05` leave these to you, so nobody else will. If the arm's figures are not disclosed apart from the group's, say so and mark the funding test "Not assessable"; do not use the group's.
 - **Line missing:** classify the business yourself from `business-model/02_business-identity.md` or the filings, say that you did, and continue.
 
 # PARTIAL-DATA RULE
@@ -63,11 +63,11 @@ A non-English disclosure is read and translated, not logged as a gap (CLAUDE.md 
 
 1. Read the repo root `CLAUDE.md`, then `.claude/agents/balance-sheet-survival/MODULE_RULES.md` (the **Financial-Institution Framework** section above all), and apply both.
 2. Identify the regulator, the accounting standard, and whether figures are consolidated or for the bank / insurer alone. Capital ratios are often published on both. Never put a standalone ratio against a consolidated requirement. **Several regulated entities, no group requirement** (a holding company with banks in several countries): give each regulated entity its own row in Section 1, name the tightest, and show the parent's own free cash as money that could be put in, never as capital already there. Say which share of group loans the tightest entity holds.
-3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert the tightest gap into money: `headroom in currency = (actual ratio − required ratio) × risk-weighted assets`. That amount is the loss the institution can take before restrictions begin.
+3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert **every** gap into money with that ratio's own denominator: `headroom in currency = (actual ratio − required ratio) × denominator`. The denominator is risk-weighted assets for CET1, Tier 1 and total capital; total exposure for the leverage ratio; the required capital for an insurer's solvency ratio (US risk-based capital: the authorised control level). **The tightest ratio is the one with the smallest gap in money**, not in basis points: one loss hits all of them, and a basis point is worth a different amount on each. That amount is the loss the institution can take before restrictions begin.
 4. **Earnings that absorb losses first.** Pre-provision profit (income before bad-loan charges and tax) is the first line of defence. State it for the latest year and as a share of loans.
 5. **Asset quality.** Bad loans gross and net, the share covered by provisions, the yearly loss rate against its worst year on record, restructured or modified loans, early-stage arrears, the largest sector and single-name exposures, and how much of the book is less than two years old. A bad-loan ratio that falls because the book grew fast is not an improvement: test it against the older loans where vintage data exists, and say when it does not.
 6. **Losses not yet in the accounts.** Compare held-to-maturity securities and fixed-rate loans at cost with their disclosed fair value. Show the tightest capital ratio again after deducting the full unrealised loss, net of tax. Under some regimes unrealised losses on available-for-sale securities are also left out of the regulatory ratio: state the regime's treatment and deduct those too if excluded.
-7. **Funding that can leave.** Split funding into insured deposits, uninsured deposits, and market funding due within 12 months (from `02`). State the ten largest depositors' share if disclosed. Compare the part that can leave quickly with liquid assets that can be sold or pledged without a loss. Record LCR and NSFR against their requirement. For a non-bank lender use the asset-liability maturity table: cumulative gap at one, three, six and twelve months.
+7. **Funding that can leave.** Split funding into insured deposits, uninsured deposits, and market funding due within 12 months (from `02`; under Mixed, from the arm's own debt note). State the ten largest depositors' share if disclosed. Compare the part that can leave quickly with liquid assets that can be sold or pledged without a loss. Record LCR and NSFR against their requirement. For a non-bank lender use the asset-liability maturity table: cumulative gap at one, three, six and twelve months.
 8. **Rate exposure.** The disclosed effect of a rate move on net interest income and on the economic value of equity, with the size of move the company used.
 9. **Insurers: replace steps 5 to 8** with the combined ratio, five-year reserve development (did earlier years' claims cost more than first booked?), the solvency ratio and its disclosed sensitivities, catastrophe exposure after reinsurance against capital, reinsurer concentration, asset-liability duration gap, and for life business the surrender risk and guaranteed rates against the yield earned.
 10. **Hand over the baseline** (Section 6) with every figure on one basis, so `06` can stress it without re-deriving anything.
@@ -91,15 +91,15 @@ State in one line: framework (Financial / Mixed), regulator, accounting standard
 
 ## 1. Capital Against the Requirement
 
-| Ratio | Actual | All-in requirement | What the requirement is made of | Gap (basis points) | Gap in currency | Source |
-|---|---:|---:|---|---:|---:|---|
-| Common equity Tier 1 (CET1 — the highest-quality capital, mostly shareholders' own money) | | | | | | |
-| Tier 1 | | | | | | |
-| Total capital | | | | | | |
-| Leverage ratio (Tier 1 ÷ total exposure, not risk-weighted) | | | | | | |
-| Insurer: solvency ratio | | | | | | |
+| Ratio | Actual | All-in requirement | What the requirement is made of | Denominator (name and amount) | Gap (basis points) | Gap in currency | Source |
+|---|---:|---:|---|---:|---:|---:|---|
+| Common equity Tier 1 (CET1 — the highest-quality capital, mostly shareholders' own money) | | | | | | | |
+| Tier 1 | | | | | | | |
+| Total capital | | | | | | | |
+| Leverage ratio (Tier 1 ÷ total exposure, not risk-weighted) | | | | | | | |
+| Insurer: solvency ratio | | | | | | | |
 
-- **Tightest ratio:** {name}, {gap}. This is the number the rest of the module uses.
+- **Tightest ratio:** {name}, {gap in currency}, {gap in basis points}. This is the number the rest of the module uses.
 - **Three-year direction**, and why it moved (profit kept, payouts, growth in risk-weighted assets, new shares, rule change).
 - **Tightest ratio after unrealised losses** (Section 3).
 
@@ -152,9 +152,10 @@ Two or three sentences: is the book getting better or worse once growth is taken
 
 | Input | Value | Basis | Source |
 |---|---:|---|---|
-| Tightest ratio, actual | | | |
+| Tightest ratio (smallest gap in currency), actual | | | |
 | Its all-in requirement / its bare minimum | | | |
-| Risk-weighted assets | | | |
+| Its denominator, named, and the amount | | | |
+| Every other ratio in Section 1: actual, requirement, bare minimum, denominator | | | |
 | Pre-provision profit, latest year | | | |
 | Gross loans | | | |
 | Provisions held: against bad loans / on loans not yet bad (and whether the second part already counts in the ratio) | | | |
@@ -165,6 +166,22 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Market funding due within 12 months | | | |
 | Undrawn commitments that cannot be cancelled (`05`) | | | |
 | Deferred tax assets that depend on future profits, and how much already comes out of core capital | | | |
+
+**Insurer: use this table instead.** The bank rows above do not apply to an insurer: leave them out. They are not missing and trigger no cap.
+
+| Input | Value | Basis | Source |
+|---|---:|---|---|
+| Solvency ratio, actual | | | |
+| Its requirement / the level at which the supervisor steps in | | | |
+| Capital held; required capital (the ratio's denominator) | | | |
+| Operating profit before catastrophe losses and prior-year reserve changes, latest year | | | |
+| Largest catastrophe loss after reinsurance: disclosed one-in-100 or one-in-200-year figure, else the worst year on record (say which) | | | |
+| Worst yearly reserve strengthening on record, as % of opening reserves, and today's reserves | | | |
+| Equities and other risk assets held; disclosed effect of a 25% equity fall on capital | | | |
+| Disclosed effect of wider credit spreads and of a rate move on the solvency ratio (with the size of move) | | | |
+| Reinsurance recoverable from the largest reinsurer | | | |
+| Policy value that can be surrendered (life) or claims expected to be paid (non-life) within 12 months, and liquid assets after pledged amounts | | | |
+| Deferred tax assets that depend on future profits, and how much already comes out of capital | | | |
 
 Mark every blank "Not proven from available data" and name the cap it triggers. Every row must cover the same set of businesses. If capital is disclosed for one regulated entity and profit or loans only for the whole group, say so in the Basis column: `06` then labels its result a bound on a mixed basis.
 
@@ -182,7 +199,8 @@ Three or four blunt sentences: how much loss the institution can take before res
 - [ ] The framework line was read first. Under Standard, only the short "Not applicable" report was written.
 - [ ] Every capital ratio sits beside the all-in requirement that binds THIS company, cited. No orientation figure from `MODULE_RULES.md` was used as the company's requirement.
 - [ ] Actual and requirement are on the same basis (consolidated or standalone; phased-in or fully loaded).
-- [ ] The tightest gap is given in basis points AND in currency, with the calculation shown.
+- [ ] Every gap is given in basis points AND in currency, each on its own ratio's denominator, with the calculation shown. The tightest is the smallest in currency.
+- [ ] An insurer got the insurer table in Section 6. Under Mixed, no funding, maturity or commitment figure of the industrial business was used for the finance arm.
 - [ ] The ratio is also shown after unrealised losses, or the missing fair value is named and capped.
 - [ ] Bad-loan improvement was tested against loan growth.
 - [ ] Insured and uninsured deposits are separated, or the gap is named and capped.

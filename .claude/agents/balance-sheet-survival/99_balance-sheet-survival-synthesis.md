@@ -177,10 +177,12 @@ If specialists disagreed on a number or direction, list the disagreement, the so
 | HoldCo has material debt but upstreaming constraints unclear | | Solvency strength | max 70 |
 | *Financial:* capital ratio or its requirement not disclosed | | Solvency strength; Covenant headroom | Not assessable; usefulness max 60 |
 | *Financial:* no bad-loan and provision (or reserve) data | | Solvency strength; Downside resilience | max 50; Not assessable |
-| *Financial:* no LCR / NSFR and no asset-liability maturity table | | Liquidity runway | max 50 |
-| *Financial:* uninsured / short-term funding share not disclosed | | Liquidity runway | max 65 |
-| *Financial:* held-to-maturity fair value not disclosed | | Solvency strength | max 70 |
-| *Financial:* loan book not through a full credit cycle | | Downside resilience | max 60 |
+| *Bank or lender:* no LCR / NSFR and no asset-liability maturity table | | Liquidity runway | max 50 |
+| *Insurer:* no liquid assets against surrender values (life) or claims due within 12 months (non-life) | | Liquidity runway | max 50 |
+| *Bank or lender:* uninsured / short-term funding share not disclosed | | Liquidity runway | max 65 |
+| *Bank or lender:* held-to-maturity fair value not disclosed | | Solvency strength | max 70 |
+| *Bank or lender:* loan book not through a full credit cycle | | Downside resilience | max 60 |
+| *Insurer:* catastrophe exposure after reinsurance not disclosed, where it writes such lines | | Downside resilience | max 60 |
 
 If multiple caps affect the same score, use the most restrictive.
 
