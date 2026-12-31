@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:34:15Z",
+  "generated_at": "2026-12-31T22:37:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-762",
@@ -330954,6 +330954,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-99621ae0bc8f",
+      "idea_version": "IDEAV-e63bb2a502e98d62",
+      "idea_version_started_at": "2026-12-31T22:34:41Z",
+      "ticker": "WOW.AX",
+      "company": "Woolworths Group",
+      "exchange": "Australian",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major data breach is expected to cause a AU$1 billion hit to sales, directly impacting revenue and potentially margins.",
+      "why_now": "The news of the data breach and its estimated sales impact is current.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29d49991306b"
+      ],
+      "primary_source_event_id": "EVT-29d49991306b",
+      "source_headlines": [
+        "Woolworths faces AU$1 bn sales hit after major data breach"
+      ],
+      "source_headline": "Woolworths faces AU$1 bn sales hit after major data breach",
+      "source_url": "https://www.qatar-tribune.com/article/272272/business/woolworths-faces-au1-bn-sales-hit-after-major-data-breach",
+      "source_name": "Qatar Tribune — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T21:27:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T02:06:13Z",
+      "updated_at": "2026-12-31T22:34:41Z",
+      "decay_at": "2027-01-02T09:27:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5dc59772f97e",
       "idea_version": "IDEAV-df259dc0869eb835",
       "idea_version_started_at": "2026-12-30T17:39:24Z",
@@ -331088,77 +331158,6 @@
       "surfaced_at": "2026-12-30T15:56:53Z",
       "updated_at": "2026-12-30T15:56:53Z",
       "decay_at": "2027-01-01T02:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-99621ae0bc8f",
-      "idea_version": "IDEAV-11272144ce34a1c2",
-      "idea_version_started_at": "2026-12-31T02:06:13Z",
-      "ticker": "WOW.AX",
-      "company": "Woolworths Group",
-      "exchange": "Australian",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cyber-attack cost the Australian supermarket giant $647 million, directly impacting its profitability.",
-      "why_now": "The news reports the cost of the cyber-attack as a current event.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-daba9a91fda8"
-      ],
-      "primary_source_event_id": "EVT-daba9a91fda8",
-      "source_headlines": [
-        "Australian supermarket giant Woolworths says cyber-attack cost it $647m"
-      ],
-      "source_headline": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
-      "source_url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T01:38:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T02:06:13Z",
-      "updated_at": "2026-12-31T02:06:13Z",
-      "decay_at": "2027-01-01T13:38:59Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338461,77 +338460,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-59d2359744d8",
-      "idea_version": "IDEAV-5fd809b801e9f17c",
-      "idea_version_started_at": "2026-12-29T01:57:54Z",
-      "ticker": "01150",
-      "company": "Milan Station",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A non-underwritten rights issue on a 1-for-1 basis signals significant dilution and potential balance sheet distress for the retailer.",
-      "why_now": "The proposal was announced in an exchange filing on 2026-12-28, and the non-underwritten nature creates immediate overhang risk.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d47ea3dc078a"
-      ],
-      "primary_source_event_id": "EVT-d47ea3dc078a",
-      "source_headlines": [
-        "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
-      ],
-      "source_headline": "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900033.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-28T22:25:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:57:54Z",
-      "updated_at": "2026-12-29T01:57:54Z",
-      "decay_at": "2026-12-30T10:25:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e14bf167df36",
       "idea_version": "IDEAV-4d18144bc5c1b310",
       "idea_version_started_at": "2026-12-30T01:54:34Z",
@@ -338686,9 +338614,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 559,
     "shown_count": 497,
-    "hidden_count": 63,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -338696,23 +338624,23 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 281,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 30
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3223,
-      "oldest_retained_at": "2026-12-12T10:13:00Z",
+      "evicted_count": 3224,
+      "oldest_retained_at": "2026-12-12T10:36:15Z",
       "side_counts": {
         "long": {
           "evicted_count": 2002,
           "oldest_retained_at": "2026-12-17T13:30:05Z"
         },
         "short": {
-          "evicted_count": 1225,
-          "oldest_retained_at": "2026-12-12T10:13:00Z"
+          "evicted_count": 1226,
+          "oldest_retained_at": "2026-12-12T10:36:15Z"
         }
       }
     },
@@ -343405,8 +343333,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T10:25:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T22:34:53Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
