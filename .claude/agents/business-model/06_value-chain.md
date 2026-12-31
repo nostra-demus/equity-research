@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `<DATA_PATH>` (exact injected evidence root), `<GENERATION_ROOT>` (exact immutable extraction generation), `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/06_value-chain.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `02_business-identity.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/business-model/02_business-identity.md` — REQUIRED
 
 # DEPENDENCIES

@@ -32,7 +32,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER` (the SUBJECT), `<DATA_PATH>` (exact injected evidence root), `<GENERATION_ROOT>` (exact immutable extraction generation), `OUTPUT_PATH = analyses/{TICKER}_{DATE}/competitive-intel/01_peer-claim-extraction.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `00_competitive-intel-triage.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/competitive-intel/00_competitive-intel-triage.md` — REQUIRED (the peer set + per-peer calendar map)
 
 # DEPENDENCIES

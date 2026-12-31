@@ -31,7 +31,15 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/02_maturity-wall-and-refinancing.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_capital-structure-and-leverage.md` (gross debt, instruments). Optionally cross-module: `earnings/01_historical-financials.md` (FCF available to repay), `business-model/11_capital-allocation-governance.md` (rating/refi commentary).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line), `01_capital-structure-and-leverage.md` (gross debt, instruments). Optionally cross-module: `earnings/01_historical-financials.md` (FCF available to repay), `business-model/11_capital-allocation-governance.md` (rating/refi commentary).
+
+# FRAMEWORK CHECK (do this first)
+
+Read the `Solvency framework:` line in `00_solvency-data-triage.md`. Under **Standard**, ignore this section. Under **Mixed**, do everything below in this file for the industrial business only and leave the finance arm to `07_financial-institution-solvency`. Under **Financial** (bank, insurer, lender) apply `MODULE_RULES.md` → Financial-Institution Framework:
+
+- Map only market-issued debt and capital instruments (bonds, term funding, Tier 2, Additional Tier 1), including first call dates and what happens to the coupon if not called. Customer deposits and policy liabilities are not maturities; `07` measures how fast they can leave.
+- The free-cash-flow self-funding test is "Not applicable (Financial framework)". Judge refinancing on market access, the latest issue price against older coupons, and the share of total funding that must be rolled within 12 months.
+- For a non-bank lender, compare debt due within 12 months with loan repayments due in the same period, from its asset-liability maturity table.
 
 # PARTIAL-DATA RULE
 

@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/04_unit-economics.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `03_segment-map.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/business-model/03_segment-map.md` — segment-map output (REQUIRED)
 
 # DEPENDENCIES

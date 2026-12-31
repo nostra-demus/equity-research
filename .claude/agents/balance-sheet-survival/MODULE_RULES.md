@@ -37,9 +37,61 @@ This module does NOT:
 
 This module's default metrics (debt/EBITDA, coverage, covenant headroom) assume an operating company with corporate debt.
 
-- If the company is a **bank/insurer** (regulatory capital and depositor/policyholder liabilities dominate), the module must NOT force debt/EBITDA logic. The triage returns **Insufficient data** with: "Financial institution — requires a separate solvency framework (CET1 / LCR / NSFR / asset quality)."
+- If the company is a **financial institution** — a bank, an insurer, or a balance-sheet lender (an NBFC, a housing or consumer finance company, a leasing company) — regulatory capital, asset quality and depositor / policyholder / lender funding decide survival. The module must NOT force debt/EBITDA logic. It runs under the **Financial-Institution Framework** below. Being a financial institution is never, by itself, a reason to return "Insufficient data": that verdict is for missing disclosure, not for a business type.
+- If an operating company owns a **captive finance arm** (an equipment or vehicle maker with a lending book), use the **Mixed** framework: the standard metrics on the industrial business excluding the finance arm, and `07_financial-institution-solvency` on the finance arm alone. Never add the two debt stacks into one debt/EBITDA figure.
+- An **asset-light financial** — a payment network, exchange, asset manager, broker without a lending book, data or rating company — earns fees and carries ordinary corporate debt. It uses the **Standard** framework. State any regulatory capital or client-money requirement as a restriction on usable cash.
 - If the company is a **REIT-like** entity, treat it as operating but require coverage to include **recurring (maintenance) capex** and lease-like fixed charges; do not use EBITDA addbacks without cash-backing.
 - If the company is a **HoldCo/OpCo structure**, structural subordination mapping is mandatory (see Structural Priority & Entity Mapping below).
+
+---
+
+## Financial-Institution Framework (Hard Rule)
+
+*The miss this exists for:* this module used to stop at triage for every bank and insurer, on the ground that a separate framework was needed, and no such framework existed. Every bank thesis was therefore published with its main survival question unanswered and its conviction capped for a gap the engine itself had made (NU, three runs, 2026-08-31 to 2026-09-06: only the triage file exists in the survival folder).
+
+**Triage `00` writes the framework on one line — `Solvency framework: Standard`, `Solvency framework: Financial` or `Solvency framework: Mixed` — and every later agent reads it before doing anything else.** The classified business type in `business-model/02_business-identity.md` decides it (`Bank / lender` and `Insurer` are Financial); if that file is absent, triage classifies from the filings and says so.
+
+What each agent does under **Financial** (under **Mixed**, `07` covers the finance arm and everyone else covers the industrial business):
+
+| Agent | Under the Financial framework |
+|---|---|
+| `01` | Runs. Builds the funding and capital stack: deposits or policy liabilities, secured and unsecured market borrowings, holding-company senior debt, Tier 2, Additional Tier 1, common equity. Reports equity ÷ total assets. Writes gross / net debt ÷ EBITDA as "Not applicable (Financial framework)". |
+| `02` | Runs on market-issued debt and capital instruments only, including call dates. Customer deposits and policy liabilities are not "maturities"; their run-off belongs to `07`. The FCF self-funding test is not applicable. |
+| `03` | Reports parent / holding-company liquidity where disclosed (parent cash against parent interest and dividends). Months of runway from free cash flow is "Not applicable": a lender's operating cash flow moves with its loan book. Points to `07` for LCR, NSFR and deposit stability. |
+| `04` | EBITDA and EBIT coverage are "Not applicable". The regulatory minimum is the covenant, and `07` measures the distance to it. Borrowing covenants (common at non-bank lenders: minimum capital ratio, maximum net bad loans, maximum leverage) are still mapped here where disclosed. |
+| `05` | Runs in full. Adds undrawn loan commitments, guarantees written, derivatives, securitisation recourse and litigation. |
+| `07` | Runs. Capital, asset quality, funding and liquidity: the baseline the stress test uses. Under **Standard** it writes a short "Not applicable" report and stops. |
+| `06` | Runs the capital-and-funding stress in its Financial section. EBITDA haircuts are banned. |
+| `99` | Same six verdicts, same score names, read through the mapping below. |
+
+**Measure against the requirement that binds THIS company.** Use the all-in requirement the company or its supervisor discloses (minimum + capital conservation or stress buffer + systemic surcharge + any institution-specific add-on), with its citation. The figures below are for orientation only (checked 2026-12-31). They change, they are not evidence about any company, and they may never be quoted as the company's own requirement:
+
+| Regime | Orientation level |
+|---|---|
+| Basel standard | Liquidity coverage ratio (LCR) and net stable funding ratio (NSFR) 100% |
+| US large banks (Federal Reserve) | Common equity Tier 1 (CET1) 4.5% minimum + stress capital buffer of at least 2.5% + surcharge of at least 1.0% for global systemically important banks |
+| India banks (RBI) | CET1 5.5%, Tier 1 7%, total capital 9%, plus 2.5% conservation buffer (11.5% in total) |
+| India NBFCs, middle and upper layer (RBI) | Total capital 15%, Tier 1 10%; upper layer adds CET1 9% |
+| Insurers | EU Solvency II: 100% of the solvency capital requirement. India (IRDAI): solvency ratio of 150%. US: risk-based capital, where company action starts at 200% of the authorised control level |
+
+**What the scores mean under this framework** (names unchanged, so everything downstream reads them the same way):
+
+| Score | Reads as |
+|---|---|
+| Solvency strength | Distance of the tightest capital ratio from its all-in requirement, weighed with asset quality and loss coverage |
+| Liquidity runway | LCR / NSFR (or the asset-liability maturity table), deposit stability, liquid assets against uninsured or short-term funding |
+| Refinancing risk *(inverted)* | Reliance on market funding that must be rolled over, and its cost against the yield earned |
+| Covenant headroom | Distance of the tightest regulatory ratio from the level that triggers restrictions or intervention |
+| Downside resilience | Result of the capital-and-funding stress in `06` |
+
+**What the verdicts mean under this framework** (defined by outcomes, so no invented leverage cut-off is needed):
+
+- **Fortress balance sheet:** the tightest ratio stays above the all-in requirement even in the combined severe case, and funding holds without central-bank or parent support.
+- **Solid:** stays above the all-in requirement in the severe credit case, and above the bare minimum in the combined case.
+- **Adequate:** falls into the buffers in the severe credit case (dividends and buybacks would be restricted) but stays above the bare minimum in every case run.
+- **Stretched:** falls below the bare minimum in the combined case, or depends on short-term market funding it may not be able to roll, or runs a liquidity ratio at or below its requirement.
+- **Distress risk:** below a regulatory minimum today or in the moderate credit case, under formal supervisory restriction for capital or liquidity, or unable to meet the deposit outflow case from liquid assets.
+- **Insufficient data:** neither capital against its requirement nor asset quality is disclosed.
 
 ---
 
@@ -230,8 +282,14 @@ When data is missing or weak, these hard caps override an agent's own scoring. T
 | Revolver exists but availability unknown (borrowing base) | Liquidity runway max 60 |
 | Covenant headroom relies on assumed covenant-EBITDA addbacks | Covenant headroom max 60 |
 | HoldCo has material debt but upstreaming constraints unclear | Solvency strength max 70 |
+| *Financial framework:* capital ratio or its requirement not disclosed | Solvency strength and Covenant headroom = "Not assessable"; Overall usefulness max 60 |
+| *Financial framework:* no bad-loan and provision data (insurer: no reserve-development data) | Solvency strength max 50; Downside resilience = "Not assessable" |
+| *Financial framework:* no LCR / NSFR and no asset-liability maturity table | Liquidity runway max 50 |
+| *Financial framework:* uninsured or short-term funding share not disclosed | Liquidity runway max 65 |
+| *Financial framework:* material held-to-maturity securities with no fair value disclosed | Solvency strength max 70 |
+| *Financial framework:* loan book has not been through a full credit cycle (new lender, or a book mostly built since the last downturn) | Downside resilience max 60 |
 
-If multiple caps affect the same score, use the most restrictive.
+If multiple caps affect the same score, use the most restrictive. The rows about EBITDA, covenants, maturities and cash flow do not fire for a metric this framework marks "Not applicable": a metric that does not fit the business is not missing data. The *Financial framework* rows replace them.
 
 ---
 
@@ -240,6 +298,7 @@ If multiple caps affect the same score, use the most restrictive.
 The balance-sheet-survival module reads outputs from previously-run modules. Under `/research:full` it runs after business-model and earnings.
 
 **From business-model (`analyses/{TICKER}_{DATE}/business-model/`):**
+- `02_business-identity.md` — the classified business type, which selects the Standard, Financial or Mixed framework
 - `10_external-dependency.md` — cyclicality / commodity / policy exposure (calibrates how deep the stress haircut should be)
 - `11_capital-allocation-governance.md` — debt trajectory, acquisition-driven leverage, pledging, related-party exposure
 - `03_segment-map.md` — the asset base (informs asset-sale capacity as a liquidity lever)
@@ -262,10 +321,16 @@ The `06_downside-stress-test` agent is mandatory and must run:
 
 **A) EBITDA haircuts (base set):** −30%, −40%, −60%. For a deep cyclical/commodity name (per `10_external-dependency`), also calibrate one haircut to the trough-to-peak EBITDA range from the company's own history.
 
+**Under the Financial framework** run the capital-and-funding stress instead (moderate and severe credit losses, a rate shock, a funding outflow, and the combined case; see `06`). A and B below are for the Standard framework and for the industrial side of a Mixed company.
+
 **B) PLUS at least two liquidity / market shocks:**
 1. **Working-capital shock:** add a cash outflow equal to a disclosed seasonal build, or — if not disclosed — a labeled assumption (e.g., X% of revenue) with the value stated.
 2. **Rate shock:** if material floating-rate exposure exists, apply +200 bps to the floating portion (net of hedges if disclosed).
 3. **Market closure:** assume refinancing markets are shut for 12 months (no new unsecured issuance); revolver draws are allowed only if availability is known.
+4. **Currency shock:** if a material part of the debt is in a currency the company does not earn, move the reporting currency 20% against it (or by the worst 12-month move in the last ten years, if larger and sourced), net of disclosed hedges. State the unhedged amount first.
+5. **Contingency call:** the largest live item from `05` becomes payable in cash within the year, at its disclosed maximum. Run it when that item exceeds 10% of committed liquidity.
+
+**C) ONE combined case.** Shocks arrive together in real downturns. Run −40% EBITDA with market closure and every shock in B that applies, and state whether the company gets through 12 months without outside help. It is a bound, not a forecast; label it so.
 
 For each scenario, recompute net leverage, coverage, covenant headroom (breach Y/N), and the 12-month liquidity gap.
 
@@ -287,7 +352,8 @@ These may NOT appear unless paired with a specific number in the same sentence:
 
 - "adequate liquidity" (state the runway in months)
 - "manageable debt" / "manageable leverage" (state the leverage ratio)
-- "well-capitalized" (state the ratio)
+- "well-capitalized" (state the ratio, the requirement it is measured against, and the gap)
+- "sticky deposits" / "low-cost franchise" (state the insured share, the cost of deposits, and the outflow in the last stress)
 - "ample headroom" / "comfortable headroom" (state the actual headroom %)
 - "comfortable coverage" (state the coverage ratio)
 - "no near-term maturities" (state the maturity schedule)
@@ -375,8 +441,9 @@ Layer 2 (parallel, all depend on `01`):
 
 Layer 3 (depends on `02` — needs the maturity wall):
 - `03_liquidity-runway` (consumes `02`'s next-12-month maturities, so it must run AFTER `02`, not alongside it)
+- `07_financial-institution-solvency` (depends on `00`, `01`, `02`, `05`; the capital, asset-quality and funding baseline for a bank, insurer or lender; writes a short "Not applicable" report for everyone else)
 
-Layer 4 (the survival test, depends on `01`–`05`):
+Layer 4 (the survival test, depends on `01`–`05` and `07`):
 - `06_downside-stress-test`
 
 Layer 5 (sequential, synthesizer):

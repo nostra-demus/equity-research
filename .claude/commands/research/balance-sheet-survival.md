@@ -126,4 +126,4 @@ Print a final summary to the user containing:
 ## Hard rules
 
 - Do not hardcode agent names in this orchestrator. The discovery + dispatch loop lives in `frameworks/MODULE_PIPELINE.md` and is fully data-driven.
-- Adding a new file like `.claude/agents/balance-sheet-survival/07_rating-migration.md` with `layer: 2` in its frontmatter must require zero changes to this command — it should automatically be picked up, run in layer 2, and written to `analyses/${ARGUMENTS}_<DATE>/balance-sheet-survival/07_rating-migration.md`.
+- Adding a new file like `.claude/agents/balance-sheet-survival/08_rating-migration.md` with `layer: 2` in its frontmatter must require zero changes to this command — it should automatically be picked up, run in layer 2, and written to `analyses/${ARGUMENTS}_<DATE>/balance-sheet-survival/08_rating-migration.md`.

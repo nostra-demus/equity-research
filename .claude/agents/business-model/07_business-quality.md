@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/07_business-quality.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `02_business-identity.md`, `03_segment-map.md`, `05_customer-geography.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/business-model/02_business-identity.md` — REQUIRED *(classified business type — drives the sector overlay, step 2b)*
   - `analyses/{TICKER}_{DATE}/business-model/03_segment-map.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/business-model/05_customer-geography.md` — REQUIRED

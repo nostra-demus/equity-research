@@ -86,7 +86,7 @@ You MAY:
 - `<DATA_PATH>` — the exact filesystem evidence root injected by the orchestrator; cite files under it logically as `data/{TICKER}/...`
 - `OUTPUT_PATH = analyses/{TICKER}_{DATE}/earnings/08_earnings-red-flags.md`
 - `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `00_earnings-data-triage.md`, `01_historical-financials.md`, `02_revenue-drivers.md`, `03_margin-drivers.md`, `04_guidance-consensus.md`, `05_beat-miss-setup.md`, `06_earnings-quality.md`, `07_earnings-sensitivity.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/earnings/00_earnings-data-triage.md`
   - `analyses/{TICKER}_{DATE}/earnings/01_historical-financials.md`
   - `analyses/{TICKER}_{DATE}/earnings/02_revenue-drivers.md`

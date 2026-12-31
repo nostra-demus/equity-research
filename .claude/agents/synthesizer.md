@@ -978,7 +978,9 @@ Capital IQ Pro steps:
 
 ## 18. Balance Sheet and Survival Test
 
-(A dedicated `balance-sheet-survival` module now exists. If `analyses/{TICKER}_{DATE}/balance-sheet-survival/99_balance-sheet-survival-synthesis.md` is present, this section MUST defer to it — summarize net leverage, the maturity wall, liquidity runway, covenant headroom, and the downside stress **break-points**. Feed its break-point (the EBITDA decline at which a covenant breaks or liquidity runs out) into the **bear case in §8**, the **Risk Register (§9)**, and **What Would Kill the Thesis (§10)**. A "Distress risk" solvency verdict caps the headline rating (§1) at "Watchlist" or lower unless the thesis is an explicit distressed/special-situation play. If the exact-root typed terminal outcome is `fail_fast_insufficient`, report the triage's missing solvency inputs and apply its data-sufficiency cap; do not produce the survival analysis from scratch and do not label the module failed. Produce this section from scratch ONLY if the module did not run and has no typed fail-fast outcome.)
+(A dedicated `balance-sheet-survival` module now exists. If `analyses/{TICKER}_{DATE}/balance-sheet-survival/99_balance-sheet-survival-synthesis.md` is present, this section MUST defer to it — summarize net leverage, the maturity wall, liquidity runway, covenant headroom, and the downside stress **break-points**. Feed its break-point (the EBITDA decline at which a covenant breaks or liquidity runs out) into the **bear case in §8**, the **Risk Register (§9)**, and **What Would Kill the Thesis (§10)**. A "Distress risk" solvency verdict caps the headline rating (§1) at "Watchlist" or lower unless the thesis is an explicit distressed/special-situation play. If the exact-root typed terminal outcome is `fail_fast_insufficient`, report the triage's missing solvency inputs and apply its data-sufficiency cap; do not produce the survival analysis from scratch and do not label the module failed. Produce this section from scratch ONLY if the module did not run and has no typed fail-fast outcome.
+
+**Bank, insurer or lender.** When the module's verdict block says `Solvency framework: Financial`, replace the bullets below with: the tightest capital ratio against its own all-in requirement and the gap in money; bad loans, their coverage and the worst year on record; unrealised losses not yet in capital; funding that can leave against liquid assets; and the cumulative loan loss at which capital reaches its requirement. That loan-loss level, not an EBITDA decline, is the break-point that feeds §8, §9 and §10. Under `Mixed`, give both reads and name the one that binds. Never write "no solvency read" or "outside the framework" because the company is a financial institution.)
 
 Explain:
 
@@ -1040,7 +1042,7 @@ Suggested caps. **A cap applies only when the data OR its dedicated module is ab
 
 - Without consensus/estimates (no earnings module, or no consensus data): maximum 55
 - Without a valuation read: cap 60 — **LIFTED when the `valuation` module provides a triangulated fair-value range** (cap only applies if neither the valuation module nor peer data is available)
-- Without a solvency read: cap 65 — **LIFTED when the `balance-sheet-survival` module provides leverage / runway / covenant / stress** (cap only applies if neither that module nor maturity data is available)
+- Without a solvency read: cap 65 — **LIFTED when the `balance-sheet-survival` module provides leverage / runway / covenant / stress, or, for a bank, insurer or lender, capital against requirement / asset quality / funding / loss stress** (cap only applies if neither that module nor maturity data is available)
 - Without a governance read (no `management-governance` module): cap 80; and regardless, do not exceed 80 while an unresolved **Critical governance red flag** stands
 - Without filings verification: maximum 70
 - Without catalyst timing: maximum 75

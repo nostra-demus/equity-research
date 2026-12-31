@@ -32,7 +32,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/earnings/07_earnings-sensitivity.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `01_historical-financials.md`, `02_revenue-drivers.md`, `03_margin-drivers.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/earnings/01_historical-financials.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/earnings/02_revenue-drivers.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/earnings/03_margin-drivers.md` — REQUIRED

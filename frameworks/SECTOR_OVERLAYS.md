@@ -1,8 +1,9 @@
 # SECTOR_OVERLAYS.md — business-type KPI & risk overlays (fix F-SECTOR-1)
 
 The engine is sector-**agnostic** by design: it classifies any business, picks the right
-valuation method (DCF / DDM / NAV), and refuses what it can't do (e.g. a bank in the
-balance-sheet-survival module). But it was not sector-**fluent** at the KPI level — nothing
+valuation method (DCF / DDM / NAV), and picks the right solvency framework (debt and
+coverage for an operating company; capital, asset quality and funding for a bank, insurer or
+lender — balance-sheet-survival `07`). But it was not sector-**fluent** at the KPI level — nothing
 *required* the metric grammar a given sector lives or dies by. The CRM run showed the
 generic agents surface SaaS KPIs *when the data is present*, so the gap is **enforcement,
 not capability**: on a thin pool the engine would produce a KPI-blind read and triage would
@@ -15,6 +16,8 @@ Consumers key off the business type classified by `business-model/02_business-id
 - **`earnings/02_revenue-drivers`, `03_margin-drivers`** build the decomposition on the
   sector KPIs where they apply.
 - **`business-model/07_business-quality`** weights the sector-specific factors.
+- **`balance-sheet-survival/00_solvency-data-triage`** reads the type to select the Standard,
+  Financial or Mixed solvency framework.
 - A business type **not** listed here falls to the generic path — state explicitly
   *"No sector overlay for {type} — generic read"* (graceful degradation, never a silent gap).
 

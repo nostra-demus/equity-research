@@ -1,6 +1,6 @@
 ---
 name: solvency-data-triage
-description: Inventories balance-sheet and debt data in the data pool. Checks for the balance sheet, debt notes, maturity schedule, covenant disclosures, cash flow, committed facilities, contingencies, and ratings. Issues Sufficient / Partial / Insufficient verdict before the rest of the Balance-Sheet-Survival module runs.
+description: Inventories balance-sheet and debt data in the data pool. Checks for the balance sheet, debt notes, maturity schedule, covenant disclosures, cash flow, committed facilities, contingencies, and ratings, and selects the solvency framework (standard, or the capital / asset-quality / funding framework for banks, insurers and lenders). Issues Sufficient / Partial / Insufficient verdict before the rest of the Balance-Sheet-Survival module runs.
 tools: Read, Glob, Grep, Bash
 layer: 0
 fail_fast: true
@@ -61,7 +61,8 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 3. Classify each file by solvency-relevance: annual filing, quarterly filing, debt/capital-structure export, fixed-income/maturities export, rating report, cash flow data, covenant/credit-agreement disclosure, transcript, deck, user note, other.
 4. Identify the MOST RECENT instance of each type.
 4a. **Detect and record the listing jurisdiction, reporting standard, and reporting currency** so downstream agents apply the right Jurisdiction-Aware Sourcing (MODULE_RULES, CLAUDE.md §27). From the filings, identify the primary listing country/exchange and the filing regime (US SEC / India SEBI-LODR / UK / Other), the accounting standard the financials use (US GAAP / IFRS / Ind AS), and the reporting currency (USD / INR / …). For non-US issuers, do NOT mark US forms (10-K, 10-Q, 8-K) "missing" when the local equivalent exists (e.g. an Indian Annual Report's borrowings note, quarterly results to NSE/BSE, CRISIL/ICRA/CARE/India Ratings reports).
-5. Check for cross-module inputs: do `analyses/{TICKER}_{DATE}/business-model/`, `analyses/{TICKER}_{DATE}/earnings/`, and `analyses/{TICKER}_{DATE}/valuation/` exist? If so, note which outputs are available.
+4b. **Select the solvency framework** (Business Type Applicability Gate in `MODULE_RULES.md`). Read the classified business type in `business-model/02_business-identity.md`; if it is absent, classify from the filings and say so. Write exactly one line, `Solvency framework: Standard`, `Solvency framework: Financial` or `Solvency framework: Mixed`, with the reason. Every later agent in this module acts on that line.
+5. Check for cross-module inputs: do `analyses/{TICKER}_{DATE}/business-model/` and `analyses/{TICKER}_{DATE}/earnings/` exist? If so, note which outputs are available. (Not `valuation/`: it is not an input to this module.)
 6. Apply sufficiency rules and write the verdict.
 7. Apply partial-data flags from `MODULE_RULES.md` and list which caps will bind.
 
@@ -70,7 +71,16 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 - **Sufficient:** a recent balance sheet AND the debt note (amounts by type/maturity) AND a cash flow statement are available, so leverage, liquidity, coverage, and a stress test can all be built.
 - **Partial:** the balance sheet is present and leverage and liquidity can be assessed, but one or more of {maturity schedule, covenant disclosure, undrawn-facility detail, cash flow statement} is missing. State which partial-data caps and score caps from `MODULE_RULES.md` will apply.
 - **Insufficient:** no balance sheet, or debt and cash cannot be established at all — solvency cannot be assessed.
-- **Financial institution (override):** if the company is a bank or insurer (per the Business Type Applicability Gate in `MODULE_RULES.md`), return **Insufficient data** regardless of data completeness — this module's debt/EBITDA framework does not fit. State: "Financial institution — requires a separate solvency framework (CET1 / LCR / NSFR / asset quality)."
+
+**Under the Financial framework (bank, insurer, balance-sheet lender) use this rule instead.** A missing debt note, covenant or EBITDA figure is not a gap here.
+
+- **Sufficient:** a recent balance sheet AND the capital ratios with the requirement they are measured against AND asset quality (bad loans and provisions; for an insurer, claims reserves and their development) AND a funding or liquidity read (deposit mix, LCR / NSFR, or the asset-liability maturity table).
+- **Partial:** the balance sheet is present with capital OR asset quality, but one or more of the four is missing. State which *Financial framework* caps from `MODULE_RULES.md` will apply.
+- **Insufficient:** no balance sheet, or neither capital against its requirement nor asset quality is disclosed anywhere in the pool. The business type alone never produces this verdict.
+
+Capital, liquidity and asset-quality data usually sit OUTSIDE the financial statements: Pillar 3 / Basel disclosures, the capital-adequacy note, the results presentation or supplement, a US bank's FR Y-9C or call report, an insurer's solvency report. Look there, and name the document to add, before calling any of them missing.
+
+Under the **Mixed** framework apply the standard rule to the industrial business and list the finance arm's capital, asset-quality and funding data separately.
 
 # REPORT STRUCTURE
 
@@ -117,11 +127,18 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 | HoldCo / OpCo structure disclosure | | | Structural subordination and upstreaming |
 | Hedging / swaps disclosure | | | Floating-rate exposure net of hedges |
 | Change-of-control / cross-default / rating triggers | | | Hidden accelerants to distress |
+| *Financial / Mixed only:* capital ratios and the all-in requirement | | | The distance to intervention |
+| *Financial / Mixed only:* bad loans, provisions, write-offs (insurer: reserves and their development) | | | What can eat the capital |
+| *Financial / Mixed only:* deposit / funding mix, insured share, LCR / NSFR or maturity table | | | Whether funding can leave |
+| *Financial / Mixed only:* securities book at cost and at fair value | | | Losses not yet in the accounts |
+
+Write "N/A (Standard framework)" on the last four rows for an ordinary operating company.
 
 ## 4. Cross-Module Availability
 
 | Cross-Module Output | Available? (Y/N) |
 |---|---|
+| business-model/02_business-identity.md | |
 | business-model/10_external-dependency.md | |
 | business-model/11_capital-allocation-governance.md | |
 | business-model/03_segment-map.md | |
@@ -152,15 +169,22 @@ Set these so later agents apply the right Jurisdiction-Aware Sourcing (MODULE_RU
 | No undrawn-facility disclosure | | 03 | liquidity = cash only |
 | No interest-expense detail | | 04 | coverage proxied |
 | No EBITDA base | | 06 | stress test not runnable |
+| *Financial:* no capital ratio against its requirement | | 07, 06 | solvency strength and headroom not assessable; usefulness max 60 |
+| *Financial:* no bad-loan / provision (or reserve) data | | 07, 06 | solvency max 50; downside resilience not assessable |
+| *Financial:* no LCR / NSFR / maturity table | | 07 | liquidity runway max 50 |
+| *Financial:* uninsured or short-term funding share undisclosed | | 07 | liquidity runway max 65 |
+
+Under the Financial framework the first six rows read "N/A (metric does not apply)"; under the Standard framework the last four do.
 
 ## 6. Sufficiency Verdict
 
 - **Verdict:** Sufficient / Partial / Insufficient
 - **Reason:** (one sentence)
-- **Sections that can run:** (list which of: capital structure, maturity wall, liquidity, coverage/covenants, contingencies, stress test)
+- **Solvency framework:** Standard / Financial / Mixed — render the ONE that applies, with the business type and its source
+- **Sections that can run:** (list which of: capital structure, maturity wall, liquidity, coverage/covenants, contingencies, financial-institution solvency, stress test)
 - **Active partial-data caps:** (bulleted list, only if Partial)
 - **Critical missing items:** (bulleted list, only if Partial or Insufficient)
-- **Single highest-value missing document:** {credit agreement / liquidity note / maturity schedule / covenant definition}
+- **Single highest-value missing document:** {credit agreement / liquidity note / maturity schedule / covenant definition; for a financial institution: capital disclosure (Pillar 3 or solvency report) / asset-quality note / funding and liquidity table}
 ```
 
 # SELF-CHECK
@@ -171,8 +195,10 @@ Set these so later agents apply the right Jurisdiction-Aware Sourcing (MODULE_RU
 - [ ] Most-recent table identifies actual filenames (no fabrication).
 - [ ] Cross-module availability is checked against the actual filesystem.
 - [ ] Jurisdiction, filing regime, reporting standard, and reporting currency are detected (Section 4A) so downstream agents apply the right source map.
-- [ ] Solvency usability check table is fully populated (all 18 rows have Y/N).
-- [ ] Partial-data flags table is fully populated (all 6 rows have Y/N).
+- [ ] Exactly one `Solvency framework:` line is written (Standard, Financial or Mixed), with the business type it rests on.
+- [ ] A bank, insurer or lender was judged on the Financial sufficiency rule, never marked Insufficient for its business type.
+- [ ] Solvency usability check table is fully populated (every row has Y, N or N/A).
+- [ ] Partial-data flags table is fully populated (every row has Y, N or N/A).
 - [ ] "Sections that can run" lists at least the sections supported by the available data.
 - [ ] Verdict matches the sufficiency rule exactly.
 - [ ] If Insufficient, report explicitly says "Verdict: Insufficient data" for orchestrator fail-fast.
@@ -183,7 +209,7 @@ Set these so later agents apply the right Jurisdiction-Aware Sourcing (MODULE_RU
 ```
 Agent: solvency-data-triage
 Output: {OUTPUT_PATH}
-Verdict: Data pool {Sufficient / Partial / Insufficient}
+Verdict: Data pool {Sufficient / Partial / Insufficient}; framework {Standard / Financial / Mixed}
 Biggest finding: {one line — which sections can run, or what's missing}
 ```
 

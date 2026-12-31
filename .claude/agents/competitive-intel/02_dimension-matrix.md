@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER` (the SUBJECT), `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/competitive-intel/02_dimension-matrix.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `00_competitive-intel-triage.md`, `01_peer-claim-extraction.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/competitive-intel/01_peer-claim-extraction.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/competitive-intel/00_competitive-intel-triage.md` — REQUIRED (calendar + coverage)
   - `business-model/03_segment-map.md` (cross-module) — the subject's segments, for scope-matching

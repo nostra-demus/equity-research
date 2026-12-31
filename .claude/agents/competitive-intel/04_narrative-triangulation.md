@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER` (the SUBJECT), `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/competitive-intel/04_narrative-triangulation.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `01_peer-claim-extraction.md`, `02_dimension-matrix.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/competitive-intel/02_dimension-matrix.md` — REQUIRED (the peer picture)
   - `analyses/{TICKER}_{DATE}/competitive-intel/01_peer-claim-extraction.md` — the peer claims
   - The SUBJECT's own management claims — from `earnings/02_revenue-drivers.md` / `03_margin-drivers.md` / `04_guidance-consensus.md` when present, else the subject's own transcript under injected `<DATA_PATH>` (cited logically as `data/{TICKER}/...`)
