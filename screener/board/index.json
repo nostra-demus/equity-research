@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:21:18Z",
+  "generated_at": "2026-12-31T05:32:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -92,6 +92,60 @@
           "name": "Samsung SDI",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-292",
+      "headline": "Japan’s SMFG to Get Control of Yes Bank in $5.7 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/japan-s-smfg-to-get-control-of-yes-bank-in-5-7-billion-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:03:29Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A $5.7 billion acquisition deal for Yes Bank by SMFG is a major M&A event with significant implications for the banking sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A $5.7 billion acquisition deal for Yes Bank by SMFG is a major M&A event with significant implications for the banking sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SMFG",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Yes Bank",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -239,55 +293,6 @@
           "name": "Lineage",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-188",
-      "headline": "Japan's SMFG group to infuse ₹53,180 crore in Yes Bank, take control",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/japan-smfg-group-to-infuse-53180-crore-in-yes-bank-take-control-101798687802457.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:55:34Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "SMFG group is set to infuse ₹53,180 crore into Yes Bank to take control, a major capital injection and ownership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SMFG group is set to infuse ₹53,180 crore into Yes Bank to take control, a major capital injection and ownership change.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1284,6 +1289,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-282",
+      "headline": "Trump signs bill banning Chinese car sales in US until at least 2042",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:15:51Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A legislative ban on Chinese car sales in the US represents a major trade barrier and supply chain disruption for the automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A legislative ban on Chinese car sales in the US represents a major trade barrier and supply chain disruption for the automotive sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-259",
       "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
       "headline_en": null,
@@ -1817,55 +1865,6 @@
         {
           "name": "Damodar Industries Ltd",
           "ticker": "521220",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-262",
-      "headline": "Bharat Agri Fert & Realty Ltd (531862): The Exchange has received the disclosure under Regulation 10(6) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Chandni Patel & Vijal Patel",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/005E7CAA_FBE8_403F_B84A_7275AEF01E54_103818.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T05:08:22Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Disclosure of share acquisition by Chandni Patel & Vijal Patel in Bharat Agri Fert & Realty Ltd.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of share acquisition by Chandni Patel & Vijal Patel in Bharat Agri Fert & Realty Ltd.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bharat Agri Fert & Realty Ltd",
-          "ticker": "531862",
           "listing_country": "IN"
         }
       ],
@@ -375465,9 +375464,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2303,
-    "news_picked_today": 321,
-    "news_dropped_today": 1876
+    "news_seen_today": 2392,
+    "news_picked_today": 346,
+    "news_dropped_today": 1923
   },
   "book_momentum": {
     "live_count": 8,
