@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:06:52Z",
+  "generated_at": "2026-12-31T08:24:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -196,6 +196,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-502",
+      "headline": "Rajesh Power Inks ₹3,436.74 Crore MoU With Gujarat, Wire-Free Cities & 3,000 Jobs On The Horizon",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/rajesh-power-inks-343674-crore-mou-with-gujarat-wire-free-cities-3000-jobs-on-the-horizon",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T07:49:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Rajesh Power signed a major infrastructure MoU worth ₹3,436.74 crore with the Gujarat government.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rajesh Power signed a major infrastructure MoU worth ₹3,436.74 crore with the Gujarat government.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rajesh Power",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1877,55 +1926,6 @@
         {
           "name": "Patanjali Foods",
           "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-484",
-      "headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T07:58:38Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Quess Corp Ltd",
-          "ticker": "539978",
           "listing_country": "IN"
         }
       ],
@@ -375676,9 +375676,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13841,
-    "news_picked_today": 699,
-    "news_dropped_today": 8202
+    "news_seen_today": 14062,
+    "news_picked_today": 730,
+    "news_dropped_today": 8320
   },
   "book_momentum": {
     "live_count": 8,
