@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:24:24Z",
+  "generated_at": "2026-12-31T08:32:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -245,6 +245,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-537",
+      "headline": "Sumitomo Mitsui Financial In Deal To Lift YES BANK Stake To At Least 62%; YES BANK Stock Drops",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sumitomo-mitsui-financial-deal-lift-yes-bank-stake-least-62-yes-bank-stock-drops",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T07:12:11Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Sumitomo Mitsui Financial is acquiring a controlling stake of at least 62% in YES BANK.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sumitomo Mitsui Financial is acquiring a controlling stake of at least 62% in YES BANK.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sumitomo Mitsui Financial",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "YES BANK",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1876,55 +1930,6 @@
       "companies": [
         {
           "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-089",
-      "headline": "Patanjali Foods stock sinks 23% amid concerns over buyback",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-stock-sinks-23-amid-concerns-over-buyback/articleshow/137185792.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:56:11Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Patanjali Foods stock dropped 23% due to concerns regarding its buyback process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Patanjali Foods stock dropped 23% due to concerns regarding its buyback process.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Patanjali Foods",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -375676,9 +375681,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14062,
-    "news_picked_today": 730,
-    "news_dropped_today": 8320
+    "news_seen_today": 14158,
+    "news_picked_today": 765,
+    "news_dropped_today": 8381
   },
   "book_momentum": {
     "live_count": 8,
