@@ -1091,7 +1091,7 @@ function matchCoverage(allFiles: ClassifiedFile[], spec: CoverageSpec): { via: '
 // company, another currency, too old, out of scale) comes to the same thing for them: no free source has it.
 const PRICE_GAP: Partial<Record<PriceGap, string>> = {
   not_identified: 'Could not tell which stock exchange this company is on. Add it to the Watchlist and the price comes in by itself.',
-  feed_unavailable: 'The price source did not answer. It is asked again on the next scan.',
+  feed_unavailable: 'The price source gave no price just now. It is asked again within the hour.',
 }
 const PRICE_NOT_COVERED = 'No free source has a recent price for this listing. Add a quote from the last few days.'
 const PRICE_COST = 'Without one, confidence in the valuation cannot go above 55.'
