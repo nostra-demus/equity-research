@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:06:59Z",
+  "generated_at": "2026-12-31T09:19:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-540",
@@ -245,6 +245,115 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-588",
+      "headline": "삼양홀딩스, 434억원에 지투엔 인수",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285092",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T08:16:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Samyang Holdings agrees to acquire G2N for 43.4 billion won (434억원), a named deal value; the headline gives no detail on stake or financing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samyang Holdings agrees to acquire G2N for 43.4 billion won (434억원), a named deal value; the headline gives no detail on stake or financing.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samyang Holdings",
+          "ticker": "000070",
+          "listing_country": "KR"
+        },
+        {
+          "name": "G2N",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-587",
+      "headline": "Yes Bank Shares Tumble 6% Despite ₹69,928 Crore SMBC Deal, Know Why Are Investors Worried?",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/yes-bank-shares-tumble-6-despite-69928-crore-smbc-deal-know-why-are-investors-worried",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T08:06:42Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Yes Bank shares fell 6% despite a deal the headline values at ₹69,928 crore with SMBC; the headline gives no deal terms, so stake size and dilution are not proven from it.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Yes Bank shares fell 6% despite a deal the headline values at ₹69,928 crore with SMBC; the headline gives no deal terms, so stake size and dilution are not proven from it.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        },
+        {
+          "name": "SMBC (Sumitomo Mitsui Banking Corp)",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1839,99 +1948,6 @@
           "name": "Sanmina",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-014",
-      "headline": "UK Urged to Ease Fiscal Rules and Back AI With $19 Billion Build",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-31/uk-urged-to-ease-fiscal-rules-and-back-ai-with-15-billion-build",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The UK is being urged to implement a $19 billion investment plan to support AI infrastructure and fiscal reform.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The UK is being urged to implement a $19 billion investment plan to support AI infrastructure and fiscal reform.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector",
-        "capex"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-432",
-      "headline": "ICICI Lombard General Insurance Company Limited: ICICI Lombard General Insurance Company Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_15479_WebXMLFile_20261231_124252649.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T07:12:54Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "The company reported regulatory action or orders passed against it, which may impact compliance risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ICICI Lombard General Insurance Company Limited",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -331659,76 +331675,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b2e158570d6f",
-      "idea_version": "IDEAV-d46baf5dd9afcf0e",
-      "idea_version_started_at": "2026-12-29T21:53:43Z",
-      "ticker": "JNJ",
-      "company": "Johnson & Johnson",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The $5.5 billion settlement for ovarian cancer litigation represents a significant cash outflow that will weigh on near-term free cash flow and potentially increase the company's legal risk premium.",
-      "why_now": "The settlement was announced on 2026-12-29, creating immediate pressure on the stock as the market digests the magnitude of the payout.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dc2e0ace64c2"
-      ],
-      "primary_source_event_id": "EVT-dc2e0ace64c2",
-      "source_headlines": [
-        "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits"
-      ],
-      "source_headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
-      "source_url": "https://www.forbes.com/sites/maryroeloffs/2026/12/29/jj-will-pay-at-least-55-billion-to-settle-ovarian-cancer-lawsuits/",
-      "source_name": "Forbes",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T21:09:15Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T21:53:43Z",
-      "updated_at": "2026-12-29T21:53:43Z",
-      "decay_at": "2026-12-31T09:09:15Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ddcb50900d52",
       "idea_version": "IDEAV-96d62956190bc99f",
       "idea_version_started_at": "2026-12-31T07:05:07Z",
@@ -336018,6 +335964,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b2e158570d6f",
+      "idea_version": "IDEAV-d46baf5dd9afcf0e",
+      "idea_version_started_at": "2026-12-29T21:53:43Z",
+      "ticker": "JNJ",
+      "company": "Johnson & Johnson",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $5.5 billion settlement for ovarian cancer litigation represents a significant cash outflow that will weigh on near-term free cash flow and potentially increase the company's legal risk premium.",
+      "why_now": "The settlement was announced on 2026-12-29, creating immediate pressure on the stock as the market digests the magnitude of the payout.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dc2e0ace64c2"
+      ],
+      "primary_source_event_id": "EVT-dc2e0ace64c2",
+      "source_headlines": [
+        "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits"
+      ],
+      "source_headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
+      "source_url": "https://www.forbes.com/sites/maryroeloffs/2026/12/29/jj-will-pay-at-least-55-billion-to-settle-ovarian-cancer-lawsuits/",
+      "source_name": "Forbes",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T21:09:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T21:53:43Z",
+      "updated_at": "2026-12-29T21:53:43Z",
+      "decay_at": "2026-12-31T09:09:15Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b9aeb42ab704",
       "idea_version": "IDEAV-eee3dfe84eab98da",
       "idea_version_started_at": "2026-12-29T17:38:04Z",
@@ -338536,9 +338552,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 540,
     "shown_count": 497,
-    "hidden_count": 42,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
         "total_count": 273,
@@ -338546,9 +338562,9 @@
         "hidden_count": 23
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -338567,6 +338583,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b2e158570d6f",
+        "idea_version": "IDEAV-d46baf5dd9afcf0e",
+        "idea_version_started_at": "2026-12-29T21:53:43Z",
+        "ticker": "JNJ",
+        "company": "Johnson & Johnson",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The $5.5 billion settlement for ovarian cancer litigation represents a significant cash outflow that will weigh on near-term free cash flow and potentially increase the company's legal risk premium.",
+        "why_now": "The settlement was announced on 2026-12-29, creating immediate pressure on the stock as the market digests the magnitude of the payout.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dc2e0ace64c2"
+        ],
+        "primary_source_event_id": "EVT-dc2e0ace64c2",
+        "source_headlines": [
+          "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits"
+        ],
+        "source_headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
+        "source_url": "https://www.forbes.com/sites/maryroeloffs/2026/12/29/jj-will-pay-at-least-55-billion-to-settle-ovarian-cancer-lawsuits/",
+        "source_name": "Forbes",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T21:09:15Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T21:53:43Z",
+        "updated_at": "2026-12-29T21:53:43Z",
+        "decay_at": "2026-12-31T09:09:15Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T09:09:15Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-40df51a831bb",
         "idea_version": "IDEAV-468be037c9313766",
@@ -375440,85 +375529,12 @@
         "archived_at": "2026-12-14T22:26:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5c1710a1bc45",
-        "idea_version": "IDEAV-bd8e125e9fb3fba5",
-        "idea_version_started_at": "2026-12-11T20:45:48Z",
-        "ticker": "C",
-        "company": "Citigroup",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A 10% hit to Q4 earnings directly impairs net income margins and returns on equity ahead of quarterly results.",
-        "why_now": "Banks signaled the Q4 earnings hit on December 11, 2026, ahead of the upcoming Q4 earnings reporting season.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-79c417d25e2a"
-        ],
-        "primary_source_event_id": "EVT-79c417d25e2a",
-        "source_headlines": [
-          "Bank of America, Citi brace for 10% hit to their Q4"
-        ],
-        "source_headline": "Bank of America, Citi brace for 10% hit to their Q4",
-        "source_url": "https://www.thestreet.com/investing/bofa-citi-q4-investment-banking-fees",
-        "source_name": "TheStreet",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T20:17:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T20:45:48Z",
-        "updated_at": "2026-12-11T20:45:48Z",
-        "decay_at": "2026-12-13T08:17:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T20:52:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3823,
-    "live_count": 70,
+    "live_count": 69,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375537,9 +375553,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15528,
-    "news_picked_today": 802,
-    "news_dropped_today": 9441
+    "news_seen_today": 15744,
+    "news_picked_today": 850,
+    "news_dropped_today": 9609
   },
   "book_momentum": {
     "live_count": 8,
