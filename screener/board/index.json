@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:12:43Z",
+  "generated_at": "2026-12-31T12:18:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-628",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-656",
+      "headline": "Cupid expects Q3 revenue to cross ₹281 crore, sees record EBITDA and PAT",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stocks/cupid-share-price-expects-q3-revenue-to-cross-rs-281-crore-sees-record-ebitda-and-pat-20063636.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T12:14:29Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Cupid provided positive forward-looking guidance, expecting Q3 revenue to exceed ₹281 crore with record profitability metrics.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cupid provided positive forward-looking guidance, expecting Q3 revenue to exceed ₹281 crore with record profitability metrics.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,49 +1958,6 @@
       "triage_score": 99,
       "triage_reason": "Potential military strikes on Iran represent a major geopolitical escalation that threatens regional stability and global energy supply chains.",
       "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-169",
-      "headline": "Trump weighing resumption of major military strikes on Iran: Report",
-      "headline_en": null,
-      "url": "https://thehill.com/homenews/administration/6309246-trump-weighing-iran-strikes/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:36:32Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Potential resumption of major military strikes on Iran represents a significant geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential resumption of major military strikes on Iran represents a significant geopolitical escalation.",
-      "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
       "rank_factors": {
@@ -375657,9 +375663,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18209,
-    "news_picked_today": 1302,
-    "news_dropped_today": 11601
+    "news_seen_today": 18254,
+    "news_picked_today": 1319,
+    "news_dropped_today": 11629
   },
   "book_momentum": {
     "live_count": 8,
