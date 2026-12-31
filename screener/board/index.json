@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:38:07Z",
+  "generated_at": "2026-12-31T11:48:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-628",
@@ -198,20 +198,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-634",
+      "inbox_id": "INB-20261231-636",
       "headline": "Snap to Pay up to $500 Million to Settle Lawsuit Over Young Users",
       "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/31/snap-to-pay-up-to-usd500-million-to-settle-lawsuit-over-young-users/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/snap-pay-500-million-settle-lawsuit-over-young-users",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-31T11:03:57Z",
+      "found_at": "2026-12-31T11:23:57Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Snap agreed to pay up to $500 million to settle a lawsuit regarding its impact on young users.",
+      "prelim_note": "Snap agreed to a $500 million settlement regarding a lawsuit, which directly impacts cash flow and legal risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Snap agreed to pay up to $500 million to settle a lawsuit regarding its impact on young users.",
+      "triage_reason": "Snap agreed to a $500 million settlement regarding a lawsuit, which directly impacts cash flow and legal risk.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1661,6 +1661,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-641",
+      "headline": "Larsen & Toubro Limited: Larsen & Toubro Limited has informed the Exchange about Completion of Business Transfer Agreement with Vyoma.AI Limited (Vyoma), Wholly owned Subsidiary of the Company and Share Purchase Agreement towards sale of entire stake held in L&T Network Services Private Limited (LTNSPL) to Vyoma",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/PAM_31122026170608_Intimation311226.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T11:36:59Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The company completed a business transfer and stake sale, representing a significant strategic restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The company completed a business transfer and stake sale, representing a significant strategic restructuring.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Larsen & Toubro Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-589",
       "headline": "Yes Bank Limited: YES Bank Limited has informed the Exchange regarding Amalgamation/ Merger",
       "headline_en": null,
@@ -1902,49 +1951,6 @@
       "launched_signal_id": null,
       "triage_score": 99,
       "triage_reason": "Potential resumption of major military strikes on Iran represents a significant geopolitical escalation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-157",
-      "headline": "Trump weighs fresh military strikes on Iran as White House holds high-level security meeting",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/trump-weighs-fresh-military-strikes-on-iran-as-white-house-holds-high-level-security-meeting/article71875192.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:21:50Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Potential military strikes on Iran represent a significant geopolitical escalation that could disrupt global energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential military strikes on Iran represent a significant geopolitical escalation that could disrupt global energy markets.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -375577,9 +375583,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17892,
-    "news_picked_today": 1229,
-    "news_dropped_today": 11357
+    "news_seen_today": 17962,
+    "news_picked_today": 1245,
+    "news_dropped_today": 11411
   },
   "book_momentum": {
     "live_count": 8,
