@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:16:10Z",
+  "generated_at": "2026-12-31T02:20:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-093",
@@ -717,6 +717,55 @@
           "name": "Kia",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-096",
+      "headline": "ICICI Bank slapped with Rs 229 crore GST demand, penalty",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/icici-bank-slapped-with-rs-229-crore-gst-demand-penalty/articleshow/137185890.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T02:13:23Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "ICICI Bank faces a tax demand and penalty totaling Rs 229 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "ICICI Bank faces a tax demand and penalty totaling Rs 229 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICICI Bank",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1842,87 +1891,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-095",
-      "headline": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+      "inbox_id": "INB-20261231-098",
+      "headline": "KT's B2B Orders Rise More Than 20% Through Q3",
       "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-prices-rise-more-2-after-fresh-houthi-strikes-riyadh",
-      "source_name": "The Business Times (Singapore)",
+      "url": "https://www.fool.com/earnings/takeaways/2026/12/30/kt-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
       "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:58:09Z",
+      "found_at": "2026-12-31T02:15:21Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Oil prices rose over 2% following Houthi strikes on Riyadh, indicating a supply risk premium.",
+      "prelim_note": "KT reported a growth of over 20% in B2B orders through Q3.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Oil prices rose over 2% following Houthi strikes on Riyadh, indicating a supply risk premium.",
-      "region": "GLOBAL",
+      "triage_score": 73,
+      "triage_reason": "KT reported a growth of over 20% in B2B orders through Q3.",
+      "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 55,
         "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "commodity",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
       },
       "event_types": [
-        "macro_sector"
+        "earnings_revenue_margin"
       ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-074",
-      "headline": "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
-      "headline_en": null,
-      "url": "https://www.wsj.com/finance/commodities-futures/oil-prices-bounce-back-on-worries-about-fresh-u-s-strikes-8a542ec5?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Oil prices are reacting to concerns over fresh U.S. strikes, indicating a potential supply shock.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Oil prices are reacting to concerns over fresh U.S. strikes, indicating a potential supply shock.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KT",
+          "ticker": null,
+          "listing_country": "KR"
+        }
       ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375092,9 +375104,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 574,
-    "news_picked_today": 103,
-    "news_dropped_today": 471
+    "news_seen_today": 587,
+    "news_picked_today": 106,
+    "news_dropped_today": 481
   },
   "book_momentum": {
     "live_count": 8,
