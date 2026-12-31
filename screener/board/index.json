@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:56:25Z",
+  "generated_at": "2026-12-31T23:16:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-762",
@@ -438,6 +438,94 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-782",
+      "headline": "Trump Raises Tariffs on Canadian Autos to 35%",
+      "headline_en": null,
+      "url": "https://www.wsj.com/economy/trade/trump-raises-tariffs-on-canadian-autos-to-35-e8df8754?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T23:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Confirmed 35% tariff hike on Canadian autos by the U.S. administration, a major trade policy shift affecting the North American auto industry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Confirmed 35% tariff hike on Canadian autos by the U.S. administration, a major trade policy shift affecting the North American auto industry.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector",
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-781",
+      "headline": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
+      "headline_en": null,
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
+      "source_name": "NPR — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T22:50:49Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The U.S. has implemented a significant 35% tariff on Canadian vehicles and auto parts, impacting cross-border supply chains and margins for the entire automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The U.S. has implemented a significant 35% tariff on Canadian vehicles and auto parts, impacting cross-border supply chains and margins for the entire automotive sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector",
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1892,104 +1980,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-329",
-      "headline": "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/raymond-share-price-subsidiary-jk-maini-global-aerospace-acquires-germany-deharde-gmbh-airbus-supply-chain-20063254.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:49:01Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Raymond subsidiary to acquire Deharde GmbH for 20 crore INR.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Raymond subsidiary to acquire Deharde GmbH for 20 crore INR.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Raymond",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-310",
-      "headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:26:51Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "CTS Eventim is acquiring 100% of München Ticket, expanding its market presence in Germany.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CTS Eventim is acquiring 100% of München Ticket, expanding its market presence in Germany.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CTS Eventim",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333432,152 +333422,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4b22833a8980",
-      "idea_version": "IDEAV-7cc41b7aafe53bcb",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "08021",
-      "company": "WLS Holdings",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
-      "why_now": "The profit warning was issued on December 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b9b2675360cc"
-      ],
-      "primary_source_event_id": "EVT-b9b2675360cc",
-      "source_headlines": [
-        "WLS HOLDINGS (08021): PROFIT WARNING"
-      ],
-      "source_headline": "WLS HOLDINGS (08021): PROFIT WARNING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001173.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-d7ec1bf2baf2",
-      "idea_version": "IDEAV-288359c7d4058e0f",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "06888",
-      "company": "Freetech",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
-      "why_now": "The profit warning was issued on December 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7dd6015060a0",
-        "EVT-b9b2675360cc"
-      ],
-      "primary_source_event_id": "EVT-7dd6015060a0",
-      "source_headlines": [
-        "FREETECH (06888): PROFIT WARNING",
-        "WLS HOLDINGS (08021): PROFIT WARNING"
-      ],
-      "source_headline": "FREETECH (06888): PROFIT WARNING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001165.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-dc3a56d30db0",
       "idea_version": "IDEAV-b1ddfb5b4c405090",
       "idea_version_started_at": "2026-12-30T11:37:53Z",
@@ -335278,6 +335122,152 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:28:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-4b22833a8980",
+      "idea_version": "IDEAV-7cc41b7aafe53bcb",
+      "idea_version_started_at": "2026-12-30T11:37:53Z",
+      "ticker": "08021",
+      "company": "WLS Holdings",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
+      "why_now": "The profit warning was issued on December 30, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b9b2675360cc"
+      ],
+      "primary_source_event_id": "EVT-b9b2675360cc",
+      "source_headlines": [
+        "WLS HOLDINGS (08021): PROFIT WARNING"
+      ],
+      "source_headline": "WLS HOLDINGS (08021): PROFIT WARNING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001173.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T11:05:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T11:37:53Z",
+      "updated_at": "2026-12-30T11:37:53Z",
+      "decay_at": "2026-12-31T23:05:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-d7ec1bf2baf2",
+      "idea_version": "IDEAV-288359c7d4058e0f",
+      "idea_version_started_at": "2026-12-30T11:37:53Z",
+      "ticker": "06888",
+      "company": "Freetech",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
+      "why_now": "The profit warning was issued on December 30, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7dd6015060a0",
+        "EVT-b9b2675360cc"
+      ],
+      "primary_source_event_id": "EVT-7dd6015060a0",
+      "source_headlines": [
+        "FREETECH (06888): PROFIT WARNING",
+        "WLS HOLDINGS (08021): PROFIT WARNING"
+      ],
+      "source_headline": "FREETECH (06888): PROFIT WARNING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001165.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T11:05:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T11:37:53Z",
+      "updated_at": "2026-12-30T11:37:53Z",
+      "decay_at": "2026-12-31T23:05:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338598,9 +338588,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 561,
     "shown_count": 497,
-    "hidden_count": 62,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -338608,9 +338598,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 280,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 32
       }
     },
     "retention": {
@@ -338629,6 +338619,158 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4b22833a8980",
+        "idea_version": "IDEAV-7cc41b7aafe53bcb",
+        "idea_version_started_at": "2026-12-30T11:37:53Z",
+        "ticker": "08021",
+        "company": "WLS Holdings",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
+        "why_now": "The profit warning was issued on December 30, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b9b2675360cc"
+        ],
+        "primary_source_event_id": "EVT-b9b2675360cc",
+        "source_headlines": [
+          "WLS HOLDINGS (08021): PROFIT WARNING"
+        ],
+        "source_headline": "WLS HOLDINGS (08021): PROFIT WARNING",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001173.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T11:05:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T11:37:53Z",
+        "updated_at": "2026-12-30T11:37:53Z",
+        "decay_at": "2026-12-31T23:05:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T23:05:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-d7ec1bf2baf2",
+        "idea_version": "IDEAV-288359c7d4058e0f",
+        "idea_version_started_at": "2026-12-30T11:37:53Z",
+        "ticker": "06888",
+        "company": "Freetech",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
+        "why_now": "The profit warning was issued on December 30, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7dd6015060a0",
+          "EVT-b9b2675360cc"
+        ],
+        "primary_source_event_id": "EVT-7dd6015060a0",
+        "source_headlines": [
+          "FREETECH (06888): PROFIT WARNING",
+          "WLS HOLDINGS (08021): PROFIT WARNING"
+        ],
+        "source_headline": "FREETECH (06888): PROFIT WARNING",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001165.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T11:05:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T11:37:53Z",
+        "updated_at": "2026-12-30T11:37:53Z",
+        "decay_at": "2026-12-31T23:05:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T23:05:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-dcfe9d6c7478",
         "idea_version": "IDEAV-1688003631cdf3e8",
@@ -375439,161 +375581,12 @@
         "archived_at": "2026-12-15T21:52:42Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-6a969ee0dd78",
-        "idea_version": "IDEAV-053e35f8a9029365",
-        "idea_version_started_at": "2026-12-12T13:41:57Z",
-        "ticker": "TITAN",
-        "company": "Titan Company",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is raising Rs 2,500 crore through non-convertible debentures (NCDs), indicating a significant increase in leverage or a need for immediate liquidity to fund operations.",
-        "why_now": "The debt issuance announcement on December 12, 2026, signals a shift in the capital structure that may weigh on net margins due to increased interest expense.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-127761931b51"
-        ],
-        "primary_source_event_id": "EVT-127761931b51",
-        "source_headlines": [
-          "Titan Company to raise Rs 2,500 crore through NCDs"
-        ],
-        "source_headline": "Titan Company to raise Rs 2,500 crore through NCDs",
-        "source_url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-12T12:13:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T13:41:57Z",
-        "updated_at": "2026-12-12T13:41:57Z",
-        "decay_at": "2026-12-14T00:13:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T15:28:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-263619da5fbd",
-        "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
-        "idea_version_started_at": "2026-12-12T07:52:43Z",
-        "ticker": "RYAAY",
-        "company": "Ryanair Holdings",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A confirmed data breach involving over 575,000 passengers exposes the company to GDPR-related regulatory penalties and increased cybersecurity compliance costs.",
-        "why_now": "The breach was confirmed on 2026-12-12, and the scale of the stolen data suggests significant potential liability.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2208b0ceeb7e"
-        ],
-        "primary_source_event_id": "EVT-2208b0ceeb7e",
-        "source_headlines": [
-          "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen"
-        ],
-        "source_headline": "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen",
-        "source_url": "https://www.khaleejtimes.com/business/tech/ryanair-wizz-air-jet2-apexx-data-breach-details-over-575000-passengers-stolen",
-        "source_name": "Khaleej Times — Business",
-        "materiality_max": 86,
-        "newest_source_at": "2026-12-12T07:41:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T00:59:52Z",
-        "updated_at": "2026-12-12T07:52:43Z",
-        "decay_at": "2026-12-13T19:41:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T08:03:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3834,
-    "live_count": 50,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375612,9 +375605,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28605,
-    "news_picked_today": 2029,
-    "news_dropped_today": 19456
+    "news_seen_today": 28674,
+    "news_picked_today": 2042,
+    "news_dropped_today": 19512
   },
   "book_momentum": {
     "live_count": 8,
