@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:06:43Z",
+  "generated_at": "2026-12-31T07:19:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1787,6 +1787,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-402",
+      "headline": "Vedanta Aluminium Metal Limited: Vedanta Aluminium Metal Limited has informed the Exchange regarding 'Submission of Letter of Offer for the Buy Back of Equity Shares of Vedanta Aluminium Metal Limited (the Company )'.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/VAML_31122026122114_VAMLSEIntimationSubmissionofLOFDec312026signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T06:51:23Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta Aluminium Metal Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-405",
+      "headline": "Urban Company Limited: Urban Company Limited has informed the Exchange about Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Receipt of order from GST Authorities",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/URBANCO_31122026121511_SE_Disclosure_GST_Order_UC_30122026.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T06:45:40Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The company received an order from GST authorities, which typically involves financial penalties or tax liabilities.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Urban Company Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-397",
       "headline": "Sahajanand Medical Technologies Ltd (545001): Sahajanand Medical Technologies Limited has informed the Exchange about the receipt of a Demand order in Form GST DRC-07 dated December 30, 2026, under section 73 of the Karnataka Goods and Services Tax Act, 2017/ Central Goods and Services Tax Act, 2017/ Integrated Goods and Services Tax Act, 2017 by the Office of the Deputy Commissioner, DGSTO-2, Bengaluru, Karnataka.",
       "headline_en": null,
@@ -1831,99 +1929,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-213",
-      "headline": "Rama Steel Tubes Ltd (539309): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Naresh Kumar Bansal",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1715157D_30EB_48C1_81C4_A0F8B4880980_101501.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T04:45:08Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Disclosure of substantial acquisition of shares by promoter or significant shareholder.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Disclosure of substantial acquisition of shares by promoter or significant shareholder.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rama Steel Tubes Ltd",
-          "ticker": "539309",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-358",
-      "headline": "Copper price soars 17% in New York as Trump imposes tariff on refined metal",
-      "headline_en": null,
-      "url": "https://www.mining.com/copper-price-soars-17-in-new-york-as-trump-imposes-tariff-on-refined-metal/",
-      "source_name": "Mining.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T06:18:25Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "A US tariff on refined copper pushed COMEX copper up 17%, a price shock for the whole copper market; the gain goes to holders of US-priced copper and the cost hits importers and fabricators.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A US tariff on refined copper pushed COMEX copper up 17%, a price shock for the whole copper market; the gain goes to holders of US-priced copper and the cost hits importers and fabricators.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375668,9 +375673,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9424,
-    "news_picked_today": 550,
-    "news_dropped_today": 5386
+    "news_seen_today": 11842,
+    "news_picked_today": 565,
+    "news_dropped_today": 6523
   },
   "book_momentum": {
     "live_count": 8,
