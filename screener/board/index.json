@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:36:59Z",
+  "generated_at": "2026-12-31T02:45:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-093",
@@ -980,6 +980,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-113",
+      "headline": "JBS's U.S. Beef Swings to Positive Adjusted EBITDA",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2026/12/30/jbs-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T02:31:53Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "JBS's U.S. beef segment returned to positive adjusted EBITDA, indicating a recovery in operational performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "JBS's U.S. beef segment returned to positive adjusted EBITDA, indicating a recovery in operational performance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JBS",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-047",
       "headline": "Judge rejects Google, Meta and TikTok bid to block California youth social media law",
       "headline_en": null,
@@ -1035,6 +1084,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-108",
+      "headline": "Patanjali Foods shares: ₹7,459 crore market cap wiped out as stock crashes 23% in one day | Buyback board meeting date",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-rs-7-459-crore-market-cap-wiped-out-as-stock-crashes-23-in-one-day-buyback-board-meeting-date-11798683970420.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T02:37:30Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Patanjali Foods stock crashed 23% in one day, resulting in a market cap loss of ₹7,459 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Patanjali Foods stock crashed 23% in one day, resulting in a market cap loss of ₹7,459 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Patanjali Foods",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1826,92 +1924,6 @@
       "launched_signal_id": null,
       "triage_score": 81,
       "triage_reason": "The RBI flagged rising insurer commissions, signaling potential regulatory pressure on industry margins.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-041",
-      "headline": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:50:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "U.S. government urging a faster exit from older encryption standards due to AI-related vulnerabilities creates operational and compliance costs for the tech sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "U.S. government urging a faster exit from older encryption standards due to AI-related vulnerabilities creates operational and compliance costs for the tech sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-020",
-      "headline": "Cyberattacks threaten financial stability, PSBs least prepared: RBI flags AI risks",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/gaps-in-public-sector-banks-cyber-resilience-rbi/articleshow/137184806.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T23:44:05Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The RBI has flagged significant cybersecurity and AI risks for public sector banks, impacting operational risk profiles.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The RBI has flagged significant cybersecurity and AI risks for public sector banks, impacting operational risk profiles.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 60,
@@ -375175,9 +375187,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 645,
-    "news_picked_today": 119,
-    "news_dropped_today": 526
+    "news_seen_today": 668,
+    "news_picked_today": 125,
+    "news_dropped_today": 543
   },
   "book_momentum": {
     "live_count": 8,
