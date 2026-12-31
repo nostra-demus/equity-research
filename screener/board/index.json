@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:55:02Z",
+  "generated_at": "2026-12-31T08:05:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1886,50 +1886,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-402",
-      "headline": "Vedanta Aluminium Metal Limited: Vedanta Aluminium Metal Limited has informed the Exchange regarding 'Submission of Letter of Offer for the Buy Back of Equity Shares of Vedanta Aluminium Metal Limited (the Company )'.",
+      "inbox_id": "INB-20261231-484",
+      "headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
       "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/VAML_31122026122114_VAMLSEIntimationSubmissionofLOFDec312026signed.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:51:23Z",
+      "found_at": "2026-12-31T07:58:38Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
+      "prelim_note": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "The company has submitted a letter of offer for a share buyback, which is a significant capital allocation event.",
+      "triage_reason": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 50,
         "source_tier": 8,
         "scope": 6,
-        "event": 0,
-        "size": 2,
+        "event": 6,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "capital_actions"
+        "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Vedanta Aluminium Metal Limited",
-          "ticker": null,
+          "name": "Quess Corp Ltd",
+          "ticker": "539978",
           "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375604,9 +375604,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13757,
-    "news_picked_today": 679,
-    "news_dropped_today": 8138
+    "news_seen_today": 13841,
+    "news_picked_today": 699,
+    "news_dropped_today": 8202
   },
   "book_momentum": {
     "live_count": 8,
