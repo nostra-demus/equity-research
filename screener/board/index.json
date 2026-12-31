@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:46:54Z",
+  "generated_at": "2026-12-31T22:55:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-762",
@@ -438,6 +438,50 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-780",
+      "headline": "Trump raises Canada auto tariffs to 35%, escalating trade tensions",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T22:50:16Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The imposition of a 35% tariff on Canadian auto imports represents a significant escalation in trade policy affecting the North American automotive supply chain.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The imposition of a 35% tariff on Canadian auto imports represents a significant escalation in trade policy affecting the North American automotive supply chain.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1943,56 +1987,6 @@
           "name": "CTS Eventim",
           "ticker": null,
           "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-309",
-      "headline": "Woolworths Group Reports About A$1 Bln Hit On Group Sales By Cyber Incidents In Dec.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/woolworths-group-reports-about-1-bln-hit-group-sales-cyber-incidents-dec",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T05:24:28Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Woolworths Group reported a significant A$1 billion impact on sales due to cyber incidents in December.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Woolworths Group reported a significant A$1 billion impact on sales due to cyber incidents in December.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -375618,9 +375612,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28588,
-    "news_picked_today": 2021,
-    "news_dropped_today": 19447
+    "news_seen_today": 28605,
+    "news_picked_today": 2029,
+    "news_dropped_today": 19456
   },
   "book_momentum": {
     "live_count": 8,
