@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-31T13:56:44Z",
+  "generated_at": "2026-12-31T14:19:04Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261231-679",
+      "headline": "GK Energy Limited: GK Energy Limited has informed the exchange that the Company has received a Letter of Intent from Jodhpur Vidyut Vitran Nigam Limited for Procurement of Standalone Decentralized Battery Energy Storage Systems (BESS). The total value of order is Rs. 188.44 Crores (inclusive of GST).",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/GKENERGY_31122026192920_intimation.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T13:59:59Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "GK Energy Limited received a contract worth Rs. 188.44 Crores for BESS procurement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "GK Energy Limited received a contract worth Rs. 188.44 Crores for BESS procurement.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GK Energy Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261231-668",
       "headline": "Siti Networks Limited: Siti Networks Limited has informed the Exchange regarding 'Disclosure in compliance with Para 3(C2) of SEBI Circular No. SEBI/HO/CFD/CMD1/CIR/2019/140 dated November 21, 2019, of default on payment of interest/repayment of principal amount on loans from Bank(s)'.",
@@ -1956,55 +2005,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-589",
-      "headline": "Yes Bank Limited: YES Bank Limited has informed the Exchange regarding Amalgamation/ Merger",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_2304_WebXMLFile_20261231_150358294.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T09:33:59Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Yes Bank has announced a merger or amalgamation, which is a significant corporate event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Yes Bank has announced a merger or amalgamation, which is a significant corporate event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332078,77 +332078,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9a8245c32e89",
-      "idea_version": "IDEAV-9624ff456f1794ce",
-      "idea_version_started_at": "2026-12-30T02:13:34Z",
-      "ticker": "NXT.AX",
-      "company": "NextDC",
-      "exchange": "Australian",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "NextDC's CEO is accused of soliciting interest from spurned suitors, raising concerns about management integrity and potential strategic missteps.",
-      "why_now": "Accusations against the CEO have surfaced.",
-      "conviction": 40,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ec9d5f7a0c6f"
-      ],
-      "primary_source_event_id": "EVT-ec9d5f7a0c6f",
-      "source_headlines": [
-        "NextDC’s spurned suitors accuse CEO of soliciting their interest"
-      ],
-      "source_headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
-      "source_url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-30T01:59:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T02:13:34Z",
-      "updated_at": "2026-12-30T02:13:34Z",
-      "decay_at": "2026-12-31T13:59:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-054a0ae703f3",
       "idea_version": "IDEAV-2d2bcff25d497e72",
       "idea_version_started_at": "2026-12-31T02:06:13Z",
@@ -334597,79 +334526,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-bbe6cce25e6c",
-      "idea_version": "IDEAV-96c9be6128366ac1",
-      "idea_version_started_at": "2026-12-30T02:29:57Z",
-      "ticker": "005380",
-      "company": "Hyundai Motor Company",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The settlement with 50 states and DC regarding engine fire risks creates a significant financial liability and potential long-term reputational damage, impacting margins.",
-      "why_now": "The settlement was finalized and reported on 2026-12-30, creating immediate pressure on the balance sheet.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-82e6524adb17"
-      ],
-      "primary_source_event_id": "EVT-82e6524adb17",
-      "source_headlines": [
-        "Hyundai and Kia settle with 50 states and DC over engine fire risk"
-      ],
-      "source_headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
-      "source_url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
-      "source_name": "Gulf News",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-30T01:57:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T02:29:57Z",
-      "updated_at": "2026-12-30T02:29:57Z",
-      "decay_at": "2026-12-31T13:57:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4d69e085cd7e",
       "idea_version": "IDEAV-3c93a2a753718f9d",
       "idea_version_started_at": "2026-12-31T02:35:32Z",
@@ -334808,78 +334664,6 @@
       "surfaced_at": "2026-12-30T03:29:28Z",
       "updated_at": "2026-12-30T03:29:28Z",
       "decay_at": "2026-12-31T15:11:43Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-888ebf7c2db7",
-      "idea_version": "IDEAV-49e2e2548f31adf3",
-      "idea_version_started_at": "2026-12-30T02:29:57Z",
-      "ticker": "S51",
-      "company": "Seatrium Ltd",
-      "exchange": "SGX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a major LNG contract that significantly boosts its order book and revenue visibility, driving a S$1 billion increase in market capitalization.",
-      "why_now": "The contract win was announced on 2026-12-30, providing an immediate catalyst for valuation re-rating.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-59d286a49448"
-      ],
-      "primary_source_event_id": "EVT-59d286a49448",
-      "source_headlines": [
-        "Seatrium’s market value soars S$1 billion on major LNG contract win"
-      ],
-      "source_headline": "Seatrium’s market value soars S$1 billion on major LNG contract win",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/seatriums-market-value-soars-s1-billion-major-lng-contract-win",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-30T02:13:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T02:29:57Z",
-      "updated_at": "2026-12-30T02:29:57Z",
-      "decay_at": "2026-12-31T14:13:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -335869,6 +335653,77 @@
       "surfaced_at": "2026-12-29T01:37:30Z",
       "updated_at": "2026-12-29T01:37:30Z",
       "decay_at": "2026-12-30T12:18:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-9a8245c32e89",
+      "idea_version": "IDEAV-9624ff456f1794ce",
+      "idea_version_started_at": "2026-12-30T02:13:34Z",
+      "ticker": "NXT.AX",
+      "company": "NextDC",
+      "exchange": "Australian",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "NextDC's CEO is accused of soliciting interest from spurned suitors, raising concerns about management integrity and potential strategic missteps.",
+      "why_now": "Accusations against the CEO have surfaced.",
+      "conviction": 40,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ec9d5f7a0c6f"
+      ],
+      "primary_source_event_id": "EVT-ec9d5f7a0c6f",
+      "source_headlines": [
+        "NextDC’s spurned suitors accuse CEO of soliciting their interest"
+      ],
+      "source_headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
+      "source_url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-30T01:59:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T02:13:34Z",
+      "updated_at": "2026-12-30T02:13:34Z",
+      "decay_at": "2026-12-31T13:59:01Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -337882,6 +337737,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-bbe6cce25e6c",
+      "idea_version": "IDEAV-96c9be6128366ac1",
+      "idea_version_started_at": "2026-12-30T02:29:57Z",
+      "ticker": "005380",
+      "company": "Hyundai Motor Company",
+      "exchange": "KRX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The settlement with 50 states and DC regarding engine fire risks creates a significant financial liability and potential long-term reputational damage, impacting margins.",
+      "why_now": "The settlement was finalized and reported on 2026-12-30, creating immediate pressure on the balance sheet.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-82e6524adb17"
+      ],
+      "primary_source_event_id": "EVT-82e6524adb17",
+      "source_headlines": [
+        "Hyundai and Kia settle with 50 states and DC over engine fire risk"
+      ],
+      "source_headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
+      "source_url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
+      "source_name": "Gulf News",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-30T01:57:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T02:29:57Z",
+      "updated_at": "2026-12-30T02:29:57Z",
+      "decay_at": "2026-12-31T13:57:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-879d8115003d",
       "idea_version": "IDEAV-5fd18da614774234",
       "idea_version_started_at": "2026-12-30T02:13:34Z",
@@ -337949,6 +337877,78 @@
       "surfaced_at": "2026-12-30T02:13:34Z",
       "updated_at": "2026-12-30T02:13:34Z",
       "decay_at": "2026-12-31T13:38:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-888ebf7c2db7",
+      "idea_version": "IDEAV-49e2e2548f31adf3",
+      "idea_version_started_at": "2026-12-30T02:29:57Z",
+      "ticker": "S51",
+      "company": "Seatrium Ltd",
+      "exchange": "SGX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a major LNG contract that significantly boosts its order book and revenue visibility, driving a S$1 billion increase in market capitalization.",
+      "why_now": "The contract win was announced on 2026-12-30, providing an immediate catalyst for valuation re-rating.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-59d286a49448"
+      ],
+      "primary_source_event_id": "EVT-59d286a49448",
+      "source_headlines": [
+        "Seatrium’s market value soars S$1 billion on major LNG contract win"
+      ],
+      "source_headline": "Seatrium’s market value soars S$1 billion on major LNG contract win",
+      "source_url": "https://www.businesstimes.com.sg/companies-markets/seatriums-market-value-soars-s1-billion-major-lng-contract-win",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-30T02:13:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T02:29:57Z",
+      "updated_at": "2026-12-30T02:29:57Z",
+      "decay_at": "2026-12-31T14:13:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338541,19 +338541,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 548,
     "shown_count": 497,
-    "hidden_count": 48,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -338572,6 +338572,231 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-888ebf7c2db7",
+        "idea_version": "IDEAV-49e2e2548f31adf3",
+        "idea_version_started_at": "2026-12-30T02:29:57Z",
+        "ticker": "S51",
+        "company": "Seatrium Ltd",
+        "exchange": "SGX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a major LNG contract that significantly boosts its order book and revenue visibility, driving a S$1 billion increase in market capitalization.",
+        "why_now": "The contract win was announced on 2026-12-30, providing an immediate catalyst for valuation re-rating.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-59d286a49448"
+        ],
+        "primary_source_event_id": "EVT-59d286a49448",
+        "source_headlines": [
+          "Seatrium’s market value soars S$1 billion on major LNG contract win"
+        ],
+        "source_headline": "Seatrium’s market value soars S$1 billion on major LNG contract win",
+        "source_url": "https://www.businesstimes.com.sg/companies-markets/seatriums-market-value-soars-s1-billion-major-lng-contract-win",
+        "source_name": "The Business Times (Singapore)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-30T02:13:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T02:29:57Z",
+        "updated_at": "2026-12-30T02:29:57Z",
+        "decay_at": "2026-12-31T14:13:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T14:13:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-9a8245c32e89",
+        "idea_version": "IDEAV-9624ff456f1794ce",
+        "idea_version_started_at": "2026-12-30T02:13:34Z",
+        "ticker": "NXT.AX",
+        "company": "NextDC",
+        "exchange": "Australian",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "NextDC's CEO is accused of soliciting interest from spurned suitors, raising concerns about management integrity and potential strategic missteps.",
+        "why_now": "Accusations against the CEO have surfaced.",
+        "conviction": 40,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ec9d5f7a0c6f"
+        ],
+        "primary_source_event_id": "EVT-ec9d5f7a0c6f",
+        "source_headlines": [
+          "NextDC’s spurned suitors accuse CEO of soliciting their interest"
+        ],
+        "source_headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
+        "source_url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-30T01:59:01Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T02:13:34Z",
+        "updated_at": "2026-12-30T02:13:34Z",
+        "decay_at": "2026-12-31T13:59:01Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T13:59:01Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-bbe6cce25e6c",
+        "idea_version": "IDEAV-96c9be6128366ac1",
+        "idea_version_started_at": "2026-12-30T02:29:57Z",
+        "ticker": "005380",
+        "company": "Hyundai Motor Company",
+        "exchange": "KRX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The settlement with 50 states and DC regarding engine fire risks creates a significant financial liability and potential long-term reputational damage, impacting margins.",
+        "why_now": "The settlement was finalized and reported on 2026-12-30, creating immediate pressure on the balance sheet.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-82e6524adb17"
+        ],
+        "primary_source_event_id": "EVT-82e6524adb17",
+        "source_headlines": [
+          "Hyundai and Kia settle with 50 states and DC over engine fire risk"
+        ],
+        "source_headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
+        "source_url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
+        "source_name": "Gulf News",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-30T01:57:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T02:29:57Z",
+        "updated_at": "2026-12-30T02:29:57Z",
+        "decay_at": "2026-12-31T13:57:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T13:57:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-454ceae68eb1",
         "idea_version": "IDEAV-24f485c1b347dc3f",
@@ -369566,80 +369791,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-59066f739637",
-        "idea_version": "IDEAV-7e1e37663e848c73",
-        "idea_version_started_at": "2026-12-17T01:19:25Z",
-        "ticker": "WTRG",
-        "company": "Essential Utilities, Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "American Water Works filed Form 425 M&A disclosures indicating an ongoing business combination process targeting Essential Utilities.",
-        "why_now": "Form 425 regulatory filings were submitted on December 16, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 77,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b52f055c986d",
-          "EVT-fd79701fde07"
-        ],
-        "primary_source_event_id": "EVT-b52f055c986d",
-        "source_headlines": [
-          "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
-          "425 - Essential Utilities, Inc. (0000078128) (Subject)"
-        ],
-        "source_headline": "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1410636/000119312526499486/0001193125-26-499486-index.htm",
-        "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T21:47:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T01:19:25Z",
-        "updated_at": "2026-12-17T01:19:25Z",
-        "decay_at": "2026-12-18T09:47:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T00:05:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-3bb4c249dc6a",
         "idea_version": "IDEAV-1fa1a2a1e6a185d1",
         "idea_version_started_at": "2026-12-16T20:52:00Z",
@@ -375376,159 +375527,12 @@
         "archived_at": "2026-12-15T03:16:33Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5bc0f9b99961",
-        "idea_version": "IDEAV-1a6db159590be781",
-        "idea_version_started_at": "2026-12-12T04:26:21Z",
-        "ticker": "WOLWF",
-        "company": "Woolworths Group",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Woolworths Group's stores are experiencing empty shelves due to a cyberattack, directly impacting operations and sales.",
-        "why_now": "Cyberattack impact on store shelves is a current operational crisis reported on December 12, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-258288f4ffba"
-        ],
-        "primary_source_event_id": "EVT-258288f4ffba",
-        "source_headlines": [
-          "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
-        ],
-        "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T02:44:38Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T04:26:21Z",
-        "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T14:44:38Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T02:57:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c0fcfb802088",
-        "idea_version": "IDEAV-1ef76f4cbc219bc1",
-        "idea_version_started_at": "2026-12-12T03:30:05Z",
-        "ticker": "BURU",
-        "company": "Nuburu, Inc.",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has received a delisting notice from the NYSE American and faces an auditor resignation, signaling severe governance and going-concern risks.",
-        "why_now": "The delisting notice was issued on December 12, 2026, creating immediate liquidity and delisting pressure.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-70d4147ff0fe"
-        ],
-        "primary_source_event_id": "EVT-70d4147ff0fe",
-        "source_headlines": [
-          "Nuburu, Inc. Received NYSE American Delisting Notice and Auditor Resignation"
-        ],
-        "source_headline": "Nuburu, Inc. Received NYSE American Delisting Notice and Auditor Resignation",
-        "source_url": "https://www.nasdaq.com/articles/nuburu-inc-received-nyse-american-delisting-notice-and-auditor-resignation",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T02:28:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T03:30:05Z",
-        "updated_at": "2026-12-12T03:30:05Z",
-        "decay_at": "2026-12-13T14:28:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T02:36:57Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3827,
-    "live_count": 63,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375547,9 +375551,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19240,
-    "news_picked_today": 1504,
-    "news_dropped_today": 12288
+    "news_seen_today": 19535,
+    "news_picked_today": 1543,
+    "news_dropped_today": 12544
   },
   "book_momentum": {
     "live_count": 8,
