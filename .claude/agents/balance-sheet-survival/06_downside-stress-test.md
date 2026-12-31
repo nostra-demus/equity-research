@@ -126,13 +126,14 @@ Take every input from `07`'s Section 6. If its Basis column shows capital and pr
 | Credit losses | | | | | |
 | Less pre-provision profit available over the same period | | | | | |
 | Less spare provisions (held on loans that are not yet bad, and not already counted in the ratio) | | | | | |
-| After-tax hit to capital | | | | | |
+| Hit to capital (no tax relief on a net loss) | | | | | |
 | Tightest capital ratio | | | | | |
 | Above the all-in requirement? | | | | | |
 | Above the bare minimum? | | | | | |
 
 - Hold pre-provision profit flat only in the moderate case. In the severe and combined cases cut it by a stated share and say why: income falls in the same downturn that brings the losses.
 - **If the institution has no bad year on record** (a young lender, or a book mostly built since the last downturn), its own history understates the loss. Use the worst year of its country's banking system or of a named, similar lender, cite it, and label the case "borrowed history".
+- **Give no tax relief on losses larger than the period's profit.** A tax credit that depends on future profits is a deferred tax asset. Basel rules take a loss carry-forward fully back out of core capital and count timing differences only up to 10% of it (CAP30.9, CAP30.32). Counting the credit would make the institution look able to lose more than it can. If the regulator's rules let part of it count, show that as a second figure with the rule cited.
 - Hold risk-weighted assets flat and state it. Do not assume new capital, a dividend cut or asset sales: this is a zero-mitigation bound (CLAUDE.md §9).
 
 | Funding outflow test | Amount | Covered by liquid assets? | What is left |
@@ -142,7 +143,7 @@ Take every input from `07`'s Section 6. If its Basis column shows capital and pr
 
 For an insurer replace the credit cases with: the largest disclosed catastrophe loss after reinsurance, a reserve shortfall equal to the worst adverse development on record, a 25% equity fall with wider credit spreads, and the combined case, each against the solvency ratio.
 
-**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × risk-weighted assets ÷ (1 − tax rate)`.
+**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × risk-weighted assets`, with the unrealised losses from `07` Section 3 taken off the actual ratio first in the combined case.
 
 ## 3. Break Points
 

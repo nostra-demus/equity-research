@@ -164,7 +164,7 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Uninsured deposits | | | |
 | Market funding due within 12 months | | | |
 | Undrawn commitments that cannot be cancelled (`05`) | | | |
-| Tax rate used | | | |
+| Deferred tax assets that depend on future profits, and how much already comes out of core capital | | | |
 
 Mark every blank "Not proven from available data" and name the cap it triggers. Every row must cover the same set of businesses. If capital is disclosed for one regulated entity and profit or loans only for the whole group, say so in the Basis column: `06` then labels its result a bound on a mixed basis.
 
