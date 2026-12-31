@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:49:05Z",
+  "generated_at": "2026-12-31T01:04:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-031",
@@ -95,6 +95,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-040",
+      "headline": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-31T00:40:46Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The killing of a journalist in a drone strike in Sudan marks a severe escalation in the ongoing conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The killing of a journalist in a drone strike in Sudan marks a severe escalation in the ongoing conflict.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -487,6 +530,98 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-043",
+      "headline": "600km range, 390hp power, triple screens: Tata's seven-seater Safari EV could arrive in January",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/600km-range-390hp-power-triple-screens-tatas-seven-seater-safari-ev-could-arrive-in-january-576430-2026-12-31?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:30:11Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Tata Motors' potential launch of a seven-seater Safari EV in January is a material product development for the company's EV portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Tata Motors' potential launch of a seven-seater Safari EV in January is a material product development for the company's EV portfolio.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Motors",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-041",
+      "headline": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "U.S. government urging a faster exit from older encryption standards due to AI-related vulnerabilities creates operational and compliance costs for the tech sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "U.S. government urging a faster exit from older encryption standards due to AI-related vulnerabilities creates operational and compliance costs for the tech sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-020",
       "headline": "Cyberattacks threaten financial stability, PSBs least prepared: RBI flags AI risks",
       "headline_en": null,
@@ -817,6 +952,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-044",
+      "headline": "쿠팡, 제주 감귤 '전수 검수' 도입... 기상이변 뚫고 판매량 12% 늘었다",
+      "headline_en": "Coupang introduces 'full inspection' for Jeju tangerines... sales volume increased by 12% despite extreme weather",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285031",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:15:19Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Coupang's implementation of a new inspection process resulted in a 12% increase in sales volume for Jeju tangerines despite weather challenges.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Coupang's implementation of a new inspection process resulted in a 12% increase in sales volume for Jeju tangerines despite weather challenges.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coupang",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-011",
       "headline": "Gold Drops as Fed Minutes Boost Rate Hike Expectations",
       "headline_en": null,
@@ -1097,55 +1281,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-028",
-      "headline": "Musk says SpaceX-Anthropic dispute resolved after cutoff",
-      "headline_en": null,
-      "url": "https://thehill.com/business/6309133-musk-says-spacex-anthropic-dispute-resolved-after-cut-off/",
-      "source_name": "The Hill — Business News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:05:56Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Resolution of a commercial dispute between SpaceX and Anthropic.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Resolution of a commercial dispute between SpaceX and Anthropic.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261231-027",
       "headline": "Stylam Industries Limited - Ex-Date: 08-Jan-2027: FACE VALUE SPLIT (SUB-DIVISION) - FROM RS 5/- PER SHARE TO RE 1/- PER SHARE",
       "headline_en": null,
@@ -1385,55 +1520,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-007",
-      "headline": "Blaize Closes $2.3 Million Senior Secured Convertible Note Financing | BZAI Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/BZAI/blaize-closes-2-3-million-senior-secured-convertible-note-06foyrfpo94j.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-31T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Blaize secured $2.3 million in convertible note financing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 51,
-      "triage_reason": "Blaize secured $2.3 million in convertible note financing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blaize",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261231-025",
       "headline": "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026: INTERIM DIVIDEND - RE 1 PER SHARE",
       "headline_en": null,
@@ -1581,6 +1667,135 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-037",
+      "headline": "Upgraded self-propelled howitzer passes 'fit for combat' testing: arms agency",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261231002000315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:51:31Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Successful combat testing of a self-propelled howitzer indicates potential for future defense contracts and export opportunities for the South Korean defense sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Successful combat testing of a self-propelled howitzer indicates potential for future defense contracts and export opportunities for the South Korean defense sector.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-042",
+      "headline": "New Year truce goes into effect after Kyiv, Moscow swap POWs, pound each other",
+      "headline_en": null,
+      "url": "https://japantoday.com/category/world/kyiv-moscow-swap-pows-as-russia-pounds-ukraine-ahead-of-new-year-truce",
+      "source_name": "Japan Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T00:53:34Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The continuation of intense conflict despite a POW swap indicates a lack of de-escalation in the Russia-Ukraine war.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "The continuation of intense conflict despite a POW swap indicates a lack of de-escalation in the Russia-Ukraine war.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-039",
+      "headline": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-31T00:45:45Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "An Israeli drone strike on a passenger bus in Lebanon represents a significant escalation in regional military conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "An Israeli drone strike on a passenger bus in Lebanon represents a significant escalation in regional military conflict.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-010",
       "headline": "Yemen's Houthis urge evacuation of Riyadh commercial tower, say it is a target",
       "headline_en": null,
@@ -1662,55 +1877,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-012",
-      "headline": "Marcus & Millichap Capital Corporation Arranges $53 Million in Construction Financing for Belle Oaks Marketplace in Richmond Heights, Ohio | MMI Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/MMI/marcus-millichap-capital-corporation-arranges-53-million-in-sxph4o5sbmha.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-31T00:14:00Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Marcus & Millichap arranged $53 million in construction financing for a commercial real estate project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "Marcus & Millichap arranged $53 million in construction financing for a commercial real estate project.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Marcus & Millichap",
-          "ticker": "MMI",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -374590,7 +374756,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6723,
+    "inbox_unconsumed": 6727,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -374599,9 +374765,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 207,
-    "news_picked_today": 36,
-    "news_dropped_today": 171
+    "news_seen_today": 238,
+    "news_picked_today": 44,
+    "news_dropped_today": 194
   },
   "book_momentum": {
     "live_count": 8,
