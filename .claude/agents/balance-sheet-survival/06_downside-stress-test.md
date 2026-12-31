@@ -141,9 +141,21 @@ Take every input from `07`'s Section 6. If its Basis column shows capital and pr
 | 10% of total deposits + market funding due within 12 months | | | |
 | 25% of uninsured deposits + market funding due within 12 months + commitments that cannot be cancelled | | | |
 
-For an insurer take the inputs from `07` Section 6's insurer table and replace the credit cases with: the largest catastrophe loss after reinsurance, a reserve shortfall equal to the worst adverse development on record, a 25% equity fall with wider credit spreads, and the combined case, each against the solvency ratio. Replace the deposit outflow test with policies surrendered (life) or claims paid, the catastrophe loss included (non-life), within 12 months against liquid assets.
+**A lender without deposits** (a finance arm, a leasing company, most non-bank lenders): replace the outflow test. It holds little cash by design and pays its debt from loan collections, so a cash-only test would call every one of them distressed (Caterpillar Financial, end of 2025: $0.5bn of cash against $12.6bn of debt due within 12 months, with at least $17.6bn of loan repayments due in the same period and $8.6bn of undrawn bank lines). Assume no new market debt for 12 months:
 
-**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × that ratio's own denominator`, with the unrealised losses from `07` Section 3 taken off the actual ratio first in the combined case. Run (b) for every ratio `07` hands over, because a different one can bind at the bare minimum. For an insurer solve for the total loss in currency and as a multiple of the largest catastrophe loss: `loss = operating profit over the period + (actual ratio − target ratio) × required capital`.
+| 12 months without new market debt | Amount | Enough to pay debt due and commitments? | What is left |
+|---|---:|---|---:|
+| Cash + loan repayments due, no new lending | | | |
+| The same, with a quarter of the repayments late or unpaid | | | |
+| The same, plus undrawn committed facilities, only if their covenants still hold in the severe case | | | |
+
+State what the first line costs: an arm that stops lending stops financing its parent's sales. If the repayments due are not disclosed, write "Not assessable" and name the table that would show them.
+
+For an insurer take the inputs from `07` Section 6's insurer table and replace the credit cases with: the largest catastrophe loss after reinsurance, a reserve shortfall equal to the worst adverse development on record, the company's own published equity-fall and credit-spread cases, taken at the largest size it discloses and added together (state the sizes), and the combined case, each against the solvency ratio. An insurer without catastrophe lines uses its worst yearly loss as a share of earned premium, applied to today's premium. Where the bare minimum has its own denominator and eligible capital (Solvency II's MCR), run it as a separate ratio. Replace the deposit outflow test with policies surrendered (life) or claims paid, the catastrophe loss included (non-life), within 12 months against liquid assets.
+
+**Growth case, every Financial or Mixed run:** no loss at all, denominator growing at its latest yearly rate, last year's profit kept. State the year in which the tightest ratio reaches its requirement. A company that passes every loss case and fails this one within three years depends on new capital or slower growth.
+
+**Break point:** solve for the cumulative credit loss, as a percentage of loans and as a multiple of the worst year on record, at which the tightest ratio reaches (a) its all-in requirement and (b) its bare minimum. Show the executed solve: `loss = pre-provision profit over the period + spare provisions + (actual ratio − target ratio) × that ratio's own denominator`, with the unrealised losses from `07` Section 3 taken off the actual ratio first in the combined case. Run (b) for every ratio `07` hands over, because a different one can bind at the bare minimum. For an interest-coverage covenant solve for one year: `loss = pre-provision profit − (minimum − 1) × interest expense`, and compare it with the capital answer. The lower one is the break point. For an insurer solve for the total loss in currency and as a multiple of the largest catastrophe loss: `loss = operating profit over the period + (actual ratio − target ratio) × required capital`.
 
 ## 3. Break Points
 
@@ -163,7 +175,7 @@ Show the solve for each (step 5). Covenant breach is **direction-aware**: MAX/ce
 # SELF-CHECK
 
 - [ ] The `Solvency framework:` line was read first. A bank, insurer or lender got Section 2F and no EBITDA haircut; a Mixed company got both, on separate perimeters.
-- [ ] Section 2F takes its inputs from `07` only, states where the worst-year loss comes from, and gives the break point as a loss rate and as a multiple of that year.
+- [ ] Section 2F takes its inputs from `07` only, states where the worst-year loss comes from, and gives the break point as a loss rate and as a multiple of that year. The growth case is run. A lender without deposits was tested on collections and committed lines.
 - [ ] The market-closure, currency, contingency and combined cases are filled in or marked "not triggered" with the figure.
 - [ ] At least three haircuts (−30/−40/−60%) are run (Standard, and the industrial side of Mixed); a cyclical name adds a history-calibrated scenario.
 - [ ] Each scenario recomputes leverage, coverage, covenant headroom (breach Y/N), and the liquidity gap.

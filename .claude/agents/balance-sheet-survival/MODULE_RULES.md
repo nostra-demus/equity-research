@@ -72,7 +72,8 @@ What each agent does under **Financial** (under **Mixed**, `07` covers the finan
 | US large banks (Federal Reserve) | Common equity Tier 1 (CET1) 4.5% minimum + stress capital buffer of at least 2.5% + surcharge of at least 1.0% for global systemically important banks |
 | India banks (RBI) | CET1 5.5%, Tier 1 7%, total capital 9%, plus 2.5% conservation buffer (11.5% in total) |
 | India NBFCs, middle and upper layer (RBI) | Total capital 15%, Tier 1 10%; upper layer adds CET1 9% |
-| Insurers | EU Solvency II: 100% of the solvency capital requirement. India (IRDAI): solvency ratio of 150%. US: risk-based capital, where company action starts at 200% of the authorised control level |
+| Insurers | EU Solvency II: 100% of the solvency capital requirement. India (IRDAI): solvency ratio of 150%. US: risk-based capital, where company action starts at 200% of the authorised control level, which is 100% of the company action level that many US life insurers quote. EU below the requirement: the minimum capital requirement (MCR), a separate ratio, is where the supervisor can withdraw the licence |
+| No regulator sets a capital ratio (most captive finance arms) | The credit-agreement covenants, then the support agreement with the parent, then the arm's own published leverage target. The arithmetic is in `07`, step 3 |
 
 **What the scores mean under this framework** (names unchanged, so everything downstream reads them the same way):
 
@@ -86,14 +87,14 @@ What each agent does under **Financial** (under **Mixed**, `07` covers the finan
 
 **What the verdicts mean under this framework** (defined by outcomes, so no invented leverage cut-off is needed):
 
-- **Fortress balance sheet:** the tightest ratio stays above the all-in requirement even in the combined severe case, and funding holds without central-bank or parent support.
+- **Fortress balance sheet:** the tightest ratio stays above the all-in requirement even in the combined severe case, funding holds without central-bank or parent support, and growth alone does not use up the gap within three years (`06`, growth case).
 - **Solid:** stays above the all-in requirement in the severe credit case, and above the bare minimum in the combined case.
 - **Adequate:** falls into the buffers in the severe credit case (dividends and buybacks would be restricted) but stays above the bare minimum in every case run.
 - **Stretched:** falls below the bare minimum in the combined case, or depends on short-term market funding it may not be able to roll, or runs a liquidity ratio at or below its requirement.
-- **Distress risk:** below a regulatory minimum today or in the moderate credit case, under formal supervisory restriction for capital or liquidity, or unable to meet the deposit outflow case from liquid assets.
+- **Distress risk:** below a regulatory minimum today or in the moderate credit case, under formal supervisory restriction for capital or liquidity, or unable to meet the funding outflow case. For a lender without deposits that case counts loan repayments due and committed facilities it can still draw, not cash alone.
 - **Insufficient data:** neither capital against its requirement nor asset quality is disclosed.
 
-**For an insurer** read "severe credit case" as the largest catastrophe loss or the worst reserve strengthening on record, "bare minimum" as the level at which the supervisor steps in, "deposit outflow" as policies surrendered within 12 months, and "asset quality" as reserve adequacy. Bank measures (bad loans, LCR, NSFR, uninsured deposits, held-to-maturity losses, the loan book's age) do not apply to an insurer, so their caps never fire for one. Its own two caps are in the Score-Cap table.
+**For an insurer** read "severe credit case" as the largest catastrophe loss, the worst claims year (an insurer without catastrophe lines) or the worst reserve strengthening on record, "bare minimum" as the level at which the supervisor steps in, "deposit outflow" as policies surrendered within 12 months, and "asset quality" as reserve adequacy. Bank measures (bad loans, LCR, NSFR, uninsured deposits, held-to-maturity losses, the loan book's age) do not apply to an insurer, so their caps never fire for one. Its own two caps are in the Score-Cap table.
 
 ---
 
@@ -284,9 +285,9 @@ When data is missing or weak, these hard caps override an agent's own scoring. T
 | Revolver exists but availability unknown (borrowing base) | Liquidity runway max 60 |
 | Covenant headroom relies on assumed covenant-EBITDA addbacks | Covenant headroom max 60 |
 | HoldCo has material debt but upstreaming constraints unclear | Solvency strength max 70 |
-| *Financial framework:* capital ratio or its requirement not disclosed | Solvency strength and Covenant headroom = "Not assessable"; Overall usefulness max 60 |
+| *Financial framework:* capital ratio or its requirement not disclosed (for a lender with no regulatory ratio: no covenant, support agreement or leverage target disclosed either) | Solvency strength and Covenant headroom = "Not assessable"; Overall usefulness max 60 |
 | *Financial framework:* no bad-loan and provision data (insurer: no reserve-development data) | Solvency strength max 50; Downside resilience = "Not assessable" |
-| *Financial framework, bank or lender:* no LCR / NSFR and no asset-liability maturity table | Liquidity runway max 50 |
+| *Financial framework, bank or lender:* no LCR / NSFR and no asset-liability maturity table (for a lender without deposits: no table of loan repayments due) | Liquidity runway max 50 |
 | *Financial framework, insurer:* no disclosure of liquid assets against policy values that can be surrendered (life) or against claims due within 12 months (non-life) | Liquidity runway max 50 |
 | *Financial framework, bank or lender:* uninsured or short-term funding share not disclosed | Liquidity runway max 65 |
 | *Financial framework, bank or lender:* material held-to-maturity securities with no fair value disclosed | Solvency strength max 70 |

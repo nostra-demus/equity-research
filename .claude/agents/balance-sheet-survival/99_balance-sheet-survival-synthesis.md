@@ -105,8 +105,9 @@ Write this LAST.
   - Insufficient data
 - **Solvency framework:** Standard / Financial / Mixed *(from 00)*
 - **Net leverage (net debt / EBITDA):** *(from 01, with basis; "Not applicable" under Financial)*
-- **Tightest capital ratio vs its all-in requirement:** *(Financial / Mixed only — from 07, with the gap in basis points and in currency)*
-- **Funding that can leave within 30 days vs liquid assets:** *(Financial / Mixed only — from 07)*
+- **Tightest capital ratio vs its all-in requirement:** *(Financial / Mixed only — from 07, with the gap in basis points and in currency; a covenant where no regulator sets a ratio)*
+- **Growth alone:** *(Financial / Mixed only — from 06, the year in which growth uses up the gap with no loss)*
+- **Funding that can leave within 30 days vs liquid assets:** *(Financial / Mixed only — from 07; for a lender without deposits, debt due within 12 months vs loan repayments due and committed lines, from 06)*
 - **Liquidity runway:** *(from 03)*
 - **Cash-finance-cost bridge:** *(from 03 — source classification, reported / adjusted FCF / proxy basis, cash finance costs absent from the chosen FCF, and unresolved limits; not a second interest deduction)*
 - **Maturity wall (% within 24 months):** *(from 02)*
@@ -175,9 +176,9 @@ If specialists disagreed on a number or direction, list the disagreement, the so
 | Revolver exists but availability unknown | | Liquidity runway | max 60 |
 | Covenant headroom relies on assumed covenant-EBITDA addbacks | | Covenant headroom | max 60 |
 | HoldCo has material debt but upstreaming constraints unclear | | Solvency strength | max 70 |
-| *Financial:* capital ratio or its requirement not disclosed | | Solvency strength; Covenant headroom | Not assessable; usefulness max 60 |
+| *Financial:* capital ratio or its requirement not disclosed (no regulatory ratio: no covenant, support agreement or leverage target either) | | Solvency strength; Covenant headroom | Not assessable; usefulness max 60 |
 | *Financial:* no bad-loan and provision (or reserve) data | | Solvency strength; Downside resilience | max 50; Not assessable |
-| *Bank or lender:* no LCR / NSFR and no asset-liability maturity table | | Liquidity runway | max 50 |
+| *Bank or lender:* no LCR / NSFR and no asset-liability maturity table (no deposits: no table of loan repayments due) | | Liquidity runway | max 50 |
 | *Insurer:* no liquid assets against surrender values (life) or claims due within 12 months (non-life) | | Liquidity runway | max 50 |
 | *Bank or lender:* uninsured / short-term funding share not disclosed | | Liquidity runway | max 65 |
 | *Bank or lender:* held-to-maturity fair value not disclosed | | Solvency strength | max 70 |

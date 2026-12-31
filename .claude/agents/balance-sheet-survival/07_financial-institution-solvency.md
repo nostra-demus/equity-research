@@ -33,9 +33,9 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/07_financial-institution-solvency.md`, `DATE`
-- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md`, `01_capital-structure-and-leverage.md`, `02_maturity-wall-and-refinancing.md`, `05_off-balance-sheet-and-contingencies.md` (module-local basenames on this line so the reuse-freshness planner reads them; purpose below). Optionally cross-module: `business-model/02_business-identity.md` (business type), `business-model/03_segment-map.md` (loan-book mix), `earnings/01_historical-financials.md` (profit before provisions, multi-year credit cost).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md`, `01_capital-structure-and-leverage.md`, `02_maturity-wall-and-refinancing.md`, `04_coverage-and-covenants.md`, `05_off-balance-sheet-and-contingencies.md` (module-local basenames on this line so the reuse-freshness planner reads them; purpose below). Optionally cross-module: `business-model/02_business-identity.md` (business type), `business-model/03_segment-map.md` (loan-book mix), `earnings/01_historical-financials.md` (profit before provisions, multi-year credit cost).
 
-`00` gives the solvency framework. `01` gives the funding and capital stack. `02` gives market funding due within 12 months. `05` gives undrawn commitments and guarantees. Under **Mixed** their figures belong to the industrial business: never carry one into the finance arm.
+`00` gives the solvency framework. `01` gives the funding and capital stack. `02` gives market funding due within 12 months. `04` gives a lender's borrowing covenants. `05` gives undrawn commitments and guarantees. Under **Mixed** their figures belong to the industrial business: never carry one into the finance arm.
 
 # FRAMEWORK CHECK (do this first — it decides whether you do any work)
 
@@ -63,14 +63,18 @@ A non-English disclosure is read and translated, not logged as a gap (CLAUDE.md 
 
 1. Read the repo root `CLAUDE.md`, then `.claude/agents/balance-sheet-survival/MODULE_RULES.md` (the **Financial-Institution Framework** section above all), and apply both.
 2. Identify the regulator, the accounting standard, and whether figures are consolidated or for the bank / insurer alone. Capital ratios are often published on both. Never put a standalone ratio against a consolidated requirement. **Several regulated entities, no group requirement** (a holding company with banks in several countries): give each regulated entity its own row in Section 1, name the tightest, and show the parent's own free cash as money that could be put in, never as capital already there. Say which share of group loans the tightest entity holds.
-3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert **every** gap into money with that ratio's own denominator: `headroom in currency = (actual ratio − required ratio) × denominator`. The denominator is risk-weighted assets for CET1, Tier 1 and total capital; total exposure for the leverage ratio; the required capital for an insurer's solvency ratio (US risk-based capital: the authorised control level). **The tightest ratio is the one with the smallest gap in money**, not in basis points: one loss hits all of them, and a basis point is worth a different amount on each. That amount is the loss the institution can take before restrictions begin.
+3. **Capital against its requirement.** For each ratio the company must meet, record the actual, the all-in requirement that binds this company (minimum + buffers + any institution-specific add-on), and the gap. Convert **every** gap into money with that ratio's own denominator: `headroom in currency = (actual ratio − required ratio) × denominator`. The denominator is risk-weighted assets for CET1, Tier 1 and total capital; total exposure for the leverage ratio; the required capital for an insurer's solvency ratio (US risk-based capital: the level the ratio is quoted against, company action or authorised control; the first is twice the second, so name it and never set a ratio on one against a requirement on the other). **The tightest ratio is the one with the smallest gap in money**, not in basis points: one loss hits all of them, and a basis point is worth a different amount on each. That amount is the loss the institution can take before restrictions begin.
+   **No regulator sets a capital ratio** (most captive finance arms, many leasing and finance companies): the binding requirement is what its lenders and its parent agreed. Take, in this order, the financial covenants in its credit agreements, the support agreement with the parent (minimum net worth, minimum coverage, what the parent must pay and when), then its own published leverage target, labelled as a target. If it has none of the three, say "no binding capital requirement disclosed", show equity ÷ total assets and the loss that would use up the equity, and apply the cap for an undisclosed requirement.
+   **Turn a ceiling round before using the formula.** The formula is for a minimum. A maximum debt ÷ net worth of 10 to 1 is a minimum net worth ÷ debt of 10%: gap in currency = net worth − (debt ÷ limit), on the covenant's own definition of net worth. Putting the debt multiple itself into the formula gives nonsense (Caterpillar Financial, end of 2025: a real gap of $0.7bn reads as $60bn).
+   **An interest-coverage covenant is a limit on one year's profit, not on capital.** Its gap in currency is `(actual − minimum) × interest expense`, the fall in yearly pre-tax profit before interest that trips it. Give it its own row and compare it with the capital gap: at a finance arm it can bind first.
 4. **Earnings that absorb losses first.** Pre-provision profit (income before bad-loan charges and tax) is the first line of defence. State it for the latest year and as a share of loans.
 5. **Asset quality.** Bad loans gross and net, the share covered by provisions, the yearly loss rate against its worst year on record, restructured or modified loans, early-stage arrears, the largest sector and single-name exposures, and how much of the book is less than two years old. A bad-loan ratio that falls because the book grew fast is not an improvement: test it against the older loans where vintage data exists, and say when it does not.
 6. **Losses not yet in the accounts.** Compare held-to-maturity securities and fixed-rate loans at cost with their disclosed fair value. Show the tightest capital ratio again after deducting the full unrealised loss, net of tax. Under some regimes unrealised losses on available-for-sale securities are also left out of the regulatory ratio: state the regime's treatment and deduct those too if excluded.
-7. **Funding that can leave.** Split funding into insured deposits, uninsured deposits, and market funding due within 12 months (from `02`; under Mixed, from the arm's own debt note). State the ten largest depositors' share if disclosed. Compare the part that can leave quickly with liquid assets that can be sold or pledged without a loss. Record LCR and NSFR against their requirement. For a non-bank lender use the asset-liability maturity table: cumulative gap at one, three, six and twelve months.
+7. **Funding that can leave.** Split funding into insured deposits, uninsured deposits, and market funding due within 12 months (from `02`; under Mixed, from the arm's own debt note). State the ten largest depositors' share if disclosed. Compare the part that can leave quickly with liquid assets that can be sold or pledged without a loss. Record LCR and NSFR against their requirement. For a non-bank lender use the asset-liability maturity table: cumulative gap at one, three, six and twelve months. Where it has no deposits, what pays its maturing debt is its own loan collections: give the loan repayments contractually due within 12 months, and its undrawn committed facilities with their expiry and their covenants, beside the debt due in the same 12 months.
 8. **Rate exposure.** The disclosed effect of a rate move on net interest income and on the economic value of equity, with the size of move the company used.
-9. **Insurers: replace steps 5 to 8** with the combined ratio, five-year reserve development (did earlier years' claims cost more than first booked?), the solvency ratio and its disclosed sensitivities, catastrophe exposure after reinsurance against capital, reinsurer concentration, asset-liability duration gap, and for life business the surrender risk and guaranteed rates against the yield earned.
-10. **Hand over the baseline** (Section 6) with every figure on one basis, so `06` can stress it without re-deriving anything.
+9. **Insurers: replace steps 5 to 8** with the combined ratio, five-year reserve development (did earlier years' claims cost more than first booked?), the solvency ratio and its disclosed sensitivities, catastrophe exposure after reinsurance against capital, reinsurer concentration, asset-liability duration gap, and for life business the surrender risk and guaranteed rates against the yield earned. Three things decide whether the read is right. (a) Take sensitivities in the sizes the company publishes, and for the legal entity they belong to; do not convert them to another size. (b) An insurer that writes no catastrophe lines (health, credit, many life books) still has a worst year: use its largest yearly loss or claims jump on record, as a share of that year's earned premium, applied to today's premium. An amount from a year when the company was a third of its size hides the risk. (c) Under Solvency II the requirement (SCR) and the level at which the supervisor steps in (MCR) are two ratios with different denominators and different eligible capital: record both.
+10. **Growth can use up the gap with no loss at all.** Grow the tightest ratio's denominator at its latest yearly rate, add last year's retained profit to the capital, and state the year in which the ratio reaches its requirement. If that is within three years, the institution needs new capital or slower growth to keep going, and Section 8 must say so.
+11. **Hand over the baseline** (Section 6) with every figure on one basis, so `06` can stress it without re-deriving anything.
 
 Do every calculation with an executed Bash / Python snippet and show the command and its result.
 
@@ -98,9 +102,12 @@ State in one line: framework (Financial / Mixed), regulator, accounting standard
 | Total capital | | | | | | | |
 | Leverage ratio (Tier 1 ÷ total exposure, not risk-weighted) | | | | | | | |
 | Insurer: solvency ratio | | | | | | | |
+| Lender with no regulatory ratio: net worth ÷ debt (the leverage covenant turned round) | | | | | | | |
+| Interest-coverage covenant (gap in one year's profit) | | | | | | | |
 
 - **Tightest ratio:** {name}, {gap in currency}, {gap in basis points}. This is the number the rest of the module uses.
 - **Three-year direction**, and why it moved (profit kept, payouts, growth in risk-weighted assets, new shares, rule change).
+- **Growth alone:** at {x}% yearly growth in the denominator and {amount} of retained profit, the tightest ratio reaches its requirement in {year / not within five years}.
 - **Tightest ratio after unrealised losses** (Section 3).
 
 ## 2. Asset Quality
@@ -142,6 +149,8 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Liquid assets ÷ funding that can leave within 30 days | | n/a | |
 | Loans ÷ deposits | | n/a | |
 | Share of the last 12 months' loan growth paid for by new deposits | | n/a | |
+| Lender without deposits: loan repayments contractually due within 12 months | | n/a | |
+| Lender without deposits: undrawn committed facilities (expiry; which covenants must be met to draw) | | n/a | |
 
 ## 5. Rate Exposure
 
@@ -165,6 +174,9 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Uninsured deposits | | | |
 | Market funding due within 12 months | | | |
 | Undrawn commitments that cannot be cancelled (`05`) | | | |
+| Lender without deposits: loan repayments due within 12 months; undrawn committed facilities and the covenants attached | | | |
+| Interest-coverage covenant: actual, minimum, yearly interest expense | | | |
+| Yearly growth in the tightest ratio's denominator, and retained profit | | | |
 | Deferred tax assets that depend on future profits, and how much already comes out of core capital | | | |
 
 **Insurer: use this table instead.** The bank rows above do not apply to an insurer: leave them out. They are not missing and trigger no cap.
@@ -172,14 +184,15 @@ Two or three sentences: is the book getting better or worse once growth is taken
 | Input | Value | Basis | Source |
 |---|---:|---|---|
 | Solvency ratio, actual | | | |
-| Its requirement / the level at which the supervisor steps in | | | |
+| Its requirement / the level at which the supervisor steps in (with that level's own denominator and eligible capital, where they differ) | | | |
 | Capital held; required capital (the ratio's denominator) | | | |
 | Operating profit before catastrophe losses and prior-year reserve changes, latest year | | | |
-| Largest catastrophe loss after reinsurance: disclosed one-in-100 or one-in-200-year figure, else the worst year on record (say which) | | | |
+| Largest catastrophe loss after reinsurance: disclosed one-in-100 or one-in-200-year figure, else the worst year on record (say which); an insurer without catastrophe lines: its worst yearly loss as % of earned premium, and today's earned premium | | | |
 | Worst yearly reserve strengthening on record, as % of opening reserves, and today's reserves | | | |
-| Equities and other risk assets held; disclosed effect of a 25% equity fall on capital | | | |
+| Equities and other risk assets held; disclosed effect of an equity fall on the solvency ratio (with the size of fall the company used) | | | |
 | Disclosed effect of wider credit spreads and of a rate move on the solvency ratio (with the size of move) | | | |
 | Reinsurance recoverable from the largest reinsurer | | | |
+| Yearly growth in required capital, and retained profit | | | |
 | Policy value that can be surrendered (life) or claims expected to be paid (non-life) within 12 months, and liquid assets after pledged amounts | | | |
 | Deferred tax assets that depend on future profits, and how much already comes out of capital | | | |
 
@@ -187,7 +200,7 @@ Mark every blank "Not proven from available data" and name the cap it triggers. 
 
 ## 7. Mixed framework only: the Finance Arm and Its Parent
 
-Does the parent guarantee the finance arm's debt, or promise to keep it at a set equity or coverage level? What share of the parent's sales does the arm finance? Would the parent have to add capital if the arm's losses doubled?
+Does the parent guarantee the finance arm's debt, or promise to keep it at a set equity or coverage level? What share of the parent's sales does the arm finance? Would the parent have to add capital if the arm's losses doubled? Can the arm draw on the parent's credit facility, and does a covenant breach by one stop the other from drawing? What has the arm lent to or borrowed from the parent?
 
 ## 8. Read
 
@@ -204,7 +217,10 @@ Three or four blunt sentences: how much loss the institution can take before res
 - [ ] The ratio is also shown after unrealised losses, or the missing fair value is named and capped.
 - [ ] Bad-loan improvement was tested against loan growth.
 - [ ] Insured and uninsured deposits are separated, or the gap is named and capped.
-- [ ] No debt ÷ EBITDA, interest coverage or free-cash-flow runway appears anywhere.
+- [ ] No debt ÷ EBITDA or free-cash-flow runway appears anywhere, and no interest coverage except a covenant that is written on it.
+- [ ] A ratio with a maximum was turned round before its gap was computed. A finance arm without a regulator was measured against its covenants and support agreement.
+- [ ] A lender without deposits was tested on collections and committed facilities, not on cash alone.
+- [ ] The growth-alone year is stated.
 - [ ] For an insurer, reserve development covers several accident years, not one combined ratio.
 - [ ] Section 6 is complete, on one basis, with each blank named.
 - [ ] No probability, no fair value, no rating.

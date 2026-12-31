@@ -74,13 +74,13 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 
 **Under the Financial framework (bank, insurer, balance-sheet lender) use this rule instead.** A missing debt note, covenant or EBITDA figure is not a gap here.
 
-- **Sufficient:** a recent balance sheet AND the capital ratios with the requirement they are measured against AND asset quality (bad loans and provisions; for an insurer, claims reserves and their development) AND a funding or liquidity read (deposit mix, LCR / NSFR, or the asset-liability maturity table; for an insurer, liquid assets against surrender values or claims due).
+- **Sufficient:** a recent balance sheet AND the capital ratios with the requirement they are measured against (a lender with no regulatory ratio: its credit-agreement covenants, the parent's support agreement or its own leverage target) AND asset quality (bad loans and provisions; for an insurer, claims reserves and their development) AND a funding or liquidity read (deposit mix, LCR / NSFR, or the asset-liability maturity table; for a lender without deposits, loan repayments due against debt due; for an insurer, liquid assets against surrender values or claims due).
 - **Partial:** the balance sheet is present with capital OR asset quality, but one or more of the four is missing. State which *Financial framework* caps from `MODULE_RULES.md` will apply.
 - **Insufficient:** no balance sheet, or neither capital against its requirement nor asset quality is disclosed anywhere in the pool. The business type alone never produces this verdict.
 
 Capital, liquidity and asset-quality data usually sit OUTSIDE the financial statements: Pillar 3 / Basel disclosures, the capital-adequacy note, the results presentation or supplement, a US bank's FR Y-9C or call report, an insurer's solvency report. Look there, and name the document to add, before calling any of them missing.
 
-Under the **Mixed** framework apply the standard rule to the industrial business and list the finance arm's capital, asset-quality and funding data separately.
+Under the **Mixed** framework apply the standard rule to the industrial business and list the finance arm's capital, asset-quality and funding data separately. Many arms publish accounts of their own, apart from the parent's (Caterpillar Financial and John Deere Capital each file their own 10-K). If the pool holds only the parent's, name the arm's own report as the document to add.
 
 # REPORT STRUCTURE
 
