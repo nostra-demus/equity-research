@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:15:46Z",
+  "generated_at": "2026-12-31T06:19:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1535,6 +1535,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-339",
+      "headline": "Copper surges as Trump imposes 15% tariff and signs Chinese car ban into law",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/markets/2026/12/31/copper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law/",
+      "source_name": "The National — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T06:00:44Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The imposition of a 15% tariff on copper and a ban on Chinese cars constitutes a major trade shock affecting global supply chains and commodity pricing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The imposition of a 15% tariff on copper and a ban on Chinese cars constitutes a major trade shock affecting global supply chains and commodity pricing.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-322",
       "headline": "Trump imposes 15% tariff on refined copper imports from January 1",
       "headline_en": null,
@@ -1838,49 +1882,6 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-190",
-      "headline": "Trump Signs Bill Banning Chinese Cars From US, Reuters Says",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-signs-bill-banning-chinese-cars-from-us-reuters-says",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:59:17Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "A US ban on Chinese cars is a major trade barrier that will significantly impact the automotive sector and bilateral trade relations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A US ban on Chinese cars is a major trade barrier that will significantly impact the automotive sector and bilateral trade relations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -375554,9 +375555,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4108,
-    "news_picked_today": 416,
-    "news_dropped_today": 2812
+    "news_seen_today": 4865,
+    "news_picked_today": 421,
+    "news_dropped_today": 3564
   },
   "book_momentum": {
     "live_count": 8,
