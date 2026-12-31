@@ -19,6 +19,8 @@ import { LINK_KINDS, type LinkKind, type MoreId, type ScreenCompany, type Screen
 import { HYPE_PHASE_LABEL, type InvestorTheme, type ThemeSource } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
 import { ScreenData } from './ScreenData'
+import { ImpactCard, ImpactHead } from './ThemeImpact'
+import { readImpact } from '../../../../shared/theme-impact'
 import './screenpanel.css'
 
 type Loaded = Extract<ThemeScreenRead, { state: 'ok' }>
@@ -266,6 +268,7 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const choices = toAdd(settings)
   /** Its only source is closed, and nobody here has a number for it: there is nothing to filter. */
   const shut = ({ id, rule, level }: Step) => rule.source === NONE_NOW && !!level && !data.companies.some((c) => level.at(c) !== null || c.more?.old?.[id as MoreId])
+  const impact = readImpact(data.impact)
   const funnel = (
     <>
       {theme.hype_cycle && (
@@ -274,6 +277,7 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
           {curve && <div className="screen__curve"><HypeMiniCurve hype={theme.hype_cycle} /></div>}
         </div>
       )}
+      {impact && <ImpactHead impact={impact} companies={data.companies} />}
       <div className="screen__cols" aria-hidden><span>Filter</span><span>Keeps</span><span>Left</span><span>Removed</span></div>
       <ol className="screen__funnel" aria-label="Which companies">{rowsOf(whom)}</ol>
       <ol className="screen__funnel screen__funnel--tests" aria-label="Filters">{rowsOf((s) => !whom(s))}</ol>
@@ -719,6 +723,7 @@ function Detail({ c, data, sources, settings }: { c: ScreenCompany; data: Loaded
   const research = useOpenResearch()(c.ticker)
   const google = googleFinance(c)
   const price = sharePrice(c)
+  const impact = readImpact(data.impact)
   return (
     <div className="screen__detail">
       {price && <p className="screen__price"><b>{price.price}</b> <span className="screen__from">{price.source}</span>{price.other && <> <span className="screen__differs">{price.other}</span></>}</p>}
@@ -727,6 +732,7 @@ function Detail({ c, data, sources, settings }: { c: ScreenCompany; data: Loaded
         {research && <button type="button" className="btn" onClick={research}>Open research ▸</button>}
       </div>
       <Places c={c} data={data} sources={sources} />
+      {impact && <ImpactCard impact={impact} c={c} />}
       <dl className="screen__answers">
         {answersFor(c, settings, data.news).map((a) => ({ ...a, sign: a.mixed && a.verdict !== 'fail' ? 'mixed' as const : a.verdict })).map((a) => (
           <div key={a.id}>

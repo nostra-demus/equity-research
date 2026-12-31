@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme-impact/v1",
+  "title": "Theme impact map",
+  "description": "What a price behind a theme is worth in the numbers of a company, by a rule on a page somebody opened (frameworks/screener/THEME_BOARD.md section 12). Checked by scripts/validate_impact_map.py. The forecasts are not in this file: they are read from the board named in outlook_board.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of", "outlook_board", "drivers", "themes", "companies", "looked"],
+  "$defs": {
+    "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "publisher", "published", "opened"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "publisher": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "published": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "null: the page gives no date we read." },
+        "opened": { "$ref": "#/$defs/day" },
+        "place": { "type": "string", "minLength": 1, "maxLength": 60 }
+      }
+    },
+    "tickers": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9.-]{0,14}$" }, "description": "The same company on every market our numbers cover." }
+  },
+  "properties": {
+    "schema_version": { "const": "theme-impact/v1" },
+    "as_of": { "$ref": "#/$defs/day" },
+    "outlook_board": { "type": "string", "pattern": "^[a-z][a-z0-9-]*/themes/board\\.json$", "description": "The published board whose price_outlook rows hold the forecasts." },
+    "drivers": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "commodity", "unit", "period", "past"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "commodity": { "type": "string", "minLength": 1, "description": "The price_outlook row's own name, letter for letter." },
+          "unit": { "type": "string", "minLength": 1, "description": "The row's own unit. A row in another unit is refused." },
+          "period": { "type": "string", "pattern": "^\\d{4} average$", "description": "Only forecasts of this average are used. A price at one point in time is no year." },
+          "units": { "type": "object", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }, "description": "Other units a company's rule is written in: how many of them are in one of the driver's. A barrel is 42 gallons." },
+          "past": {
+            "type": "array", "minItems": 1,
+            "description": "The average price of the last four reported quarters, in one or more pieces that follow each other.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["period", "from", "to", "value", "source"],
+              "properties": {
+                "period": { "type": "string", "minLength": 1 },
+                "from": { "$ref": "#/$defs/day" },
+                "to": { "$ref": "#/$defs/day" },
+                "value": { "type": "number", "exclusiveMinimum": 0 },
+                "source": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["url", "publisher", "published", "opened"],
+                  "properties": {
+                    "url": { "type": "string", "pattern": "^https://" },
+                    "publisher": { "type": "string", "minLength": 1, "maxLength": 120 },
+                    "published": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+                    "opened": { "$ref": "#/$defs/day" },
+                    "place": { "type": "string", "minLength": 1, "maxLength": 60 },
+                    "stated": {
+                      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+                      "description": "The page's own number, where it is in another unit.",
+                      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "type": "string" } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "themes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["theme_id"],
+        "properties": {
+          "theme_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "driver": { "type": "string" },
+          "direction": { "enum": ["up", "down"], "description": "Which way the price goes from today if the theme plays out." },
+          "none": { "type": "string", "minLength": 1, "maxLength": 240, "description": "Why no number can be given, where somebody looked." },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tickers", "name", "driver", "metric", "basis", "by", "year", "rule", "says", "gap", "source"],
+        "properties": {
+          "tickers": { "$ref": "#/$defs/tickers" },
+          "name": { "type": "string", "minLength": 1 },
+          "driver": { "type": "string" },
+          "metric": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The figure the rule moves, in the company's words where they are plain." },
+          "basis": { "enum": ["after_tax", "ebitda", "revenue", "cost", "not_stated"] },
+          "by": { "enum": ["company", "our_sum"], "description": "our_sum: an amount from the page times the price change." },
+          "year": { "type": "string", "pattern": "^\\d{4}( to \\d{4})?$", "description": "The year whose volumes the rule is written for." },
+          "rule": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["effect_m", "currency", "moves"],
+            "properties": {
+              "per": { "type": "number", "exclusiveMinimum": 0 },
+              "unit": { "type": "string", "minLength": 1 },
+              "per_pct": { "type": "number", "exclusiveMinimum": 0, "description": "Where the rule is for a change in percent." },
+              "effect_m": { "type": "number", "exclusiveMinimum": 0, "description": "In millions of `currency`, for a whole year." },
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "moves": { "enum": ["with", "against"], "description": "with: a higher price raises the figure." }
+            }
+          },
+          "amount": {
+            "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+            "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "type": "string", "pattern": "^million " } }
+          },
+          "outlook": {
+            "type": "object", "additionalProperties": false, "required": ["value_m", "period"],
+            "description": "The company's own outlook for the figure the rule moves.",
+            "properties": { "value_m": { "type": "number", "exclusiveMinimum": 0 }, "period": { "type": "string", "pattern": "^\\d{4}$" } }
+          },
+          "assumes": { "type": "string", "minLength": 1, "maxLength": 120, "description": "What ties the driver to the price the rule is written for, where they are not the same price." },
+          "says": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "gap": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "looked": {
+      "type": "array",
+      "description": "Companies whose pages were opened and hold no rule that can be used. Not the same as nobody having looked.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tickers", "name", "driver", "why", "source"],
+        "properties": {
+          "tickers": { "$ref": "#/$defs/tickers" },
+          "name": { "type": "string", "minLength": 1 },
+          "driver": { "type": "string" },
+          "why": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    }
+  }
+}

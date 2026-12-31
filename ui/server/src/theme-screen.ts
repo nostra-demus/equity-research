@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify'
 import { REPO_ROOT } from './config'
 import { barsPrograms } from './news/sources/approved-domains'
-import { swarmById } from './swarms'
+import { listSwarms, swarmById } from './swarms'
 import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
 import type { Listed, SourceStatus } from './source-store'
@@ -10,10 +10,12 @@ import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model
 import type { WindowNews } from './universe-events'
 import type { SourceStatusRow } from '../../shared/source-status'
 import type { InvestorTheme } from '../../shared/theme-board'
+import type { ScreenImpact } from '../../shared/theme-impact'
 import { CLAIM_BY, LINK_KINDS, newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type SharePriceNow, type SourceId, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
 import { newestPrice, type PriceFeed, type SharePrices } from './share-prices'
 import { insiderTrades, type InsiderTrades, type SecInsiders } from './sec-insiders'
+import { parseImpactMap, themeImpact } from './theme-impact'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
@@ -517,6 +519,18 @@ const newsRow = (news: ScreenNewsRead): SourceStatusRow => ({ id: 'news', name: 
 const FINVIZ_ROW: SourceStatusRow = { id: 'finviz', name: 'Finviz', url: barsPrograms('finviz.com')!, state: 'not_used',
   reason: 'Its rules bar programs, so nothing is asked there. Forecasts for next year, price targets, short interest and insider holdings have no other source here yet.' }
 
+/** What the theme would do to the companies' own numbers (theme-impact.ts). A swarm that declares no such map sends none.
+ *  The forecasts are on the themes board of whichever swarm publishes the file the map names. */
+function impactFor(rel: string | undefined, repoRoot: string, theme: InvestorTheme, companies: ScreenCompany[]): ScreenImpact | undefined {
+  if (!rel) return undefined
+  const file = readRepoJson(repoRoot, rel, MAX_MAP_BYTES)
+  const map = file.kind === 'ok' ? parseImpactMap(file.value) : null
+  if (!map) return { state: 'none', why: file.kind === 'missing' ? 'No company rules are published yet' : 'The company rules could not be read' }
+  const publisher = listSwarms().find((s) => s.themeBoard?.path === map.outlook_board)
+  const outlook = publisher ? readThemeBoard(publisher, repoRoot) : null
+  return themeImpact(map, outlook?.state === 'ok' ? outlook.board : null, theme, companies, sameCompany)
+}
+
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
@@ -584,6 +598,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     if (!kept?.scope.total) return (kept?.failed || broken ? { state: 'unavailable', retry_at: kept?.failed?.retry_at ?? null } : { state: 'loading' }) satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
+    const impact = impactFor(swarm.themeBoard.impact, repoRoot, theme, built.companies)
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)
     for (const c of built.companies) c.ai_undercut ||= undercut.has(c.ticker)
     const news = newsNow(kept); const aged = news.state !== kept.news.state
@@ -592,6 +607,6 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
       for (const kind of ['contracts', 'red_flags', 'legal', 'capacity'] as const) if (!c[kind]?.length) c[kind] = null
       if (['positive', null].includes(newsSays(c.guidance))) c.guidance = null
     }
-    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
+    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news, undercut_by: undercutBy(board.board, parsed.map), ...(impact ? { impact } : {}) } satisfies ThemeScreenRead
   })
 }
