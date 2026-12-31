@@ -189,6 +189,9 @@ try {
   assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, status.retry_at, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA (HTTP 429).', new Date(clock + 6 * 3_600_000).toISOString(), second.retrieved_at])
   down = null; fault = 'HTTP 503'; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
   const fifth = (await run())!; assert.deepEqual([status.state, status.whole, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', true, null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8')); fs.writeFileSync(file, JSON.stringify({ ...saved, held: { ...saved.held, list: 'before a share was added' } })); clock += 24 * 3_600_000; asked.length = 0
+  const again = (await run())!
+  assert.deepEqual([asked.filter((u) => /nport\.zip$/.test(u)).length, again.held.shares[SU].prices.length], [3, 4], 'a longer list of shares: the files are read again for the new ones, and nothing is lost')
   console.warn = warn
   fs.writeFileSync(file, '{"version":1}'); down = /h10/; console.warn = () => {}
   assert.equal(await run(), null, 'a damaged file is not used'); console.warn = warn

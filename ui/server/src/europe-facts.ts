@@ -1,11 +1,13 @@
+import { createHash } from 'node:crypto'
 import { EUROPE_COMPANIES } from './europe-companies'
 import { DOLLAR, inDollars, type InDollars } from './fed-rates'
+import { KOREA } from './korea-companies'
 import { moduleWorker } from './module-worker'
 import { CLOSES_PAGE, closeFiles, marketSymbol, readCloses, secDate, splitIn, zipLinks, type Close, type Share } from './sec-market'
 import { createSourceStore, fetchSecText, type Source, type SourceDeps } from './source-store'
 import { fetchText } from './taiwan-facts'
 import type { HomeCompany } from './theme-screen'
-import type { MoreId, ScreenMore, ScreenSource } from '../../shared/theme-screen'
+import type { MoreId, ScreenMore, ScreenSource, SourceId } from '../../shared/theme-screen'
 import { zipTable } from './zip-lines'
 
 // The larger listed companies of the UK and thirteen countries of the EU and Norway. No European exchange lets a program
@@ -223,8 +225,8 @@ export interface EuropeFacts {
   version: 1
   retrieved_at: string
   full_at?: string
-  /** By ISIN. `sets`: the files that are in it. */
-  held: { sets: string[]; shares: Record<string, HeldShare> }
+  /** By ISIN, South Korea's shares too: the files are too large to be read twice. `sets`: the files that are in it, read for the shares of `list`. */
+  held: { sets: string[]; list?: string; shares: Record<string, HeldShare> }
   /** The closes of the US certificates, by their ticker. */
   certificates: { files: string[]; closes: Record<string, Close[]> }
   /** By the company's number in the world register. */
@@ -235,6 +237,45 @@ export interface EuropeFacts {
 }
 const NO_PRICE = 'no price'
 type Parts = Pick<EuropeFacts, 'held' | 'certificates' | 'accounts'>
+
+/** One company from a year's accounts and a price in dollars, or why it is left out. */
+export function companyFrom(c: Omit<EuropeCompany, 'isin'> & { country: string; exchange: string }, book: Book, price: { day: string; usd: number; from: SourceId }, rate: InDollars, page: string): HomeCompany | string {
+  if (!book.shares || !book.profit) return 'no profit per share in the report'
+  const usd = rate.on(Date.parse(price.day)); const end = Date.parse(book.end)
+  const size = price.usd * book.shares / 1e6
+  const pe = size * 1e6 / (book.profit.now * usd)
+  // A profit per share in pence where the report says pounds makes the company a hundred times too small, and the same
+  // slip the other way round a hundred times too large.
+  if (Math.abs(pe) < 1.5 || Math.abs(pe) > 300 && size * 1e6 > 50 * Math.abs(book.equity?.now ?? 0) * usd) return 'profit per share does not fit the price'
+  if (size < FLOOR_MUSD) return 'under $2bn'
+  const financial = /^(Banks|Insurance|Capital Markets|Credit Services|Asset Management|Financial)/.test(c.industry); const trust = c.industry.startsWith('REIT')
+  // What a bank or an insurer calls sales differs from one to the next, so they have none here, as in Taiwan.
+  const { sales, profit, equity, later } = book
+  const sold = !/^(Banks|Insurance)/.test(c.industry) && sales && sales.now > 0 ? sales : undefined
+  const of = (part: Year | undefined) => (part && sold ? round(part.now / sold.now * 100) : null)
+  const invested = !equity || equity.now <= 0 ? null : financial ? equity.now : later ? equity.now + later.now : null
+  const growth = sold?.prior && sold.prior > 0 ? round((sold.now / sold.prior - 1) * 100) : null
+  const back = invested ? round(profit.now / invested * 100) : null
+  const earned = !trust && profit.now > 0 ? round(pe, 2) : null
+  const filed: ScreenSource = { from: 'annual', at: book.end }
+  const margin = of(book.gross)
+  // For the filters a reader can add, by the same rules as a US company's: neither debt nor cash flow for a bank or an insurer.
+  const values: ScreenMore['values'] = {}
+  const put = (id: MoreId, v: number | null, places = 1) => { if (v !== null && Number.isFinite(v)) values[id] = round(v, places) }
+  const yielded = (cash: number) => cash * usd / (size * 1e6) * 100
+  put('operating_margin', of(book.operating))
+  if (book.dividends) put('dividend', yielded(Math.abs(book.dividends.now)))
+  if (!financial && book.debt && equity && equity.now > 0) put('debt', book.debt.now / equity.now, 2)
+  if (!financial && book.cash && book.capex) put('cash_yield', yielded(book.cash.now - Math.abs(book.capex.now)))
+  return {
+    ticker: c.ticker, name: c.name, industry: c.industry, country: c.country, exchange: c.exchange, ...(c.us ? { us_ticker: c.us } : {}),
+    sources: { size: { from: price.from, at: price.day }, ...(sold ? { sales: filed } : {}), ...(growth !== null ? { growth: filed } : {}), ...(back !== null ? { return: filed } : {}), ...(margin !== null ? { margin: filed } : {}), ...(earned !== null ? { earnings: filed } : {}) },
+    market_cap_musd: size, sales_musd: sold ? round(sold.now * rate.over(Date.parse(book.start), end + DAY_MS) / 1e6, 0) : null, sales_growth_pct: growth,
+    return_pct: back, return_basis: financial ? 'equity' : 'capital', gross_margin_pct: margin, net_margin_pct: of(profit),
+    filing: { end: book.end, url: page }, ...(Object.keys(values).length ? { more: { from: 'annual' as const, at: book.end, values } } : {}),
+    trailing_pe: earned, loss_making: !trust && profit.now < 0, price_to_sales: sold ? round(size * 1e6 / (sold.now * usd), 2) : null,
+  }
+}
 
 export function europeCompanies({ held, certificates, accounts }: Parts, rates: Record<string, InDollars>, now: number, list = EUROPE): Pick<EuropeFacts, 'companies' | 'left_out'> {
   const left_out: Record<string, string> = {}
@@ -256,41 +297,9 @@ export function europeCompanies({ held, certificates, accounts }: Parts, rates: 
     const known = share.prices.findLastIndex(([d]) => d <= out_at)
     const price = priceNow(share, c.us ? certificates.closes[marketSymbol(c.us)] : undefined)
     if (jumped(share.prices.slice(Math.max(known, 0)), 1.6) || price.jumped && out_at > price.day) return out('price jumped like a split')
-    const usd = rate.on(Date.parse(price.day))
-    const size = price.usd * book.shares / 1e6
-    const pe = size * 1e6 / (book.profit.now * usd)
-    // A profit per share in pence where the report says pounds makes the company a hundred times too small, and the same
-    // slip the other way round a hundred times too large.
-    if (Math.abs(pe) < 1.5 || Math.abs(pe) > 300 && size * 1e6 > 50 * Math.abs(book.equity?.now ?? 0) * usd) return out('profit per share does not fit the price')
-    if (size < FLOOR_MUSD) return out('under $2bn')
     const [country, exchange] = MARKET[c.ticker.slice(c.ticker.lastIndexOf('.') + 1)]
-    const financial = /^(Banks|Insurance|Capital Markets|Credit Services|Asset Management|Financial)/.test(c.industry); const trust = c.industry.startsWith('REIT')
-    // What a bank or an insurer calls sales differs from one to the next, so they have none here, as in Taiwan.
-    const { sales, profit, equity, later } = book
-    const sold = !/^(Banks|Insurance)/.test(c.industry) && sales && sales.now > 0 ? sales : undefined
-    const of = (part: Year | undefined) => (part && sold ? round(part.now / sold.now * 100) : null)
-    const invested = !equity || equity.now <= 0 ? null : financial ? equity.now : later ? equity.now + later.now : null
-    const growth = sold?.prior && sold.prior > 0 ? round((sold.now / sold.prior - 1) * 100) : null
-    const back = invested ? round(profit.now / invested * 100) : null
-    const earned = !trust && profit.now > 0 ? round(pe, 2) : null
-    const filed: ScreenSource = { from: 'annual', at: book.end }
-    const margin = of(book.gross)
-    // For the filters a reader can add, by the same rules as a US company's: neither debt nor cash flow for a bank or an insurer.
-    const values: ScreenMore['values'] = {}
-    const put = (id: MoreId, v: number | null, places = 1) => { if (v !== null && Number.isFinite(v)) values[id] = round(v, places) }
-    const yielded = (cash: number) => cash * usd / (size * 1e6) * 100
-    put('operating_margin', of(book.operating))
-    if (book.dividends) put('dividend', yielded(Math.abs(book.dividends.now)))
-    if (!financial && book.debt && equity && equity.now > 0) put('debt', book.debt.now / equity.now, 2)
-    if (!financial && book.cash && book.capex) put('cash_yield', yielded(book.cash.now - Math.abs(book.capex.now)))
-    return [{
-      ticker: c.ticker, name: c.name, industry: c.industry, country, exchange, ...(c.us ? { us_ticker: c.us } : {}),
-      sources: { size: { from: price.from, at: price.day }, ...(sold ? { sales: filed } : {}), ...(growth !== null ? { growth: filed } : {}), ...(back !== null ? { return: filed } : {}), ...(margin !== null ? { margin: filed } : {}), ...(earned !== null ? { earnings: filed } : {}) },
-      market_cap_musd: size, sales_musd: sold ? round(sold.now * rate.over(Date.parse(book.start), end + DAY_MS) / 1e6, 0) : null, sales_growth_pct: growth,
-      return_pct: back, return_basis: financial ? 'equity' : 'capital', gross_margin_pct: margin, net_margin_pct: of(profit),
-      filing: { end: book.end, url: account.page }, ...(Object.keys(values).length ? { more: { from: 'annual' as const, at: book.end, values } } : {}),
-      trailing_pe: earned, loss_making: !trust && profit.now < 0, price_to_sales: sold ? round(size * 1e6 / (sold.now * usd), 2) : null,
-    }]
+    const made = companyFrom({ ...c, country, exchange }, book, price, rate, account.page)
+    return typeof made === 'string' ? out(made) : [made]
   })
   return { companies, left_out }
 }
@@ -319,7 +328,10 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   await part('prices', 'fund reports', async () => {
     const sets = holdingSets(await source.text(FUND_HOLDINGS_PAGE)).slice(-FIRST_SETS)
     if (!sets.length) throw new Error('the SEC page lists no file.')
-    const wanted = new Set(EUROPE.map((c) => c.isin))
+    const wanted = new Set([...EUROPE, ...KOREA].flatMap((c) => c.isin ?? []))
+    // A share that is new on our list is in files that were read before it was, so they are read again.
+    const list = createHash('sha256').update([...wanted].sort().join()).digest('hex').slice(0, 12)
+    if (held.list !== list) Object.assign(held, { list, sets: [] })
     for (const url of sets.filter((s) => !held.sets.includes(s))) {
       source.step(`fund reports, ${sets.indexOf(url) + 1} of ${sets.length}`)
       const read = await source.file(url, (file) => readHoldings(file, wanted, source.check))
@@ -332,7 +344,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
       await keep(facts())
     }
   })
-  if (!held.sets.length) throw new Error('no fund report was read.')
+  if (!Object.keys(held.shares).length) throw new Error('no fund report was read.')
 
   // The certificates' closes, from the funds' last days on.
   await part('prices', 'certificate prices', async () => {
