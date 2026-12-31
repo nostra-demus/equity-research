@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:23:26Z",
+  "generated_at": "2026-12-31T13:32:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-668",
@@ -337,6 +337,61 @@
           "name": "Raymond Limited",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-669",
+      "headline": "From $3.4 Billion To Third Straight Revenue Fall: Unacademy’s FY26 Numbers Before UpGrad Takeover",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/from-3-4-billion-to-third-straight-revenue-fall-unacademy-s-fy26-numbers-before-upgrad-takeover-12535079#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T13:13:22Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Unacademy reported a third consecutive revenue decline alongside a $3.4 billion valuation figure prior to its acquisition by UpGrad.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Unacademy reported a third consecutive revenue decline alongside a $3.4 billion valuation figure prior to its acquisition by UpGrad.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unacademy",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "UpGrad",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -1945,55 +2000,6 @@
       "companies": [
         {
           "name": "Yes Bank Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-388",
-      "headline": "Prestige Estates Projects Limited: Prestige Estates Projects Limited has informed the Exchange regarding Acquisition of to be incorporated companies",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_3661_WebXMLFile_20261231_120410593.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T06:34:11Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Prestige Estates Projects Limited is acquiring companies to be incorporated, indicating expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Prestige Estates Projects Limited is acquiring companies to be incorporated, indicating expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Prestige Estates Projects Limited",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -375613,9 +375619,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18927,
-    "news_picked_today": 1456,
-    "news_dropped_today": 12047
+    "news_seen_today": 19007,
+    "news_picked_today": 1469,
+    "news_dropped_today": 12114
   },
   "book_momentum": {
     "live_count": 8,
