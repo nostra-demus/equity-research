@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-31T10:21:57Z",
+  "generated_at": "2026-12-31T10:39:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261231-628",
+      "headline": "Nitin Spinners Ltd (532698): Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations. 2015- Commercial Opeartions of Capacity Expansion",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/227d96b9-11eb-48e6-a2e7-631ef26f4718.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T10:29:42Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Nitin Spinners announced the commencement of commercial operations for a capacity expansion project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nitin Spinners announced the commencement of commercial operations for a capacity expansion project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nitin Spinners Ltd",
+          "ticker": "532698",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261231-610",
       "headline": "Viviana Power Tech Limited: Viviana Power Tech Limited has informed the Exchange regarding a press release dated December 31, 2026, titled \"Viviana Power Tech Limited Signs Rs.1,077.3 Crore MoU with Gujarat Government for Power Infrastructure Development\".",
@@ -1901,49 +1950,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-058",
-      "headline": "Trump contemplating fresh strikes on Iran",
-      "headline_en": null,
-      "url": "https://www.afr.com/politics/federal/pope-leo-urges-us-cuba-talks-to-spare-island-s-population-20261231-p61pfh?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T01:15:50Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Potential military strikes on Iran represent a significant geopolitical escalation risk to global energy and markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential military strikes on Iran represent a significant geopolitical escalation risk to global energy and markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -375635,9 +375641,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16468,
-    "news_picked_today": 988,
-    "news_dropped_today": 10174
+    "news_seen_today": 16768,
+    "news_picked_today": 1032,
+    "news_dropped_today": 10430
   },
   "book_momentum": {
     "live_count": 8,
