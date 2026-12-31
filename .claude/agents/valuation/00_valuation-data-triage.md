@@ -118,7 +118,7 @@ Set these so downstream agents read and cite the local-equivalent document (CLAU
 | Current price | | | Anchor for market cap, EV, multiples, margin of safety |
 | Diluted share count | | | Needed for market cap and per-share fair value |
 | Dilution data (options/RSUs/convertibles) | | | Needed for fully diluted per-share fair value |
-| Business type track (Operating / Financial / REIT / Commodity / Holding co.) | | | Determines which valuation methods are valid |
+| Business type track (Operating / Financial / REIT / Commodity / Holding co.) | {Y — then exactly one of: Operating, Financial, REIT, Commodity, Holding; qualifiers after it. Check BX reads this word} | | Determines which valuation methods are valid |
 | Total debt, cash, minority/preferred | | | Needed for the enterprise-value bridge |
 | Income statement (LTM or FY) | | | Earnings/EBITDA base for multiples and DCF |
 | Cash flow statement | | | FCF base for DCF and FCF yield |

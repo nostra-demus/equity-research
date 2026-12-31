@@ -740,7 +740,7 @@ viol.extend(rc.eval_bd_cost_of_capital_reality_test(_live_date, _v04_txt) or [])
 # ratio, (P) a sidecar-recorded earnings-multiple haircut with no quality-adjustment ledger in 03. Defect it
 # closes: HAIER_2026-08-13 based its peers BASE case on `9.71x × (8.7% / 11.5%) = 7.35x` LTM EV/EBITDA —
 # the doctrine's own example, shipped clean. `_live_date` for the same rerun-safety reason as BB/BD above.
-_bj_pi = None
+_bj_pi = _bj_sc = None
 try:
     with open(os.path.join(run, "valuation", "valuation_summary.json"), encoding="utf-8") as _fh:
         _bj_sc = json.load(_fh)
@@ -748,6 +748,13 @@ try:
 except (OSError, ValueError, UnicodeDecodeError):
     pass  # absent/unreadable sidecar is AP's finding below; BJ still judges rules F and L on 03's text
 viol.extend(svc.eval_bj_quality_double_count(_live_date, _v03_txt, _bj_pi) or [])
+# check BX — the sector-method rule cannot be passed by a blank or a relabel (live pre-publish; mirrors eval.py
+# check BX via scripts/sector_valuation_checks.py). Check W above is silent when either of its two fields is blank
+# and trusts the label the master wrote. BX requires both fields and applies the same rule to the valuation
+# module's OWN classification (00's "Business type track" row, the sidecar's `business_type`) and to what the
+# sidecar's weighted cases were priced on. `_live_date` for the same rerun-safety reason as W/BB/BD/BJ.
+viol.extend(svc.eval_bx_sector_method_inputs(_live_date, d, _read_orb("business-model", "02_*.md"),
+                                             _read_orb("valuation", "00_*.md"), _bj_sc) or [])
 # check BN — §9 "the base rate must match the CLAIM's unit" (live pre-publish; mirrors eval.py check BN via
 # scripts/sector_valuation_checks.py, imported above as `svc`). In 05_reverse-dcf.md §3 "Implied vs Achievable",
 # a row whose implied requirement is a growth rate on one metric family (profit/cash flow, or revenue) while its
@@ -1221,6 +1228,14 @@ as usual. A pre-remediation attestation never authorizes rewritten bytes.
    weaken a threshold merely to clear a check. If a violation is genuinely not fixable from the available
    evidence (the input it needs does not exist in the pool), leave it and say in one line why it is
    unfixable."*
+
+   - **A sector ↔ method violation is not cleared by relabelling.** When the master-owned list holds an entry
+     that contains `uses forbidden method token(s)` (check W) or starts `§16 valuation method:` (check BX),
+     add to that dispatch: *"Compare `primary_valuation_method` with the 'Dominant valuation method' line in
+     `valuation/99_*-synthesis.md`. If the record simply misreports it, copy the method that line names.
+     Otherwise the value itself rests on a method this kind of business cannot use: change neither
+     `business_type` nor `primary_valuation_method`, and leave the violation."* It then ships PROVISIONAL, and
+     step 13 names the real fix: `/research:rerun <TICKER> valuation`.
 
    - **Route BB only to the valuation owner.** BB reads the "Valuation confidence /100" stated in
      `<RUN_ROOT>/valuation/99_*-synthesis.md` (see `_read_orb("valuation", "99_*-synthesis.md")` in
