@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:31:04Z",
+  "generated_at": "2026-12-31T02:35:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-093",
@@ -1231,6 +1231,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-107",
+      "headline": "Zoho data breach: Hackers access customer records through two employee accounts",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/zoho-data-breach-hackers-access-customer-records-through-two-employee-accounts-20063127.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T02:20:16Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A confirmed data breach at Zoho involving unauthorized access to customer records poses operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "A confirmed data breach at Zoho involving unauthorized access to customer records poses operational and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zoho",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-104",
       "headline": "₹5.22 crore siphoned from 67 Bank of India customers",
       "headline_en": null,
@@ -1887,55 +1936,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-059",
-      "headline": "시지바이오 페이스템, 말레이시아 허가 획득",
-      "headline_en": "CGBio FaceTem receives approval in Malaysia",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285035",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:37:55Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "CGBio's FaceTem received regulatory approval in Malaysia, opening a new market for the product.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "CGBio's FaceTem received regulatory approval in Malaysia, opening a new market for the product.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CGBio",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375105,9 +375105,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 632,
-    "news_picked_today": 117,
-    "news_dropped_today": 515
+    "news_seen_today": 645,
+    "news_picked_today": 119,
+    "news_dropped_today": 526
   },
   "book_momentum": {
     "live_count": 8,
