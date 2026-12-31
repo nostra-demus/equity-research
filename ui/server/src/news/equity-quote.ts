@@ -617,7 +617,7 @@ export async function getQuotes(subjects: QuoteSubject[], deps: QuoteDeps = {}):
           const chunks: string[][] = []
           for (let i = 0; i < needed.length; i += SYMBOLS_PER_REQUEST) chunks.push(needed.slice(i, i + SYMBOLS_PER_REQUEST))
           const results = await Promise.all(
-            chunks.map((chunk) => fetchCnbcRows(fetchFn, chunk, NEWS.quoteTimeoutMs).catch(() => null)),
+            chunks.map((chunk) => fetchCnbcRows(chunk, NEWS.quoteTimeoutMs, { fetchFn, now, stateDir }).catch(() => null)),
           )
           const failed = new Set<string>()
           let anyOk = false

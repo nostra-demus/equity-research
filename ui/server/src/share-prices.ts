@@ -3,14 +3,14 @@ import { NEWS } from './config'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
-import { LEFT_ALONE_MS, leaveAlone, leftAloneUntil } from './news/left-alone'
+import { isPage, leaveAlone, leftAloneUntil, NO } from './news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols, YAHOO_PER_REQUEST } from './news/yahoo-quote'
 import { createSourceStore, type SourceDeps, type SourcePart } from './source-store'
 import { fetchText } from './taiwan-facts'
 
 // The newest price of every company on a list, twice a day, from CNBC and from Yahoo. Each is a file of its own, so one that
 // says no or is down never takes the other away. A list is asked for in as few requests as the source allows, one after the
-// other, under a plain name of our own. A no ends the read at once, and the source is left alone for half a day (left-alone.ts):
+// other, under a plain name of our own. A no ends the read at once, and the source is left alone for a while (left-alone.ts):
 // there is no second try and no second way in. A page instead of prices, such as one that asks for consent, is a no too.
 // What is read is a price, its time, and the highest price of the past 52 weeks.
 //
@@ -33,8 +33,8 @@ export interface SharePrices { version: 1; retrieved_at: string
   go_on?: string }
 
 const HOUR = 3_600_000
-/** A no: refused, or a page where the prices should be. */
-const NO = /HTTP 4\d\d|with a page/
+/** Something is wrong with the shares in one request. The others are still asked for. */
+const ODD = /HTTP 4(00|14)/
 /** After so many answers without one price, something is wrong with the service or with our questions. */
 const MOST_EMPTY = 3
 /** Prices older than this are no prices of now, whatever the source calls them. The same limit as for single prices: a week. */
@@ -61,31 +61,41 @@ const fresh = (p: SharePrice, now: number) => now - Date.parse(p.at) <= MOST_DAY
 /** `name`: the row in the list of sources. `listings`: who is asked for, with a price known from elsewhere where there is
  *  one, so that a price in the wrong unit is told from a real one. `counts`: how the row counts its companies. */
 export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: string; listings: () => Promise<QuoteSubject[]>; counts?: Pick<SourcePart<SharePrices>, 'screened' | 'of'> }, deps: SourceDeps = {}) => createSourceStore<SharePrices>(file, {
-  every: 12 * HOUR, retry: LEFT_ALONE_MS, no: NO, valid, size: (v) => Object.keys(v.prices).length,
+  every: 12 * HOUR, retry: 12 * HOUR, no: NO, valid, size: (v) => Object.keys(v.prices).length,
   parts: { prices: { name: spec.name, url: FEEDS[feed].url, ...spec.counts, days: (v, now) => Object.entries(v.prices).map(([ticker, p]) => [ticker, fresh(p, now) ? p.at.slice(0, 10) : undefined]) } },
   async collect(source, now, last) {
     const { most, symbols, address, rows } = FEEDS[feed]
     const wanted = (await spec.listings()).map((listing) => ({ listing, symbols: symbols(listing) })).filter((w) => w.symbols.length)
     if (!wanted.length) throw new Error('The list of companies is not there yet.')
-    const dir = path.dirname(file); const until = leftAloneUntil(dir, feed, now)
-    if (until) throw new Error(`It refused our last request and is left alone until ${until.slice(0, 16).replace('T', ' ')} UTC.`)
+    const dir = path.dirname(file); const clock = deps.now ?? Date.now
     const names = [...new Set(wanted.flatMap((w) => w.symbols))]
     const first = Math.max(0, names.indexOf(last?.go_on ?? ''))
     const all = [...names.slice(first), ...names.slice(0, first)]
-    const found = new Map<string, Row>(); const unasked = new Set<string>()
+    const found = new Map<string, Row>(); const unasked = new Set<string>(); const odd = new Set<string>()
     for (let i = 0; i < all.length; i += most) {
       source.step(`prices, ${i} of ${all.length}`)
-      try { for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row) }
-      catch (error) {
+      try {
+        // Before each request: another reader of this source can have been told no since the last one.
+        const until = leftAloneUntil(dir, feed, clock())
+        if (until) throw new Error(`It refused our last request and is left alone until ${until.slice(0, 16).replace('T', ' ')} UTC.`)
+        for (const [symbol, row] of rows(await source.json(address(all.slice(i, i + most))))) found.set(symbol, row)
+      } catch (error) {
         source.check()
-        if (NO.test(String(error))) leaveAlone(dir, feed, now)
-        if (!found.size) throw error
-        for (const symbol of all.slice(i)) unasked.add(symbol)
-        source.missed(`${error instanceof Error ? error.message : String(error)} ${all.length - i} of ${all.length} shares were not asked for.`)
-        break
+        const asked = all.slice(i, i + most); const why = error instanceof Error ? error.message : String(error)
+        if (ODD.test(why)) {
+          for (const symbol of asked) odd.add(symbol)
+          source.missed(`${why} It would not take a request for ${asked.length} of ${all.length} shares, ${asked[0]} to ${asked.at(-1)}.`)
+        } else {
+          if (NO.test(why)) leaveAlone(dir, feed, clock())
+          if (!found.size) throw error
+          for (const symbol of all.slice(i)) unasked.add(symbol)
+          source.missed(`${why} ${all.length - i} of ${all.length} shares were not asked for.`)
+          break
+        }
       }
       if (!found.size && i + most >= most * MOST_EMPTY) break
     }
+    if (!found.size) throw new Error('The answer held no price.')
     const prices: SharePrices['prices'] = {}
     for (const { listing, symbols } of wanted) {
       for (const symbol of symbols) {
@@ -95,9 +105,9 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
         prices[listing.ticker] = { price: fits.price, at: row.asOf!, ...(row.dateOnly ? { close: true as const } : {}), ...(row.yearHigh ? { high: Math.max(row.yearHigh * scale, fits.price) } : {}) }
         break
       }
-      // Not asked for this time: the price of the last read stands, with its own day.
+      // No answer about it this time: the price of the last read stands, with its own day.
       const before = last?.prices[listing.ticker]
-      if (!prices[listing.ticker] && before && fresh(before, now) && symbols.some((s) => unasked.has(s))) prices[listing.ticker] = before
+      if (!prices[listing.ticker] && before && fresh(before, now) && symbols.some((s) => unasked.has(s) || odd.has(s))) prices[listing.ticker] = before
     }
     if (!Object.keys(prices).length) throw new Error('The answer held no price that fits a company.')
     return { version: 1, retrieved_at: new Date(now).toISOString(), prices, ...(unasked.size ? { go_on: [...unasked][0] } : {}) }
@@ -105,7 +115,7 @@ export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: s
 }, { fetchJson: async (url, closing) => {
   // 404 says that none of the shares in this request is known.
   const text = await fetchText(url, closing, undefined, 20).catch((error) => { if (/HTTP 404/.test(String(error))) return 'null'; throw error })
-  try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered with a page, not with prices.`) }
+  try { return JSON.parse(text) } catch { throw new Error(`${new URL(url).hostname} answered ${isPage(text) ? 'with a page, not with prices' : 'with a cut-off file'}.`) }
 }, ...deps })
 export type SharePriceReader = ReturnType<typeof createSharePrices>
 
