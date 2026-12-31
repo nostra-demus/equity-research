@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T04:59:00Z",
+  "generated_at": "2026-12-31T05:04:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1192,6 +1192,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-248",
+      "headline": "US to impose 15% tariff on refined copper from January 2027, to increase rate to 30% in a year",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/us-to-impose-15-tariff-on-refined-copper-from-january-2027-to-increase-rate-to-30-in-a-year-20063231.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T04:45:38Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "A US tariff on refined copper of 15% from January 2027, rising to 30% a year later, reprices copper imports into the US, helping domestic producers and hurting importers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A US tariff on refined copper of 15% from January 2027, rising to 30% a year later, reprices copper imports into the US, helping domestic producers and hurting importers.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-209",
       "headline": "Trump signs legislation to ban Chinese cars from US market",
       "headline_en": null,
@@ -1826,56 +1870,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-208",
-      "headline": "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-calls-off-hkc-jv-motilal-oswal-retains-buy-explains-why-growth-plans-remain-intact-12533094#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:34:28Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Dixon Technologies has terminated a joint venture with HKC, which impacts its previously announced expansion strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Dixon Technologies has terminated a joint venture with HKC, which impacts its previously announced expansion strategy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375472,9 +375466,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2026,
-    "news_picked_today": 259,
-    "news_dropped_today": 1685
+    "news_seen_today": 2197,
+    "news_picked_today": 295,
+    "news_dropped_today": 1796
   },
   "book_momentum": {
     "live_count": 8,
