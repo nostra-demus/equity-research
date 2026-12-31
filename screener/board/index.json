@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:44:42Z",
+  "generated_at": "2026-12-31T09:52:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-540",
@@ -1858,6 +1858,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-600",
+      "headline": "Kalahridhaan Trendz Limited: Voting Result of Fifth meeting of Committee of Creditors which started on 25th December, 2026 at 6:00 PM and ended on 30th December, 2026 at 7:00PM.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/KALAHRIDHAAN_31122026150623_Outcome_of_5th_CoC_Meeting_signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T09:38:08Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Creditors in the insolvency process held a fifth committee-of-creditors vote, but the headline gives no vote result or outcome, so the effect on the company's survival is unclear.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Creditors in the insolvency process held a fifth committee-of-creditors vote, but the headline gives no vote result or outcome, so the effect on the company's survival is unclear.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kalahridhaan Trendz Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-394",
       "headline": "HDB Financial Services Limited: HDB Financial Services Limited has informed the Exchange regarding allotment of 16000 securities pursuant to Non Convertible Securities at its meeting held on December 31, 2026",
       "headline_en": null,
@@ -1902,55 +1951,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-164",
-      "headline": "Raymond Limited: Raymond Limited has informed the Exchange about Acquisition",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/RAYMOND_31122026090259_RLSEintimationacqsigned.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T03:34:04Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Raymond Limited has announced an acquisition, which is a material corporate event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Raymond Limited has announced an acquisition, which is a material corporate event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Raymond Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375627,9 +375627,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15961,
-    "news_picked_today": 895,
-    "news_dropped_today": 9781
+    "news_seen_today": 16123,
+    "news_picked_today": 919,
+    "news_dropped_today": 9919
   },
   "book_momentum": {
     "live_count": 8,
