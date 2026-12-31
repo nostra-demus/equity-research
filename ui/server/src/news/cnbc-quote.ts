@@ -1,8 +1,12 @@
 // The shared CNBC restQuote transport — ONE keyless quote lane, used by both market-data consumers:
 // the commodity pulse (news/commodity-pulse.ts, futures symbols like @GC.1) and the equity quote lane
-// (news/equity-quote.ts, listed shares like AMZN / HCG-IN / NHY-NO). It exists so the URL shape, the
-// browser-UA requirement, the comma-thousands number parsing and the fetch hygiene live in exactly ONE
-// place instead of being copy-pasted per consumer (CLAUDE.md §2 — reuse before adding).
+// (news/equity-quote.ts, listed shares like AMZN / HCG-IN / NHY-NO). It exists so the URL shape, the name we
+// ask under, what counts as a refusal, the comma-thousands number parsing and the fetch hygiene live in exactly
+// ONE place instead of being copy-pasted per consumer (CLAUDE.md §2 — reuse before adding).
+//
+// CNBC refuses a plain name now and then (2026-07-11: the same batch address answered 200 to a browser's name
+// and 403 to a plain one minutes apart). It is asked under a plain name all the same (the owner, 2026-12-31),
+// and a refusal is its answer: `askCnbc` below. Prices can be missing or old for that reason, and are shown so.
 //
 // Why CNBC (live-verified 2026-07-11 for futures, 2026-07-23 for equities): stooq's CSV quote endpoint
 // 404s for every symbol and its history endpoint sits behind a JavaScript proof-of-work wall; Yahoo's v8
@@ -19,15 +23,42 @@
 // Honest absence is the contract throughout: a row CNBC cannot price (an unknown symbol, a dead futures
 // contract) yields NO entry rather than a faked or zero price (CLAUDE.md §3).
 
+import { STATE_DIR } from '../config'
+import { isNo, isPage, leaveAlone, leftAloneUntil, PLAIN_NAME } from './left-alone'
+
 // The only two hosts this module ever talks to: the quote service and the chart service.
 const CNBC_HOST = 'https://quote.cnbc.com'
 const CNBC_CHART_HOST = 'https://ts-api.cnbc.com'
 
-// CNBC's WAF INTERMITTENTLY 403s non-browser UAs (verified live 2026-07-11: the same batch URL answered
-// 200 with a Mozilla UA and 403 with a plain/descriptive one minutes apart), so every CNBC call presents
-// a browser-ish UA. Exported because commodity-pulse passes it explicitly through its own fetch helper.
-export const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+export interface CnbcDeps { fetchFn?: typeof fetch; now?: () => Date; stateDir?: string }
+/**
+ * Ask one of the two services and give back its JSON, or null for no answer. A refusal, or a page where JSON
+ * should be, is not asked about again: that service is left alone for an hour, by every caller and across a
+ * restart (left-alone.ts). A failure that is no refusal is tried once more. Aborts on `timeoutMs`, never throws.
+ */
+export async function askCnbc(url: string, timeoutMs: number, deps: CnbcDeps = {}): Promise<unknown> {
+  const { fetchFn = fetch, now = () => new Date(), stateDir = STATE_DIR } = deps
+  const service = new URL(url).origin === CNBC_CHART_HOST ? 'cnbc-charts' : 'cnbc'
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const nowMs = now().getTime()
+    if (leftAloneUntil(stateDir, service, nowMs)) return null
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+    try {
+      const res = await fetchFn(url, { headers: { 'user-agent': PLAIN_NAME, accept: '*/*' }, signal: ctrl.signal })
+      if (res.status === 400 || res.status === 404) return null // about these symbols: asking again changes nothing
+      const text = res.ok ? await res.text() : ''
+      try { if (res.ok) return JSON.parse(text) } catch { /* a page or a mishap */ }
+      if (isNo(res.status) || isPage(text)) { leaveAlone(stateDir, service, nowMs); return null }
+      throw new Error(`no data, HTTP ${res.status}`)
+    } catch {
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 500))
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  return null
+}
 
 /**
  * CNBC quote REST service: ONE batch call for every symbol, pipe-joined then URL-encoded (verified live
@@ -174,37 +205,13 @@ export function parseCnbcBars(json: unknown): CnbcBar[] {
 }
 
 /**
- * Fetch a CNBC batch and return the parsed rows, or null when the WHOLE call failed (network, HTTP
- * error, non-JSON body, or a 200 carrying nothing usable — a shape change or a block page). Null means
- * "keep whatever you had and report stale"; an empty-but-non-null map cannot happen, so a caller never
- * mistakes a blocked request for "every symbol is gone".
- *
- * Aborts on `timeoutMs`, retries once, and never throws.
+ * Fetch a CNBC batch and return the parsed rows, or null when the WHOLE call failed (network, HTTP error, a
+ * refusal, or a 200 carrying nothing usable — a shape change). Null means "keep whatever you had and report
+ * stale"; an empty-but-non-null map cannot happen, so a caller never mistakes a refused request for "every
+ * symbol is gone".
  */
-export async function fetchCnbcRows(
-  fetchFn: typeof fetch,
-  symbols: string[],
-  timeoutMs: number,
-): Promise<Map<string, CnbcRow> | null> {
+export async function fetchCnbcRows(symbols: string[], timeoutMs: number, deps: CnbcDeps = {}): Promise<Map<string, CnbcRow> | null> {
   if (!symbols.length) return null
-  const url = buildCnbcQuoteUrl(symbols)
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
-    try {
-      const res = await fetchFn(url, { headers: { 'user-agent': BROWSER_UA, accept: '*/*' }, signal: ctrl.signal })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const rows = parseCnbcRows(JSON.parse(await res.text()))
-      // A 200 with zero usable rows is indistinguishable from a block page / shape change, so it is
-      // treated as a FAILED batch (keep previous data) rather than "all symbols vanished".
-      if (!rows.size) throw new Error('no usable rows')
-      return rows
-    } catch {
-      if (attempt === 2) return null
-      await new Promise((r) => setTimeout(r, 500))
-    } finally {
-      clearTimeout(timer)
-    }
-  }
-  return null
+  const rows = parseCnbcRows(await askCnbc(buildCnbcQuoteUrl(symbols), timeoutMs, deps))
+  return rows.size ? rows : null
 }

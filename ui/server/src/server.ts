@@ -5138,7 +5138,7 @@ app.get('/api/watchlist/resolve', { config: { rateLimit: { max: 120, timeWindow:
   let rows: Map<string, any> | null = null
   try {
     const wanted = [...new Set(groups.flatMap(cnbcFor))]
-    rows = await fetchCnbcRows(fetch, wanted, NEWS.quoteTimeoutMs)
+    rows = await fetchCnbcRows(wanted, NEWS.quoteTimeoutMs)
   } catch {
     rows = null
   }
