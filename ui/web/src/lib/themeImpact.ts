@@ -64,7 +64,7 @@ export function ruleUse({ rule, year }: CompanyImpact): string {
   return `${year} rule for ${rule.unit === '%' ? amount(rule.per, '%') : price(rule.per, rule.unit)}, used for up to ${amount(rule.used, rule.unit)}${level}`
 }
 /** "30 Jan 2026", "Nov 2026", or that the page has none. */
-export const pageDay = ({ published }: ImpactPage) => (!published ? 'no date' : published.length > 7 ? day(published, true) : published.length > 4 ? month(`${published}-01`) : published)
+export const pageDay = ({ published }: { published?: string | null }) => (!published ? 'no date' : published.length > 7 ? day(published, true) : published.length > 4 ? month(`${published}-01`) : published)
 export const pageTitle = (p: ImpactPage) => `${p.publisher}${p.place ? `, ${p.place}` : ''}, ${pageDay(p)}`
 
 /** The row above the funnel: the condition and how many companies have a number. */
@@ -104,4 +104,10 @@ export function readPercent(typed: string): number | null {
 export const reportDay = (c: SalesCase) => `year to ${day(c.end, true)}`
 /** "24 Dec". */
 export const priceDay = (driver: ImpactDriver) => day(driver.now.at)
-export const callsOf = (calls: ImpactDriver['agree'], unit: string) => calls.map((c) => ({ ...c, price: priced(c.value, unit).price }))
+/** `note`: the day of the page, and who retells the forecast ("11 Dec 2026, via Bloomberg Línea"). */
+export const callsOf = (calls: ImpactDriver['agree'], unit: string) => calls.map((c) => ({ ...c, price: priced(c.value, unit).price, note: `${pageDay(c)}${c.via ? `, via ${c.via.split(',')[0]}` : ''}` }))
+/** The pages behind the past year, each once with the periods it gives. */
+export const pastPages = ({ past }: ImpactDriver) => [...new Set(past.pages.map((p) => p.page.url))].map((url) => {
+  const mine = past.pages.filter((p) => p.page.url === url)
+  return { url, label: mine.map((p) => p.period).join(', '), note: pageTitle(mine[0].page) }
+})

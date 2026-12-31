@@ -12,6 +12,7 @@
 .timpact__none a, .timpact__worked a { color: var(--accent-bright); text-decoration: none; }
 .timpact__worked { display: grid; gap: 10px; padding: 0 10px 12px; }
 .timpact__worked .screen__source { white-space: normal; }
+.timpact__worked .screen__facts span { color: var(--text-faint); }
 .timpact__list { list-style: none; display: grid; gap: 9px; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--hairline); font-size: 12px; line-height: 1.45; color: var(--text); }
 .timpact__list li { display: grid; }
 .timpact__list span span { color: var(--text-muted); }

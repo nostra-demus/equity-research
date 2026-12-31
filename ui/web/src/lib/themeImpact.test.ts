@@ -1,7 +1,7 @@
 // The words and the reader's what-if behind "If it plays out" on the Screening panel (themeImpact.ts).
 // Run: npx tsx src/lib/themeImpact.test.ts
 import assert from 'node:assert/strict'
-import { change, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, price, priceSpan, readPercent, ruleUse, salesCase, whyNone } from './themeImpact'
+import { callsOf, change, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, pastPages, price, priceSpan, readPercent, ruleUse, salesCase, whyNone } from './themeImpact'
 import type { CompanyImpact, ImpactDriver, ScreenImpact } from '../../../shared/theme-impact'
 import type { ScreenCompany } from '../../../shared/theme-screen'
 
@@ -27,6 +27,9 @@ const used = (rule: Partial<CompanyImpact['rule']>, more: Partial<CompanyImpact>
 assert.deepEqual([ruleUse(oil), ruleUse(used({ price: 'jet fuel', unit: '$ a gallon', per: 0.01, used: 0.329 })), ruleUse(used({ price: 'fuel cost', unit: '%', per: 10, used: 15.2 }, { year: '2027' })), ruleUse(used({ unit: '$ an ounce', per: 100, used: 785, written: { low: 4500, high: 4500 }, at: { low: 3653, high: 4438 } }))],
   ['2026 rule for $1 a barrel, used for up to $13.8', '2026 rule for $0.01 a gallon, used for up to $0.33', '2027 rule for 10%, used for up to 15%', '2026 rule for $100 an ounce, used for up to $785, written at $4,500 an ounce'])
 assert.deepEqual([pageDay({ ...page, published: '2026-01-30' }), pageDay({ ...page, published: '2026-11' }), pageDay(page), pageTitle({ ...page, place: 'p.3' })], ['30 Jan 2026', 'Nov 2026', 'no date', 'Example, p.3, no date'])
+// A forecast and a past average each say how old their page is, and who retells it. One page for four quarters is one link.
+assert.deepEqual(callsOf([{ name: 'ING', value: 77, published: '2026-12-11', via: 'A Paper, in Spanish' }, { name: 'EIA', value: 85, published: '2026-12' }, { name: 'C', value: 86 }], '$ a barrel').map((c) => `${c.price} ${c.note}`), ['$77 11 Dec 2026, via A Paper', '$85 Dec 2026', '$86 no date'])
+assert.deepEqual(pastPages({ ...driver, past: { ...driver.past, pages: [{ period: 'Q4 2025', value: 1, page }, { period: 'Q1 2026', value: 2, page }, { period: 'Q2 2026', value: 3, page: { ...page, url: 'https://example.com/b', published: '2026-11' } }] } }), [{ url: page.url, label: 'Q4 2025, Q1 2026', note: 'Example, no date' }, { url: 'https://example.com/b', label: 'Q2 2026', note: 'Example, Nov 2026' }])
 const marks = (c: CompanyImpact) => impactFlags(c, driver).map((f) => `${f.tag}: ${f.why}`)
 assert.deepEqual(marks(oil), ['2026 rule: Written for 2026, used for 2027'])
 assert.deepEqual([marks({ ...oil, year: '2027' }), marks({ ...oil, year: '2027 to 2028' }), marks({ ...oil, year: '2026 to 2027' })], [[], [], []], 'a rule for the year of the price needs no mark')

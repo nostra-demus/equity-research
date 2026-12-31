@@ -41,7 +41,7 @@ const sheet = () => structuredClone({
 })
 const map = (change: (m: any) => void = () => {}): ImpactMap => { const m = sheet(); change(m); const parsed = parseImpactMap(m); assert.ok(parsed); return parsed }
 const outlook = (forecasts: [string, number, string][], now = 110, unit = '$ a tonne') => ({
-  sources: [{ source_id: 'bank', name: 'The Bank', documents: [{ doc_id: 'note', url: 'https://example.com/note' }] }],
+  sources: [{ source_id: 'bank', name: 'The Bank', documents: [{ doc_id: 'note', url: 'https://example.com/note', published: '2026-12-11', via: 'A Paper' }] }],
   themes: [{ price_outlook: [{ commodity: 'Metal', unit, latest: { value: now, as_of: '2026-12-24', source_name: 'Wire', url: 'https://example.com/now' }, forecasts: forecasts.map(([source_id, value, period]) => ({ source_id, doc_id: 'note', value, period })) }] }],
 }) as unknown as ThemeBoard
 const CALLS = outlook([['bank', 120, '2027 average'], ['house', 140, '2027 average'], ['bear', 90, '2027 average'], ['bank', 500, 'end of 2027'], ['lines', 130, '2027 average, airline budget']])
@@ -56,6 +56,7 @@ const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify
   assert.deepEqual([r.driver.low, r.driver.high, r.driver.past.value], [120, 140, 118.4])
   assert.deepEqual([r.driver.agree.map((c) => [c.name, c.value]), r.driver.against.map((c) => c.value)], [[['The Bank', 120], ['lines (airline budget)', 130], ['house', 140]], [90]], 'the end of 2027 is no average, and the one that says less is told')
   assert.equal(r.driver.agree[0].url, 'https://example.com/note')
+  assert.deepEqual(r.driver.agree.map((c) => [c.published, c.via]), [['2026-12-11', 'A Paper'], [undefined, undefined], [undefined, undefined]], 'the reader sees how old a forecast is, and who retells it')
   assert.deepEqual([r.companies.AAA.now, r.companies.AAA.past], [{ low: 100, high: 300 }, { low: 16, high: 216 }])
   // $0.01 a pound is $20 a tonne: 10 and 30 dollars are worth 15 and 45.
   assert.deepEqual([r.companies.PND.now, r.companies.PND.currency], [{ low: 15, high: 45 }, 'CAD'])

@@ -80,9 +80,9 @@ function driverOf(driver: MapDriver, direction: 'up' | 'down', board: ThemeBoard
   // "2027 average, airline budget" is one too, and says after the comma what kind.
   const calls = row.forecasts.filter((f) => f.period === driver.period || f.period.startsWith(`${driver.period},`)).map((f) => {
     const source = board.sources.find((s) => s.source_id === f.source_id)
-    const url = source?.documents.find((d) => d.doc_id === f.doc_id)?.url
+    const doc = source?.documents.find((d) => d.doc_id === f.doc_id)
     const kind = f.period.slice(driver.period.length + 1).trim()
-    return { name: `${source?.name ?? f.source_id}${kind ? ` (${kind})` : ''}`, value: f.value, ...(url && /^https:\/\//.test(url) ? { url } : {}) } satisfies ImpactCall
+    return { name: `${source?.name ?? f.source_id}${kind ? ` (${kind})` : ''}`, value: f.value, ...(doc && /^https:\/\//.test(doc.url) ? { url: doc.url } : {}), ...(doc ? { published: doc.published } : {}), ...(doc?.via ? { via: doc.via } : {}) } satisfies ImpactCall
   }).sort((a, b) => a.value - b.value)
   if (!calls.length) return `No source gives a ${driver.period} for ${driver.commodity}`
   const now = row.latest.value

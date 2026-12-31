@@ -5,8 +5,8 @@
 // another price, used outside the prices it was written for, or old, is tagged and says why. A company without a rule
 // says "Not estimated" and why. The what-if on sales is the reader's number and is marked as that.
 
-import { Fragment, useState } from 'react'
-import { callsOf, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, price, priceDay, priceSpan, readPercent, reportDay, ruleUse, salesCase, whyNone } from '../../lib/themeImpact'
+import { useState } from 'react'
+import { callsOf, changeSpan, impactFlags, impactHead, impactLines, metricOf, pageDay, pageTitle, partSpan, pastPages, price, priceDay, priceSpan, readPercent, reportDay, ruleUse, salesCase, whyNone } from '../../lib/themeImpact'
 import { SOURCE_NAME } from '../../lib/themeScreen'
 import type { ScreenImpact } from '../../../../shared/theme-impact'
 import type { ScreenCompany } from '../../../../shared/theme-screen'
@@ -28,14 +28,14 @@ export function ImpactHead({ impact, companies }: { impact: ScreenImpact; compan
 }
 
 function Worked({ impact: { driver, companies: found }, companies }: { impact: Extract<ScreenImpact, { state: 'ok' }>; companies: readonly ScreenCompany[] }) {
-  const list = (calls: typeof driver.agree) => callsOf(calls, driver.unit).map((c, i) => <Fragment key={c.name}>{i > 0 && ' · '}{c.price} {c.url ? <Page url={c.url} label={c.name} /> : c.name}</Fragment>)
+  const list = (calls: typeof driver.agree) => callsOf(calls, driver.unit).map((c) => <div key={c.name}>{c.price} {c.url ? <Page url={c.url} label={c.name} /> : c.name} <span title={c.via && `Read at ${c.via}`}>{c.note}</span></div>)
   return (
     <div className="timpact__worked">
       <dl className="screen__facts">
         <div><dt>{driver.period}</dt><dd>{list(driver.agree)}</dd></div>
         {driver.against.length > 0 && <div><dt>Disagrees</dt><dd>{list(driver.against)}</dd></div>}
         <div><dt>Latest price</dt><dd>{price(driver.now.value, driver.unit)}, {priceDay(driver)} <Page url={driver.now.url} label={driver.now.name} /></dd></div>
-        <div><dt>Past year</dt><dd>{price(driver.past.value, driver.unit)} on average {driver.past.pages.map((p) => <Fragment key={p.period}> <Page url={p.page.url} label={p.period} /></Fragment>)}</dd></div>
+        <div><dt>Past year</dt><dd>{price(driver.past.value, driver.unit)} on average {pastPages(driver).map((p) => <div key={p.url}><Page url={p.url} label={p.label} /> <span>{p.note}</span></div>)}</dd></div>
       </dl>
       <ul className="timpact__list" aria-label="Companies with a number">
         {companies.flatMap((c) => {

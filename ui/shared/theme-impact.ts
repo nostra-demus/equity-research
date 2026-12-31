@@ -53,7 +53,8 @@ export interface CompanyImpact {
   outlook?: ImpactRange & { low_pct: number; high_pct: number; value_m: number; period: string }
 }
 
-export interface ImpactCall { name: string; value: number; url?: string }
+/** `via`: who retells the forecast, where the page is not the forecaster's own. */
+export interface ImpactCall { name: string; value: number; url?: string; published?: string; via?: string }
 export interface ImpactDriver {
   name: string
   unit: string
@@ -83,7 +84,7 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 const web = (v: unknown) => typeof v === 'string' && /^https:\/\//.test(v)
 const isPage = (v: unknown): v is ImpactPage => obj(v) && web(v.url) && text(v.publisher) && (v.published === null || text(v.published)) && text(v.opened) && (v.place === undefined || text(v.place))
 const isRange = (v: unknown) => obj(v) && num(v.low) && num(v.high) && v.low <= v.high
-const isCall = (v: unknown) => obj(v) && text(v.name) && num(v.value) && (v.url === undefined || web(v.url))
+const isCall = (v: unknown) => obj(v) && text(v.name) && num(v.value) && (v.url === undefined || web(v.url)) && [v.published, v.via].every((x) => x === undefined || text(x))
 const isRule = (v: unknown): v is ImpactRule => obj(v) && text(v.price) && text(v.unit) && num(v.per) && num(v.used) && (v.written === undefined || isRange(v.written) && isRange(v.at)) && (v.stretched === undefined || v.stretched === true)
 const isCompany = (v: unknown): v is CompanyImpact => obj(v) && text(v.metric) && IMPACT_BASES.includes(v.basis) && text(v.currency) && isRule(v.rule) && text(v.year) && (v.old === undefined || text(v.old)) && text(v.says) && text(v.gap) && isPage(v.page)
   && (v.assumes === undefined || text(v.assumes)) && (v.past === undefined || isRange(v.past)) && (v.now === undefined || isRange(v.now))
