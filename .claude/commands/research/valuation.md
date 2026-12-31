@@ -1,5 +1,5 @@
 ---
-description: Run the valuation module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/valuation/. Reads business-model, earnings, and management-governance outputs as cross-module context.
+description: Run the valuation module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/valuation/. Reads business-model, earnings, balance-sheet-survival, and management-governance outputs as cross-module context.
 argument-hint: TICKER
 allowed-tools: Read, Write, Glob, Bash, Task
 ---
@@ -8,7 +8,7 @@ You are the orchestrator for the valuation module, invoked standalone (not via `
 
 This command runs only the valuation module's pipeline and commits its output. To run all modules end-to-end with the master synthesizer, use `/research:full $ARGUMENTS` instead.
 
-The valuation module depends on the business-model, earnings, AND management-governance modules: it reads segment/peer/quality context from business-model, forward-estimate context from earnings, and the ownership / §24 Filter-6 value-trap read from management-governance (`04_ownership-and-insider-behavior` + the synthesis — see `.claude/agents/valuation/MODULE_RULES.md`). Under `/research:full` all three run before valuation (the synthesis declares `depends_on: [business-model, earnings, management-governance]`, so the parallel scheduler orders valuation after them and the cockpit requires them complete). A standalone run still proceeds if one is absent — each agent falls back to its own read of the data pool, and for the value-trap read defers the final adjudication to the master synthesizer — but the analysis is stronger when all three have run for this ticker.
+The valuation module depends on the business-model, earnings, balance-sheet-survival, AND management-governance modules: it reads segment/peer/quality context from business-model, forward-estimate context from earnings, the filing-based net debt and a financial company's capital limits from balance-sheet-survival, and the ownership / §24 Filter-6 value-trap read from management-governance (`04_ownership-and-insider-behavior` + the synthesis — see `.claude/agents/valuation/MODULE_RULES.md`). Under `/research:full` all four run before valuation (the synthesis declares `depends_on: [business-model, earnings, balance-sheet-survival, management-governance]`, so the parallel scheduler orders valuation after them and the cockpit requires them complete). A standalone run still proceeds if one is absent — each agent falls back to its own read of the data pool, and for the value-trap read defers the final adjudication to the master synthesizer — but the analysis is stronger when all four have run for this ticker.
 
 Execute the steps below in order. Do not skip any.
 
@@ -41,39 +41,38 @@ mkdir -p "analyses/${ARGUMENTS}_<DATE>"
 
 Capture `analyses/${ARGUMENTS}_<DATE>` as `<RUN_ROOT>`.
 
-## 4. Resolve cross-module paths (business-model AND earnings)
+## 4. Resolve cross-module paths (all four upstream modules)
 
-The valuation agents optionally read prior `business-model` and `earnings` module outputs for the same ticker. **When `NOSTRA_CONTINUATION_RUN_ROOT` is set (including every cockpit Full chain), resolve only non-empty syntheses inside this exact `<RUN_ROOT>`; omit fail-fast-aborted dependencies and never fall back to older runs.** A standalone module run may fall back to the latest prior-dated completed dependency:
+The valuation agents read prior module outputs for the same ticker. **When `NOSTRA_CONTINUATION_RUN_ROOT` is set (including every cockpit Full chain), resolve only non-empty syntheses inside this exact `<RUN_ROOT>`; omit fail-fast-aborted dependencies and never fall back to older runs.** A standalone module run may fall back to the latest prior-dated completed dependency:
 
 ```
 if [ -n "${NOSTRA_CONTINUATION_RUN_ROOT:-}" ]; then
-  BUSINESS_MODEL_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/business-model/99_business-model-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/business-model/")"
-  EARNINGS_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/earnings/99_earnings-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/earnings/")"
-else
-  BUSINESS_MODEL_PATH=""
-  EARNINGS_PATH=""
-  for d in $(ls -1d analyses/${ARGUMENTS}_*/business-model/ 2>/dev/null | sort -r); do
-    [ -s "${d}99_business-model-synthesis.md" ] && { BUSINESS_MODEL_PATH="$d"; break; }
+  for m in business-model earnings balance-sheet-survival management-governance; do
+    MODULE_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/$m/99_${m}-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/$m/")"
+    printf '%s=%s\n' "$m" "$MODULE_PATH"
   done
-  for d in $(ls -1d analyses/${ARGUMENTS}_*/earnings/ 2>/dev/null | sort -r); do
-    [ -s "${d}99_earnings-synthesis.md" ] && { EARNINGS_PATH="$d"; break; }
+else
+  for m in business-model earnings balance-sheet-survival management-governance; do
+    MODULE_PATH=""
+    for d in $(ls -1d analyses/${ARGUMENTS}_*/${m}/ 2>/dev/null | sort -r); do
+      [ -s "${d}99_${m}-synthesis.md" ] && { MODULE_PATH="$d"; break; }
+    done
+    printf '%s=%s\n' "$m" "$MODULE_PATH"
   done
 fi
-printf 'business-model=%s\nearnings=%s\n' "$BUSINESS_MODEL_PATH" "$EARNINGS_PATH"
 ```
 
-Capture the labelled values as `<BUSINESS_MODEL_PATH>` and `<EARNINGS_PATH>`. The newest-first loops select the latest completed folders by directory name, which sorts correctly thanks to the `YYYY-MM-DD` date format embedded in the path. If a value is empty, treat that module as `not available`.
+Capture each value by its module label. The newest-first loops select the latest completed folders by directory name, which sorts correctly thanks to the `YYYY-MM-DD` date format embedded in the path. If a value is empty, treat that module as `not available`.
 
-Build the cross-module context string `<CROSS_MODULE_CONTEXT>` from what is available:
+Build the cross-module context string `<CROSS_MODULE_CONTEXT>` by joining one sentence per AVAILABLE module:
 
-- Both available: `Business-model cross-module path: <BUSINESS_MODEL_PATH>. Earnings cross-module path: <EARNINGS_PATH>.`
-- Only business-model: `Business-model cross-module path: <BUSINESS_MODEL_PATH>.`
-- Only earnings: `Earnings cross-module path: <EARNINGS_PATH>.`
-- Neither: the literal string `none`.
+- `Business-model cross-module path: <BUSINESS_MODEL_PATH>.`
+- `Earnings cross-module path: <EARNINGS_PATH>.`
+- `Balance-sheet-survival cross-module path: <BALANCE_SHEET_SURVIVAL_PATH>.`
+- `Management-governance cross-module path: <MANAGEMENT_GOVERNANCE_PATH>.`
+- None available: the literal string `none`.
 
-Per `.claude/agents/valuation/MODULE_RULES.md`, agents that need a path will parse it from the cross-module-context string; agents that don't need it will ignore it.
-
-**Management-governance is NOT resolved here** (by design). The agents that need the §24 Filter-6 ownership / value-trap read (`02_multiples-own-history`, `99_valuation-synthesis`) read it directly from this run root (`<RUN_ROOT>/management-governance/`) per `MODULE_RULES.md` — under `/research:full` it ran first and is present; in a standalone run those agents proceed independently and say so if it is absent. The cross-module-context string carries only the business-model/earnings paths because those support the prior-run fallback above.
+Per `.claude/agents/valuation/MODULE_RULES.md`, agents that need a path will parse it from the cross-module-context string; agents that don't need it will ignore it. The survival path carries the filing-based net debt (`01`) and, for a bank, insurer or lender, the capital ratios that limit what can be paid out (`07`). The governance path carries the §24 Filter-6 ownership / value-trap read (`04` and `99`). An older folder used by a standalone run is named with its date wherever a figure from it is used.
 
 ## 5. Run the shared module pipeline
 
@@ -113,7 +112,7 @@ Capture the commit SHA from `git rev-parse HEAD`.
 Print a final summary to the user containing:
 
 - Number of agents discovered and per-layer breakdown (count + names per layer)
-- Which cross-module paths were resolved (business-model, earnings, both, or neither) and the folders used
+- Which cross-module paths were resolved (which of the four modules) and the folders used
 - Names of any agents that failed (or "none")
 - Whether a fail-fast abort was triggered, and by whom (if applicable)
 - Full path to the synthesizer's output: `analyses/${ARGUMENTS}_<DATE>/valuation/99_valuation-synthesis.md` (or note that it did not run, if aborted)

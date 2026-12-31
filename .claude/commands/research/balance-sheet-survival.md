@@ -1,5 +1,5 @@
 ---
-description: Run the balance-sheet-survival module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/balance-sheet-survival/. Reads business-model, earnings, and (if present) valuation outputs as cross-module context.
+description: Run the balance-sheet-survival module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/balance-sheet-survival/. Reads business-model and earnings outputs as cross-module context.
 argument-hint: TICKER
 allowed-tools: Read, Write, Glob, Bash, Task
 ---
@@ -8,7 +8,7 @@ You are the orchestrator for the balance-sheet-survival module, invoked standalo
 
 This command runs only the balance-sheet-survival module's pipeline and commits its output. To run all modules end-to-end with the master synthesizer, use `/research:full $ARGUMENTS` instead.
 
-The module reads prior business-model and earnings outputs (and valuation, if present) as cross-module context. It still runs if they are absent — each agent falls back to its own read of the data pool — but the analysis is stronger when the upstream modules have run for this ticker.
+The module reads prior business-model and earnings outputs as cross-module context. (Not valuation: it runs later and is not an input to this module.) It still runs if they are absent — each agent falls back to its own read of the data pool — but the analysis is stronger when the upstream modules have run for this ticker.
 
 Execute the steps below in order. Do not skip any.
 
@@ -41,7 +41,7 @@ mkdir -p "analyses/${ARGUMENTS}_<DATE>"
 
 Capture `analyses/${ARGUMENTS}_<DATE>` as `<RUN_ROOT>`.
 
-## 4. Resolve cross-module paths (business-model, earnings, valuation)
+## 4. Resolve cross-module paths (business-model, earnings)
 
 The solvency agents optionally read prior module outputs for the same ticker. **When `NOSTRA_CONTINUATION_RUN_ROOT` is set (including every cockpit Full chain), resolve only non-empty syntheses inside this exact `<RUN_ROOT>`; omit fail-fast-aborted dependencies and never fall back to older runs.** A standalone module run may fall back to the latest prior-dated completed dependency:
 
@@ -49,29 +49,24 @@ The solvency agents optionally read prior module outputs for the same ticker. **
 if [ -n "${NOSTRA_CONTINUATION_RUN_ROOT:-}" ]; then
   BUSINESS_MODEL_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/business-model/99_business-model-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/business-model/")"
   EARNINGS_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/earnings/99_earnings-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/earnings/")"
-  VALUATION_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/valuation/99_valuation-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/valuation/")"
 else
   BUSINESS_MODEL_PATH=""
   EARNINGS_PATH=""
-  VALUATION_PATH=""
   for d in $(ls -1d analyses/${ARGUMENTS}_*/business-model/ 2>/dev/null | sort -r); do
     [ -s "${d}99_business-model-synthesis.md" ] && { BUSINESS_MODEL_PATH="$d"; break; }
   done
   for d in $(ls -1d analyses/${ARGUMENTS}_*/earnings/ 2>/dev/null | sort -r); do
     [ -s "${d}99_earnings-synthesis.md" ] && { EARNINGS_PATH="$d"; break; }
   done
-  for d in $(ls -1d analyses/${ARGUMENTS}_*/valuation/ 2>/dev/null | sort -r); do
-    [ -s "${d}99_valuation-synthesis.md" ] && { VALUATION_PATH="$d"; break; }
-  done
 fi
-printf 'business-model=%s\nearnings=%s\nvaluation=%s\n' "$BUSINESS_MODEL_PATH" "$EARNINGS_PATH" "$VALUATION_PATH"
+printf 'business-model=%s\nearnings=%s\n' "$BUSINESS_MODEL_PATH" "$EARNINGS_PATH"
 ```
 
-Capture the labelled values as `<BUSINESS_MODEL_PATH>`, `<EARNINGS_PATH>`, and `<VALUATION_PATH>`. The newest-first loops select the latest completed folders by directory name (the `YYYY-MM-DD` in the path sorts correctly). If a value is empty, treat that module as `not available`.
+Capture the labelled values as `<BUSINESS_MODEL_PATH>` and `<EARNINGS_PATH>`. The newest-first loops select the latest completed folders by directory name (the `YYYY-MM-DD` in the path sorts correctly). If a value is empty, treat that module as `not available`.
 
 Build the cross-module context string `<CROSS_MODULE_CONTEXT>` by joining one well-formed sentence per available module, e.g.:
 
-`Business-model cross-module path: <BUSINESS_MODEL_PATH>. Earnings cross-module path: <EARNINGS_PATH>. Valuation cross-module path: <VALUATION_PATH>.`
+`Business-model cross-module path: <BUSINESS_MODEL_PATH>. Earnings cross-module path: <EARNINGS_PATH>.`
 
 Include only the modules that resolved to a real path. If none resolved, set `<CROSS_MODULE_CONTEXT>` to the literal string `none`.
 
@@ -115,7 +110,7 @@ Capture the commit SHA from `git rev-parse HEAD`.
 Print a final summary to the user containing:
 
 - Number of agents discovered and per-layer breakdown (count + names per layer)
-- Which cross-module paths were resolved (business-model, earnings, valuation) and the folders used
+- Which cross-module paths were resolved (business-model, earnings) and the folders used
 - Names of any agents that failed (or "none")
 - Whether a fail-fast abort was triggered, and by whom (if applicable)
 - Full path to the synthesizer's output: `analyses/${ARGUMENTS}_<DATE>/balance-sheet-survival/99_balance-sheet-survival-synthesis.md` (or note that it did not run, if aborted)

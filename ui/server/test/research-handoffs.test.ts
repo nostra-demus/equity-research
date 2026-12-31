@@ -139,6 +139,12 @@ reads('valuation/04_intrinsic-dcf', 'balance-sheet-survival/07_financial-institu
 for (const module of graph.modules) {
   const command = fs.readFileSync(path.join(REPO_ROOT, '.claude/commands/research', `${module.name}.md`), 'utf8')
   assert.ok(!/ls -1d [^\n]*\|\s*head/.test(command), `${module.name} picks an upstream folder without checking that it finished`)
+
+  // And it hands over every module its own module waits for, and no other. A dependency that is waited for but
+  // never passed on reads as "not available" to the orb that needs it.
+  const label = (name: string) => name[0].toUpperCase() + name.slice(1)
+  const handed = [...new Set([...command.matchAll(/([A-Z][a-z-]+) cross-module path: </g)].map(([, name]) => name))].sort()
+  assert.deepEqual(handed, module.dependsOn.map(label).sort(), `${module.name}'s command must hand over exactly what it waits for`)
 }
 
 console.log(`research handoffs hold across ${graph.modules.length} modules; new orbs discovered and wired`)

@@ -58,7 +58,7 @@ State the prerequisite-satisfied status in your final report either way.
 
 ## 6. Build cross-module context
 
-Construct `<CROSS_MODULE_CONTEXT>` exactly as `frameworks/MODULE_PIPELINE.md` Step 4A / `/research:full` step 8A specify: one sentence per upstream module folder that exists under `<RUN_ROOT>`, in the form `<Dep> cross-module path: <RUN_ROOT>/<dep>/.` (capitalize the dependency's first letter — e.g. `Business-model cross-module path: …`, `Earnings cross-module path: …`). If none apply, set it to the literal string `none`.
+Construct `<CROSS_MODULE_CONTEXT>` exactly as `frameworks/MODULE_PIPELINE.md` Step 4A / `/research:full` step 8A specify: one sentence per upstream module whose `99_<dep>-synthesis.md` exists and is non-empty under `<RUN_ROOT>` (a folder without it is still being written or was stopped, and is never passed on), in the form `<Dep> cross-module path: <RUN_ROOT>/<dep>/.` (capitalize the dependency's first letter — e.g. `Business-model cross-module path: …`, `Earnings cross-module path: …`). If none apply, set it to the literal string `none`.
 
 ## 7. Dispatch the single agent
 

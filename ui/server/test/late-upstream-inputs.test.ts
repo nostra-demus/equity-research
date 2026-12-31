@@ -157,6 +157,18 @@ function allReused(ticker: string, why: string) {
     assert.equal(survival(env), `${current}/balance-sheet-survival/`, 'reused: a finished folder in this run is handed over')
   }
   console.log('✅ the governance command hands over finished survival folders only')
+
+  // Valuation needs the same survival files, for net debt and for a bank's payout limit.
+  const valuation = fs.readFileSync(fileURLToPath(new URL('../../../.claude/commands/research/valuation.md', import.meta.url)), 'utf8')
+    .match(/```\n(if \[ -n "\$\{NOSTRA_CONTINUATION_RUN_ROOT:-\}" \]; then\n[\s\S]*?)```/)?.[1]
+  assert.ok(valuation, 'the valuation command still resolves its upstream folders in one shell block')
+  const handed = (env: Record<string, string> = {}) => /balance-sheet-survival=(.*)/.exec(execFileSync('bash', ['-c',
+    valuation.replaceAll('${ARGUMENTS}', 'GOV')], { cwd: REPO, encoding: 'utf8', env: { PATH: process.env.PATH!, ...env } }))![1]
+  assert.equal(handed(chain), `${current}/balance-sheet-survival/`, 'a full run hands valuation the finished survival folder')
+  fs.rmSync(path.join(REPO, current, 'balance-sheet-survival/99_balance-sheet-survival-synthesis.md'))
+  assert.equal(handed(chain), '', 'and never a half-written one')
+  assert.equal(handed(), `${older}/`, 'a standalone run uses the last finished folder')
+  console.log('✅ the valuation command hands over finished survival folders only')
 }
 
 fs.rmSync(REPO, { recursive: true, force: true })
