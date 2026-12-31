@@ -16,7 +16,7 @@ export const isPage = (text: string) => /^\s*[^\s{[]/.test(text)
 const HOUR = 3_600_000
 /** CNBC refuses a plain name now and then and answers it again soon after, and the Watchlist, its alerts and the commodity
  *  tiles have no other price: an hour. Every other source: half a day. */
-export const leftAloneFor = (source: string): number => (source.startsWith('cnbc') ? HOUR : 12 * HOUR)
+const leftAloneFor = (source: string): number => (source.startsWith('cnbc') ? HOUR : 12 * HOUR)
 const fileIn = (dir: string) => path.join(dir, 'left-alone.json')
 const read = (dir: string): Record<string, string> => {
   try { const kept: unknown = JSON.parse(fs.readFileSync(fileIn(dir), 'utf8')); return kept && typeof kept === 'object' ? kept as Record<string, string> : {} } catch { return {} }

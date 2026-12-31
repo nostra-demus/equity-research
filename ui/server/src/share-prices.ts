@@ -3,7 +3,7 @@ import { NEWS } from './config'
 import { buildCnbcQuoteUrl, parseCnbcRows, type CnbcRow } from './news/cnbc-quote'
 import { gateRow, listingCountry, symbolCandidates, type QuoteSubject } from './news/equity-quote'
 import { directoryTickerIdentityKey } from './news/symbology'
-import { isPage, leaveAlone, leftAloneFor, leftAloneUntil, NO } from './news/left-alone'
+import { isPage, leaveAlone, leftAloneUntil, NO } from './news/left-alone'
 import { buildYahooUrl, parseYahooRows, yahooSymbols, YAHOO_PER_REQUEST } from './news/yahoo-quote'
 import { createSourceStore, type SourceDeps, type SourcePart } from './source-store'
 import { fetchText } from './taiwan-facts'
@@ -61,7 +61,7 @@ const fresh = (p: SharePrice, now: number) => now - Date.parse(p.at) <= MOST_DAY
 /** `name`: the row in the list of sources. `listings`: who is asked for, with a price known from elsewhere where there is
  *  one, so that a price in the wrong unit is told from a real one. `counts`: how the row counts its companies. */
 export const createSharePrices = (file: string, feed: PriceFeed, spec: { name: string; listings: () => Promise<QuoteSubject[]>; counts?: Pick<SourcePart<SharePrices>, 'screened' | 'of'> }, deps: SourceDeps = {}) => createSourceStore<SharePrices>(file, {
-  every: 12 * HOUR, retry: leftAloneFor(feed), no: NO, valid, size: (v) => Object.keys(v.prices).length,
+  every: 12 * HOUR, retry: 12 * HOUR, no: NO, valid, size: (v) => Object.keys(v.prices).length,
   parts: { prices: { name: spec.name, url: FEEDS[feed].url, ...spec.counts, days: (v, now) => Object.entries(v.prices).map(([ticker, p]) => [ticker, fresh(p, now) ? p.at.slice(0, 10) : undefined]) } },
   async collect(source, now, last) {
     const { most, symbols, address, rows } = FEEDS[feed]
