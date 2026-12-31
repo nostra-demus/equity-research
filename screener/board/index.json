@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:42:27Z",
+  "generated_at": "2026-12-31T05:55:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -92,6 +92,55 @@
           "name": "Samsung SDI",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-310",
+      "headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:26:51Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "CTS Eventim is acquiring 100% of München Ticket, expanding its market presence in Germany.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CTS Eventim is acquiring 100% of München Ticket, expanding its market presence in Germany.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CTS Eventim",
+          "ticker": null,
+          "listing_country": "DE"
         }
       ],
       "size_bucket": "large",
@@ -1241,6 +1290,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-321",
+      "headline": "Yes Bank Shares Fall 6% After Board Approves SMBC's ₹53,180 Crore Capital Infusion Plan",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/yes-bank-shares-fall-6-after-board-approves-smbcs-53180-crore-capital-infusion-plan",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:24:04Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Yes Bank board approved a massive ₹53,180 crore capital infusion from SMBC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Yes Bank board approved a massive ₹53,180 crore capital infusion from SMBC.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-089",
       "headline": "Patanjali Foods stock sinks 23% amid concerns over buyback",
       "headline_en": null,
@@ -1330,6 +1428,100 @@
         {
           "name": "Rama Steel Tubes Ltd",
           "ticker": "539309",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-322",
+      "headline": "Trump imposes 15% tariff on refined copper imports from January 1",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/trump-imposes-15-tariff-on-refined-copper-imports-from-january-1",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:42:42Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "The imposition of a 15% tariff on refined copper imports represents a significant trade policy shift that will impact global commodity pricing and supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The imposition of a 15% tariff on refined copper imports represents a significant trade policy shift that will impact global commodity pricing and supply chains.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261231-311",
+      "headline": "Raymond shares jump 3% on German acquisition, eye entry into €350 million Airbus tender market",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/raymond-shares-jump-3-on-german-acquisition-eye-entry-into-350-million-airbus-tender-market/articleshow/137189160.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T05:32:20Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Raymond is acquiring a German entity to enter a €350 million market segment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Raymond is acquiring a German entity to enter a €350 million market segment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Raymond",
+          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -1679,191 +1871,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-141",
-      "headline": "Trump Imposes 15% Tariff On Copper For 2027, Doubles Duty To 30% In 2028",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/trump-imposes-15-tariff-on-copper-for-2027-doubles-duty-to-30-in-2028-12533009#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:06:52Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The US government announced a 15% tariff on copper imports for 2027, increasing to 30% in 2028, which will significantly impact global commodity pricing and trade flows.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US government announced a 15% tariff on copper imports for 2027, increasing to 30% in 2028, which will significantly impact global commodity pricing and trade flows.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-138",
-      "headline": "US to impose 15% tariff on imports of refined copper from January 1, 2027",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-to-impose-15-tariff-on-imports-of-refined-copper-from-january-1-2027/articleshow/137186571.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T02:57:52Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The US imposing a 15% tariff on refined copper imports from January 1, 2027, represents a significant trade barrier and supply chain cost increase.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US imposing a 15% tariff on refined copper imports from January 1, 2027, represents a significant trade barrier and supply chain cost increase.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-015",
-      "headline": "Li Auto chip business gets $29.85 million follow-on investment, to become non-wholly owned unit",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/31/li-auto-chip-business-gets-follow-on-investment/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:15:45Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Li Auto's chip subsidiary secured a $29.85 million follow-on investment, signaling expansion in its semiconductor operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Li Auto's chip subsidiary secured a $29.85 million follow-on investment, signaling expansion in its semiconductor operations.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Li Auto",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-021",
-      "headline": "Singapore Fines CIMB $1.7 Million for Anti-Laundering Lapses",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-31/singapore-fines-cimb-1-7-million-for-anti-laundering-lapses",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T00:01:17Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "CIMB was fined $1.7 million by Singapore regulators for anti-money laundering lapses.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "CIMB was fined $1.7 million by Singapore regulators for anti-money laundering lapses.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CIMB",
-          "ticker": null,
-          "listing_country": "MY"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332289,6 +332296,150 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-a04425a1c0fc",
+      "idea_version": "IDEAV-d22c14982450983e",
+      "idea_version_started_at": "2026-12-31T05:53:57Z",
+      "ticker": "EVD",
+      "company": "CTS Eventim",
+      "exchange": "XETRA",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of München Ticket consolidates the company's market position in the German ticketing sector, likely enhancing future cash flows.",
+      "why_now": "The deal was announced on December 31, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-72ac9ebfd47a"
+      ],
+      "primary_source_event_id": "EVT-72ac9ebfd47a",
+      "source_headlines": [
+        "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich"
+      ],
+      "source_headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
+      "source_url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T05:26:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T05:53:57Z",
+      "updated_at": "2026-12-31T05:53:57Z",
+      "decay_at": "2027-01-01T17:26:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-c5a44bdfe81b",
+      "idea_version": "IDEAV-2175febe9e34f597",
+      "idea_version_started_at": "2026-12-31T05:53:57Z",
+      "ticker": "002607",
+      "company": "Offcn Education Technology",
+      "exchange": "SZSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces imminent delisting risk due to severe debt distress and financial instability.",
+      "why_now": "The report highlights the current, active threat of delisting as of December 31, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4b99d01d3d99"
+      ],
+      "primary_source_event_id": "EVT-4b99d01d3d99",
+      "source_headlines": [
+        "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes"
+      ],
+      "source_headline": "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes",
+      "source_url": "https://www.scmp.com/business/china-business/article/3379881/boom-and-bust-chinas-civil-servant-exam-giant-faces-delisting-risk-amid-debt-woes",
+      "source_name": "South China Morning Post",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T05:00:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T05:53:57Z",
+      "updated_at": "2026-12-31T05:53:57Z",
+      "decay_at": "2027-01-01T17:00:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-19591059d7a9",
       "idea_version": "IDEAV-85e280e7ef623f45",
       "idea_version_started_at": "2026-12-31T04:41:56Z",
@@ -333581,78 +333732,6 @@
       "surfaced_at": "2026-12-29T23:17:16Z",
       "updated_at": "2026-12-29T23:17:16Z",
       "decay_at": "2026-12-31T10:20:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-becdf073ff38",
-      "idea_version": "IDEAV-3de18fdca0b586a6",
-      "idea_version_started_at": "2026-12-29T18:02:06Z",
-      "ticker": "WAAREEENER",
-      "company": "Waaree Energies",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is expanding its vertical integration by forming a joint venture for solar glass production, which will reduce reliance on external suppliers and improve long-term margins for its solar module manufacturing business.",
-      "why_now": "The board approval for the ₹460 crore capex was announced on 2026-12-29, signaling an immediate start to the expansion project.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-396357592269"
-      ],
-      "primary_source_event_id": "EVT-396357592269",
-      "source_headlines": [
-        "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex"
-      ],
-      "source_headline": "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex",
-      "source_url": "https://www.cnbctv18.com/market/stocks/waaree-energies-share-price-approves-solar-glass-jv-with-vishakha-renewables-rs-460-crore-additional-capex-20062400.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T17:51:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T18:02:06Z",
-      "updated_at": "2026-12-29T18:02:06Z",
-      "decay_at": "2026-12-31T05:51:20Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336009,6 +336088,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-becdf073ff38",
+      "idea_version": "IDEAV-3de18fdca0b586a6",
+      "idea_version_started_at": "2026-12-29T18:02:06Z",
+      "ticker": "WAAREEENER",
+      "company": "Waaree Energies",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is expanding its vertical integration by forming a joint venture for solar glass production, which will reduce reliance on external suppliers and improve long-term margins for its solar module manufacturing business.",
+      "why_now": "The board approval for the ₹460 crore capex was announced on 2026-12-29, signaling an immediate start to the expansion project.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-396357592269"
+      ],
+      "primary_source_event_id": "EVT-396357592269",
+      "source_headlines": [
+        "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex"
+      ],
+      "source_headline": "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex",
+      "source_url": "https://www.cnbctv18.com/market/stocks/waaree-energies-share-price-approves-solar-glass-jv-with-vishakha-renewables-rs-460-crore-additional-capex-20062400.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T17:51:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T18:02:06Z",
+      "updated_at": "2026-12-29T18:02:06Z",
+      "decay_at": "2026-12-31T05:51:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4b467da5d4b8",
       "idea_version": "IDEAV-b72fbec7bd8d1dbc",
       "idea_version_started_at": "2026-12-29T16:19:07Z",
@@ -337945,150 +338096,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ee0c7f16ca95",
-      "idea_version": "IDEAV-8ead052d29b50e70",
-      "idea_version_started_at": "2026-12-28T07:08:10Z",
-      "ticker": "2871",
-      "company": "Nichirei",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Oasis Management is considering a tender offer for the company, which typically forces a premium valuation to current market prices.",
-      "why_now": "The news broke on December 28, 2026, and the stock is currently reacting to the potential takeover bid.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-52dc3c7fb275"
-      ],
-      "primary_source_event_id": "EVT-52dc3c7fb275",
-      "source_headlines": [
-        "Nichirei Says Oasis Management Considers Tender Offer For Its Shares; Stock Up"
-      ],
-      "source_headline": "Nichirei Says Oasis Management Considers Tender Offer For Its Shares; Stock Up",
-      "source_url": "https://www.nasdaq.com/articles/nichirei-says-oasis-management-considers-tender-offer-its-shares-stock",
-      "source_name": "Nasdaq",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-28T05:37:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T07:08:10Z",
-      "updated_at": "2026-12-28T07:08:10Z",
-      "decay_at": "2026-12-29T17:37:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d66f1bdd8f21",
-      "idea_version": "IDEAV-903801b942ab47a6",
-      "idea_version_started_at": "2026-12-28T06:00:37Z",
-      "ticker": "068270",
-      "company": "Celltrion",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Foreign institutional capital is rotating out of major semiconductor manufacturers into Celltrion, providing a sustained technical tailwind for the stock price.",
-      "why_now": "The shift of 197 trillion won in capital flows is a live, ongoing trend reported as of December 28, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1e0c5a5b0423"
-      ],
-      "primary_source_event_id": "EVT-1e0c5a5b0423",
-      "source_headlines": [
-        "Foreign Investors Dump 197 Trillion Won in Samsung, SK hynix Shares While Buying Celltrion"
-      ],
-      "source_headline": "Foreign Investors Dump 197 Trillion Won in Samsung, SK hynix Shares While Buying Celltrion",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284741",
-      "source_name": "Business Korea — All English Articles",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-28T05:46:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T06:00:37Z",
-      "updated_at": "2026-12-28T06:00:37Z",
-      "decay_at": "2026-12-29T17:46:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e2df8bb11a50",
       "idea_version": "IDEAV-dce94f131c7558d4",
       "idea_version_started_at": "2026-12-29T03:25:54Z",
@@ -338459,14 +338466,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 542,
     "shown_count": 497,
-    "hidden_count": 46,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 24
       },
       "short": {
         "total_count": 271,
@@ -338476,12 +338483,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3207,
+      "evicted_count": 3209,
       "oldest_retained_at": "2026-12-11T13:41:31Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1995,
-          "oldest_retained_at": "2026-12-16T18:32:58Z"
+          "evicted_count": 1997,
+          "oldest_retained_at": "2026-12-17T02:48:47Z"
         },
         "short": {
           "evicted_count": 1216,
@@ -338490,6 +338497,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-becdf073ff38",
+        "idea_version": "IDEAV-3de18fdca0b586a6",
+        "idea_version_started_at": "2026-12-29T18:02:06Z",
+        "ticker": "WAAREEENER",
+        "company": "Waaree Energies",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is expanding its vertical integration by forming a joint venture for solar glass production, which will reduce reliance on external suppliers and improve long-term margins for its solar module manufacturing business.",
+        "why_now": "The board approval for the ₹460 crore capex was announced on 2026-12-29, signaling an immediate start to the expansion project.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-396357592269"
+        ],
+        "primary_source_event_id": "EVT-396357592269",
+        "source_headlines": [
+          "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex"
+        ],
+        "source_headline": "Waaree Energies approves solar glass JV with Vishakha Renewables, ₹460 crore additional capex",
+        "source_url": "https://www.cnbctv18.com/market/stocks/waaree-energies-share-price-approves-solar-glass-jv-with-vishakha-renewables-rs-460-crore-additional-capex-20062400.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-29T17:51:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T18:02:06Z",
+        "updated_at": "2026-12-29T18:02:06Z",
+        "decay_at": "2026-12-31T05:51:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T05:51:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b9aeb42ab704",
         "idea_version": "IDEAV-eee3dfe84eab98da",
@@ -341830,8 +341912,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T17:46:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T05:54:16Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341905,8 +341987,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T17:37:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-31T05:54:16Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -368958,79 +369040,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e6dabc8c5f11",
-        "idea_version": "IDEAV-ad04fe9409ff31a4",
-        "idea_version_started_at": "2026-12-17T01:19:25Z",
-        "ticker": "PBA",
-        "company": "Pembina Pipeline Corporation",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Pembina detailed a $13 billion pipeline and infrastructure development project pipeline aimed at long-term volume and fee growth.",
-        "why_now": "Details of the $13-billion development plan were disclosed on December 16, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f1e306fe13e0"
-        ],
-        "primary_source_event_id": "EVT-f1e306fe13e0",
-        "source_headlines": [
-          "Pembina details $13-billion in development projects"
-        ],
-        "source_headline": "Pembina details $13-billion in development projects",
-        "source_url": "https://www.theglobeandmail.com/business/article-pembina-details-13-billion-in-development-projects/",
-        "source_name": "The Globe and Mail",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T18:26:08Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T01:19:25Z",
-        "updated_at": "2026-12-17T01:19:25Z",
-        "decay_at": "2026-12-18T06:26:08Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T18:36:21Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fec1fab83fc8",
         "idea_version": "IDEAV-dfe58eceded8fc57",
         "idea_version_started_at": "2026-12-16T15:15:27Z",
@@ -375439,8 +375448,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3817,
-    "live_count": 66,
+    "surfaced_total": 3819,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375459,9 +375468,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2456,
-    "news_picked_today": 373,
-    "news_dropped_today": 1960
+    "news_seen_today": 2507,
+    "news_picked_today": 386,
+    "news_dropped_today": 1998
   },
   "book_momentum": {
     "live_count": 8,
