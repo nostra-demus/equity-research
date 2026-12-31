@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-31T19:54:32Z",
+  "generated_at": "2026-12-31T20:03:23Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261231-733",
+      "headline": "Orient Cement Ltd (535754): Intimation of Record Date in the matter of Scheme of Amalgamation of Orient Cement Limited with Ambuja Cements Limited",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9bcbd048-bf5e-4af2-9fa9-2aa0669041d5.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T19:42:12Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Orient Cement announced a record date for its merger with Ambuja Cements, a significant corporate restructuring event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Orient Cement announced a record date for its merger with Ambuja Cements, a significant corporate restructuring event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Orient Cement Ltd",
+          "ticker": "535754",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Ambuja Cements Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261231-679",
       "headline": "GK Energy Limited: GK Energy Limited has informed the exchange that the Company has received a Letter of Intent from Jodhpur Vidyut Vitran Nigam Limited for Procurement of Standalone Decentralized Battery Energy Storage Systems (BESS). The total value of order is Rs. 188.44 Crores (inclusive of GST).",
@@ -1961,55 +2015,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-192",
-      "headline": "Lineage Cuts EBITDA Outlook as Carrier Costs Rise",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lineage-cuts-ebitda-outlook-carrier-costs-rise",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:58:31Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Lineage cut its EBITDA outlook due to rising carrier costs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lineage cut its EBITDA outlook due to rising carrier costs.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lineage",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333816,79 +333821,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0e86fc174ccf",
-      "idea_version": "IDEAV-88a99f79c7043be0",
-      "idea_version_started_at": "2026-12-30T08:19:33Z",
-      "ticker": "PATANJALI",
-      "company": "Patanjali Foods Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The stock experienced an immediate 23% sell-off following adverse operational triggers impacting revenue and margin expectations.",
-      "why_now": "Live price dislocation following the sharp drop on December 30, 2026, with technical and fundamental pressure extending into near-term sessions.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fb646b7c32a1"
-      ],
-      "primary_source_event_id": "EVT-fb646b7c32a1",
-      "source_headlines": [
-        "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger"
-      ],
-      "source_headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
-      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T08:02:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T08:19:33Z",
-      "updated_at": "2026-12-30T08:19:33Z",
-      "decay_at": "2026-12-31T20:02:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -335514,6 +335446,79 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:28:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-0e86fc174ccf",
+      "idea_version": "IDEAV-88a99f79c7043be0",
+      "idea_version_started_at": "2026-12-30T08:19:33Z",
+      "ticker": "PATANJALI",
+      "company": "Patanjali Foods Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The stock experienced an immediate 23% sell-off following adverse operational triggers impacting revenue and margin expectations.",
+      "why_now": "Live price dislocation following the sharp drop on December 30, 2026, with technical and fundamental pressure extending into near-term sessions.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fb646b7c32a1"
+      ],
+      "primary_source_event_id": "EVT-fb646b7c32a1",
+      "source_headlines": [
+        "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger"
+      ],
+      "source_headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
+      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T08:02:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T08:19:33Z",
+      "updated_at": "2026-12-30T08:19:33Z",
+      "decay_at": "2026-12-31T20:02:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338689,9 +338694,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 497,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -338699,9 +338704,9 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -338720,6 +338725,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0e86fc174ccf",
+        "idea_version": "IDEAV-88a99f79c7043be0",
+        "idea_version_started_at": "2026-12-30T08:19:33Z",
+        "ticker": "PATANJALI",
+        "company": "Patanjali Foods Limited",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The stock experienced an immediate 23% sell-off following adverse operational triggers impacting revenue and margin expectations.",
+        "why_now": "Live price dislocation following the sharp drop on December 30, 2026, with technical and fundamental pressure extending into near-term sessions.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fb646b7c32a1"
+        ],
+        "primary_source_event_id": "EVT-fb646b7c32a1",
+        "source_headlines": [
+          "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger"
+        ],
+        "source_headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
+        "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T08:02:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T08:19:33Z",
+        "updated_at": "2026-12-30T08:19:33Z",
+        "decay_at": "2026-12-31T20:02:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-31T20:02:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-787b4c2edfcd",
         "idea_version": "IDEAV-e2d523a7a457c135",
@@ -375602,85 +375683,12 @@
         "archived_at": "2026-12-15T05:00:37Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-8a21897ae097",
-        "idea_version": "IDEAV-2b59bcb77fbe5d64",
-        "idea_version_started_at": "2026-12-12T04:26:21Z",
-        "ticker": "PFG",
-        "company": "Principal Financial Group",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Principal Financial Group experienced an outage that disrupted 401(k) access for employees at major companies, indicating operational and service reliability issues.",
-        "why_now": "The operational outage affecting 401(k) access was reported on December 12, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-494be5034d3a"
-        ],
-        "primary_source_event_id": "EVT-494be5034d3a",
-        "source_headlines": [
-          "Principal Financial outage disrupts 401(k) access for employees at American Express, McCormick"
-        ],
-        "source_headline": "Principal Financial outage disrupts 401(k) access for employees at American Express, McCormick",
-        "source_url": "https://www.cnbctv18.com/business/principal-financial-outage-disrupts-401k-access-for-employees-at-american-express-mccormick-20053223.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 86,
-        "newest_source_at": "2026-12-12T04:18:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T04:26:21Z",
-        "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T16:18:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T04:21:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3833,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -375699,9 +375707,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 25828,
-    "news_picked_today": 1866,
-    "news_dropped_today": 16910
+    "news_seen_today": 26750,
+    "news_picked_today": 1875,
+    "news_dropped_today": 17823
   },
   "book_momentum": {
     "live_count": 8,
