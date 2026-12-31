@@ -55,8 +55,6 @@ for (const module of graph.modules) {
     for (const [, target, stem] of inputs.matchAll(/(?:([a-z-]+)\/)?(\d\d_[a-z0-9-]+)\.md/g)) {
       const input = `${stem}.md`
       if ((target && target !== module.name) || !layerOf.has(input) || input === file) continue
-      if (!target && new RegExp(`${moduleNames.filter((name) => name !== module.name).join('|')}`)
-        .test(inputs.split('\n').find((line) => line.includes(input)) ?? '')) continue // cross-module list
       if (!deps.has(input)) problems.push(`${agent.key} reads ${input} but its UPSTREAM_INPUTS line does not name it`)
     }
 

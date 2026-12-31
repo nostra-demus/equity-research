@@ -199,6 +199,8 @@ If no Reds: "No Red checklist items."
 
 If specialists disagreed (e.g., good capital-allocation record but misaligned incentives, or high ownership but weak minority rights), state the disagreement, the evidence each side rests on, and the reconciled (more conservative) view. If none, write *"No material disagreements between specialists."*
 
+**Guarantees to group or related entities, every run:** `09` flags them (A5-03) and `10` sizes them (A7a-06), side by side, and neither sees the other. Match them by entity and amount, count each once, and state any guarantee that appears in only one of the two. That mismatch is a finding: use the larger figure until it is explained.
+
 ## 4. Score Cap Application
 
 | Cap Trigger | Applies? | Affected Score | Cap / Floor | Pre-Cap Score | Applied Result | Reason / Evidence |
