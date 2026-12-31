@@ -55,7 +55,7 @@ export const KOREA_COMPANIES = `
 035720 카카오|Kakao|Internet Content & Information
 067160 SOOP|SOOP|Internet Content & Information
 259960 크래프톤|Krafton|Electronic Gaming & Multimedia
-036570 엔씨소프트|NCSoft|Electronic Gaming & Multimedia
+036570 NC|NC|Electronic Gaming & Multimedia
 251270 넷마블|Netmarble|Electronic Gaming & Multimedia
 263750 펄어비스|Pearl Abyss|Electronic Gaming & Multimedia
 462870 시프트업|Shift Up|Electronic Gaming & Multimedia
@@ -74,7 +74,7 @@ export const KOREA_COMPANIES = `
 006400 삼성SDI|Samsung SDI|Electrical Equipment & Parts
 267260 HD현대일렉트릭|HD Hyundai Electric|Electrical Equipment & Parts
 298040 효성중공업|Hyosung Heavy Industries|Electrical Equipment & Parts
-010120 LS ELECTRIC|LS Electric|Electrical Equipment & Parts
+010120 엘에스일렉트릭|LS Electric|Electrical Equipment & Parts
 006260 LS|LS Corp|Electrical Equipment & Parts
 001440 대한전선|Taihan Cable & Solution|Electrical Equipment & Parts
 062040 산일전기|Sanil Electric|Electrical Equipment & Parts
@@ -103,8 +103,8 @@ export const KOREA_COMPANIES = `
 267270 HD건설기계|HD Construction Equipment|Farm & Heavy Construction Machinery
 012450 한화에어로스페이스|Hanwha Aerospace|Aerospace & Defense
 064350 현대로템|Hyundai Rotem|Aerospace & Defense
-079550 LIG넥스원|LIG Nex1|Aerospace & Defense
-047810 한국항공우주산업|Korea Aerospace Industries|Aerospace & Defense
+079550 LIG디펜스앤에어로스페이스|LIG Nex1|Aerospace & Defense
+047810 한국항공우주|Korea Aerospace Industries|Aerospace & Defense
 272210 한화시스템|Hanwha Systems|Aerospace & Defense
 099320 쎄트렉아이|Satrec Initiative|Aerospace & Defense
 003570 SNT다이내믹스|SNT Dynamics|Aerospace & Defense
@@ -114,9 +114,9 @@ export const KOREA_COMPANIES = `
 047040 대우건설|Daewoo Engineering & Construction|Engineering & Construction
 006360 GS건설|GS Engineering & Construction|Engineering & Construction
 375500 DL이앤씨|DL E&C|Engineering & Construction
-052690 한국전력기술|KEPCO Engineering & Construction|Engineering & Construction
+052690 한전기술|KEPCO Engineering & Construction|Engineering & Construction
 051600 한전KPS|KEPCO Plant Service & Engineering|Engineering & Construction
-294870 HDC현대산업개발|HDC Hyundai Development|Residential Construction
+294870 IPARK현대산업개발|HDC Hyundai Development|Residential Construction
 005380 현대자동차|Hyundai Motor|Auto Manufacturers
 000270 기아|Kia|Auto Manufacturers
 012330 현대모비스|Hyundai Mobis|Auto Parts
@@ -146,7 +146,7 @@ export const KOREA_COMPANIES = `
 361610 SK아이이테크놀로지|SK IE Technology|Specialty Chemicals
 011790 SKC|SKC|Specialty Chemicals
 348370 엔켐|Enchem|Specialty Chemicals
-120110 코오롱인더스트리|Kolon Industries|Specialty Chemicals
+120110 코오롱인더|Kolon Industries|Specialty Chemicals
 298020 효성티앤씨|Hyosung TNC|Specialty Chemicals
 298050 HS효성첨단소재|HS Hyosung Advanced Materials|Specialty Chemicals
 285130 SK케미칼|SK Chemicals|Specialty Chemicals
@@ -168,7 +168,7 @@ export const KOREA_COMPANIES = `
 000100 유한양행|Yuhan|Drug Manufacturers - Specialty & Generic
 128940 한미약품|Hanmi Pharmaceutical|Drug Manufacturers - Specialty & Generic
 008930 한미사이언스|Hanmi Science|Drug Manufacturers - Specialty & Generic
-326030 SK바이오팜|SK Biopharmaceuticals|Drug Manufacturers - Specialty & Generic
+326030 에스케이바이오팜|SK Biopharmaceuticals|Drug Manufacturers - Specialty & Generic
 069620 대웅제약|Daewoong Pharmaceutical|Drug Manufacturers - Specialty & Generic
 185750 종근당|Chong Kun Dang Pharmaceutical|Drug Manufacturers - Specialty & Generic
 006280 녹십자|GC Biopharma|Drug Manufacturers - Specialty & Generic
@@ -181,7 +181,6 @@ export const KOREA_COMPANIES = `
 298380 에이비엘바이오|ABL Bio|Biotechnology
 302440 SK바이오사이언스|SK Bioscience|Biotechnology
 087010 펩트론|Peptron|Biotechnology
-950160 코오롱티슈진|Kolon TissueGene|Biotechnology
 310210 보로노이|Voronoi|Biotechnology
 347850 디앤디파마텍|D&D Pharmatech|Biotechnology
 226950 올릭스|OliX Pharmaceuticals|Biotechnology
@@ -221,7 +220,7 @@ export const KOREA_COMPANIES = `
 032350 롯데관광개발|Lotte Tour Development|Resorts & Casinos
 012750 에스원|S-1|Security & Protection Services
 089860 롯데렌탈|Lotte Rental|Rental & Leasing Services
-011200 에이치엠엠|HMM|Marine Shipping
+011200 HMM|HMM|Marine Shipping
 028670 팬오션|Pan Ocean|Marine Shipping
 003490 대한항공|Korean Air|Airlines
 180640 한진칼|Hanjin KAL|Airlines
@@ -232,7 +231,7 @@ export const KOREA_COMPANIES = `
 055550 신한지주|Shinhan Financial Group|Banks - Regional|SHG
 086790 하나금융지주|Hana Financial Group|Banks - Regional
 316140 우리금융지주|Woori Financial Group|Banks - Regional|WF
-024110 중소기업은행|Industrial Bank of Korea|Banks - Regional
+024110 기업은행|Industrial Bank of Korea|Banks - Regional
 138930 BNK금융지주|BNK Financial Group|Banks - Regional
 139130 iM금융지주|iM Financial Group|Banks - Regional
 175330 JB금융지주|JB Financial Group|Banks - Regional
@@ -267,6 +266,88 @@ export const KOREA_COMPANIES = `
 004800 효성|Hyosung Corporation|Conglomerates
 047050 포스코인터내셔널|POSCO International|Conglomerates
 006120 SK디스커버리|SK Discovery|Conglomerates
+023590 다우기술|Daou Technology|Capital Markets
+036830 솔브레인홀딩스|Soulbrain Holdings|Semiconductor Equipment & Materials
+111770 영원무역|Youngone|Apparel Manufacturing
+009970 영원무역홀딩스|Youngone Holdings|Apparel Manufacturing
+005440 현대지에프홀딩스|Hyundai GF Holdings|Conglomerates
+071320 지역난방공사|Korea District Heating|Utilities - Diversified
+012630 HDC|HDC Holdings|Conglomerates
+000370 한화손해보험|Hanwha General Insurance|Insurance - Property & Casualty
+007340 DN오토모티브|DN Automotive|Auto Parts
+439260 대한조선|Daehan Shipbuilding|Specialty Industrial Machinery
+003090 대웅|Daewoong|Drug Manufacturers - Specialty & Generic
+014680 한솔케미칼|Hansol Chemical|Specialty Chemicals
+026960 동서|Dongsuh Companies|Packaged Foods
+017960 한국카본|Hankuk Carbon|Specialty Chemicals
+001120 LX인터내셔널|LX International|Conglomerates
+383800 LX홀딩스|LX Holdings|Conglomerates
+085620 미래에셋생명|Mirae Asset Life Insurance|Insurance - Life
+082640 동양생명|Tongyang Life Insurance|Insurance - Life
+025540 한국단자공업|Korea Electric Terminal|Auto Parts
+004490 세방전지|Sebang Global Battery|Auto Parts
+171090 선익시스템|Sunic System|Semiconductor Equipment & Materials
+0009K0 에임드바이오|Aimed Bio|Biotechnology
+491000 리브스메드|LivsMed|Medical Devices
+376900 로킷헬스케어|Rokit Healthcare|Medical Devices
+032820 우리기술|Woori Technology|Specialty Industrial Machinery
+010170 대한광통신|Taihan Fiberoptics|Communication Equipment
+131970 두산테스나|Doosan Tesna|Semiconductors
+356860 티엘비|TLB|Electronic Components
+007810 코리아써키트|Korea Circuit|Electronic Components
+126340 비나텍|VINATech|Electronic Components
+319400 현대무벡스|Hyundai Movex|Specialty Industrial Machinery
+458870 씨어스테크놀로지|Seers Technology|Medical Devices
+000250 삼천당제약|Sam Chun Dang Pharm|Drug Manufacturers - Specialty & Generic
+214370 케어젠|Caregen|Biotechnology
+140410 메지온|Mezzion Pharma|Biotechnology
+397030 에이프릴바이오|AprilBio|Biotechnology
+456160 지투지바이오|G2GBIO|Biotechnology
+476830 알지노믹스|Rznomics|Biotechnology
+058610 에스피지|SPG|Specialty Industrial Machinery
+090710 휴림로봇|Hyulim Robot|Specialty Industrial Machinery
+030530 원익홀딩스|Wonik Holdings|Semiconductor Equipment & Materials
+232140 와이씨|YC Corporation|Semiconductor Equipment & Materials
+253590 네오셈|Neosem|Semiconductor Equipment & Materials
+036540 SFA반도체|SFA Semicon|Semiconductors
+101490 에스앤에스텍|S&S Tech|Semiconductor Equipment & Materials
+036810 에프에스티|FST|Semiconductor Equipment & Materials
+077360 덕산하이메탈|Duksan Hi-Metal|Semiconductor Equipment & Materials
+281740 레이크머티리얼즈|Lake Materials|Semiconductor Equipment & Materials
+060370 LS마린솔루션|LS Marine Solution|Engineering & Construction
+006340 대원전선|Daewon Cable|Electrical Equipment & Parts
+082920 비츠로셀|Vitzrocell|Electrical Equipment & Parts
+399720 가온칩스|Gaonchips|Semiconductors
+394280 오픈엣지테크놀로지|OpenEdges Technology|Semiconductors
+108320 LX세미콘|LX Semicon|Semiconductors
+358570 지아이이노베이션|GI Innovation|Biotechnology
+009420 한올바이오파마|HanAll Biopharma|Biotechnology
+039200 오스코텍|Oscotec|Biotechnology
+389470 인벤티지랩|Inventage Lab|Biotechnology
+068760 셀트리온제약|Celltrion Pharm|Drug Manufacturers - Specialty & Generic
+086450 동국제약|Dongkook Pharmaceutical|Drug Manufacturers - Specialty & Generic
+086900 메디톡스|Medytox|Drug Manufacturers - Specialty & Generic
+195940 HK이노엔|HK inno.N|Drug Manufacturers - Specialty & Generic
+096530 씨젠|Seegene|Diagnostics & Research
+489790 한화비전|Hanwha Vision|Security & Protection Services
+241710 코스메카코리아|Cosmecca Korea|Household & Personal Products
+018290 브이티|VT|Household & Personal Products
+181710 NHN|NHN|Software - Infrastructure
+053800 안랩|AhnLab|Software - Infrastructure
+042000 카페24|Cafe24|Software - Application
+100790 미래에셋벤처투자|Mirae Asset Venture Investment|Asset Management
+347700 스피어|Sphere Corporation|Metal Fabrication
+295310 에이치브이엠|HVM|Metal Fabrication
+014620 성광벤드|Sungkwang Bend|Metal Fabrication
+023160 태광|TK Corporation|Metal Fabrication
+100840 SNT에너지|SNT Energy|Specialty Industrial Machinery
+075580 세진중공업|Sejin Heavy Industries|Specialty Industrial Machinery
+056190 SFA|SFA Engineering|Specialty Industrial Machinery
+383310 에코프로에이치엔|EcoPro HN|Pollution & Treatment Controls
+093370 후성|Foosung|Specialty Chemicals
+004000 롯데정밀화학|Lotte Fine Chemical|Specialty Chemicals
+001740 SK네트웍스|SK Networks|Conglomerates
+005180 빙그레|Binggrae|Packaged Foods
 `
 
 /** The last figure of a share's international number, worked out from the ones before it. */
@@ -275,10 +356,10 @@ function checked(first: string): string {
   const sum = [...digits].reverse().reduce((s, d, i) => { const v = Number(d) * (i % 2 ? 1 : 2); return s + (v > 9 ? v - 9 : v) }, 0)
   return `${first}${(10 - sum % 10) % 10}`
 }
-/** `listed`: the name in the regulator's files. The ISIN of a common share is made of its code; companies from abroad,
- *  whose codes start with 9, have the number of their own country, which is not known here. */
-export interface KoreaCompany { code: string; listed: string; name: string; industry: string; us?: string; isin?: string }
+/** `listed`: the name in the regulator's files. The ISIN of a common share is made of its code. Companies from abroad, whose
+ *  codes start with 9, are left out: what trades there is a receipt, and one share can stand behind several. */
+export interface KoreaCompany { code: string; listed: string; name: string; industry: string; us?: string; isin: string }
 export const KOREA: KoreaCompany[] = KOREA_COMPANIES.trim().split('\n').map((line) => {
   const [listed, name, industry, us] = line.split('|'); const code = listed.slice(0, 6)
-  return { code, listed: listed.slice(7), name, industry, ...(us ? { us } : {}), ...(code.startsWith('9') ? {} : { isin: checked(`KR7${code}00`) }) }
+  return { code, listed: listed.slice(7), name, industry, ...(us ? { us } : {}), isin: checked(`KR7${code}00`) }
 })

@@ -328,7 +328,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   await part('prices', 'fund reports', async () => {
     const sets = holdingSets(await source.text(FUND_HOLDINGS_PAGE)).slice(-FIRST_SETS)
     if (!sets.length) throw new Error('the SEC page lists no file.')
-    const wanted = new Set([...EUROPE, ...KOREA].flatMap((c) => c.isin ?? []))
+    const wanted = new Set([...EUROPE, ...KOREA].map((c) => c.isin))
     // A share that is new on our list is in files that were read before it was, so they are read again.
     const list = createHash('sha256').update([...wanted].sort().join()).digest('hex').slice(0, 12)
     if (held.list !== list) Object.assign(held, { list, sets: [] })
