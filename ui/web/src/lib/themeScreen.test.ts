@@ -18,7 +18,7 @@
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import { isThemeScreenRead, readLink, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNewsRead, ScreenSource } from '../../../shared/theme-screen'
-import { LINK_LABEL, STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
+import { LINK_LABEL, STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, oldPrices, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, sharePrice, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
@@ -318,6 +318,18 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(told.find((a) => a.id === 'valuation')!.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 10 Dec 2026')
   assert.deepEqual((['size', 'operating_margin', 'dividend', 'growth5'] as const).map((id) => { const a = told.find((x) => x.id === id)!; return [a.text, a.source ?? a.links![0].label] }),
     [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · for the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · five years to 31 Dec 2025, average a year', 'filing to 31 Dec 2025']])
+  // At the price of the last session, from CNBC, with Yahoo's beside it.
+  const now = (more: Partial<ScreenSource> = {}, share: object = {}) => co('CAT', { ...filed, sources: { ...filed.sources, size: { from: 'cnbc', at: '2026-12-29', ...more } }, share_price: { value: 571.2, at: '2026-12-29T21:00:00.000Z', from: 'cnbc', close: true, ...share } })
+  const [pe, worth] = ['valuation', 'size'].map((id) => answersFor(now({ agrees: true, other: 270_000, other_at: '2026-12-29', other_from: 'yahoo' }), reads).find((a) => a.id === id)!)
+  assert.equal(pe.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 29 Dec 2026')
+  assert.deepEqual([worth.text, worth.source], ['$268bn · at the newest price', 'CNBC, 29 Dec'])
+  assert.deepEqual(sharePrice(now()), { price: '$571.20', source: 'CNBC, close of 29 Dec 2026', other: null })
+  assert.equal(sharePrice(now({}, { other: { value: 611, from: 'yahoo' } }))!.other, 'Yahoo shows $611.00')
+  assert.match(sharePrice(now({}, { close: undefined, from: 'yahoo' }))!.source, /^Yahoo, (29|30) Dec 2026, \d\d:\d\d$/, 'a price from the open market has its time')
+  const sec = now({}, { from: 'closes', at: '2026-12-10' }); assert.equal(sharePrice(sec)!.source, 'SEC prices, close of 10 Dec 2026. No newer price')
+  assert.equal(sharePrice(co('GAP')), null)
+  assert.deepEqual([oldPrices([now(), co('GAP')]), oldPrices([sec]), oldPrices([sec, now(), now()])], ['', 'US share prices are two to six weeks old, from the SEC’s files: CNBC and Yahoo gave none.', '1 of 3 US share prices is two to six weeks old, from the SEC’s files: CNBC and Yahoo gave none for it.'])
+  const dated = (at: string) => dataState(now({ at }), CHECKS[0], Date.parse('2026-12-30T12:00:00Z')); assert.deepEqual([dated('2026-12-29'), dated('2026-12-20')], ['one', 'old'])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]

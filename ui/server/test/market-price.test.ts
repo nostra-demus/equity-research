@@ -42,7 +42,7 @@ function deps(rows: unknown[] | null, over: Partial<Deps> = {}): Deps & { asked:
   const asked: string[] = []
   return {
     asked, now: () => new Date(NOW), stateDir: path.join(TMP, `state-${states++}`), repoRoot: TMP, ttlMs: 60_000, maxAgeDays: 7,
-    usPrice: null, known: () => null, search: async () => [],
+    second: null, known: () => null, search: async () => [],
     fetchFn: (async (url: any) => {
       asked.push(decodeURIComponent(String(url)))
       return rows === null ? { ok: false, status: 503, text: async () => '' }
@@ -53,7 +53,9 @@ function deps(rows: unknown[] | null, over: Partial<Deps> = {}): Deps & { asked:
 }
 const doc = (name: string, text = ''): Doc => ({ name, text: async () => text })
 const ACME = { ticker: 'ACME', exchange: 'NYSE', currency: null, companyName: 'Acme Holdings Co' }
-const listed = (price: number, retrieved_at = ago(0.3), company = 'Acme Holdings Co') => async () => ({ company, price, retrieved_at })
+/** What Yahoo says: a finished session's close, unless told otherwise. */
+const yahoo = (price: number, as_of = `${YESTERDAY}T21:00:00.000Z`, as_of_is_close = true): NonNullable<Deps['second']> => async () =>
+  ({ price, symbol: 'ACME', name: 'Acme Holdings Co', exchange: 'NYSE', as_of, as_of_is_close, retrieved_at: new Date(NOW).toISOString() })
 
 // ---- the price ----
 
@@ -67,37 +69,65 @@ await check('a listing known by exchange and ticker alone gets its price, keyed 
   assert.equal(price?.check, null, 'no second source was there, and that is said')
 })
 // One fixed week for the rules about trading hours: a Tuesday's close, looked at on the Wednesday.
-const at = (now: string, last_time: string, read: string, price = 129.1) => marketPrice(ACME, deps([row({ last_time })], { now: () => new Date(now), usPrice: listed(price, read) }))
-await check('a second source that read the same session is compared, and disagreement is not hidden', async () => {
-  const same = (await at('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-30T11:40:00Z')).price!
-  assert.deepEqual([same.check?.source, same.check?.diff_pct, same.check?.agrees], ['Finviz', -0.2, true])
+const at = (now: string, last_time: string, second: ReturnType<typeof yahoo>) => marketPrice(ACME, deps([row({ last_time })], { now: () => new Date(now), second }))
+await check('a second source that gives the same session is compared, and disagreement is not hidden', async () => {
+  const same = (await at('2026-12-30T12:00:00Z', '2026-12-29', yahoo(129.1, '2026-12-29T21:00:01.000Z'))).price!
+  assert.deepEqual([same.source, same.check?.source, same.check?.diff_pct, same.check?.agrees], ['CNBC', 'Yahoo', -0.2, true])
   assert.equal(priceState(same), 'pool-verified')
-  assert.ok(renderPriceNote('ACME', same).includes('Second source: Finviz showed USD 129.1'))
-  const off = (await at('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-30T11:40:00Z', 1.29)).price!
+  assert.ok(renderPriceNote('ACME', same).includes('Second source: Yahoo showed USD 129.1'))
+  const off = (await at('2026-12-30T12:00:00Z', '2026-12-29', yahoo(1.29, '2026-12-29T21:00:01.000Z'))).price!
   assert.equal(off.check?.agrees, false)
   assert.equal(priceState(off), 'indicative', 'two sources that disagree prove neither')
 })
-await check('two reads from different sessions are not compared, however fresh both are', async () => {
+await check('two prices of different sessions are not compared, however fresh both are', async () => {
   const compared = async (...a: Parameters<typeof at>) => !!(await at(...a)).price?.check
-  assert.equal(await compared('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-29T15:00:00Z', 140), false, 'read before that close')
-  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-29', '2026-12-30T17:59:00Z', 142), false, 'read while the next day trades')
-  assert.equal(await compared('2026-12-28T12:00:00Z', '2026-12-25', '2026-12-28T11:50:00Z'), true, 'a Friday close stands over the weekend')
-  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-30T12:58:00.000-0500', '2026-12-30T17:40:00Z'), true, 'both read in the open market')
-  assert.equal(await compared('2026-12-30T21:30:00Z', '2026-12-30T16:00:00.000-0500', '2026-12-30T17:40:00Z'), false, 'hours apart in one day')
+  assert.equal(await compared('2026-12-30T12:00:00Z', '2026-12-29', yahoo(140, '2026-12-28T21:00:01.000Z')), false, 'the close before that one')
+  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-29', yahoo(142, '2026-12-30T17:59:00.000Z', false)), false, 'the next day trades already')
+  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-30T12:58:00.000-0500', yahoo(129.1, '2026-12-30T17:40:00.000Z', false)), true, 'both in the open market')
+  assert.equal(await compared('2026-12-30T21:30:00Z', '2026-12-30T16:00:00.000-0500', yahoo(129.1, '2026-12-30T17:40:00.000Z', false)), false, 'hours apart in one day')
 })
-await check('the second source answers when the first one fails, and says it states no quote time', async () => {
-  const { price } = await marketPrice(ACME, deps(null, { usPrice: listed(129.1) }))
-  assert.deepEqual([price?.source, price?.price, price?.as_of], ['Finviz', 129.1, null])
-  assert.equal((await marketPrice(ACME, deps(null, { usPrice: listed(129.1, ago(49)) }))).price, null, 'a read more than a day old is not a current price')
-  assert.equal((await marketPrice(ACME, deps(null, { usPrice: listed(129.1, ago(0.3), 'Zenith Mining Corp') }))).price, null, 'nor is another company under the same letters')
+await check('the second source answers when the first one fails, under its own name and time', async () => {
+  const { price } = await marketPrice(ACME, deps(null, { second: yahoo(129.1) }))
+  assert.deepEqual([price?.source, price?.price, price?.as_of?.slice(0, 10), price?.as_of_is_close, price?.check], ['Yahoo', 129.1, YESTERDAY, true, null])
+  assert.ok(renderPriceNote('ACME', price!).includes('Yahoo'))
   assert.equal((await marketPrice(ACME, deps(null))).reason, 'feed_unavailable')
-  assert.equal((await marketPrice({ ...ACME, entryPrice: 1.3 }, deps([row()], { usPrice: listed(129.1) }))).reason, 'implausible_price', 'nor does it undo the scale check the first one failed')
+  assert.equal((await marketPrice(ACME, deps([row()], { second: async () => { throw new Error('down') } }))).price?.price, 129.4, 'a second source that breaks takes nothing away')
 })
-await check('outside the US the US list is never asked', async () => {
-  let calls = 0
-  const d = deps([row({ symbol: 'ACME-DE', currencyCode: 'EUR', exchange: 'XETRA' })], { usPrice: async () => { calls++; return null } })
+await check('Yahoo\'s own answer goes through the same gates, and a no is not asked about again', async () => {
+  const day = Date.parse(`${YESTERDAY}T21:00:00.000Z`) / 1000
+  const asked: string[] = []
+  const answer = (meta: Record<string, unknown> | number | string) => deps(null, { second: undefined, fetchFn: (async (url: any) => {
+    asked.push(String(url))
+    if (!String(url).includes('yahoo')) return new Response('', { status: 503 })
+    return typeof meta === 'number' ? new Response('Too Many Requests', { status: meta }) : typeof meta === 'string' ? new Response(meta) : new Response(JSON.stringify({ spark: { result: [{ symbol: meta.symbol, response: [{ meta }] }] } }))
+  }) as unknown as typeof fetch })
+  const meta = { symbol: 'ACME', regularMarketPrice: 129.1, regularMarketTime: day, currency: 'USD', longName: 'Acme Holdings Co', fullExchangeName: 'NYSE', currentTradingPeriod: { regular: { start: day - 23400, end: day } } }
+  const good = (await marketPrice(ACME, answer(meta))).price
+  assert.deepEqual([good?.source, good?.price, good?.exchange, good?.as_of_is_close], ['Yahoo', 129.1, 'NYSE', true])
+  for (const wrong of [{ longName: 'Zenith Mining Corp' }, { currency: 'CAD' }, { regularMarketTime: day - 30 * 86_400 }]) assert.equal((await marketPrice(ACME, answer({ ...meta, ...wrong }))).price, null, JSON.stringify(wrong))
+  assert.equal((await marketPrice({ ...ACME, entryPrice: 1.3 }, answer(meta))).price, null, 'a price in the wrong unit')
+  assert.equal((await marketPrice(ACME, { ...answer({ ...meta, regularMarketTime: day - 4 * 86_400 }), maxAgeDays: 2 })).price, null, 'the limit on the age of a price holds for both sources')
+  for (const no of [429, 403, '<html>Before you continue</html>']) {
+    asked.length = 0
+    const d = answer(no)
+    for (let i = 0; i < 3; i++) assert.equal((await marketPrice(ACME, d)).price, null)
+    await marketPrice(ACME, { ...answer(meta), stateDir: d.stateDir })
+    assert.equal(asked.filter((u) => u.includes('yahoo')).length, 1, 'after a no it is left alone, also by a new start of the app')
+    assert.equal((await marketPrice(ACME, { ...answer(meta), stateDir: d.stateDir, now: () => new Date(NOW + 13 * 3_600_000) })).price?.price, 129.1, 'and is asked again after half a day')
+  }
+  // An answer that is kept for a quarter of an hour is not one for later.
+  let down = false
+  const later = answer(meta); const live = later.fetchFn!
+  later.fetchFn = (async (url: any) => { if (down) throw new Error('down'); return live(url) }) as unknown as typeof fetch
+  assert.equal((await marketPrice(ACME, later)).price?.price, 129.1); down = true
+  assert.equal((await marketPrice(ACME, later)).price?.price, 129.1)
+  assert.equal((await marketPrice(ACME, { ...later, now: () => new Date(NOW + 16 * 60_000) })).price, null)
+})
+await check('a listing outside the US is asked for on its own market', async () => {
+  let of: unknown = null
+  const d = deps([row({ symbol: 'ACME-DE', currencyCode: 'EUR', exchange: 'XETRA' })], { second: async (l) => { of = [l.ticker, l.exchange, l.currency]; return null } })
   const { price } = await marketPrice({ ...ACME, exchange: 'Xetra' }, d)
-  assert.deepEqual([price?.key, price?.currency, calls], ['DE:ACME', 'EUR', 0])
+  assert.deepEqual([price?.key, price?.currency, of], ['DE:ACME', 'EUR', ['ACME', 'Xetra', 'EUR']])
   assert.ok(d.asked[0].includes('ACME-DE'))
 })
 await check('another company, another currency, an old price: nothing, with the reason', async () => {
@@ -211,7 +241,7 @@ await check('a folder with no price file shows the live price, and the valuation
   assert.doesNotMatch(after.modules.valuation.caps.join(), /no current price/)
 })
 await check('a price the second source disputes is shown but does not lift the valuation cap, live or frozen', async () => {
-  const disputed = () => deps([row({ last_time: '2026-12-29' })], { now: () => new Date('2026-12-30T12:00:00Z'), usPrice: listed(1.29, '2026-12-30T11:40:00Z') })
+  const disputed = () => deps([row({ last_time: '2026-12-29' })], { now: () => new Date('2026-12-30T12:00:00Z'), second: yahoo(1.29, '2026-12-29T21:00:01.000Z') })
   const dir = pool('DISPUTE', { 'Acme Holdings Co NYSE DISPUTE Financials.txt': 'income statement', 'Peer comps.txt': 'peers' })
   const d = { ...disputed(), known: () => ACME }
   const s = await analyzeTicker('DISPUTE', undefined, live(d))

@@ -1,0 +1,75 @@
+{
+  "idea_id": "IDEA-be16a3f18c55",
+  "idea_version": "IDEAV-6b40cd6c7a83198f",
+  "idea_version_started_at": "2026-12-31T02:06:13Z",
+  "ticker": "XOM",
+  "company": "Exxon Mobil",
+  "exchange": "NYSE",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "long",
+  "pair_with": null,
+  "reason": "Oil prices are climbing above $85/barrel due to worries about fresh U.S. strikes, which directly benefits oil producers.",
+  "why_now": "Brent crude climbed above $85 in the final trading session of 2026, indicating immediate price pressure.",
+  "conviction": 55,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 19,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "commodity_conditional",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-6783dac116f4",
+    "EVT-f6e617ad2e3f"
+  ],
+  "primary_source_event_id": "EVT-6783dac116f4",
+  "source_headlines": [
+    "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
+    "Oil Prices Today: Brent Climbs Above $85 In 2026's Final Trading Session As Houthi Strikes Rattle Markets"
+  ],
+  "source_headline": "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
+  "source_url": "https://www.wsj.com/finance/commodities-futures/oil-prices-bounce-back-on-worries-about-fresh-u-s-strikes-8a542ec5?mod=rss_markets_main",
+  "source_name": "The Wall Street Journal",
+  "materiality_max": 68,
+  "newest_source_at": "2026-12-31T01:31:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-31T02:06:13Z",
+  "updated_at": "2026-12-31T02:06:13Z",
+  "decay_at": "2027-01-01T13:31:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

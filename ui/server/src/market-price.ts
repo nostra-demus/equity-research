@@ -3,10 +3,10 @@
 // time it was read (CLAUDE.md §5, §16).
 //
 // Two jobs:
-//  1. marketPrice() asks the live quote lane (news/equity-quote.ts, with its currency, name, age and scale
-//     gates) and, for a US listing, compares it with a second read where it is handed one (`usPrice`). When the
-//     first source fails the second one answers. That was Finviz's list, which may not be read or shown since
-//     2026-12-30, and no other free source allows this use, so today there is none.
+//  1. marketPrice() asks the live quote lane (news/equity-quote.ts, CNBC) and Yahoo (news/yahoo-quote.ts), each
+//     through the same currency, name, age and scale gates, and compares the two. When the first fails the second
+//     one answers. Yahoo often refuses programs: then there is one source, and that is said.
+//     A whole list of companies has its own reader, which asks for many in one request (share-prices.ts).
 //  2. identifyListing() works out WHICH listing a data folder is about. Ticker letters repeat across exchanges,
 //     so a bare ticker is never enough: the engine's own decision, the Watchlist row, the "(NYSE:XYZ)" tag that
 //     data exports carry, and last a symbol directory whose company name the folder's documents must confirm.
@@ -16,11 +16,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { ANALYSES_DIR, DATA_DIR, NEWS, PRICE_NOTE } from './config'
-import { countryCurrency, getQuotes, listingCountry, namesMatch, nameTokens, normCurrency, plausibleScale, type AbsentReason, type QuoteDeps } from './news/equity-quote'
+import { countryCurrency, getQuotes, listingCountry, nameTokens, normCurrency, type AbsentReason, type QuoteDeps } from './news/equity-quote'
 import { baseTicker, companyNameMatches, directoryTickerIdentityKey, normTicker, searchSymbolsEnriched, type SymbolGroup } from './news/symbology'
+import { yahooQuote } from './news/yahoo-quote'
 import { standingRunDir } from './outputs'
 import { swarmSubjects } from './roster'
 import { safeSubjectSegment } from './sandbox'
+import { PRICES_AGREE_PCT, sameMoment } from './share-prices'
 import { listSwarms } from './swarms'
 import { readEntries, type WatchListing } from './watchlist'
 
@@ -34,7 +36,7 @@ export interface Listing {
   entryPrice?: number | null
 }
 
-export type PriceSource = 'CNBC' | 'Finviz'
+export type PriceSource = 'CNBC' | 'Yahoo'
 export interface MarketPrice {
   /** Country of the exchange plus ticker, for example "US:XYZ". */
   key: string
@@ -60,64 +62,41 @@ export interface MarketPrice {
 export type PriceGap = AbsentReason | 'not_identified'
 export interface MarketPriceAnswer { price: MarketPrice | null; reason: PriceGap | null }
 
-/** A price from another list. It states when it was read, not the time of the quote. */
-export interface ListedPrice { company: string; price: number; retrieved_at: string }
-type UsPriceList = (ticker: string) => Promise<ListedPrice | null>
-
 export interface MarketPriceDeps extends QuoteDeps {
-  usPrice?: UsPriceList | null
+  /** The second source. null: none is asked. */
+  second?: typeof yahooQuote | null
   search?: (query: string) => Promise<SymbolGroup[]>
   known?: (ticker: string) => Listing | null
 }
 
-const HOUR = 3_600_000
-const SECOND_READ_MAX_AGE = 24 * HOUR
-const AGREE_WITHIN_PCT = 5
 // These markets quote in hundredths while naming the whole currency, and the quote lane can only notice that
 // against a price the listing was already known at. With none, no price is safer than one 100 times too high.
 const HIDDEN_MINOR_UNIT = new Set(['ILS', 'ZAR', 'KWD'])
-
-/** When a second read of a US price can still be of the same session as the first. A close is dated by its day, is
- *  final by 22:00 UTC and stands until the next weekday opens; a price from an open market moves on within hours. */
-function sessionOf(asOf: number, isClose: boolean): [number, number] {
-  const day = new Date(asOf)
-  if (!isClose && day.getUTCHours() < 20) return [asOf - 2 * HOUR, asOf + 2 * HOUR]
-  const open = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() + 1, 13, 30))
-  while (open.getUTCDay() % 6 === 0) open.setUTCDate(open.getUTCDate() + 1)
-  return [asOf + (isClose ? 22 : -2) * HOUR, open.getTime()]
-}
 
 export async function marketPrice(listing: Listing, deps: MarketPriceDeps = {}): Promise<MarketPriceAnswer> {
   const country = listingCountry(listing.exchange, listing.currency)
   const currency = normCurrency(listing.currency) || countryCurrency(country)
   if (!country || !currency) return { price: null, reason: 'no_currency' }
   if (HIDDEN_MINOR_UNIT.has(currency) && !listing.entryPrice) return { price: null, reason: 'implausible_price' }
-  const now = (deps.now ?? (() => new Date()))().getTime()
-  const [quotes, listed] = await Promise.all([
-    getQuotes([{ ticker: listing.ticker, currency, exchange: listing.exchange, companyName: listing.companyName, entryPrice: listing.entryPrice }], deps),
-    country === 'US' && deps.usPrice ? deps.usPrice(normTicker(listing.ticker)).catch(() => null) : null,
-  ])
+  const subject = { ticker: listing.ticker, currency, exchange: listing.exchange, companyName: listing.companyName, entryPrice: listing.entryPrice }
+  const other = NEWS.quoteEnabled && deps.second !== null ? deps.second ?? yahooQuote : null
+  const [quotes, second] = await Promise.all([getQuotes([subject], deps), other?.(subject, deps).catch(() => null) ?? null])
   const { quote, reason } = quotes.get(listing.ticker) ?? { quote: null, reason: 'feed_unavailable' as const }
-  const second = listed && listed.price > 0 && !!listing.companyName && namesMatch(listing.companyName, listed.company)
-    && plausibleScale(listed.price, listing.entryPrice) && now - Date.parse(listed.retrieved_at) <= SECOND_READ_MAX_AGE ? listed : null
   const base = { key: `${country}:${normTicker(listing.ticker)}`, ticker: listing.ticker, currency }
 
   if (second && (!quote || quote.stale && Date.parse(second.retrieved_at) > Date.parse(quote.retrieved_at!))) {
-    return { reason: null, price: { ...base, company: listing.companyName, exchange: listing.exchange, price: second.price,
-      as_of: null, as_of_is_close: false, delayed: true, source: 'Finviz', symbol: normTicker(listing.ticker),
+    return { reason: null, price: { ...base, company: second.name ?? listing.companyName, exchange: second.exchange ?? listing.exchange, price: second.price,
+      as_of: second.as_of, as_of_is_close: second.as_of_is_close, delayed: true, source: 'Yahoo', symbol: second.symbol,
       retrieved_at: second.retrieved_at, stale: false, check: null } }
   }
   if (!quote) return { price: null, reason: reason ?? 'feed_unavailable' }
 
-  const readAt = second ? Date.parse(second.retrieved_at) : NaN
-  const [from, until] = quote.as_of ? sessionOf(Date.parse(quote.as_of), quote.as_of_is_close) : [NaN, NaN]
-  const comparable = readAt >= from && readAt < until
   const diff = second ? (second.price / quote.price - 1) * 100 : 0
   return { reason: null, price: { ...base, company: quote.name ?? listing.companyName, exchange: quote.exchange ?? listing.exchange,
     price: quote.price, as_of: quote.as_of, as_of_is_close: quote.as_of_is_close, delayed: quote.delayed, source: 'CNBC',
     symbol: quote.symbol, retrieved_at: quote.retrieved_at!, stale: quote.stale,
-    check: second && comparable ? { source: 'Finviz', price: second.price, retrieved_at: second.retrieved_at,
-      diff_pct: Math.round(diff * 10) / 10, agrees: Math.abs(diff) <= AGREE_WITHIN_PCT } : null } }
+    check: second && quote.as_of && sameMoment({ at: second.as_of, close: second.as_of_is_close }, { at: quote.as_of, close: quote.as_of_is_close })
+      ? { source: 'Yahoo', price: second.price, retrieved_at: second.retrieved_at, diff_pct: Math.round(diff * 10) / 10, agrees: Math.abs(diff) <= PRICES_AGREE_PCT } : null } }
 }
 
 // ---- which listing is this folder about ----

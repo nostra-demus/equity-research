@@ -297,6 +297,31 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     const low = at(full, { high: ['2026-03-02', 26] }).more!; assert.deepEqual([low.from, low.by, low.values.below_high, low.read!.below_high], ['filing', { below_high: 'closes' }, 25, '2026-12-10'], 'under its highest close, by the SEC’s prices')
     assert.equal(at(full, { last: ['2026-11-09', 19.5], high: ['2026-03-02', 26] }).more!.values.below_high, undefined, 'the newest close is too old')
     assert.deepEqual(at(full, {}, 'Financial').more?.values, { dividend: 2 }, 'a bank’s debt and cash say nothing')
+    { // CNBC's and Yahoo's price of the last session goes before that close, and each number says whose price it stands on.
+      const feed = (price: number, more: object = {}) => ({ version: 1 as const, retrieved_at: AT, prices: { AAA: { price, at: '2026-12-29T21:00:00.000Z', close: true as const, ...more } } })
+      const on = (prices: NonNullable<Parameters<typeof companyFacts>[6]>) => { const c = company('AAA', 'Alpha Inc', 'Semiconductors'); return companyFacts([{ ...c, price: null, finviz: identityOnly(c.finviz) }], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: full } } }, NOW,
+        { ...market, version: 2, lines: { AAA: { ...market.lines.AAA, before: ['2025-12-11', 15], high: ['2026-03-02', 26] } } }, [], null, prices).get('AAA')! }
+      const both = on({ cnbc: feed(20.8), yahoo: feed(20.9) })
+      const day = '2026-12-29'
+      assert.deepEqual(both.share_price, { value: 20.8, at: `${day}T21:00:00.000Z`, from: 'cnbc', close: true })
+      assert.deepEqual([both.market_cap_musd, both.sources.size], [1040, { from: 'cnbc', at: day, agrees: true, other: 1045, other_at: day, other_from: 'yahoo' }])
+      assert.deepEqual([both.trailing_pe, both.price_change_1y_pct, both.sources.price?.from, both.sources.price?.other_from, both.more!.values.dividend, both.institutions_own_pct], [17.33, 14.3, 'cnbc', 'yahoo', 1.9, 70])
+      assert.deepEqual([both.more!.values.below_high, both.more!.by, both.more!.read!.below_high], [25, { below_high: 'closes' }, '2026-12-10'], 'without a high from the feed, both numbers are the SEC’s')
+      const high = on({ cnbc: feed(20.8, { high: 26.2 }) }).more!
+      assert.deepEqual([high.values.below_high, high.by, high.read!.below_high], [20.6, { below_high: 'cnbc' }, day])
+      assert.deepEqual(on({ cnbc: feed(20.8, { high: 22 }) }).more!.by, { below_high: 'closes' }, 'a high under one the SEC printed is not the high of the year')
+      assert.deepEqual(on({ cnbc: feed(20.8), yahoo: feed(20.9, { high: 26.2 }) }).more!.by, { below_high: 'yahoo' }, 'the other feed has one')
+      const one = on({ cnbc: null, yahoo: feed(20.9) })
+      assert.deepEqual([one.market_cap_musd, one.sources.size], [1045, { from: 'yahoo', at: day }])
+      const off = on({ cnbc: feed(20.8), yahoo: feed(23) })
+      assert.deepEqual([off.share_price?.value, off.share_price?.other, off.market_cap_musd, off.trailing_pe, off.price_change_1y_pct, off.more!.values.below_high, off.more!.values.dividend], [20.8, { value: 23, from: 'yahoo' }, null, null, null, undefined, undefined], 'two that disagree are both told, and neither is proven')
+      for (const none of [{}, { cnbc: null, yahoo: null }, { cnbc: feed(20.8, { at: '2026-12-20T21:00:00.000Z' }) }]) {
+        const old = on(none)
+        assert.deepEqual([old.market_cap_musd, old.sources.size, old.share_price], [975, { from: 'closes', at: '2026-12-10' }, { value: 19.5, at: '2026-12-10', from: 'closes', close: true }], 'the SEC’s close stands in, under its own name and day')
+      }
+      const jump = on({ cnbc: feed(9.8, { high: 13 }) })
+      assert.deepEqual([jump.share_price?.value, jump.market_cap_musd, jump.trailing_pe, jump.price_change_1y_pct, jump.more!.values.dividend, jump.more!.values.below_high, jump.gross_margin_pct], [9.8, null, null, null, undefined, undefined, 40], 'half the price since the SEC saw it can be a split, so nothing is worked out from it')
+    }
     const each = { ...full, year: { end: '2025-12-31', per_share: 0.39 } }
     assert.deepEqual([at(each), at(each, { jump: '2025-12-20' }), at(each, { jump: '2026-08-02' })].map((x) => x.more?.values.dividend), [2, 2, undefined], 'the dividend of one share against the price of one, and none after a split')
     assert.deepEqual(at({ ...full, year: { ...full.year, free_cash: -39e6 } }).more?.values.cash_yield, -4, 'more cash out than in is a number too')

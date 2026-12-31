@@ -197,6 +197,10 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__links { display: flex; flex-wrap: wrap; gap: 6px; }
 .screen__links .btn { display: inline-flex; align-items: center; text-decoration: none; }
 .screen__links:empty { display: none; }
+.screen__price { margin: 0; }
+.screen__price .screen__from { white-space: normal; }
+.screen__differs { font-size: var(--type-sm); color: var(--warn-ink); }
+.screen__price b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
 .screen__where { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
 .screen__tag { padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-3); font-size: var(--type-sm); line-height: 1.45; color: var(--text-muted); }
 /* One reason for each row of the theme, or for the rows that share it. */

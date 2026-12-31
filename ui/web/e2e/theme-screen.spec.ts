@@ -544,15 +544,34 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
 })
 
+test('a company shows its newest share price, who gives it, and where it is an old one', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z')
+  const of = (from: 'cnbc' | 'yahoo' | 'closes', at: string, more = {}) => ({ value: 129.4, at, from, close: true as const, ...more })
+  const priced: Record<string, Partial<ScreenCompany>> = {
+    BEST: { share_price: of('cnbc', '2026-12-29T21:00:00.000Z'), sources: { ...BOTH, size: { from: 'cnbc', at: '2026-12-29', agrees: true, other: 8100, other_at: '2026-12-29', other_from: 'yahoo' } } },
+    LOWR: { share_price: of('closes', '2026-12-10') }, DEAR: { share_price: null }, FLAG: { share_price: of('cnbc', '2026-12-29T21:00:00.000Z', { other: { value: 141, from: 'yahoo' } }) },
+  }
+  await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => ({ ...c, share_price: of('yahoo', '2026-12-29T21:00:00.000Z'), ...priced[c.ticker] })) } }))
+  await expect(panel(page).locator('.screen__stopped')).toHaveText('1 of 6 US share prices is two to six weeks old, from the SEC’s files: CNBC and Yahoo gave none for it.')
+  await row(page, 'Market').click()
+  const card = async (name: string) => { const button = panel(page).getByRole('button', { name: new RegExp(`^${name}`) }); await button.click(); return panel(page).locator('.screen__price') }
+  await expect(await card('BEST')).toHaveText('$129.40 CNBC, close of 29 Dec 2026'); await card('BEST')
+  await expect(await card('FLAG')).toHaveText('$129.40 CNBC, close of 29 Dec 2026 Yahoo shows $141.00'); await card('FLAG')
+  await expect(await card('LOWR')).toHaveText('$129.40 SEC prices, close of 10 Dec 2026. No newer price'); await card('LOWR')
+  await expect(await card('DEAR')).toHaveCount(0)
+  await panel(page).getByRole('button', { name: /^Data/ }).click(); await panel(page).getByRole('button', { name: /^Size:/ }).click()
+  await expect(panel(page).locator('.screen__sources li').filter({ hasText: 'BEST' })).toHaveText(/\$8\.0bn CNBC, 29 Dec.*\$8\.1bn Yahoo/)
+})
+
 test('a source that may not be read any more is said to be so', async ({ page, context }) => {
   const body = { ...screen, scope: { ...screen.scope, stopped: true }, groups: screen.groups.map((g, i) => (i ? g : { ...g, not_known: 'US-listed companies not known: no debt figure' })) }
   await open(page, context, () => ({ json: body }))
-  await expect(panel(page)).toContainText('US share prices come from the SEC’s files and are two to six weeks old. The list of US companies and their industries is the last one read from Finviz, on 30 Dec.')
+  await expect(panel(page).locator('.screen__stopped')).toHaveText('The list of US companies and their industries is the last one read from Finviz, on 30 Dec.')
   await expect(panel(page).getByRole('button', { name: 'Data', exact: true })).toBeVisible()
   // Nobody has a price now, so nobody is dropped or passed on one: all are counted as not known.
   await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, forward_pe: null, trailing_pe: null, loss_making: false, more: null, sources: {} })) } }))
   await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/5 left, incl\. 5 not known/)
-  await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('at the newest share price in the SEC’s files, which is two to six weeks old')
+  await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('at the newest share price from CNBC or Yahoo. Where neither has one, at the SEC’s, which is two to six weeks old')
   // A row that turns on such a number says so, also where it still has companies from elsewhere.
   await row(page, 'Sector').click(); await expect(step(page, 'Sector')).toContainText('US-listed companies not known: no debt figure')
   // An added filter whose empty numbers used to be an answer leaves nobody out now.
@@ -569,7 +588,7 @@ test('a source that may not be read any more is said to be so', async ({ page, c
   await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: 0 left/)
   // Once the list comes from the SEC's files, only what still leans on the last one is told.
   await open(page, context, () => ({ json: { ...body, scope: { ...body.scope, oldest: null, newest: null, listed: { at: '2026-12-30T08:00:00Z', no_industry: 41, carried: 212 } } } }))
-  await expect(panel(page).locator('.screen__stopped')).toHaveText('US share prices come from the SEC’s files and are two to six weeks old. 212 US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.')
+  await expect(panel(page).locator('.screen__stopped')).toHaveText('212 US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.')
   await row(page, 'Market').click(); await expect(step(page, 'Market')).toContainText('41 US companies whose industry the SEC’s files leave open. They are in no sector')
   await open(page, context, () => ({ json: screen }))
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
