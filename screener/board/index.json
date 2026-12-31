@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:06:52Z",
+  "generated_at": "2026-12-31T08:15:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-168",
@@ -1886,31 +1886,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261231-484",
-      "headline": "Quess Corp Ltd (539978): Order passed by Dispute Resolution Panel",
+      "inbox_id": "INB-20261231-488",
+      "headline": "Quess Corp Limited: QUESS CORP LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
       "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6764add7-68a6-4d2c-85bb-a286aa914273.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_14019_WebXMLFile_20261231_133719630.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-31T07:58:38Z",
+      "found_at": "2026-12-31T08:07:21Z",
       "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
+      "prelim_note": "The company reported regulatory action or orders passed against it, which may imply compliance or operational risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "The company received an order from a Dispute Resolution Panel, which may have legal or financial implications.",
+      "triage_reason": "The company reported regulatory action or orders passed against it, which may imply compliance or operational risk.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 55,
         "source_tier": 8,
         "scope": 6,
         "event": 6,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1919,13 +1919,14 @@
         "size_bucket": "mid"
       },
       "event_types": [
+        "regulatory",
         "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Quess Corp Ltd",
-          "ticker": "539978",
+          "name": "Quess Corp Limited",
+          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -375676,9 +375677,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13841,
-    "news_picked_today": 699,
-    "news_dropped_today": 8202
+    "news_seen_today": 13918,
+    "news_picked_today": 715,
+    "news_dropped_today": 8263
   },
   "book_momentum": {
     "live_count": 8,
