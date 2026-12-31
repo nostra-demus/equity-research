@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:32:19Z",
+  "generated_at": "2026-12-31T09:43:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261231-540",
@@ -1459,6 +1459,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261231-589",
+      "headline": "Yes Bank Limited: YES Bank Limited has informed the Exchange regarding Amalgamation/ Merger",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_2304_WebXMLFile_20261231_150358294.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-31T09:33:59Z",
+      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
+      "prelim_note": "Yes Bank has announced a merger or amalgamation, which is a significant corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Yes Bank has announced a merger or amalgamation, which is a significant corporate event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261231-388",
       "headline": "Prestige Estates Projects Limited: Prestige Estates Projects Limited has informed the Exchange regarding Acquisition of to be incorporated companies",
       "headline_en": null,
@@ -1902,55 +1951,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261231-171",
-      "headline": "Sanmina's Revenue Jumps 79% After ZT Systems Deal",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/sanminas-revenue-jumps-79-after-zt-systems-deal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T03:25:20Z",
-      "sweep_file": "screener/inbox/2026-12-31_sweep.json",
-      "prelim_note": "Sanmina reported a 79% revenue increase following the ZT Systems deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Sanmina reported a 79% revenue increase following the ZT Systems deal.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sanmina",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -375553,9 +375553,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15896,
-    "news_picked_today": 873,
-    "news_dropped_today": 9738
+    "news_seen_today": 15961,
+    "news_picked_today": 895,
+    "news_dropped_today": 9781
   },
   "book_momentum": {
     "live_count": 8,
