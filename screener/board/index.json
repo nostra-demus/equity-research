@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:21:13Z",
+  "generated_at": "2027-01-01T14:31:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -144,6 +144,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-522",
+      "headline": "Ghana Picks Chinese Firm to Build $3 Billion Expressway",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/ghana-picks-chinese-firm-to-build-3-billion-expressway",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T13:44:10Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Ghana selected a Chinese firm to construct a $3 billion expressway.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ghana selected a Chinese firm to construct a $3 billion expressway.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1927,55 +1970,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-449",
-      "headline": "GLOBE ENTERPRISES (INDIA) LIMITED: Proceedings of the Meeting of the Secured Creditors of the Company convened asper the directions of the Hon ble National Company Law Tribunal",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/GLOBE_01012027153319_Globe_Proceedings_Secured_Creditors__Meeting_010127_signed.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T10:06:23Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Secured creditors meeting convened by NCLT indicates potential financial distress or restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Secured creditors meeting convened by NCLT indicates potential financial distress or restructuring.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Globe Enterprises (India) Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
