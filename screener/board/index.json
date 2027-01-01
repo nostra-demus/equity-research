@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:38:09Z",
+  "generated_at": "2027-01-01T03:46:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-137",
@@ -1793,6 +1793,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-148",
+      "headline": "L&T Tech shares in focus after bagging $68.6 million five-year deal from global software leader",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/lt-technology-services-ltts-five-year-deal-global-software-leader-68-million-dollars-contours-fy27-guidance-20063835.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:28:53Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Company secured a specific $68.6 million contract over five years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Company secured a specific $68.6 million contract over five years.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "L&T Technology Services",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-101",
       "headline": "Vedanta Aluminium’s Rs 3,400 crore buyback opens today: How much return can investors expect?",
       "headline_en": null,
@@ -1883,55 +1932,6 @@
           "name": "Quanta Services",
           "ticker": "PWR",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-019",
-      "headline": "Nio Onvo drops 60-kWh option for L60 SUV, making 85-kWh battery standard across lineup",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2027/01/01/nio-onvo-drops-60-kwh-option-l60-85-kwh-standard/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:18:45Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Nio is removing the lower-priced 60-kWh battery option for its L60 SUV, effectively raising the entry-level price of the vehicle.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Nio is removing the lower-priced 60-kWh battery option for its L60 SUV, effectively raising the entry-level price of the vehicle.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nio",
-          "ticker": null,
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
