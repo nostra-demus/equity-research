@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:36:50Z",
+  "generated_at": "2027-01-01T02:45:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-093",
@@ -300,6 +300,109 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-097",
+      "headline": "Affle 3I Ltd (542752): Please find attached an intimation regarding update on acquisition of perion Network Ltd.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/499599fd-f16a-4073-b6bb-b6d61b8041d6.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T02:38:26Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Affle 3i is providing an update on its acquisition of Perion Network Ltd.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Affle 3i is providing an update on its acquisition of Perion Network Ltd.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Affle 3i Ltd",
+          "ticker": "542752",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Perion Network Ltd",
+          "ticker": null,
+          "listing_country": "IL"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-099",
+      "headline": "L&T Technology Services Limited: L&T Technology Services Limited (\"LTTS\") has secured a USD 68.62 million five-year agreement with a global enterprise software leader. Intimation in this regard is attached.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/LTTS_01012027080833_LTTSReg3001012027sd.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T02:39:21Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "L&T Technology Services secured a new five-year contract worth USD 68.62 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "L&T Technology Services secured a new five-year contract worth USD 68.62 million.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "L&T Technology Services Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
       "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
@@ -621,6 +724,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-098",
+      "headline": "HUDCO Q3 Business Update: Loan sanctions at ₹1.3 lakh crore in nine months; Disbursements up 31%",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/hudco-share-price-q3-business-update-loan-sanctions-disbursements-spreads-fy27-guidance-psu-stocks-20063801.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T02:34:54Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "HUDCO reported loan sanctions of ₹1.3 lakh crore and a 31% increase in disbursements for the nine-month period.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "HUDCO reported loan sanctions of ₹1.3 lakh crore and a 31% increase in disbursements for the nine-month period.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HUDCO",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1764,135 +1916,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-008",
-      "headline": "Stocks end tumultuous year on a low note, oil surges on Iran war fears",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/markets/stocks-end-tumultuous-year-on-a-low-note-oil-surges-on-iran-war-fears-1.500801166",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T23:50:15Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Oil prices surged due to fears of war involving Iran, creating significant market volatility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Oil prices surged due to fears of war involving Iran, creating significant market volatility.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-085",
-      "headline": "Tanker reports explosion off Oman's Sohar, UKMTO says",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/west-asia/tanker-reports-explosion-off-omans-sohar-ukmto-says-4274031",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:37:54Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "An explosion on a tanker near a major shipping route represents a potential supply shock and geopolitical risk to energy and maritime logistics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "An explosion on a tanker near a major shipping route represents a potential supply shock and geopolitical risk to energy and maritime logistics.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -26,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "sector",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-023",
-      "headline": "Delayed UPI rules and merchant fees leave payments firms in limbo",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/delayed-upi-rules-and-merchant-fees-leave-payments-firms-in-limbo-11798711330350.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:30:16Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Regulatory uncertainty regarding UPI rules and merchant fees creates revenue risk for Indian payments firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Regulatory uncertainty regarding UPI rules and merchant fees creates revenue risk for Indian payments firms.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -377281,9 +377304,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 431,
-    "news_picked_today": 98,
-    "news_dropped_today": 333
+    "news_seen_today": 455,
+    "news_picked_today": 105,
+    "news_dropped_today": 350
   },
   "book_momentum": {
     "live_count": 8,
