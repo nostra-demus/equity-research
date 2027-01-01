@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:32:25Z",
+  "generated_at": "2027-01-01T00:40:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-005",
@@ -98,6 +98,50 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-027",
+      "headline": "Trump hikes tariffs on cars, auto parts from Canada",
+      "headline_en": null,
+      "url": "https://www.supplychaindive.com/news/trump-hikes-tariffs-on-cars-auto-parts-from-canada/886823/",
+      "source_name": "Supply Chain Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-31T23:24:49Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The imposition of new tariffs on automotive imports from Canada represents a significant trade policy shift that will increase costs and disrupt supply chains for the North American automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "The imposition of new tariffs on automotive imports from Canada represents a significant trade policy shift that will increase costs and disrupt supply chains for the North American automotive sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -306,6 +350,98 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-021",
+      "headline": "Ola Electric's dealer bet fails to buoy, sales hit new lows",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/bhavish-aggarwal-ola-electric-sales-dealers-electric-twowheeler-11798707341520.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:30:14Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Ola Electric is experiencing declining sales performance, indicating potential demand or operational issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Ola Electric is experiencing declining sales performance, indicating potential demand or operational issues.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ola Electric",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-020",
+      "headline": "Ohio's Republican governor signs sweeping data center restrictions",
+      "headline_en": null,
+      "url": "https://www.politico.com/news/2026/12/31/ohios-republican-governor-signs-sweeping-data-center-restrictions-01232082",
+      "source_name": "POLITICO — Energy & Environment",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:28:43Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "New restrictions on data center development in Ohio create operational risk for the sector in that region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "New restrictions on data center development in Ohio create operational risk for the sector in that region.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-002",
       "headline": "Trump offers tariff cuts to global automakers building new US plants",
       "headline_en": null,
@@ -349,6 +485,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-025",
+      "headline": "Why FB Financial Stock Tumbled Today",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/31/why-fb-financial-stock-tumbled-today/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:23:45Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "FB Financial stock declined, likely due to specific company or credit-related news.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "FB Financial stock declined, likely due to specific company or credit-related news.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FB Financial",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-008",
       "headline": "Stocks end tumultuous year on a low note, oil surges on Iran war fears",
       "headline_en": null,
@@ -385,6 +570,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-023",
+      "headline": "Delayed UPI rules and merchant fees leave payments firms in limbo",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/delayed-upi-rules-and-merchant-fees-leave-payments-firms-in-limbo-11798711330350.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:30:16Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Regulatory uncertainty regarding UPI rules and merchant fees creates revenue risk for Indian payments firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Regulatory uncertainty regarding UPI rules and merchant fees creates revenue risk for Indian payments firms.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -495,6 +723,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-024",
+      "headline": "Tech Mahindra to Hire More Freshers in FY27, says Richard Lobo",
+      "headline_en": null,
+      "url": "https://www.outlookbusiness.com/corporate/tech-mahindra-to-hire-more-freshers-in-fy27-says-richard-lobo",
+      "source_name": "Outlook Business",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:32:00Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Tech Mahindra's plan to increase hiring suggests positive growth expectations for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Tech Mahindra's plan to increase hiring suggests positive growth expectations for the company.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 30,
+      "rank_factors": {
+        "materiality": 30,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tech Mahindra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-003",
       "headline": "Energy bills rise for millions as new price cap kicks in",
       "headline_en": null,
@@ -581,6 +858,49 @@
           "listing_country": null
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-022",
+      "headline": "With a string of FTAs, India plans a targeted push for farm exports",
+      "headline_en": null,
+      "url": "https://www.livemint.com/economy/farm-export-mission-budget-global-markets-11798721213359.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:30:19Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "India's push for FTAs and farm exports is a long-term macro policy shift that may benefit the agricultural sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "India's push for FTAs and farm exports is a long-term macro policy shift that may benefit the agricultural sector.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -766,6 +1086,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-026",
+      "headline": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:08:47Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Military escalation in the Middle East involving cruise missiles and drones poses a significant risk to regional stability and energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Military escalation in the Middle East involving cruise missiles and drones poses a significant risk to regional stability and energy supply chains.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -376425,7 +376788,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6746,
+    "inbox_unconsumed": 6754,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -376434,9 +376797,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 88,
-    "news_picked_today": 19,
-    "news_dropped_today": 69
+    "news_seen_today": 114,
+    "news_picked_today": 27,
+    "news_dropped_today": 87
   },
   "book_momentum": {
     "live_count": 8,
