@@ -144,6 +144,8 @@ State any adjustment you did NOT make (operating leases, pensions, contingent cl
 | **Net debt (broad, incl. investments — only if used)** | | |
 | Net debt / latest EBITDA (label GAAP or adjusted) | | |
 
+**The strict row must equal the solvency module's.** When `balance-sheet-survival/01` ran, its strict net debt is this row's figure. If yours differs (a later balance sheet, a different debt definition), write one line here that names `balance-sheet-survival/01`, quotes its strict figure, and says what makes up the gap. The finish-gate compares the two (check BY) and stamps the thesis PROVISIONAL on an unexplained difference, or on a figure labelled strict that is really the solvency module's broad one. Operating leases belong in strict net debt only if that module counts them.
+
 The strict row is the §15 default and the figure the Anchor Summary below carries forward. Only show the broad row if short-term investments are actually netted in, and never label a broad-basis figure "strict" — this is the exact basis-mislabeling defect CLAUDE.md §15 exists to prevent (netting in investments on top of an inflated total-debt figure and still calling the result "strict basis").
 
 ## 6. Per-Share Reference Values

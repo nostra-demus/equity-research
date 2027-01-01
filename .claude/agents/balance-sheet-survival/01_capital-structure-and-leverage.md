@@ -108,7 +108,7 @@ State the reporting currency. If a field is undisclosed, write "Not disclosed" �
 | − Liquid short-term investments | | |
 | **Net debt (broad, incl. investments)** | | |
 
-The strict row (gross debt − cash & equivalents) is the §15 default. Where liquid short-term investments are material, also show the broad row, labelled — never a bare investment-inclusive "net debt"; the basis label travels with the figure downstream.
+The strict row (gross debt − cash & equivalents) is the §15 default. Where liquid short-term investments are material, also show the broad row, labelled — never a bare investment-inclusive "net debt"; the basis label travels with the figure downstream. Always keep the strict row, open its value cell with the amount, and write "Not meaningful" there when the business makes net debt meaningless (a lender): check BY compares this row with the net debt the valuation deducts.
 
 ## 5. Leverage Ratios
 

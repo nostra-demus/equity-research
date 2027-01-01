@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-99621ae0bc8f",
-  "idea_version": "IDEAV-11272144ce34a1c2",
-  "idea_version_started_at": "2026-12-31T02:06:13Z",
+  "idea_version": "IDEAV-e63bb2a502e98d62",
+  "idea_version_started_at": "2026-12-31T22:34:41Z",
   "ticker": "WOW.AX",
   "company": "Woolworths Group",
   "exchange": "Australian",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "A cyber-attack cost the Australian supermarket giant $647 million, directly impacting its profitability.",
-  "why_now": "The news reports the cost of the cyber-attack as a current event.",
-  "conviction": 70,
+  "reason": "A major data breach is expected to cause a AU$1 billion hit to sales, directly impacting revenue and potentially margins.",
+  "why_now": "The news of the data breach and its estimated sales impact is current.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 66,
+  "trade_score": 67,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 21,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,7 +30,6 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "price and market expectations",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -43,22 +42,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "unknown",
+  "priced_in": "room",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-daba9a91fda8"
+    "EVT-29d49991306b"
   ],
-  "primary_source_event_id": "EVT-daba9a91fda8",
+  "primary_source_event_id": "EVT-29d49991306b",
   "source_headlines": [
-    "Australian supermarket giant Woolworths says cyber-attack cost it $647m"
+    "Woolworths faces AU$1 bn sales hit after major data breach"
   ],
-  "source_headline": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
-  "source_url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-  "source_name": "BBC News — Business",
+  "source_headline": "Woolworths faces AU$1 bn sales hit after major data breach",
+  "source_url": "https://www.qatar-tribune.com/article/272272/business/woolworths-faces-au1-bn-sales-hit-after-major-data-breach",
+  "source_name": "Qatar Tribune — Business",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-31T01:38:59Z",
+  "newest_source_at": "2026-12-31T21:27:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-31T02:06:13Z",
-  "updated_at": "2026-12-31T02:06:13Z",
-  "decay_at": "2027-01-01T13:38:59Z",
+  "updated_at": "2026-12-31T22:34:41Z",
+  "decay_at": "2027-01-02T09:27:00Z",
   "status": "live",
   "promoted_signal_id": null
 }

@@ -612,6 +612,8 @@ from headline_checks import (
 # Same shared module and rationale as AI/AJ/AK: one detector, imported by the retrospective eval and the
 # live 10B.1 gate.
 from headline_checks import BH_DATE, eval_bh_net_debt_basis_label
+# ── Check BY (one strict net-debt figure per run, §15) — same shared module ──
+from headline_checks import BY_DATE, eval_by_net_debt_anchor
 
 # ── Check BI (FX-conversion consistency across the run, CLAUDE.md §27 / §15) ──
 # Same shared module: one detector for the retrospective eval and the live 10B.1 gate. It reads every
@@ -3154,6 +3156,59 @@ if scope=="selftest":
         if not ok: bhbad+=1
         print(f"  [{'ok' if ok else 'XX'}] BH({dt_!r}) -> {got}"+("" if ok else f"  EXPECTED exp={exp}"))
     bad+=bhbad
+    # BY — one strict net-debt figure per run (§15). No committed run reaches BY_DATE, so drive every branch.
+    # RED rows are the real UBER / SMPL / AMZN cells; GREEN rows are the real look-alikes (HAIER and NHY value on
+    # a later balance sheet than the solvency headline; AKAM prints the formula after the amount).
+    def _bys(strict,broad=None,label="**Net debt (strict, §15)**"):
+        return ("| Metric | Value | Source |\n|---|---:|---|\n"+(f"| {label} | {strict} | 14,731 − 4,870 |\n" if strict is not None else "")
+                +(f"| **Net debt (broad, incl. investments)** | {broad} | x |\n" if broad else ""))
+    def _byc(nd,basis="strict",**kw): return dict({"net_debt":nd,"net_debt_basis":basis,"scenarios":[]},**kw)
+    _BYT="| Net debt (strict basis) | (23,065.2) | (15,949.5) | (4,952.2) | (8,503.5) | rebuilt |\n"
+    bycases=[  # (date, solvency 01, valuation 01, sidecar, expect: None | [] | [substr])
+        ("2027-01-02",_bys("**9,861**"),"",_byc(8000.0),None),                                       # predates BY_DATE
+        (BY_DATE,None,"",_byc(8000.0),None),                                                          # solvency 01 did not run
+        (BY_DATE,_bys("**9,861**"),"",None,None),                                                     # valuation states nothing strict
+        (BY_DATE,_bys("**9,861**"),"",_byc(9340.0,"broad"),None),                                     # broad, and says so
+        (BY_DATE,_bys("**9,861**","**9,340**"),"",_byc(9340.0),["BROAD figure"]),                     # UBER_2026-08-06
+        (BY_DATE,_bys("**9,861**","**9,340**"),"`balance-sheet-survival/01` strict is 9,861.",_byc(9340.0),["BROAD figure"]),  # quoting does not cure a false label
+        (BY_DATE,_bys("**$8,163M**","**$7,642M**"),"| Net debt (total debt − cash, **strict basis**) | $9,340mm | x |",_byc(9340.0),["is 8,163"]),  # UBER_2026-08-09: one finding, not two
+        (BY_DATE,_bys("**$276.1M**"),"",_byc(324.58),["valuation/01 never names"]),                   # SMPL
+        (BY_DATE,_bys("**$276.1M**"),"balance-sheet-survival/01 has $276.1M; the $48.5M gap is leases less rounding.",_byc(324.58),[]),
+        (BY_DATE,_bys("**$276.1M**"),"balance-sheet-survival/01 agrees.",_byc(324.58),["never names"]),  # named, not quantified
+        (BY_DATE,_bys("1.0"),"`balance-sheet-survival/01` differs.",_byc(50.0),["never names"]),       # the path's own 01 is not a quoted 1.0
+        (BY_DATE,_bys("2,026"),"balance-sheet-survival/01 is dated 2026-08-06.",_byc(50.0),["never names"]),  # nor is a date
+        (BY_DATE,_bys("**$276.1M**"),"",_byc(324.58,None),["is 276.1"]),                              # unlabelled = strict (§15)
+        (BY_DATE,_bys("**$17,959 net cash**",label="**Net cash (strict basis, §15)**"),
+         "| **Net cash — strict basis** | **$12,491M net cash** | x |",None,["valuation/01 uses a strict net debt of -12,491"]),  # AMZN: read from the report
+        (BY_DATE,_bys("(5,000)"),"",_byc(5000.0),["is -5,000"]),                                      # right size, wrong side of zero
+        (BY_DATE,_bys("(4,952.2)")+_BYT,"",_byc(-8503.5),[]),                                         # HAIER
+        (BY_DATE,_bys("$6,082.6m = $7,562.8m − $1,480.3m"),"",_byc(6082.571),[]),                     # AKAM
+        (BY_DATE,_bys("$9.861 billion"),"",_byc(9861.0),[]),                                          # printed in billions
+        (BY_DATE,_bys("$1,000m"),"",_byc(1000000.0),["is 1,000"]),                                    # the sidecar is in millions: a real 1000x error
+        (BY_DATE,_bys("(4.95)").replace("Value","Value (CNY bn)"),"",_byc(-4950.0),[]),               # unit in the column header
+        (BY_DATE,"Amounts in USD billions.\n\n"+_bys("9.861"),"",_byc(9861.0),[]),                    # unit named in words
+        (BY_DATE,_bys("1,000").replace("14,731 − 4,870","2026 annual report"),"",_byc(2026.0),["is 1,000"]),  # a year in the Source column is not an anchor
+        (BY_DATE,_bys("Not meaningful (lender)").replace("14,731 − 4,870","Q2 FY2026 results"),"",_byc(-7811.0),[]),
+        (BY_DATE,_bys("$9,861m"),"balance-sheet-survival/01 has $9.861 billion; leases are the gap.",_byc(11000.0),[]),  # quoted in another unit
+        (BY_DATE,_bys("₹2,082 crore net cash"),"Amounts in ₹ crore.\n\n| Net debt (strict) | (2,082) | x |",None,[]),    # report figure with no unit of its own
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,sotp_bridge={"net_debt":1400.0}),["sotp_bridge uses"]),  # the SOTP deducts its own debt
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,sotp_bridge={"net_debt":1000.0}),[]),
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,scenarios=[{"label":"reset","derivation":{"net_debt":1400.0}}]),["'reset' derivation"]),  # inherits the run's strict basis
+        (BY_DATE,_bys("1,000","800"),"",_byc(800.0,"broad",scenarios=[{"label":"reset","derivation":{"net_debt":800.0}}]),None),        # inherits broad
+        (BY_DATE,_bys("₹824.0 crore"),"",_byc(8240.0),[]),                                            # crore against millions
+        (BY_DATE,_bys("$824.0m"),"",_byc(8240.0),["is 824"]),                                         # the crore allowance is for rupees only
+        (BY_DATE,_bys("+1,596",label="Net cash / (debt) — strict"),"",_byc(-1596.0),[]),              # sign convention follows the label
+        (BY_DATE,_bys("Not meaningful (deposit-funded lender)"),"",_byc(-7811.0),[]),
+        (BY_DATE,_bys(None),"",_byc(100.0),["has no readable 'Net debt (strict"]),                    # nothing to compare: say so
+        (BY_DATE,_bys("See the debt note for the $500m build"),"",_byc(100.0),["has no readable"]),   # a row the check cannot read is not a pass
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,scenarios=[{"label":"bear","bridge":{"net_debt":1400.0,"net_debt_basis":"strict (01)"}},"x",{"bridge":[]}]),["'bear' bridge"]),
+        (BY_DATE,_bys("1,000"),"",{"net_debt":True,"scenarios":None},None),
+    ]
+    for dt_,sm_,vm_,sc_,exp in bycases:
+        got=eval_by_net_debt_anchor(dt_,sm_,vm_,sc_)
+        ok=(got is None) if exp is None else (isinstance(got,list) and len(got)==len(exp) and all(any(x in g for g in got) for x in exp))
+        if not ok: bad+=1
+        print(f"  [{'ok' if ok else 'XX'}] BY({dt_!r}, expect={exp}) -> {got}")
     # BI — FX-conversion consistency across the run (§27). No committed run reaches BI_DATE, so drive every
     # branch here. RED cases are the REAL TMCV_2026-06-07 strings (one EUR 3.8bn deal at ₹109.7/EUR in eleven
     # files and at the USD rate, ₹85.8–87.5/EUR, in earnings/07 + 99); GREEN cases are the real look-alikes the
@@ -5899,6 +5954,16 @@ for drp in runs:
         add("BH_net_debt_basis_label",False,"; ".join(bhresult))
     else:
         add("BH_net_debt_basis_label",True,"every net cash / net debt amount in Part I carries its §15 basis label")
+    # BY one strict net-debt figure per run (forward-looking; landing BY_DATE) — CLAUDE.md §15. `_bx_sc` is the
+    #   valuation sidecar check BX loaded above.
+    by_in=(_read_specialist_text("balance-sheet-survival","01_"),_read_specialist_text("valuation","01_"),_bx_sc)
+    byresult=eval_by_net_debt_anchor(ddte,*by_in)
+    if byresult is None:
+        add("BY_net_debt_anchor",True,f"run predates the gate ({ddte}), has no solvency 01, or values on no strict net debt — N/A",na=True)
+    elif byresult:
+        add("BY_net_debt_anchor",False,"; ".join(byresult))
+    else:
+        add("BY_net_debt_anchor",True,"the strict net debt valuation uses is the solvency module's, or valuation/01 names the gap")
     # BI FX-conversion consistency across the run (forward-looking; landing BI_DATE) — CLAUDE.md §27 / §15.
     #   §27 requires the filing's stated home-currency figure (or the period rate for THAT currency); nothing
     #   checked that one run does not convert the same amount, or the same pair, two incompatible ways.
@@ -6077,6 +6142,11 @@ for drp in runs:
         if r:
             retro.append({"check":"BH_net_debt_basis_label","status":"FAIL","detail":"; ".join(r),
                           "note":f"retrospective — decision_date {ddte!r} predates BH_DATE ({BH_DATE}); informational only, does not affect pass/gate_eligible/suite_pass"})
+    if byresult is None:
+        r=eval_by_net_debt_anchor(BY_DATE,*by_in)
+        if r:
+            retro.append({"check":"BY_net_debt_anchor","status":"FAIL","detail":"; ".join(r),
+                          "note":f"retrospective — decision_date {ddte!r} predates BY_DATE ({BY_DATE}); informational only, does not affect pass/gate_eligible/suite_pass"})
     # AY: same pattern as AI/AK — the underlying signal (the finish-gate's own PROVISIONAL banner, the
     # verify-evidence verdict) already fully existed on this run before AY_DATE; only the date gate on the
     # PRIMARY check above is bypassed here, not the status computed by resolve_integrity_status.
@@ -6296,6 +6366,13 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bx_sector_met
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BX"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BX"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/agents/valuation/00_valuation-data-triage.md", []).append("Check BX reads this word")
+# Check BY: detector, live wiring, the "no relabelling" repair rule, and the authoring rule in both modules.
+FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BY_net_debt_anchor", "eval_by_net_debt_anchor", "bycases"]
+FRAMEWORK_CONTRACTS["scripts/headline_checks.py"] += ["BY_DATE", "eval_by_net_debt_anchor"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_by_net_debt_anchor(_live_date", "A net-debt conflict is not cleared by relabelling"]
+for _by_file in ("valuation/01_price-and-capital-structure.md", "valuation/99_valuation-synthesis.md",
+                 "balance-sheet-survival/01_capital-structure-and-leverage.md"):
+    FRAMEWORK_CONTRACTS.setdefault(f".claude/agents/{_by_file}", []).append("check BY")
 # Check BU: detector, live wiring, and the authoring rule whose "if available" wording caused the blank benchmarks.
 FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BU_benchmark_measurable", "eval_bu_benchmark_measurable", "bucases"]
 FRAMEWORK_CONTRACTS["scripts/calibration_gate_checks.py"] += ["BU_DATE", "eval_bu_benchmark_measurable"]
