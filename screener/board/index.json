@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:49:57Z",
+  "generated_at": "2027-01-01T06:59:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -499,6 +499,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-294",
+      "headline": "Brent Surges Over 7% As Trump Weighs Fresh Military Strikes On Iran",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/brent-surges-over-7-as-trump-weighs-fresh-military-strikes-on-iran",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T06:18:57Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Geopolitical escalation involving potential military strikes on Iran has caused a 7% surge in Brent crude prices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Geopolitical escalation involving potential military strikes on Iran has caused a 7% surge in Brent crude prices.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1873,55 +1916,6 @@
         {
           "name": "Punctual Trading Ltd",
           "ticker": "512461",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-289",
-      "headline": "Motisons Jewellers Ltd (544053): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Motisons Shares Ltd",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9B6DAEC0_3783_428D_A787_954C0EA7ECCA_120315.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:33:20Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Motisons Jewellers Ltd",
-          "ticker": "544053",
           "listing_country": "IN"
         }
       ],
@@ -378034,9 +378028,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6276,
-    "news_picked_today": 453,
-    "news_dropped_today": 4155
+    "news_seen_today": 7164,
+    "news_picked_today": 458,
+    "news_dropped_today": 4822
   },
   "book_momentum": {
     "live_count": 8,
