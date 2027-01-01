@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:43:36Z",
+  "generated_at": "2027-01-01T07:49:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -1042,6 +1042,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-371",
+      "headline": "Zydus Lifesciences Ltd (532321): Receipt of demand Order-In-Original by Zydus Healthcare Limited, a wholly owned subsidiary of the Company.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/665ea6f8-ea40-4001-830e-bd03be79a4a7.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T07:31:15Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A wholly owned subsidiary received a demand order from a tax or regulatory authority, with the amount not stated in the headline, which is a new liability to check.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A wholly owned subsidiary received a demand order from a tax or regulatory authority, with the amount not stated in the headline, which is a new liability to check.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zydus Lifesciences Ltd",
+          "ticker": "ZYDUSLIFE",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Zydus Healthcare Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-287",
       "headline": "Neogen Chemicals Ltd (542665): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Cadamba Solutions Pvt Ltd",
       "headline_en": null,
@@ -1871,56 +1926,6 @@
         {
           "name": "Bhageria Industries Ltd",
           "ticker": "530803",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-234",
-      "headline": "TITAGARH RAIL SYSTEMS LIMITED: TITAGARH RAIL SYSTEMS LIMITED has informed the Exchange about Commencement Of Commercial Production By Ramkrishna Titagarh Rail Wheels Limited, Joint Venture Of The Company",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/TWL_01012027110952_DisclosuretoSE01012027.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:40:20Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A joint venture, Ramkrishna Titagarh Rail Wheels, has started commercial production, a capacity milestone with no output or value figure in the headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "A joint venture, Ramkrishna Titagarh Rail Wheels, has started commercial production, a capacity milestone with no output or value figure in the headline.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Titagarh Rail Systems Limited",
-          "ticker": "TITAGARH",
           "listing_country": "IN"
         }
       ],
