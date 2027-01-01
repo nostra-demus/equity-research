@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:07:01Z",
+  "generated_at": "2027-01-01T10:22:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -1287,6 +1287,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-449",
+      "headline": "GLOBE ENTERPRISES (INDIA) LIMITED: Proceedings of the Meeting of the Secured Creditors of the Company convened asper the directions of the Hon ble National Company Law Tribunal",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/GLOBE_01012027153319_Globe_Proceedings_Secured_Creditors__Meeting_010127_signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T10:06:23Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Secured creditors meeting convened by NCLT indicates potential financial distress or restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Secured creditors meeting convened by NCLT indicates potential financial distress or restructuring.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Globe Enterprises (India) Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-372",
       "headline": "Kalahridhaan Trendz Limited: Re-Constitution of CoC under Regulation 13(2)(C) of IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016",
       "headline_en": null,
@@ -1926,55 +1975,6 @@
         {
           "name": "BASF India Ltd",
           "ticker": "500042",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-099",
-      "headline": "L&T Technology Services Limited: L&T Technology Services Limited (\"LTTS\") has secured a USD 68.62 million five-year agreement with a global enterprise software leader. Intimation in this regard is attached.",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/LTTS_01012027080833_LTTSReg3001012027sd.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T02:39:21Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "L&T Technology Services secured a new five-year contract worth USD 68.62 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "L&T Technology Services secured a new five-year contract worth USD 68.62 million.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "L&T Technology Services Limited",
-          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -378378,9 +378378,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11524,
-    "news_picked_today": 742,
-    "news_dropped_today": 7327
+    "news_seen_today": 11555,
+    "news_picked_today": 750,
+    "news_dropped_today": 7350
   },
   "book_momentum": {
     "live_count": 8,
