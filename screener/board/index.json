@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:39:53Z",
+  "generated_at": "2027-01-01T09:47:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-446",
+      "headline": "SpiceJet Defers June Quarter Results To January 30 Amid Financial Crisis",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-defers-june-quarter-results-to-january-30-amid-financial-crisis",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T09:10:46Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The company is deferring financial results amid a stated financial crisis, signaling potential distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company is deferring financial results amid a stated financial crisis, signaling potential distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1488,6 +1537,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-442",
+      "headline": "Wealth First Portfolio Managers Limited: WEALTH FIRST PORTFOLIO MANAGERS LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_13644_WebXMLFile_20270101_150610624.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T09:36:11Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The company has announced an acquisition, which is a material corporate development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The company has announced an acquisition, which is a material corporate development.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Wealth First Portfolio Managers Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-371",
       "headline": "Zydus Lifesciences Ltd (532321): Receipt of demand Order-In-Original by Zydus Healthcare Limited, a wholly owned subsidiary of the Company.",
       "headline_en": null,
@@ -1881,92 +1979,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-390",
-      "headline": "Trump signs into law 15-year ban on imports of Chinese vehicles",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T07:56:11Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A 15-year ban on Chinese vehicle imports into the US represents a major trade barrier and supply chain disruption.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A 15-year ban on Chinese vehicle imports into the US represents a major trade barrier and supply chain disruption.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-275",
-      "headline": "China vows countermeasures over US law banning Chinese cars",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/china-vows-countermeasures-over-us-law-banning-chinese-cars",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T06:04:02Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "China vows countermeasures against a US law banning Chinese cars, signaling potential trade escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "China vows countermeasures against a US law banning Chinese cars, signaling potential trade escalation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378366,9 +378378,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11373,
-    "news_picked_today": 687,
-    "news_dropped_today": 7231
+    "news_seen_today": 11414,
+    "news_picked_today": 701,
+    "news_dropped_today": 7258
   },
   "book_momentum": {
     "live_count": 8,
