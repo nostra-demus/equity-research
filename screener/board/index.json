@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T08:05:40Z",
+  "generated_at": "2027-01-01T08:26:52Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-397",
+      "headline": "LCC Projects Ltd (544918): We are pleased to inform you that LCC Projects Limited -Patel Infrastructure Limited JV- (LCC-PIL (JV)) has received a letter of acceptance from Gujarat Metro Rail Corporation (GMRC) Limited for a contract value of INR. 601.09 crore (excluding GST).",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/434cb05e-0c76-42a5-b09c-ae71de063f6b.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T08:16:24Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The company's joint venture secured a contract worth INR 601.09 crore from Gujarat Metro Rail Corporation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company's joint venture secured a contract worth INR 601.09 crore from Gujarat Metro Rail Corporation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LCC Projects Ltd",
+          "ticker": "544918",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-188",
       "headline": "Moneyboxx Finance Limited: Moneyboxx Finance Limited has informed the Exchange regarding a press release dated January 01, 2027, titled \"Moneyboxx Finance Raises ₹168.6 Crore in December 2026; Secures Additional Debt Term Sheets of ₹150 Crore\".",
@@ -46,6 +95,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-391",
+      "headline": "Chinese court declares Evergrande onshore unit bankrupt",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/5f54d767-743f-487e-995e-a39dcabebdfc?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T08:16:17Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A major Chinese property developer's onshore unit has been declared bankrupt by a court.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major Chinese property developer's onshore unit has been declared bankrupt by a court.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Evergrande",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1834,93 +1932,6 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-030",
-      "headline": "US raises tariffs on Canadian autos from 25 to 35 percent",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2027-01-01T00:17:15Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The US is raising tariffs on Canadian autos from 25 percent to 35 percent, impacting cross-border trade.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US is raising tariffs on Canadian autos from 25 percent to 35 percent, impacting cross-border trade.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-006",
-      "headline": "Trump hikes tariffs on Canadian cars to 35% amid escalating trade tensions",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/trump-hikes-tariffs-on-canadian-cars-to-35-amid-escalating-trade-tensions/article71878022.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-31T23:50:14Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The US government hiked tariffs on Canadian cars to 35%, creating a significant trade barrier for the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US government hiked tariffs on Canadian cars to 35%, creating a significant trade barrier for the automotive sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -335562,79 +335573,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8fe62c1d05d8",
-      "idea_version": "IDEAV-1c5a81e6eda655fb",
-      "idea_version_started_at": "2026-12-30T20:35:38Z",
-      "ticker": "6702",
-      "company": "Fujitsu",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A $1.8 billion commitment to quantum computing infrastructure signals a major strategic pivot toward high-margin sovereign tech and next-generation compute leadership in Japan.",
-      "why_now": "The announcement of the $1.8 billion build-up today provides a concrete capex catalyst for long-term growth re-rating.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-29f455e2cc0c"
-      ],
-      "primary_source_event_id": "EVT-29f455e2cc0c",
-      "source_headlines": [
-        "Fujitsu plans $1.8bn quantum computing build-up in Japan"
-      ],
-      "source_headline": "Fujitsu plans $1.8bn quantum computing build-up in Japan",
-      "source_url": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan",
-      "source_name": "Nikkei Asia",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T20:22:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T20:35:38Z",
-      "updated_at": "2026-12-30T20:35:38Z",
-      "decay_at": "2027-01-01T08:22:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c2db97ac8f36",
       "idea_version": "IDEAV-542e95debdd17623",
       "idea_version_started_at": "2027-01-01T06:06:55Z",
@@ -338263,6 +338201,79 @@
       "surfaced_at": "2026-12-30T02:13:34Z",
       "updated_at": "2026-12-30T02:13:34Z",
       "decay_at": "2026-12-31T13:59:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-8fe62c1d05d8",
+      "idea_version": "IDEAV-1c5a81e6eda655fb",
+      "idea_version_started_at": "2026-12-30T20:35:38Z",
+      "ticker": "6702",
+      "company": "Fujitsu",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A $1.8 billion commitment to quantum computing infrastructure signals a major strategic pivot toward high-margin sovereign tech and next-generation compute leadership in Japan.",
+      "why_now": "The announcement of the $1.8 billion build-up today provides a concrete capex catalyst for long-term growth re-rating.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29f455e2cc0c"
+      ],
+      "primary_source_event_id": "EVT-29f455e2cc0c",
+      "source_headlines": [
+        "Fujitsu plans $1.8bn quantum computing build-up in Japan"
+      ],
+      "source_headline": "Fujitsu plans $1.8bn quantum computing build-up in Japan",
+      "source_url": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan",
+      "source_name": "Nikkei Asia",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T20:22:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T20:35:38Z",
+      "updated_at": "2026-12-30T20:35:38Z",
+      "decay_at": "2027-01-01T08:22:01Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -341080,14 +341091,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 278,
@@ -341111,6 +341122,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8fe62c1d05d8",
+        "idea_version": "IDEAV-1c5a81e6eda655fb",
+        "idea_version_started_at": "2026-12-30T20:35:38Z",
+        "ticker": "6702",
+        "company": "Fujitsu",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A $1.8 billion commitment to quantum computing infrastructure signals a major strategic pivot toward high-margin sovereign tech and next-generation compute leadership in Japan.",
+        "why_now": "The announcement of the $1.8 billion build-up today provides a concrete capex catalyst for long-term growth re-rating.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-29f455e2cc0c"
+        ],
+        "primary_source_event_id": "EVT-29f455e2cc0c",
+        "source_headlines": [
+          "Fujitsu plans $1.8bn quantum computing build-up in Japan"
+        ],
+        "source_headline": "Fujitsu plans $1.8bn quantum computing build-up in Japan",
+        "source_url": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan",
+        "source_name": "Nikkei Asia",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T20:22:01Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T20:35:38Z",
+        "updated_at": "2026-12-30T20:35:38Z",
+        "decay_at": "2027-01-01T08:22:01Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T08:22:01Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-021cb7d43110",
         "idea_version": "IDEAV-432ffc7476e85dd6",
@@ -373075,79 +373162,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-4ba039a627fc",
-        "idea_version": "IDEAV-2a608c498af3bc4f",
-        "idea_version_started_at": "2026-12-17T04:38:33Z",
-        "ticker": "SSNLF",
-        "company": "Samsung Electronics",
-        "exchange": "OTC Markets",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The $133 billion expansion into three 2-nanometer fabs in Texas significantly increases long-term production capacity for advanced semiconductors, positioning the company to capture higher-margin AI and high-performance computing demand.",
-        "why_now": "The investment plan was confirmed on 2026-12-17, marking a major shift in capital expenditure strategy.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b191338b236c"
-        ],
-        "primary_source_event_id": "EVT-b191338b236c",
-        "source_headlines": [
-          "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs"
-        ],
-        "source_headline": "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283977",
-        "source_name": "Business Korea — All English Articles",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T04:41:20Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T04:38:33Z",
-        "updated_at": "2026-12-17T04:38:33Z",
-        "decay_at": "2026-12-18T16:38:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T05:04:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0e86fc174ccf",
         "idea_version": "IDEAV-ad55e43c4f69dd84",
         "idea_version_started_at": "2026-12-17T04:38:33Z",
@@ -378083,7 +378097,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3858,
-    "live_count": 64,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378102,9 +378116,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10878,
-    "news_picked_today": 562,
-    "news_dropped_today": 6861
+    "news_seen_today": 10978,
+    "news_picked_today": 589,
+    "news_dropped_today": 6934
   },
   "book_momentum": {
     "live_count": 8,
