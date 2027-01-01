@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:59:44Z",
+  "generated_at": "2027-01-01T07:05:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-312",
+      "headline": "TotalEnergies to invest another ₹1,550 crore in JV with Adani Green",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/totalenergies-to-invest-another-1550-crore-in-jv-with-adani-green/article71879319.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T06:42:55Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "TotalEnergies will invest another ₹1,550 crore in its joint venture with Adani Green, a named capital commitment to renewable capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TotalEnergies will invest another ₹1,550 crore in its joint venture with Adani Green, a named capital commitment to renewable capacity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TotalEnergies",
+          "ticker": "TTE",
+          "listing_country": "FR"
+        },
+        {
+          "name": "Adani Green Energy",
+          "ticker": "ADANIGREEN",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1867,55 +1921,6 @@
         {
           "name": "Tirupati Foam Ltd",
           "ticker": "540904",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-288",
-      "headline": "Punctual Trading Ltd (512461): The Exchange has received the disclosure under Regulation 10(6) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Kamakshi Tradings Co Pvt Ltd",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1C52182C_4573_45DE_9E42_363C4154B2A1_120450.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:34:54Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Punctual Trading Ltd",
-          "ticker": "512461",
           "listing_country": "IN"
         }
       ],
@@ -378028,9 +378033,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7164,
-    "news_picked_today": 458,
-    "news_dropped_today": 4822
+    "news_seen_today": 7380,
+    "news_picked_today": 478,
+    "news_dropped_today": 5018
   },
   "book_momentum": {
     "live_count": 8,
