@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T03:26:26Z",
+  "generated_at": "2027-01-01T03:38:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-137",
+      "headline": "China court declares Evergrande's main property unit bankrupt",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/china-court-declares-evergrandes-main-property-unit-bankrupt",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:26:00Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Bankruptcy declaration of a major property unit is a significant credit event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bankruptcy declaration of a major property unit is a significant credit event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Evergrande",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-111",
       "headline": "This Condom Maker Is Down 38% From Its 52-Week High, But Expects Record Q3 Revenue And Sees FY27 Guidance Beat",
@@ -248,6 +297,93 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-143",
+      "headline": "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/international-business/oil-prices-jumps-as-trump-weighs-fresh-strikes-against-iran-brent-soars-7-to-90-per-barrel/articleshow/137214666.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:10:51Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Geopolitical escalation in the Middle East causing a 7% spike in oil prices to $90.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Geopolitical escalation in the Middle East causing a 7% spike in oil prices to $90.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-144",
+      "headline": "$475 million in Iran-linked cryptocurrency seized, funds used to compensate attack victims: US",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/mena/475-million-in-iran-linked-cryptocurrency-seized-funds-used-to-compensate-attack-victims-us-1.500802164",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:06:14Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The US government seized $475 million in Iran-linked cryptocurrency, representing a significant enforcement action against illicit financial flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The US government seized $475 million in Iran-linked cryptocurrency, representing a significant enforcement action against illicit financial flows.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -916,6 +1052,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-139",
+      "headline": "ESDS Software Solution Ltd (544898): Commencement of commercial operations of AI compute cluster.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/83551c4b-5de9-4db8-97e6-a3b04fc11706.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T03:24:25Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Commencement of commercial operations for a new compute cluster indicates revenue generation capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Commencement of commercial operations for a new compute cluster indicates revenue generation capacity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ESDS Software Solution Ltd",
+          "ticker": "544898",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1750,196 +1935,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-013",
-      "headline": "UPI market-share cap deferred by a year to December 2027; PhonePe, Google Pay benefit",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/upi-market-share-cap-deferred-by-a-year-to-december-2027-phonepe-google-pay-benefit/article71878751.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:04:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The deferral of the UPI market-share cap to December 2027 provides regulatory relief for major payment providers like PhonePe and Google Pay.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "The deferral of the UPI market-share cap to December 2027 provides regulatory relief for major payment providers like PhonePe and Google Pay.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "PhonePe",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Google Pay",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-021",
-      "headline": "Ola Electric's dealer bet fails to buoy, sales hit new lows",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/bhavish-aggarwal-ola-electric-sales-dealers-electric-twowheeler-11798707341520.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:30:14Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Ola Electric is experiencing declining sales performance, indicating potential demand or operational issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Ola Electric is experiencing declining sales performance, indicating potential demand or operational issues.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ola Electric",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-065",
-      "headline": "DeWine signs data center bill as Ohio awaits Democratic governor",
-      "headline_en": null,
-      "url": "https://www.politico.com/news/2026/12/31/ohios-republican-governor-signs-sweeping-data-center-restrictions-01232082",
-      "source_name": "POLITICO — Energy & Environment",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:28:43Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "New legislation in Ohio supporting data center development is a positive regulatory catalyst for the regional infrastructure and technology sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "New legislation in Ohio supporting data center development is a positive regulatory catalyst for the regional infrastructure and technology sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "capex"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-134",
-      "headline": "Delhi To Implement Uniform Civil Code In 2027 As Rekha Gupta Announces Formation Of Panel To Draft Legislation",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/india/delhi-to-implement-uniform-civil-code-in-2027-as-rekha-gupta-announces-formation-of-panel-to-draft-legislation",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:53:34Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The implementation of a Uniform Civil Code in Delhi represents a major legislative and regulatory shift with potential social and political implications for the Indian market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The implementation of a Uniform Civil Code in Delhi represents a major legislative and regulatory shift with potential social and political implications for the Indian market.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -334340,6 +334335,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c087d43fc056",
+      "idea_version": "IDEAV-df8d5c94ea76ed6a",
+      "idea_version_started_at": "2027-01-01T03:36:47Z",
+      "ticker": "3333.HK",
+      "company": "Evergrande Real Estate Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "China's court declared Evergrande's main property unit bankrupt, indicating severe financial distress and a high likelihood of further losses for equity holders.",
+      "why_now": "The court ruling occurred on January 1, 2027, making this a live event.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-491028fa9c23"
+      ],
+      "primary_source_event_id": "EVT-491028fa9c23",
+      "source_headlines": [
+        "China court declares Evergrande's main property unit bankrupt"
+      ],
+      "source_headline": "China court declares Evergrande's main property unit bankrupt",
+      "source_url": "https://www.straitstimes.com/business/china-court-declares-evergrandes-main-property-unit-bankrupt",
+      "source_name": "The Straits Times",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T03:26:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T03:36:47Z",
+      "updated_at": "2027-01-01T03:36:47Z",
+      "decay_at": "2027-01-02T15:26:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-53941dabf7a1572b",
       "idea_version_started_at": "2027-01-01T00:31:09Z",
@@ -335641,6 +335709,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-be16a3f18c55",
+      "idea_version": "IDEAV-b4967fe8704499f2",
+      "idea_version_started_at": "2027-01-01T03:36:47Z",
+      "ticker": "XOM",
+      "company": "Exxon Mobil Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Rising oil prices due to geopolitical tensions in the Middle East will directly benefit oil producers like Exxon Mobil by increasing their revenue and profit margins.",
+      "why_now": "Brent crude prices jumped 7% to $90 on January 1, 2027, due to potential strikes against Iran, creating an immediate upward price pressure.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c4251fb7e186"
+      ],
+      "primary_source_event_id": "EVT-c4251fb7e186",
+      "source_headlines": [
+        "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90"
+      ],
+      "source_headline": "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90",
+      "source_url": "https://timesofindia.indiatimes.com/business/international-business/oil-prices-jumps-as-trump-weighs-fresh-strikes-against-iran-brent-soars-7-to-90-per-barrel/articleshow/137214666.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 99,
+      "newest_source_at": "2027-01-01T03:10:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T02:06:13Z",
+      "updated_at": "2027-01-01T03:36:47Z",
+      "decay_at": "2027-01-02T15:10:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -335931,6 +336071,148 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5cb10d23dab1",
+      "idea_version": "IDEAV-f2ff62d1f8aa38d8",
+      "idea_version_started_at": "2027-01-01T03:36:47Z",
+      "ticker": "KPIL",
+      "company": "Kalpataru Projects International Ltd",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured new orders worth Rs. 1837 crores, significantly boosting its order book and future revenue prospects.",
+      "why_now": "The announcement of new orders and reaching Rs. 31000 crores in FY27 order inflows on January 1, 2027, provides a current catalyst.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-91367049d3c9"
+      ],
+      "primary_source_event_id": "EVT-91367049d3c9",
+      "source_headlines": [
+        "Kalpataru Projects International Ltd (522287): Press Release - KPIL SECURES NEW ORDERS OF RS. 1837 CRORES; FY 27 ORDER INFLOWS REACH RS. 31000 CRORES"
+      ],
+      "source_headline": "Kalpataru Projects International Ltd (522287): Press Release - KPIL SECURES NEW ORDERS OF RS. 1837 CRORES; FY 27 ORDER INFLOWS REACH RS. 31000 CRORES",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60aae3c7-7409-4550-b305-cca668345cb0.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "materiality_max": 90,
+      "newest_source_at": "2027-01-01T03:17:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T03:36:47Z",
+      "updated_at": "2027-01-01T03:36:47Z",
+      "decay_at": "2027-01-02T15:17:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-c5f218f7d827",
+      "idea_version": "IDEAV-03e2b46827ee0fad",
+      "idea_version_started_at": "2027-01-01T03:36:47Z",
+      "ticker": "ESDS",
+      "company": "ESDS Software Solution Ltd",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The commencement of commercial operations for its AI compute cluster is expected to drive new revenue streams and enhance its service offerings.",
+      "why_now": "The commercial operations began on January 1, 2027, making this a current operational development.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e91129fb42b6"
+      ],
+      "primary_source_event_id": "EVT-e91129fb42b6",
+      "source_headlines": [
+        "ESDS Software Solution Ltd (544898): Commencement of commercial operations of AI compute cluster."
+      ],
+      "source_headline": "ESDS Software Solution Ltd (544898): Commencement of commercial operations of AI compute cluster.",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/83551c4b-5de9-4db8-97e6-a3b04fc11706.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "materiality_max": 90,
+      "newest_source_at": "2027-01-01T03:24:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T03:36:47Z",
+      "updated_at": "2027-01-01T03:36:47Z",
+      "decay_at": "2027-01-02T15:24:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-a715901dbcb3",
       "idea_version": "IDEAV-36dd83bc720b2522",
       "idea_version_started_at": "2026-12-31T04:41:56Z",
@@ -336213,79 +336495,6 @@
       "surfaced_at": "2027-01-01T01:00:44Z",
       "updated_at": "2027-01-01T01:00:44Z",
       "decay_at": "2027-01-02T12:30:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-be16a3f18c55",
-      "idea_version": "IDEAV-6b40cd6c7a83198f",
-      "idea_version_started_at": "2026-12-31T02:06:13Z",
-      "ticker": "XOM",
-      "company": "Exxon Mobil",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Oil prices are climbing above $85/barrel due to worries about fresh U.S. strikes, which directly benefits oil producers.",
-      "why_now": "Brent crude climbed above $85 in the final trading session of 2026, indicating immediate price pressure.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6783dac116f4",
-        "EVT-f6e617ad2e3f"
-      ],
-      "primary_source_event_id": "EVT-6783dac116f4",
-      "source_headlines": [
-        "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
-        "Oil Prices Today: Brent Climbs Above $85 In 2026's Final Trading Session As Houthi Strikes Rattle Markets"
-      ],
-      "source_headline": "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
-      "source_url": "https://www.wsj.com/finance/commodities-futures/oil-prices-bounce-back-on-worries-about-fresh-u-s-strikes-8a542ec5?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 68,
-      "newest_source_at": "2026-12-31T01:31:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T02:06:13Z",
-      "updated_at": "2026-12-31T02:06:13Z",
-      "decay_at": "2027-01-01T13:31:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -377449,8 +377658,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3846,
-    "live_count": 55,
+    "surfaced_total": 3849,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -377469,9 +377678,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 561,
-    "news_picked_today": 143,
-    "news_dropped_today": 418
+    "news_seen_today": 590,
+    "news_picked_today": 153,
+    "news_dropped_today": 437
   },
   "book_momentum": {
     "live_count": 8,
