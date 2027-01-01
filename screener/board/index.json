@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T13:01:50Z",
+  "generated_at": "2027-01-01T13:06:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -1487,6 +1487,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-499",
+      "headline": "India cuts windfall tax on diesel exports to nil from ₹0.5 per litre",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/economy/india-cuts-windfall-tax-on-diesel-exports-to-nil-from-rs0-5-per-litre-20064250.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T12:52:01Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The Indian government cut the windfall tax on diesel exports to nil from 0.5 rupees per litre, improving margins for oil exporters.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The Indian government cut the windfall tax on diesel exports to nil from 0.5 rupees per litre, improving margins for oil exporters.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-494",
       "headline": "ASML gets $7 billion cushion as Congress targets China sales",
       "headline_en": null,
@@ -1928,55 +1971,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-401",
-      "headline": "Down 37% in 6 months, up 1,147% in 5 years: Tejas Networks bags $77 million deal; can the stock bounce back?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/down-37-in-6-months-up-1-147-in-5-years-tejas-networks-bags-77-million-international-deal-can-the-stock-bounce-bac-11798791907420.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T08:30:33Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Tejas Networks secured a $77 million contract, a significant order for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Tejas Networks secured a $77 million contract, a significant order for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tejas Networks",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378370,9 +378364,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12173,
-    "news_picked_today": 905,
-    "news_dropped_today": 7806
+    "news_seen_today": 12225,
+    "news_picked_today": 914,
+    "news_dropped_today": 7849
   },
   "book_momentum": {
     "live_count": 8,
