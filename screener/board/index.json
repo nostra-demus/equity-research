@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:34:36Z",
+  "generated_at": "2027-01-01T06:49:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -945,6 +945,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-287",
+      "headline": "Neogen Chemicals Ltd (542665): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Cadamba Solutions Pvt Ltd",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/232037EC_42FA_4C68_8CB7_E182F3662CA5_120739.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T06:37:48Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Neogen Chemicals Ltd",
+          "ticker": "542665",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-281",
       "headline": "APL Apollo Tubes Limited: APL Apollo Tubes Limited has informed the Exchange regarding a press release dated January 01, 2027, titled \"Q3FY27 Performance\".",
       "headline_en": null,
@@ -1735,69 +1784,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-284",
-      "headline": "Imagicaaworld Entertainment Ltd (539056): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Malpani Parks Pvt Ltd",
+      "inbox_id": "INB-20270101-286",
+      "headline": "Tirupati Foam Ltd (540904): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Dharmendra V Purohit & Others",
       "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6B28866D_730F_46D9_BE6D_F11A65524EC5_115946.pdf",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/17A72B04_0D8E_495B_A1AD_00373FBE743B_120909.pdf",
       "source_name": "BSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:29:50Z",
+      "found_at": "2027-01-01T06:39:13Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Disclosure of a substantial acquisition of shares under SEBI regulations indicates a change in ownership structure.",
+      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 94,
-      "triage_reason": "Disclosure of a substantial acquisition of shares under SEBI regulations indicates a change in ownership structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imagicaaworld Entertainment Ltd",
-          "ticker": "539056",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-278",
-      "headline": "Ascensive Educare Ltd (543443): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Abhijit Chatterjee",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/111DFF7F_386C_4E5E_B36A_CF0ACFC3BE26_115454.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:25:03Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Disclosure of substantial acquisition of shares by Abhijit Chatterjee in Ascensive Educare Ltd.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of substantial acquisition of shares by Abhijit Chatterjee in Ascensive Educare Ltd.",
+      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 50,
@@ -1822,8 +1822,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Ascensive Educare Ltd",
-          "ticker": "543443",
+          "name": "Tirupati Foam Ltd",
+          "ticker": "540904",
           "listing_country": "IN"
         }
       ],
@@ -1833,21 +1833,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-047",
-      "headline": "SCHEDULE 13D/A - SenesTech, Inc. (0001680378) (Subject)",
+      "inbox_id": "INB-20270101-288",
+      "headline": "Punctual Trading Ltd (512461): The Exchange has received the disclosure under Regulation 10(6) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Kamakshi Tradings Co Pvt Ltd",
       "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1680378/000173112226001612/0001731122-26-001612-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2027-01-01T01:09:38Z",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1C52182C_4573_45DE_9E42_363C4154B2A1_120450.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T06:34:54Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Schedule 13D/A filing indicates a change in significant ownership or intent for SenesTech, Inc.",
+      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 94,
-      "triage_reason": "Schedule 13D/A filing indicates a change in significant ownership or intent for SenesTech, Inc.",
-      "region": "US",
+      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
+      "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 50,
       "rank_factors": {
@@ -1871,9 +1871,9 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "SenesTech, Inc.",
-          "ticker": null,
-          "listing_country": "US"
+          "name": "Punctual Trading Ltd",
+          "ticker": "512461",
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1882,50 +1882,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-249",
-      "headline": "Adani Green Energy Limited: Adani Green Energy Limited has informed the Exchange about operationalization of projects",
+      "inbox_id": "INB-20270101-289",
+      "headline": "Motisons Jewellers Ltd (544053): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Motisons Shares Ltd",
       "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/ADANIGREEN_01012027111513_letter.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9B6DAEC0_3783_428D_A787_954C0EA7ECCA_120315.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:45:49Z",
+      "found_at": "2027-01-01T06:33:20Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Adani Green Energy announced the operationalization of new projects, which directly impacts revenue capacity.",
+      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Adani Green Energy announced the operationalization of new projects, which directly impacts revenue capacity.",
+      "triage_score": 94,
+      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 50,
         "source_tier": 8,
         "scope": 6,
-        "event": 2,
-        "size": 2,
+        "event": 6,
+        "size": -1,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "large"
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
       },
       "event_types": [
-        "operations"
+        "ownership_activist"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Adani Green Energy Limited",
-          "ticker": null,
+          "name": "Motisons Jewellers Ltd",
+          "ticker": "544053",
           "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332781,77 +332781,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-694e8421ae74",
-      "idea_version": "IDEAV-5b890621a2b13403",
-      "idea_version_started_at": "2026-12-30T19:02:16Z",
-      "ticker": "SNAP",
-      "company": "Snap Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A legal settlement requiring a payout of up to $500 million directly drains cash reserves and reduces net earnings for the platform operator.",
-      "why_now": "Announced on December 30, 2026, the liability crystallizes immediate cash outflows and regulatory overhead.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 73,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5b814d9d3f3f",
-        "EVT-eaf941d54b16"
-      ],
-      "primary_source_event_id": "EVT-5b814d9d3f3f",
-      "source_headlines": [
-        "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
-        "Online platform: Snapchat pays up to 500 million dollars after investigations"
-      ],
-      "source_headline": "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
-      "source_url": "https://www.khaleejtimes.com/business/tech/snapchat-us-teen-safety-harm-settlement",
-      "source_name": "Khaleej Times — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T18:43:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T15:56:53Z",
-      "updated_at": "2026-12-30T19:02:16Z",
-      "decay_at": "2027-01-01T06:43:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ca22fd0f4ad2",
       "idea_version": "IDEAV-2b0dc7468706c3e2",
       "idea_version_started_at": "2026-12-31T03:56:05Z",
@@ -337427,6 +337356,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-694e8421ae74",
+      "idea_version": "IDEAV-5b890621a2b13403",
+      "idea_version_started_at": "2026-12-30T19:02:16Z",
+      "ticker": "SNAP",
+      "company": "Snap Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A legal settlement requiring a payout of up to $500 million directly drains cash reserves and reduces net earnings for the platform operator.",
+      "why_now": "Announced on December 30, 2026, the liability crystallizes immediate cash outflows and regulatory overhead.",
+      "conviction": 72,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 73,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5b814d9d3f3f",
+        "EVT-eaf941d54b16"
+      ],
+      "primary_source_event_id": "EVT-5b814d9d3f3f",
+      "source_headlines": [
+        "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
+        "Online platform: Snapchat pays up to 500 million dollars after investigations"
+      ],
+      "source_headline": "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
+      "source_url": "https://www.khaleejtimes.com/business/tech/snapchat-us-teen-safety-harm-settlement",
+      "source_name": "Khaleej Times — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T18:43:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T15:56:53Z",
+      "updated_at": "2026-12-30T19:02:16Z",
+      "decay_at": "2027-01-01T06:43:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5dc59772f97e",
       "idea_version": "IDEAV-df259dc0869eb835",
       "idea_version_started_at": "2026-12-30T17:39:24Z",
@@ -341012,9 +341012,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 497,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -341022,9 +341022,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -341043,6 +341043,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-694e8421ae74",
+        "idea_version": "IDEAV-5b890621a2b13403",
+        "idea_version_started_at": "2026-12-30T19:02:16Z",
+        "ticker": "SNAP",
+        "company": "Snap Inc.",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A legal settlement requiring a payout of up to $500 million directly drains cash reserves and reduces net earnings for the platform operator.",
+        "why_now": "Announced on December 30, 2026, the liability crystallizes immediate cash outflows and regulatory overhead.",
+        "conviction": 72,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 73,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5b814d9d3f3f",
+          "EVT-eaf941d54b16"
+        ],
+        "primary_source_event_id": "EVT-5b814d9d3f3f",
+        "source_headlines": [
+          "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
+          "Online platform: Snapchat pays up to 500 million dollars after investigations"
+        ],
+        "source_headline": "Snapchat operator to pay up to $500 million in US teen safety harm settlement",
+        "source_url": "https://www.khaleejtimes.com/business/tech/snapchat-us-teen-safety-harm-settlement",
+        "source_name": "Khaleej Times — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T18:43:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T15:56:53Z",
+        "updated_at": "2026-12-30T19:02:16Z",
+        "decay_at": "2027-01-01T06:43:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T06:43:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5dc59772f97e",
         "idea_version": "IDEAV-df259dc0869eb835",
@@ -377936,85 +378010,12 @@
         "archived_at": "2026-12-16T02:02:17Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-cde852397b1c",
-        "idea_version": "IDEAV-58c47c93602f6eec",
-        "idea_version_started_at": "2026-12-13T00:30:07Z",
-        "ticker": "DAL",
-        "company": "Delta Air Lines",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Airlines are facing an 18% increase in fuel spending as low-cost hedges expire, creating a direct headwind to operating margins.",
-        "why_now": "The expiration of these specific hedges creates a step-change in cost structure for the upcoming fiscal quarter.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "commodity_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c9b0c721e768"
-        ],
-        "primary_source_event_id": "EVT-c9b0c721e768",
-        "source_headlines": [
-          "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire"
-        ],
-        "source_headline": "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire",
-        "source_url": "https://oilprice.com/Energy/Energy-General/Airlines-Face-18-Higher-Fuel-Spending-as-Cheap-Hedges-Expire.html",
-        "source_name": "OilPrice.com",
-        "materiality_max": 49,
-        "newest_source_at": "2026-12-13T00:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T00:30:07Z",
-        "updated_at": "2026-12-13T00:30:07Z",
-        "decay_at": "2026-12-14T12:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T01:26:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3857,
-    "live_count": 65,
+    "live_count": 64,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378033,9 +378034,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4666,
-    "news_picked_today": 402,
-    "news_dropped_today": 3438
+    "news_seen_today": 6276,
+    "news_picked_today": 453,
+    "news_dropped_today": 4155
   },
   "book_momentum": {
     "live_count": 8,
