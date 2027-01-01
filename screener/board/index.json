@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T12:12:59Z",
+  "generated_at": "2027-01-01T12:14:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -334235,6 +334235,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-24760f53e5d8",
+      "idea_version": "IDEAV-01bee7d044e82fda",
+      "idea_version_started_at": "2027-01-01T12:13:26Z",
+      "ticker": "EKF",
+      "company": "EKF Diagnostics",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is reportedly being eyed for a take-private transaction by Bridgepoint, which typically offers a premium to the current market price.",
+      "why_now": "The news of Bridgepoint's interest was reported today.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c3b44b1f014f"
+      ],
+      "primary_source_event_id": "EVT-c3b44b1f014f",
+      "source_headlines": [
+        "Bridgepoint eyes take-private of London-listed EKF Diagnostics"
+      ],
+      "source_headline": "Bridgepoint eyes take-private of London-listed EKF Diagnostics",
+      "source_url": "https://news.sky.com/story/bridgepoint-eyes-take-private-of-london-listed-ekf-diagnostics-13629063",
+      "source_name": "Sky News — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T11:19:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T12:13:26Z",
+      "updated_at": "2027-01-01T12:13:26Z",
+      "decay_at": "2027-01-02T23:19:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8753423bb171",
       "idea_version": "IDEAV-5a1036fd66aba726",
       "idea_version_started_at": "2027-01-01T09:38:26Z",
@@ -338400,76 +338472,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-6cb9216e4d4e",
-      "idea_version": "IDEAV-e405153fe5c0b5bb",
-      "idea_version_started_at": "2026-12-29T12:50:10Z",
-      "ticker": "MRT",
-      "company": "Marti Technologies",
-      "exchange": "NYSE MKT",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company updated its FY26 guidance with negative operational revisions and issued an FY27 outlook that directly pressures forward top-line and margin expectations.",
-      "why_now": "Guidance updates were published on December 29, 2026, presenting a live catalyst for near-term downward consensus revisions.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-000c7e0cec80"
-      ],
-      "primary_source_event_id": "EVT-000c7e0cec80",
-      "source_headlines": [
-        "Marti Technologies Shares FY27 Outlook, Updates FY26 Guidance"
-      ],
-      "source_headline": "Marti Technologies Shares FY27 Outlook, Updates FY26 Guidance",
-      "source_url": "https://www.nasdaq.com/articles/marti-technologies-shares-fy27-outlook-updates-fy26-guidance",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T11:57:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T12:50:10Z",
-      "updated_at": "2026-12-29T12:50:10Z",
-      "decay_at": "2026-12-30T23:57:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-2d8c445be76c",
       "idea_version": "IDEAV-e5c9c83aace155f3",
       "idea_version_started_at": "2026-12-30T03:29:28Z",
@@ -340190,77 +340192,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-bf71a77c13d3",
-      "idea_version": "IDEAV-c13fd38627007c91",
-      "idea_version_started_at": "2026-12-29T12:13:52Z",
-      "ticker": "02245",
-      "company": "Lygend Resource",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has entered into a memorandum of agreement for a potential acquisition, which signals inorganic growth and potential expansion of its nickel resource portfolio.",
-      "why_now": "The announcement was made via an official exchange filing on 2026-12-29, making the potential acquisition news live.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-66afa35885e9"
-      ],
-      "primary_source_event_id": "EVT-66afa35885e9",
-      "source_headlines": [
-        "LYGEND RESOURCE (02245): INSIDE INFORMATION - MEMORANDUM OF AGREEMENT IN RESPECT OF POSSIBLE ACQUISITION"
-      ],
-      "source_headline": "LYGEND RESOURCE (02245): INSIDE INFORMATION - MEMORANDUM OF AGREEMENT IN RESPECT OF POSSIBLE ACQUISITION",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901359.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T12:06:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T12:13:52Z",
-      "updated_at": "2026-12-29T12:13:52Z",
-      "decay_at": "2026-12-31T00:06:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e8bfbf10583a",
       "idea_version": "IDEAV-1d19da716c792094",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -341419,33 +341350,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 547,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 25
       },
       "short": {
-        "total_count": 276,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 25
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3246,
-      "oldest_retained_at": "2026-12-13T05:08:14Z",
+      "evicted_count": 3248,
+      "oldest_retained_at": "2026-12-13T08:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2014,
-          "oldest_retained_at": "2026-12-17T23:39:23Z"
+          "evicted_count": 2015,
+          "oldest_retained_at": "2026-12-18T01:15:51Z"
         },
         "short": {
-          "evicted_count": 1236,
-          "oldest_retained_at": "2026-12-13T05:08:14Z"
+          "evicted_count": 1237,
+          "oldest_retained_at": "2026-12-13T08:17:00Z"
         }
       }
     },
@@ -345242,8 +345173,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T00:06:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T12:13:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -345315,8 +345246,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T23:57:03Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T12:13:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -378424,8 +378355,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3868,
-    "live_count": 72,
+    "surfaced_total": 3869,
+    "live_count": 73,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
