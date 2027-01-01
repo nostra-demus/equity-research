@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:05:13Z",
+  "generated_at": "2027-01-01T20:16:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-550",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-555",
+      "headline": "White House sends BYD a bold 15-year signal",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/automotive/white-house-connected-vehicle-security-act-chinese-car-ban-byd",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T20:07:00Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The US government is signaling restrictive trade or regulatory action against BYD, which poses a material risk to its international expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The US government is signaling restrictive trade or regulatory action against BYD, which poses a material risk to its international expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BYD",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1928,49 +1977,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-531",
-      "headline": "Trump weighs fresh strikes on Iran as Tehran warns of retaliation: What is driving the decision?",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/trump-weighs-fresh-strikes-on-iran-as-tehran-warns-of-retaliation-what-is-driving-the-decision-1.500802775",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T16:13:02Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Potential military escalation between the US and Iran poses a significant geopolitical risk to global markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential military escalation between the US and Iran poses a significant geopolitical risk to global markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -378594,9 +378600,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13544,
-    "news_picked_today": 1218,
-    "news_dropped_today": 8864
+    "news_seen_today": 13577,
+    "news_picked_today": 1221,
+    "news_dropped_today": 8894
   },
   "book_momentum": {
     "live_count": 8,
