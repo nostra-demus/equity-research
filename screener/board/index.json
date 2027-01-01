@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:53:29Z",
+  "generated_at": "2027-01-01T05:01:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-170",
@@ -1009,6 +1009,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-182",
+      "headline": "Nio delivers 35,581 cars in December, beating Q4 guidance upper end",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2027/01/01/nio-deliveries-dec-2026/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:48:50Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Nio delivered 35,581 cars in December, exceeding the upper end of its Q4 guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Nio delivered 35,581 cars in December, exceeding the upper end of its Q4 guidance.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nio",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-156",
       "headline": "Cupid shares look to recover from 15% losses; Co says will exceed FY27 guidance",
       "headline_en": null,
@@ -1195,6 +1244,60 @@
       "companies": [
         {
           "name": "L&T Technology Services Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-187",
+      "headline": "Axis Bank shares rise after Axis-Max Life deal revised, listing deadline pushed",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/axis-bank-share-price-axis-max-life-deal-listing-timeline-revised-swap-rights-key-changes-explained-20063832.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:51:10Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Axis Bank revised its deal with Max Life, extending the listing deadline, which impacts the timeline of the strategic partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Axis Bank revised its deal with Max Life, extending the listing deadline, which impacts the timeline of the strategic partnership.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Axis Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Max Life Insurance",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1450,13 +1553,13 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-173",
-      "headline": "Refex Industries Ltd (532884): Refex Industries Limited (\"RIL\") has received ''Slab-wise Rate Contract for Pond Ash Transportation from one of the Maharatna Companies under the Ministry of Power''",
+      "inbox_id": "INB-20270101-184",
+      "headline": "Refex Industries Limited: Refex Industries Limited (\"RIL\") has received 'Slab-wise Rate Contract for Pond Ash Transportation from one of the Maharatna Companies under the Ministry of Power'",
       "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/39c8889e-5f48-43f0-80b3-482e27e7c89a.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "url": "https://nsearchives.nseindia.in/corporate/REFEX2002_01012027101747_RIL_order_Pond_Ash_01012027.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T04:32:39Z",
+      "found_at": "2027-01-01T04:49:18Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
       "prelim_note": "Refex Industries secured a new rate contract for ash transportation from a Maharatna company.",
       "dedup_status": "new",
@@ -1466,15 +1569,15 @@
       "triage_reason": "Refex Industries secured a new rate contract for ash transportation from a Maharatna company.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 60,
         "source_tier": 8,
         "scope": 6,
         "event": 0,
         "size": -1,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1488,8 +1591,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Refex Industries Ltd",
-          "ticker": "532884",
+          "name": "Refex Industries",
+          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -1838,104 +1941,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-045",
-      "headline": "BYD Electronic says executive director held in criminal custody, matter unrelated to operations",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2027/01/01/byd-electronic-executive-director-held-in-criminal-custody/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:02:54Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "An executive director of BYD Electronic has been placed in criminal custody, posing a potential risk to management stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "An executive director of BYD Electronic has been placed in criminal custody, posing a potential risk to management stability.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BYD Electronic",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-042",
-      "headline": "Why FB Financial Stock Tumbled Today",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/why-fb-financial-stock-tumbled-today",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:43:45Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "FB Financial stock experienced a significant price decline, indicating a material market reaction to company-specific news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "FB Financial stock experienced a significant price decline, indicating a material market reaction to company-specific news.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "FB Financial",
-          "ticker": "FBK",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
