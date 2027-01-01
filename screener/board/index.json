@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T05:15:49Z",
+  "generated_at": "2027-01-01T05:27:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -1793,6 +1793,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-216",
+      "headline": "Zepto raises ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-listing-remains-elusive-11798778770354.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T05:17:55Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Zepto raised Rs 444 crore from existing investors in a pre-IPO funding round.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Zepto raised Rs 444 crore from existing investors in a pre-IPO funding round.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zepto",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-056",
       "headline": "Xiaomi Auto delivers over 430,000 cars in 2026, implying over 42,000 in December",
       "headline_en": null,
@@ -1883,55 +1932,6 @@
           "name": "HUDCO",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-094",
-      "headline": "Xpeng delivers record 60,252 cars in December, Q4 volume meets guidance",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2027/01/01/xpeng-deliveries-dec-2026/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:28:26Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Xpeng reported record monthly deliveries of 60,252 vehicles and confirmed Q4 volume met guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Xpeng reported record monthly deliveries of 60,252 vehicles and confirmed Q4 volume met guidance.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Xpeng",
-          "ticker": null,
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -377752,9 +377752,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1794,
-    "news_picked_today": 260,
-    "news_dropped_today": 1534
+    "news_seen_today": 1881,
+    "news_picked_today": 288,
+    "news_dropped_today": 1593
   },
   "book_momentum": {
     "live_count": 8,
