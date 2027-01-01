@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:21:33Z",
+  "generated_at": "2027-01-01T01:30:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-028",
@@ -102,6 +102,66 @@
           "name": "Bharat Heavy Electricals",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-050",
+      "headline": "Trump Plans 35% Tariff on Canadian Vehicles and Parts",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/trump-plans-35-tariff-on-canadian-vehicles-and-parts-12536780#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:01:01Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A proposed 35% tariff on Canadian vehicles and parts represents a major trade barrier affecting the automotive supply chain.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "A proposed 35% tariff on Canadian vehicles and parts represents a major trade barrier affecting the automotive supply chain.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "General Motors",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Ford Motor Company",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": "NL"
         }
       ],
       "size_bucket": "large",
@@ -951,6 +1011,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-051",
+      "headline": "Oil surges 7% as Trump weighs resuming Iran strikes",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/oil-surges-7-trump-weighs-resuming-iran-strikes",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:19:20Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A 7% surge in oil prices due to potential military escalation in Iran poses a significant global supply shock risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "A 7% surge in oil prices due to potential military escalation in Iran poses a significant global supply shock risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-008",
       "headline": "Stocks end tumultuous year on a low note, oil surges on Iran war fears",
       "headline_en": null,
@@ -1789,92 +1892,6 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-049",
-      "headline": "Russia and Ukraine mark the New Year after trading accusations of breaking truce",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2027/01/01/world/russia-ukraine-new-year-truce/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:01:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Russia and Ukraine trading accusations of breaking a truce indicates a breakdown in ceasefire efforts, escalating geopolitical conflict risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Russia and Ukraine trading accusations of breaking a truce indicates a breakdown in ceasefire efforts, escalating geopolitical conflict risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-041",
-      "headline": "Betting on the Cuba strike: What we know",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2027-01-01T00:58:06Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A strike in Cuba represents a significant geopolitical and economic disruption event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A strike in Cuba represents a significant geopolitical and economic disruption event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -377344,9 +377361,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 233,
-    "news_picked_today": 49,
-    "news_dropped_today": 184
+    "news_seen_today": 258,
+    "news_picked_today": 51,
+    "news_dropped_today": 207
   },
   "book_momentum": {
     "live_count": 8,
