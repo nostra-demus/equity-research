@@ -2,8 +2,8 @@
 """Headline-integrity detectors — Headline Scorecard reconciliation (check AI, CLAUDE.md
 §10/§21), the Decision Audit Trail structural check (check AJ, CLAUDE.md §8/§22), and
 red-flag severity reconciliation (check AK, CLAUDE.md §13/§18), and the tradable-line / dividend-yield
-availability check (check BG, CLAUDE.md §16), the net-cash basis label (check BH, §15), and run-wide
-FX-conversion consistency (check BI, §27).
+availability check (check BG, CLAUDE.md §16), the net-cash basis label (check BH, §15), one strict
+net-debt figure per run (check BY, §15), and run-wide FX-conversion consistency (check BI, §27).
 
 Side-effect-free, importable, doctrine logic — extracted from `scripts/eval.py` (checks AI,
 AJ, and AK) so the SAME detection functions can run in TWO places instead of one, mirroring
@@ -1680,6 +1680,176 @@ def eval_bh_net_debt_basis_label(decision_date, thesis):
                        "strict (debt − cash & equivalents) figure alongside it for the same period "
                        f"(CLAUDE.md §15): {bseg!r}")
             break
+    return det
+
+
+# ── Check BY (one strict net-debt figure per run, CLAUDE.md §15 / valuation MODULE_RULES "Anchor consistency") ──
+# The value per share is enterprise value LESS NET DEBT. balance-sheet-survival/01 builds that debt from the
+# filing's own debt note and is the canonical figure; valuation/01 is told to use it or name the gap. Check BH
+# proves a figure has a label, never that the label is true. What shipped while only prose said so:
+#   UBER_2026-08-06  valuation deducted $9,340mm as "strict"; the solvency module's strict figure is $9,861mm
+#                    and $9,340mm is its BROAD one.
+#   UBER_2026-08-09  "strict" $9,340mm against $8,163mm.
+#   SMPL_2026-08-06  "strict" $324.58m against $276.1m: $51.4m of operating leases sat in the debt. About $0.54
+#                    a share on an $11.33 stock, and the paid evidence audit recorded the two as consistent.
+#   AMZN_2026-07-10  "strict" net cash $12,491M (31 March 2026) against $17,959M (31 December 2025): a stale
+#                    solvency balance sheet, which nobody said.
+# FAIL when valuation deducts or states a strict figure (an unlabelled one counts as strict, the §15 default)
+# that is none of the strict figures in balance-sheet-survival/01, unless valuation/01 quotes that module's
+# figure on a line naming the module. Any strict column counts, so a run that values on a later balance sheet
+# than the solvency headline passes when the solvency trend row carries that date. A figure that equals the
+# solvency module's BROAD one is a false label, and quoting the strict figure beside it does not cure it.
+BY_DATE = "2027-01-03"
+_BY_TOL = 0.01
+_BY_MINUS = "-\u2212\u2013\u2014"
+_BY_CELL = re.compile(
+    r"^(?P<pre>[^\d\[\]|]{0,40}?)(?P<num>(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)(?P<post>.*)$", re.S)
+_BY_PRE_WORDS = re.compile(r"\b(?:net|cash|debt|of|position|roughly|about|approx|approximately|to|strict|basis|"
+                           r"rs|inr|usd|[A-Z]{3}|us|hk|r)\b", re.I)
+_BY_NOT_AMOUNT = re.compile(
+    r"^\s*(?:[x×%]|(?:[a-z]{1,8}\.?)?\s*[" + _BY_MINUS + r"÷/×+]\s*[^\w\s]{0,3}\s*\d)", re.I)
+# The module's own "/01" and a written date are not quoted figures.
+_BY_NOT_QUOTED = re.compile(r"[*_`]|balance-sheet-survival(?:/\d+)?|\b\d{4}[-/]\d{2}[-/]\d{2}\b|\b\d{2}[-/]\d{2}[-/]\d{4}\b", re.I)
+_BY_DECLINED = re.compile(r"\bnot\s+(?:meaningful|assessable|applicable|disclosed|available)\b|\bn/?[am]\b", re.I)
+# The sidecar is in millions of company currency (valuation_summary.schema.json), so a unit printed in the cell or
+# its column header converts to millions. `_BY_UNIT` reads straight after a number, `_BY_HEAD_UNIT` in a header
+# ("Value (CNYmn)"), where a bare capital M would also match "TTM".
+_BY_UNITS = ((1e6, r"trillions?|trn|tn"), (1e3, r"billions?|bn|b"), (1.0, r"millions?|mn|mm|m"),
+             (1e-3, r"thousands?|k"), (10.0, r"crores?|cr"), (0.1, r"lakhs?"))
+_BY_UNIT = [(f, re.compile(rf"^\s*(?:{u})\b", re.I)) for f, u in _BY_UNITS]
+_BY_HEAD_UNIT = [(f, re.compile(rf"(?<![a-z])(?:{u})\b")) for f, u in (
+    (1e3, r"[Bb]illions?|bn"), (1.0, r"[Mm]illions?|[Mm]n|mm|m"), (1e-3, r"[Tt]housands?|'000"),
+    (10.0, r"[Cc]rores?|[Cc]r"), (0.1, r"[Ll]akhs?"))]
+# A figure printed with no unit may be in any unit the report names in words.
+_BY_PROSE_UNIT = [(f, re.compile(rf"\b(?:{u})\b", re.I)) for f, u in (
+    (1e3, r"billions?|bn"), (1e-3, r"thousands?"), (10.0, r"crores?|cr"), (0.1, r"lakhs?"))]
+_BY_TEXT_COLUMN = re.compile(r"^(?:source|basis|build|notes?|direction|trend|comments?|commentary|evidence|calc\w*|"
+                             r"caveats?|citation|reading|why|what|treatment|per share)\b", re.I)
+
+
+def _by_cell_amount(cell, cash_positive=False):
+    """One table cell as (signed amount, unit factor to millions or None); positive = net debt, negative = net
+    cash. None when it does not OPEN with an amount: a ratio, a formula (`14,731 − 5,391`), a citation, or 'Not assessable'."""
+    t = re.sub(r"[*_`~]", "", cell).strip()
+    m = _BY_CELL.match(t)
+    if not m:
+        return None
+    pre, post = m.group("pre"), m.group("post")
+    if "§" in pre or re.search(r"(?:Q|H|FY)$", pre) or re.search(r"[A-Za-z]{2,}", _BY_PRE_WORDS.sub("", pre)) or _BY_NOT_AMOUNT.match(post):
+        return None
+    val = float(m.group("num").replace(",", ""))
+    unit = next((f for f, u in _BY_UNIT if u.match(post)), None)
+    said = re.search(r"net\s+(cash|debt)", post[:40], re.I) or re.search(r"net\s+(cash|debt)", pre, re.I)
+    if said:
+        return (-val if said.group(1).lower() == "cash" else val), unit
+    neg = "(" in pre or any(c in pre for c in _BY_MINUS)
+    return (val if neg == cash_positive else -val), unit
+
+
+def _by_rows(md, want):
+    """Signed amounts in the net-debt / net-cash rows of a report whose LABEL carries `want` ('strict' or
+    'broad') and not the other basis, source and commentary columns skipped. Returns
+    ([row text, ...], [(amount, unit known), ...]); an amount whose unit is known is in millions."""
+    seen, out, header = [], [], None
+    other = "broad" if want == "strict" else "strict"
+    for line in (md or "").splitlines():
+        if not line.lstrip().startswith("|"):
+            header = None
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None:
+            header = [re.sub(r"[*_`]", "", c).strip() for c in cells]
+        label = re.sub(r"[*_`]", "", cells[0]).lower()
+        if (not re.search(r"\bnet (?:debt|cash|position)\b", label) or not re.search(rf"\b{want}\b", label)
+                or re.search(rf"\b{other}\b|ebitda|per share", label)):
+            continue
+        seen.append(line)
+        cash_positive = bool(re.search(r"\bnet cash\b", label)) and not re.search(r"\bnet debt\b", label)
+        for k, cell in enumerate(cells[1:], 1):
+            head = header[k] if k < len(header) else ""
+            got = None if _BY_TEXT_COLUMN.match(head) else _by_cell_amount(cell, cash_positive)
+            if got:
+                unit = got[1] if got[1] is not None else next((f for f, u in _BY_HEAD_UNIT if u.search(head)), None)
+                out.append((got[0] * (unit or 1.0), unit is not None))
+    return seen, out
+
+
+def _by_same(a, b):
+    return abs(a - b) <= max(_BY_TOL * abs(b), 1e-9)
+
+
+def _by_scales(md):
+    """Factors to millions for a figure in `md` printed with no unit: as it stands, or any unit the text names."""
+    return [1.0] + [f for f, u in _BY_PROSE_UNIT if u.search(md)]
+
+
+def eval_by_net_debt_anchor(judged_date, solvency_md, valuation_md, sidecar):
+    """Core of check BY. None = N/A (pre-gate, the solvency module's 01 did not run, or valuation states no
+    strict net debt); otherwise a list of violation strings (empty = pass). Inputs: the text of
+    balance-sheet-survival/01 and valuation/01, and the parsed valuation_summary.json."""
+    if not (isdate(judged_date) and judged_date >= BY_DATE):
+        return None
+    if not (isinstance(solvency_md, str) and solvency_md.strip()):
+        return None
+    valuation_md = valuation_md if isinstance(valuation_md, str) else ""
+    claims = []  # (where, signed amount, factors to millions it may need)
+
+    def is_strict(basis, default):
+        return basis.strip().lower().startswith("strict") if isinstance(basis, str) and basis.strip() else default
+
+    # No label is the §15 default, strict; a case or derivation with no label of its own inherits the run's.
+    run_strict = is_strict(sidecar.get("net_debt_basis"), True) if isinstance(sidecar, dict) else True
+
+    def claim(where, block):
+        nd = block.get("net_debt")
+        if isinstance(nd, bool) or not isinstance(nd, (int, float)):
+            return
+        if is_strict(block.get("net_debt_basis"), run_strict) and not any(nd == c[1] for c in claims):
+            claims.append((where, float(nd), [1.0]))
+
+    if isinstance(sidecar, dict):
+        claim("valuation_summary.json", sidecar)
+        if isinstance(sidecar.get("sotp_bridge"), dict):
+            claim("valuation_summary.json sotp_bridge", sidecar["sotp_bridge"])
+        for s in sidecar.get("scenarios") if isinstance(sidecar.get("scenarios"), list) else []:
+            for key in ("bridge", "derivation"):
+                if isinstance(s, dict) and isinstance(s.get(key), dict):
+                    claim(f"valuation_summary.json {s.get('label')!r} {key}", s[key])
+    _, val_rows = _by_rows(valuation_md, "strict")
+    if val_rows:
+        amount, known = val_rows[0]
+        units = [1.0] if known else _by_scales(valuation_md)
+        if not any(_by_same(amount * f, c[1]) for f in units for c in claims):
+            claims.append(("valuation/01", amount, units))
+    if not claims:
+        return None
+
+    seen, strict = _by_rows(solvency_md, "strict")
+    if not strict:
+        if any(_BY_DECLINED.search(r) for r in seen):
+            return []  # the module looked and says the figure is not assessable / not meaningful
+        return ["§15 net-debt anchor: balance-sheet-survival/01 has no readable 'Net debt (strict, §15)' row, so the strict "
+                f"net debt valuation deducts ({claims[0][1]:,.10g}) cannot be checked against the filing-based figure"]
+    _, broad = _by_rows(solvency_md, "broad")
+    loose = _by_scales(solvency_md)
+
+    def matches(nd, units, rows):
+        return any(_by_same(nd * g, a * f) for a, known in rows for f in ([1.0] if known else loose) for g in units)
+
+    quoted = [float(n.replace(",", "")) for line in valuation_md.splitlines() if "balance-sheet-survival" in line
+              for n in re.findall(r"(?<![\w.,])(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?", _BY_NOT_QUOTED.sub("", line))]
+    det = []
+    for where, nd, units in claims:
+        if matches(nd, units, strict):
+            continue
+        canon = strict[0][0]
+        if matches(nd, units, broad):
+            det.append(f"§15 net-debt anchor: {where} labels {nd:,.10g} 'strict', but that is balance-sheet-survival/01's "
+                       f"BROAD figure; its strict net debt is {canon:,.10g} (negative = net cash)")
+        elif not any(matches(s * q, _by_scales(valuation_md), strict) for q in quoted for s in (1, -1)):
+            det.append(f"§15 net-debt anchor: {where} uses a strict net debt of {nd:,.10g}, balance-sheet-survival/01's is "
+                       f"{canon:,.10g} (negative = net cash): a different definition or balance-sheet date that "
+                       "valuation/01 never names")
     return det
 
 

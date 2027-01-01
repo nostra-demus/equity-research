@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-0ac5d784c64f",
-  "idea_version": "IDEAV-13732c5df9af71c2",
-  "idea_version_started_at": "2026-12-31T04:16:29Z",
+  "idea_version": "IDEAV-4cf399db06ebad7d",
+  "idea_version_started_at": "2027-01-01T02:00:57Z",
   "ticker": "TSLA",
-  "company": "Tesla, Inc.",
+  "company": "Tesla",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,25 +11,26 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "Tesla is a prominent Chinese car manufacturer that will be directly impacted by the US ban on Chinese cars.",
-  "why_now": "The legislation banning Chinese cars from the US market was signed into law, effective immediately.",
-  "conviction": 55,
+  "reason": "Increased tariffs on battery components from China will raise production costs for electric vehicle manufacturers.",
+  "why_now": "China has imposed a 15% tariff on copper imports, a key component in EV batteries, impacting Tesla's supply chain.",
+  "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 76,
+  "trade_score": 62,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 16,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 10,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -42,27 +43,21 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "policy_conditional",
+  "thesis_type": "macro_conditional",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-462f58d3df05",
-    "EVT-5ceb98ca8167",
-    "EVT-10fb2d129fc7",
-    "EVT-f0ca07da7fde"
+    "EVT-f256e70ff5c5"
   ],
-  "primary_source_event_id": "EVT-462f58d3df05",
+  "primary_source_event_id": "EVT-f256e70ff5c5",
   "source_headlines": [
-    "Trump imposes 15% tariff on refined copper imports from January 2027",
-    "Trump signs legislation to ban Chinese cars through at least 2042",
-    "Trump signs legislation banning Chinese cars from US market through 2042",
-    "Trump Signs Bill Banning Chinese Cars From US, Reuters Says"
+    "China just handed Tesla a battery problem"
   ],
-  "source_headline": "Trump imposes 15% tariff on refined copper imports from January 2027",
-  "source_url": "https://www.thehindubusinessline.com/markets/commodities/trump-imposes-15-tariff-on-refined-copper-imports-from-january-2027/article71875215.ece",
-  "source_name": "The Hindu BusinessLine",
-  "materiality_max": 96,
-  "newest_source_at": "2026-12-31T03:59:17Z",
+  "source_headline": "China just handed Tesla a battery problem",
+  "source_url": "https://www.thestreet.com/automotive/china-just-handed-tesla-a-battery-problem",
+  "source_name": "TheStreet",
+  "materiality_max": 87,
+  "newest_source_at": "2027-01-01T01:07:00Z",
   "prior_coverage": {
     "has_run": true,
     "latest_run": "analyses/TSLA_2026-07-25",
@@ -70,8 +65,8 @@
     "data_pool_present": true
   },
   "surfaced_at": "2026-12-31T04:16:29Z",
-  "updated_at": "2026-12-31T04:16:29Z",
-  "decay_at": "2027-01-01T15:59:17Z",
+  "updated_at": "2027-01-01T02:00:57Z",
+  "decay_at": "2027-01-02T13:07:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
