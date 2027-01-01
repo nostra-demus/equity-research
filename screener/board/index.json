@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T00:41:15Z",
+  "generated_at": "2027-01-01T00:45:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-028",
+      "headline": "SpiceJet delays overdue June-quarter results amid funding crisis",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/companies/spicejet-delays-overdue-june-quarter-results-amid-funding-crisis-4274014",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:18:07Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "SpiceJet is delaying its June-quarter financial results, signaling potential financial distress or accounting issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is delaying its June-quarter financial results, signaling potential financial distress or accounting issues.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-005",
       "headline": "Adani Power’s ₹2 trillion expansion sparks bonanza for L&T, Bhel, other vendors",
@@ -376788,7 +376837,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6754,
+    "inbox_unconsumed": 6755,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -376797,9 +376846,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 114,
-    "news_picked_today": 27,
-    "news_dropped_today": 87
+    "news_seen_today": 135,
+    "news_picked_today": 28,
+    "news_dropped_today": 107
   },
   "book_momentum": {
     "live_count": 8,
