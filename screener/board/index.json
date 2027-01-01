@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:15:13Z",
+  "generated_at": "2027-01-01T02:19:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-068",
@@ -1019,31 +1019,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-058",
+      "inbox_id": "INB-20270101-088",
       "headline": "Quanta Services' $63.7 Billion Backlog, Explained",
       "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/31/quanta-services-637-billion-backlog-explained/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/quanta-services-637-billion-backlog-explained",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:37:01Z",
+      "found_at": "2027-01-01T01:57:01Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Quanta Services reports a significant $63.7 billion backlog, providing high visibility into future revenue.",
+      "prelim_note": "A $63.7 billion backlog provides significant visibility into future revenue and operational scale for the company.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 83,
-      "triage_reason": "Quanta Services reports a significant $63.7 billion backlog, providing high visibility into future revenue.",
+      "triage_reason": "A $63.7 billion backlog provides significant visibility into future revenue and operational scale for the company.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 55,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 55,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
         "event": 0,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1058,7 +1058,7 @@
       "companies": [
         {
           "name": "Quanta Services",
-          "ticker": null,
+          "ticker": "PWR",
           "listing_country": "US"
         }
       ],
@@ -333104,76 +333104,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-52cfc7fb7402",
-      "idea_version": "IDEAV-6ce235e3ce17df65",
-      "idea_version_started_at": "2026-12-30T15:56:53Z",
-      "ticker": "NRG",
-      "company": "NRG Energy",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $3.2 billion investment in a dedicated gas plant for a hyperscaler data center secures long-term, high-margin revenue streams driven by the surge in AI-related power demand.",
-      "why_now": "The project was announced on 2026-12-30, marking a major strategic pivot toward high-demand data center infrastructure.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-68757800a3e2"
-      ],
-      "primary_source_event_id": "EVT-68757800a3e2",
-      "source_headlines": [
-        "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center"
-      ],
-      "source_headline": "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center",
-      "source_url": "https://www.wsj.com/business/energy-oil/nrg-energy-plans-3-2-billion-gas-plant-for-hyperscaler-data-center-1b0070d2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T14:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T15:56:53Z",
-      "updated_at": "2026-12-30T15:56:53Z",
-      "decay_at": "2027-01-01T02:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-021cb7d43110",
       "idea_version": "IDEAV-432ffc7476e85dd6",
       "idea_version_started_at": "2026-12-30T20:35:38Z",
@@ -336595,6 +336525,76 @@
       "surfaced_at": "2026-12-29T21:13:36Z",
       "updated_at": "2026-12-29T21:13:36Z",
       "decay_at": "2026-12-31T09:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-52cfc7fb7402",
+      "idea_version": "IDEAV-6ce235e3ce17df65",
+      "idea_version_started_at": "2026-12-30T15:56:53Z",
+      "ticker": "NRG",
+      "company": "NRG Energy",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The $3.2 billion investment in a dedicated gas plant for a hyperscaler data center secures long-term, high-margin revenue streams driven by the surge in AI-related power demand.",
+      "why_now": "The project was announced on 2026-12-30, marking a major strategic pivot toward high-demand data center infrastructure.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-68757800a3e2"
+      ],
+      "primary_source_event_id": "EVT-68757800a3e2",
+      "source_headlines": [
+        "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center"
+      ],
+      "source_headline": "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center",
+      "source_url": "https://www.wsj.com/business/energy-oil/nrg-energy-plans-3-2-billion-gas-plant-for-hyperscaler-data-center-1b0070d2?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T14:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T15:56:53Z",
+      "updated_at": "2026-12-30T15:56:53Z",
+      "decay_at": "2027-01-01T02:17:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340406,14 +340406,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 497,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 279,
@@ -340437,6 +340437,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-52cfc7fb7402",
+        "idea_version": "IDEAV-6ce235e3ce17df65",
+        "idea_version_started_at": "2026-12-30T15:56:53Z",
+        "ticker": "NRG",
+        "company": "NRG Energy",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The $3.2 billion investment in a dedicated gas plant for a hyperscaler data center secures long-term, high-margin revenue streams driven by the surge in AI-related power demand.",
+        "why_now": "The project was announced on 2026-12-30, marking a major strategic pivot toward high-demand data center infrastructure.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-68757800a3e2"
+        ],
+        "primary_source_event_id": "EVT-68757800a3e2",
+        "source_headlines": [
+          "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center"
+        ],
+        "source_headline": "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center",
+        "source_url": "https://www.wsj.com/business/energy-oil/nrg-energy-plans-3-2-billion-gas-plant-for-hyperscaler-data-center-1b0070d2?mod=pls_whats_news_us_business_f",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T14:17:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T15:56:53Z",
+        "updated_at": "2026-12-30T15:56:53Z",
+        "decay_at": "2027-01-01T02:17:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T02:17:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cbfede11282d",
         "idea_version": "IDEAV-397524da35d85a3b",
@@ -372255,80 +372328,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e0193f24e51a",
-        "idea_version": "IDEAV-d06a9d8731f22a42",
-        "idea_version_started_at": "2026-12-17T04:13:19Z",
-        "ticker": "NHC",
-        "company": "New Hope Corporation",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The Japanese Fair Trade Commission (JFTC) clearance removes a major regulatory hurdle for the Malabar scheme, allowing the company to proceed with its strategic coal asset consolidation.",
-        "why_now": "The clearance was officially announced in an ASX filing on 2026-12-17.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bd6929957487"
-        ],
-        "primary_source_event_id": "EVT-bd6929957487",
-        "source_headlines": [
-          "NHC: JFTC clearance received for Malabar scheme"
-        ],
-        "source_headline": "NHC: JFTC clearance received for Malabar scheme",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NHC?key=2924-03175952-2A1717552",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 98,
-        "newest_source_at": "2026-12-17T03:32:33Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T04:13:19Z",
-        "updated_at": "2026-12-17T04:13:19Z",
-        "decay_at": "2026-12-18T15:32:33Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T03:58:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8b4dd8fff709",
         "idea_version": "IDEAV-b8a387bd207ba021",
         "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -377408,7 +377407,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3843,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -377427,9 +377426,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 384,
-    "news_picked_today": 88,
-    "news_dropped_today": 296
+    "news_seen_today": 389,
+    "news_picked_today": 90,
+    "news_dropped_today": 299
   },
   "book_momentum": {
     "live_count": 8,
