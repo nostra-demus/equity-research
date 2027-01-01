@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:46:02Z",
+  "generated_at": "2027-01-01T03:56:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-137",
@@ -856,6 +856,56 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-149",
+      "headline": "IRDAI imposes ₹4 crore penalty on Bajaj General over governance, accounting lapses",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/finance/irdai-imposes-rs-4-crore-penalty-bajaj-general-governance-accounting-lapses-20063861.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:45:36Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "IRDAI imposed a ₹4 crore penalty on Bajaj General for governance and accounting lapses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "IRDAI imposed a ₹4 crore penalty on Bajaj General for governance and accounting lapses.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bajaj Allianz General Insurance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1883,55 +1933,6 @@
           "name": "Vedanta Aluminium",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-088",
-      "headline": "Quanta Services' $63.7 Billion Backlog, Explained",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/quanta-services-637-billion-backlog-explained",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:57:01Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A $63.7 billion backlog provides significant visibility into future revenue and operational scale for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A $63.7 billion backlog provides significant visibility into future revenue and operational scale for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Quanta Services",
-          "ticker": "PWR",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -377678,9 +377679,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 590,
-    "news_picked_today": 153,
-    "news_dropped_today": 437
+    "news_seen_today": 640,
+    "news_picked_today": 171,
+    "news_dropped_today": 469
   },
   "book_momentum": {
     "live_count": 8,
