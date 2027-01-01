@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:00:13Z",
+  "generated_at": "2027-01-01T01:02:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-028",
@@ -333370,6 +333370,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b014adfcf2af",
+      "idea_version": "IDEAV-07d54c9e762fddc3",
+      "idea_version_started_at": "2027-01-01T01:00:44Z",
+      "ticker": "FCX",
+      "company": "Freeport-McMoRan Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A new 15% US tariff on refined copper imports creates a price umbrella that benefits domestic US copper producers by reducing competition from foreign refined supply.",
+      "why_now": "The tariff installation is effective starting January 1, 2027.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9fff0a6b7d36"
+      ],
+      "primary_source_event_id": "EVT-9fff0a6b7d36",
+      "source_headlines": [
+        "US to install 15% tariff on refined copper starting Jan. 1"
+      ],
+      "source_headline": "US to install 15% tariff on refined copper starting Jan. 1",
+      "source_url": "https://www.supplychaindive.com/news/us-to-install-15-tariff-on-refined-copper-starting-jan-1/886822/",
+      "source_name": "Supply Chain Dive",
+      "materiality_max": 96,
+      "newest_source_at": "2027-01-01T00:43:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:00:44Z",
+      "updated_at": "2027-01-01T01:00:44Z",
+      "decay_at": "2027-01-02T12:43:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-ddcb50900d52",
       "idea_version": "IDEAV-96d62956190bc99f",
       "idea_version_started_at": "2026-12-31T07:05:07Z",
@@ -335377,6 +335448,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-1dde35adf4a3",
+      "idea_version": "IDEAV-2083e5d356d3725c",
+      "idea_version_started_at": "2027-01-01T01:00:44Z",
+      "ticker": "MG",
+      "company": "Magna International Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The US increase of tariffs on Canadian autos and parts from 25% to 35% directly compresses margins for Canadian-based suppliers with significant cross-border manufacturing footprints.",
+      "why_now": "The tariff hike is effective immediately as of January 1, 2027.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29d2ba9c91a5",
+        "EVT-49bb26c8baff"
+      ],
+      "primary_source_event_id": "EVT-29d2ba9c91a5",
+      "source_headlines": [
+        "US raises tariffs on Canadian autos from 25 to 35 percent",
+        "Trump hikes tariffs on cars, auto parts from Canada"
+      ],
+      "source_headline": "US raises tariffs on Canadian autos from 25 to 35 percent",
+      "source_url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "materiality_max": 96,
+      "newest_source_at": "2027-01-01T00:17:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:00:44Z",
+      "updated_at": "2027-01-01T01:00:44Z",
+      "decay_at": "2027-01-02T12:17:15Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-0a413fed5537",
       "idea_version": "IDEAV-6abeb0ec0cc44b20",
       "idea_version_started_at": "2026-12-31T08:05:53Z",
@@ -335587,6 +335731,78 @@
       "surfaced_at": "2026-12-31T02:35:32Z",
       "updated_at": "2026-12-31T02:35:32Z",
       "decay_at": "2027-01-01T14:13:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-69be6242b6c3",
+      "idea_version": "IDEAV-bd12c2e3a07defd5",
+      "idea_version_started_at": "2027-01-01T01:00:44Z",
+      "ticker": "OLAELEC",
+      "company": "Ola Electric Mobility Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The failure of the dealer-expansion strategy to reverse declining sales indicates a fundamental breakdown in the company's growth narrative and market share retention.",
+      "why_now": "Sales hitting new lows despite the recent dealer push was reported on January 1, 2027.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-43c4552681d6"
+      ],
+      "primary_source_event_id": "EVT-43c4552681d6",
+      "source_headlines": [
+        "Ola Electric's dealer bet fails to buoy, sales hit new lows"
+      ],
+      "source_headline": "Ola Electric's dealer bet fails to buoy, sales hit new lows",
+      "source_url": "https://www.livemint.com/companies/bhavish-aggarwal-ola-electric-sales-dealers-electric-twowheeler-11798707341520.html",
+      "source_name": "Mint",
+      "materiality_max": 82,
+      "newest_source_at": "2027-01-01T00:30:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:00:44Z",
+      "updated_at": "2027-01-01T01:00:44Z",
+      "decay_at": "2027-01-02T12:30:14Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336649,77 +336865,6 @@
       "surfaced_at": "2026-12-29T17:38:04Z",
       "updated_at": "2026-12-29T17:38:04Z",
       "decay_at": "2026-12-31T05:05:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4ecf8bb31ab3",
-      "idea_version": "IDEAV-084d978204252480",
-      "idea_version_started_at": "2026-12-29T01:37:30Z",
-      "ticker": "NUS",
-      "company": "Nu Skin Enterprises, Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Nu Skin announced a proposed buyout by Sandlot Partners NS Parent LLC, which typically provides a price floor or premium over current trading levels.",
-      "why_now": "The proposed acquisition was disclosed on December 29, 2026, with an anticipated closing window in the first half of 2027.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-296312b13b23"
-      ],
-      "primary_source_event_id": "EVT-296312b13b23",
-      "source_headlines": [
-        "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027"
-      ],
-      "source_headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
-      "source_url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T00:58:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-29T01:37:30Z",
-      "decay_at": "2026-12-30T12:58:34Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338520,78 +338665,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-83131c32c3ef",
-      "idea_version": "IDEAV-d7444fca6f33fa0b",
-      "idea_version_started_at": "2026-12-29T01:37:30Z",
-      "ticker": "NXT",
-      "company": "NextDC Ltd",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "NextDC rejected control bids from Goodman Group and Digital Realty, signaling potential ongoing takeover premiums or bidding competition for data center assets.",
-      "why_now": "NextDC publicly rejected the unsolicited takeover pressure on December 29, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8f6b2ee80e0d"
-      ],
-      "primary_source_event_id": "EVT-8f6b2ee80e0d",
-      "source_headlines": [
-        "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
-      ],
-      "source_headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
-      "source_url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T00:54:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-29T01:37:30Z",
-      "decay_at": "2026-12-30T12:54:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e8bfbf10583a",
       "idea_version": "IDEAV-1d19da716c792094",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -340328,14 +340401,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 558,
     "shown_count": 497,
-    "hidden_count": 63,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 29
       },
       "short": {
         "total_count": 282,
@@ -340345,12 +340418,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3227,
+      "evicted_count": 3229,
       "oldest_retained_at": "2026-12-12T11:49:19Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2004,
-          "oldest_retained_at": "2026-12-17T15:27:03Z"
+          "evicted_count": 2006,
+          "oldest_retained_at": "2026-12-17T16:00:08Z"
         },
         "short": {
           "evicted_count": 1227,
@@ -344977,8 +345050,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T12:58:34Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T01:01:14Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -345052,8 +345125,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T12:54:45Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T01:01:14Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -377329,8 +377402,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3836,
-    "live_count": 48,
+    "surfaced_total": 3839,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
