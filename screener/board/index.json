@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:16:02Z",
+  "generated_at": "2027-01-01T20:17:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-550",
@@ -333052,6 +333052,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ff1f7dd9e225",
+      "idea_version": "IDEAV-8f3251998e6edefd",
+      "idea_version_started_at": "2027-01-01T20:16:34Z",
+      "ticker": "BYDDF",
+      "company": "BYD Company Limited",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The White House is signaling a 15-year regulatory or tariff-based barrier specifically targeting BYD's expansion, which threatens its long-term addressable market and margin profile in the US.",
+      "why_now": "The signal was issued on January 1, 2027, creating an immediate sentiment overhang and a shift in long-term valuation assumptions.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-659cfc9f4ac6"
+      ],
+      "primary_source_event_id": "EVT-659cfc9f4ac6",
+      "source_headlines": [
+        "White House sends BYD a bold 15-year signal"
+      ],
+      "source_headline": "White House sends BYD a bold 15-year signal",
+      "source_url": "https://www.thestreet.com/automotive/white-house-connected-vehicle-security-act-chinese-car-ban-byd",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T20:07:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T20:16:34Z",
+      "updated_at": "2027-01-01T20:16:34Z",
+      "decay_at": "2027-01-03T08:07:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3f51490c72db",
       "idea_version": "IDEAV-b79eeb1e9126c257",
       "idea_version_started_at": "2026-12-31T17:47:21Z",
@@ -378580,8 +378650,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3878,
-    "live_count": 60,
+    "surfaced_total": 3879,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
