@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-40819af81f1f",
+  "idea_version": "IDEAV-0449032c941133bb",
+  "idea_version_started_at": "2027-01-01T01:42:06Z",
+  "ticker": "F",
+  "company": "Ford Motor Company",
+  "exchange": "NYSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Ford relies heavily on integrated Canadian manufacturing operations, making it highly vulnerable to a 35% tariff on cross-border automotive goods.",
+  "why_now": "The tariff announcement on January 1, 2027, forces an immediate re-evaluation of the company's North American cost structure.",
+  "conviction": 75,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 74,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 21,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "policy_conditional",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-599f9decbb9f",
+    "EVT-9bcdbfae80de"
+  ],
+  "primary_source_event_id": "EVT-599f9decbb9f",
+  "source_headlines": [
+    "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+    "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
+  ],
+  "source_headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+  "source_url": "https://timesofindia.indiatimes.com/business/international-business/trump-raises-tariffs-on-canadian-cars-and-auto-parts-to-35-escalating-trade-war-carney-reacts/articleshow/137213542.cms",
+  "source_name": "The Times of India (Business)",
+  "materiality_max": 100,
+  "newest_source_at": "2027-01-01T01:19:33Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2027-01-01T01:42:06Z",
+  "updated_at": "2027-01-01T01:42:06Z",
+  "decay_at": "2027-01-02T13:19:33Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

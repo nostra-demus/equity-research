@@ -1,0 +1,79 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2027-01-01T10:57:32Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-0b04b83fe247",
+    "idea_version": "IDEAV-f33f38d1794e84b5",
+    "idea_version_started_at": "2026-12-29T10:49:35Z",
+    "ticker": "CARE",
+    "company": "National Medical Care Co.",
+    "exchange": "TADAWUL",
+    "ticker_verified": false,
+    "listing_verified": false,
+    "liquidity_verified": false,
+    "listing_verification_source": null,
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The company issued guidance projecting a 4-5% revenue decline directly resulting from a government-mandated healthcare tariff revision.",
+    "why_now": "The guidance was disclosed on 2026-12-29, creating an immediate downward adjustment to revenue expectations.",
+    "conviction": 75,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 45,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 19,
+      "specificity": 7,
+      "timing": 10,
+      "expression": 0,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "watch_only",
+    "missing_checks": [
+      "verified listed ticker",
+      "verified listing",
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-5fd71ed4d2a4"
+    ],
+    "primary_source_event_id": "EVT-5fd71ed4d2a4",
+    "source_headlines": [
+      "‎Saudi hospital operator Care sees 4-5% revenue decline on healthcare tariff revision"
+    ],
+    "source_headline": "‎Saudi hospital operator Care sees 4-5% revenue decline on healthcare tariff revision",
+    "source_url": "https://www.argaam.com/en/article/articledetail/id/1964251",
+    "source_name": "Argaam — Company Disclosures (English)",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-29T10:49:00Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-29T10:49:35Z",
+    "updated_at": "2026-12-29T10:49:35Z",
+    "decay_at": "2026-12-30T22:49:00Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
