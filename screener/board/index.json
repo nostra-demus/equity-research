@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:28:09Z",
+  "generated_at": "2027-01-01T04:36:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-150",
@@ -1107,6 +1107,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-166",
+      "headline": "Hyundai Motor India Limited: Hyundai Motor India Limited has informed the Exchange regarding a press release dated January 01, 2027, titled \"Hyundai Motor India Limited Records Highest-Ever Total Annual Sales Since Inception, with 8,24,407 units dispatched in CY 2026 (YoY 8.7%)\".",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/HMILNSE_01012027095127_SALESPRDEC26.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T04:23:06Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Hyundai Motor India reported record annual sales of 8,24,407 units in CY 2026, an 8.7% increase YoY.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Hyundai Motor India reported record annual sales of 8,24,407 units in CY 2026, an 8.7% increase YoY.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai Motor India Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-103",
       "headline": "L&T Technology Services Limited: L&T TECHNOLOGY SERVICES LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts (Sub-para 4-Para B)",
       "headline_en": null,
@@ -1884,55 +1933,6 @@
           "name": "Tilray",
           "ticker": "TLRY",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-120",
-      "headline": "\"I Was Burning Rs 1,400 Crore A Year\": Gaurav Munjal On Arrogance, Denial And Unacademy's Crash",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/i-was-burning-rs-1-400-crore-a-year-gaurav-munjal-on-arrogance-denial-and-unacademys-crash-12536942#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:03:42Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Unacademy CEO disclosed historical annual cash burn of Rs 1,400 crore, highlighting past operational mismanagement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Unacademy CEO disclosed historical annual cash burn of Rs 1,400 crore, highlighting past operational mismanagement.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Unacademy",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -377826,9 +377826,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 988,
-    "news_picked_today": 192,
-    "news_dropped_today": 796
+    "news_seen_today": 1022,
+    "news_picked_today": 205,
+    "news_dropped_today": 817
   },
   "book_momentum": {
     "live_count": 8,
