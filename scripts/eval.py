@@ -3175,6 +3175,8 @@ if scope=="selftest":
         (BY_DATE,_bys("**$276.1M**"),"",_byc(324.58),["valuation/01 never names"]),                   # SMPL
         (BY_DATE,_bys("**$276.1M**"),"balance-sheet-survival/01 has $276.1M; the $48.5M gap is leases less rounding.",_byc(324.58),[]),
         (BY_DATE,_bys("**$276.1M**"),"balance-sheet-survival/01 agrees.",_byc(324.58),["never names"]),  # named, not quantified
+        (BY_DATE,_bys("1.0"),"`balance-sheet-survival/01` differs.",_byc(50.0),["never names"]),       # the path's own 01 is not a quoted 1.0
+        (BY_DATE,_bys("2,026"),"balance-sheet-survival/01 is dated 2026-08-06.",_byc(50.0),["never names"]),  # nor is a date
         (BY_DATE,_bys("**$276.1M**"),"",_byc(324.58,None),["is 276.1"]),                              # unlabelled = strict (§15)
         (BY_DATE,_bys("**$17,959 net cash**",label="**Net cash (strict basis, §15)**"),
          "| **Net cash — strict basis** | **$12,491M net cash** | x |",None,["valuation/01 uses a strict net debt of -12,491"]),  # AMZN: read from the report

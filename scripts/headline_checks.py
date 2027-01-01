@@ -1708,6 +1708,8 @@ _BY_PRE_WORDS = re.compile(r"\b(?:net|cash|debt|of|position|roughly|about|approx
                            r"rs|inr|usd|[A-Z]{3}|us|hk|r)\b", re.I)
 _BY_NOT_AMOUNT = re.compile(
     r"^\s*(?:[x×%]|(?:[a-z]{1,8}\.?)?\s*[" + _BY_MINUS + r"÷/×+]\s*[^\w\s]{0,3}\s*\d)", re.I)
+# The module's own "/01" and a written date are not quoted figures.
+_BY_NOT_QUOTED = re.compile(r"[*_`]|balance-sheet-survival(?:/\d+)?|\b\d{4}[-/]\d{2}[-/]\d{2}\b|\b\d{2}[-/]\d{2}[-/]\d{4}\b", re.I)
 _BY_DECLINED = re.compile(r"\bnot\s+(?:meaningful|assessable|applicable|disclosed|available)\b|\bn/?[am]\b", re.I)
 _BY_INDIAN = re.compile(r"₹|\b(?:crores?|cr|lakhs?|INR)\b", re.I)
 
@@ -1796,7 +1798,7 @@ def eval_by_net_debt_anchor(judged_date, solvency_md, valuation_md, sidecar):
     if _BY_INDIAN.search(" ".join(r for _, r in strict + val_rows)):
         scales += [10.0, 0.1, 100.0, 0.01]
     quoted = [float(n.replace(",", "")) for line in valuation_md.splitlines() if "balance-sheet-survival" in line
-              for n in re.findall(r"(?<![\w.,])(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?", re.sub(r"[*_`]", "", line))]
+              for n in re.findall(r"(?<![\w.,])(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?", _BY_NOT_QUOTED.sub("", line))]
     det = []
     for where, nd in claims:
         if any(_by_same(nd, a, scales) for a, _ in strict):
