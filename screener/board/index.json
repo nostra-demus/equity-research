@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:42:15Z",
+  "generated_at": "2027-01-01T17:57:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-542",
+      "headline": "Union Bank Of India Officials Arrested In Rs 1-Crore Bribery Case: What CBI Raid Found",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/union-bank-of-india-officials-arrested-in-rs-1-crore-bribery-case-what-cbi-raid-found-12539693#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T17:19:47Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Union Bank of India officials arrested in a bribery case, indicating significant legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Union Bank of India officials arrested in a bribery case, indicating significant legal and operational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Union Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1936,55 +1985,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-484",
-      "headline": "Craftsman Automation Limited: Craftsman Automation Limited has informed the Exchange about Completion of Acquisition of EATA Private Limited;",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/CRAFTSMAN_01012027165415_CRAFTSMANSEintimationeata.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T11:28:50Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The company has completed the acquisition of EATA Private Limited.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The company has completed the acquisition of EATA Private Limited.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Craftsman Automation Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335125,80 +335125,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-599247a7d338",
-      "idea_version": "IDEAV-7ba96e2c7f850473",
-      "idea_version_started_at": "2026-12-31T06:14:35Z",
-      "ticker": "RAYMOND",
-      "company": "Raymond Limited",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of German aerospace supplier Deharde GmbH provides immediate entry into the Airbus supply chain, diversifying revenue streams into the high-margin aerospace components sector.",
-      "why_now": "The acquisition was announced on 2026-12-31, providing a fresh catalyst for the company's expansion into the European aerospace market.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f6e70e9900da",
-        "EVT-a00c35ddc0b8"
-      ],
-      "primary_source_event_id": "EVT-a00c35ddc0b8",
-      "source_headlines": [
-        "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
-        "Raymond shares jump 3% on German acquisition, eye entry into €350 million Airbus tender market"
-      ],
-      "source_headline": "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
-      "source_url": "https://www.cnbctv18.com/market/raymond-share-price-subsidiary-jk-maini-global-aerospace-acquires-germany-deharde-gmbh-airbus-supply-chain-20063254.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T05:49:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T06:14:35Z",
-      "updated_at": "2026-12-31T06:14:35Z",
-      "decay_at": "2027-01-01T17:49:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-19c27e90e1f5",
       "idea_version": "IDEAV-d39d4bcb3d93d9d3",
       "idea_version_started_at": "2027-01-01T13:51:11Z",
@@ -338545,6 +338471,80 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-599247a7d338",
+      "idea_version": "IDEAV-7ba96e2c7f850473",
+      "idea_version_started_at": "2026-12-31T06:14:35Z",
+      "ticker": "RAYMOND",
+      "company": "Raymond Limited",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of German aerospace supplier Deharde GmbH provides immediate entry into the Airbus supply chain, diversifying revenue streams into the high-margin aerospace components sector.",
+      "why_now": "The acquisition was announced on 2026-12-31, providing a fresh catalyst for the company's expansion into the European aerospace market.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f6e70e9900da",
+        "EVT-a00c35ddc0b8"
+      ],
+      "primary_source_event_id": "EVT-a00c35ddc0b8",
+      "source_headlines": [
+        "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
+        "Raymond shares jump 3% on German acquisition, eye entry into €350 million Airbus tender market"
+      ],
+      "source_headline": "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
+      "source_url": "https://www.cnbctv18.com/market/raymond-share-price-subsidiary-jk-maini-global-aerospace-acquires-germany-deharde-gmbh-airbus-supply-chain-20063254.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T05:49:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T06:14:35Z",
+      "updated_at": "2026-12-31T06:14:35Z",
+      "decay_at": "2027-01-01T17:49:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-a04425a1c0fc",
       "idea_version": "IDEAV-d22c14982450983e",
       "idea_version_started_at": "2026-12-31T05:53:57Z",
@@ -341505,14 +341505,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 561,
+    "total_count": 562,
     "shown_count": 497,
-    "hidden_count": 64,
+    "hidden_count": 65,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       },
       "short": {
         "total_count": 285,
@@ -341536,6 +341536,83 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-599247a7d338",
+        "idea_version": "IDEAV-7ba96e2c7f850473",
+        "idea_version_started_at": "2026-12-31T06:14:35Z",
+        "ticker": "RAYMOND",
+        "company": "Raymond Limited",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of German aerospace supplier Deharde GmbH provides immediate entry into the Airbus supply chain, diversifying revenue streams into the high-margin aerospace components sector.",
+        "why_now": "The acquisition was announced on 2026-12-31, providing a fresh catalyst for the company's expansion into the European aerospace market.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f6e70e9900da",
+          "EVT-a00c35ddc0b8"
+        ],
+        "primary_source_event_id": "EVT-a00c35ddc0b8",
+        "source_headlines": [
+          "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
+          "Raymond shares jump 3% on German acquisition, eye entry into €350 million Airbus tender market"
+        ],
+        "source_headline": "Raymond shares gain as subsidiary agrees to acquire Germany's Deharde GmbH for ₹20 crore",
+        "source_url": "https://www.cnbctv18.com/market/raymond-share-price-subsidiary-jk-maini-global-aerospace-acquires-germany-deharde-gmbh-airbus-supply-chain-20063254.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T05:49:01Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T06:14:35Z",
+        "updated_at": "2026-12-31T06:14:35Z",
+        "decay_at": "2027-01-01T17:49:01Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T17:49:01Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a04425a1c0fc",
         "idea_version": "IDEAV-d22c14982450983e",
@@ -373800,79 +373877,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-be7969dfa8a3",
-        "idea_version": "IDEAV-0910471c8347ed22",
-        "idea_version_started_at": "2026-12-18T00:11:15Z",
-        "ticker": "BB",
-        "company": "BlackBerry",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its financial outlook due to stronger-than-expected demand, indicating successful execution in its software and services pivot.",
-        "why_now": "The guidance hike was announced on 2026-12-17.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d0910719dab7"
-        ],
-        "primary_source_event_id": "EVT-d0910719dab7",
-        "source_headlines": [
-          "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue"
-        ],
-        "source_headline": "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue",
-        "source_url": "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T22:22:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-18T00:11:15Z",
-        "updated_at": "2026-12-18T00:11:15Z",
-        "decay_at": "2026-12-19T10:22:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T22:31:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-65b6b76d0ad6",
         "idea_version": "IDEAV-5fd407d09b17da40",
         "idea_version_started_at": "2026-12-17T23:49:37Z",
@@ -378501,7 +378505,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3876,
-    "live_count": 61,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378520,9 +378524,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13218,
-    "news_picked_today": 1170,
-    "news_dropped_today": 8586
+    "news_seen_today": 13253,
+    "news_picked_today": 1179,
+    "news_dropped_today": 8612
   },
   "book_momentum": {
     "live_count": 8,
