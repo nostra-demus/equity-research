@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:50:19Z",
+  "generated_at": "2027-01-01T02:00:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-052",
@@ -252,6 +252,49 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-059",
+      "headline": "Trump announces 15 percent tariff on copper imports to US",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2027-01-01T01:41:26Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The imposition of a 15 percent tariff on copper imports represents a significant trade policy shift affecting industrial input costs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The imposition of a 15 percent tariff on copper imports represents a significant trade policy shift affecting industrial input costs.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -583,6 +626,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-060",
+      "headline": "Why JetBlue Stock Dived by Almost 14% Today",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/why-jetblue-stock-dived-almost-14-today",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:30:35Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "JetBlue experienced a significant 14% single-day stock decline, indicating a material market reaction to company-specific news.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "JetBlue experienced a significant 14% single-day stock decline, indicating a material market reaction to company-specific news.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JetBlue Airways",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-048",
       "headline": "China just handed Tesla a battery problem",
       "headline_en": null,
@@ -726,6 +818,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-062",
+      "headline": "Gucci parent Kering dumped 1.57 lakh luxury bags, shoes, clothes worth $78 million in 2025: Here's why",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/international-business/gucci-parent-kering-dumped-1-57-lakh-luxury-bags-shoes-clothes-worth-78-million-in-2025-heres-why/articleshow/137213694.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:46:13Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Kering destroyed $78 million worth of inventory, which is a material impact on margins and brand management.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Kering destroyed $78 million worth of inventory, which is a material impact on margins and brand management.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kering",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -976,6 +1117,50 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-065",
+      "headline": "DeWine signs data center bill as Ohio awaits Democratic governor",
+      "headline_en": null,
+      "url": "https://www.politico.com/news/2026/12/31/ohios-republican-governor-signs-sweeping-data-center-restrictions-01232082",
+      "source_name": "POLITICO — Energy & Environment",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T00:28:43Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "New legislation in Ohio supporting data center development is a positive regulatory catalyst for the regional infrastructure and technology sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "New legislation in Ohio supporting data center development is a positive regulatory catalyst for the regional infrastructure and technology sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "capex"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1331,6 +1516,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-061",
+      "headline": "Lucid Has a Problem That Money Alone Can't Fix",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lucid-has-problem-money-alone-cant-fix",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:20:02Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Lucid is facing persistent operational or product challenges that are impacting investor sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Lucid is facing persistent operational or product challenges that are impacting investor sentiment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lucid Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-033",
       "headline": "SCHEDULE 13D/A - Tevogen Inc. (0001860871) (Subject)",
       "headline_en": null,
@@ -1674,239 +1908,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-054",
-      "headline": "Airlines seek up to ₹35,500 cr to stay aloft, not add jets",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/airlines-seek-up-to-35-500-cr-to-stay-aloft-not-add-jets-11798690762241.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:30:18Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Indian airlines are seeking ₹35,500 crore in financial support to maintain operations, indicating significant liquidity stress across the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Indian airlines are seeking ₹35,500 crore in financial support to maintain operations, indicating significant liquidity stress across the sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": -26,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "sector",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-003",
-      "headline": "Energy bills rise for millions as new price cap kicks in",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:03:35Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "An increase in energy price caps impacts consumer disposable income and inflation expectations in the UK.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "An increase in energy price caps impacts consumer disposable income and inflation expectations in the UK.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-017",
-      "headline": "FAA says it landed ownership stake with AI startup Air Space Intelligence",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/transportation/6311124-faa-signs-ai-startup-deal/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:20:15Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The FAA has acquired an ownership stake in AI startup Air Space Intelligence, signaling a strategic partnership for air traffic management technology.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "The FAA has acquired an ownership stake in AI startup Air Space Intelligence, signaling a strategic partnership for air traffic management technology.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Air Space Intelligence",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-046",
-      "headline": "Lucid Has a Problem That Money Alone Can't Fix",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/31/lucid-has-a-problem-that-money-alone-can-t-fix/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:00:02Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Lucid faces ongoing operational challenges that are not easily resolved by capital injection.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 54,
-      "triage_reason": "Lucid faces ongoing operational challenges that are not easily resolved by capital injection.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lucid",
-          "ticker": "LCID",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-040",
-      "headline": "Seabridge Gold Provides Update on KSM Joint Venture Process and Loan maturing on December 31, 2026 extended to January 31, 2027 | SA Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/SA/seabridge-gold-provides-update-on-ksm-joint-venture-process-and-loan-26iqabowzcgp.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2027-01-01T01:01:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Seabridge Gold extended a loan maturity date to January 31, 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "Seabridge Gold extended a loan maturity date to January 31, 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Seabridge Gold",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -377302,9 +377303,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 296,
-    "news_picked_today": 58,
-    "news_dropped_today": 238
+    "news_seen_today": 327,
+    "news_picked_today": 65,
+    "news_dropped_today": 262
   },
   "book_momentum": {
     "live_count": 8,
