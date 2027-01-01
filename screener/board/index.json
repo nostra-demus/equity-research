@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:31:09Z",
+  "generated_at": "2027-01-01T02:35:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-093",
@@ -621,6 +621,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-094",
+      "headline": "Xpeng delivers record 60,252 cars in December, Q4 volume meets guidance",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2027/01/01/xpeng-deliveries-dec-2026/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T02:28:26Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Xpeng reported record monthly deliveries of 60,252 vehicles and confirmed Q4 volume met guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Xpeng reported record monthly deliveries of 60,252 vehicles and confirmed Q4 volume met guidance.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Xpeng",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1372,6 +1421,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-095",
+      "headline": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2027-01-01T02:18:25Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The invocation of Cold War-era anti-communist laws to target ties to Cuba introduces significant geopolitical and regulatory risk for companies with exposure to the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The invocation of Cold War-era anti-communist laws to target ties to Cuba introduces significant geopolitical and regulatory risk for companies with exposure to the region.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-036",
       "headline": "U.S. Central Command Seizes $475 Million In Iranian Cryptocurrency",
       "headline_en": null,
@@ -1803,104 +1895,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-061",
-      "headline": "Lucid Has a Problem That Money Alone Can't Fix",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lucid-has-problem-money-alone-cant-fix",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:20:02Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Lucid is facing persistent operational or product challenges that are impacting investor sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Lucid is facing persistent operational or product challenges that are impacting investor sentiment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lucid Group",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-033",
-      "headline": "SCHEDULE 13D/A - Tevogen Inc. (0001860871) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1860871/000112329226001736/0001123292-26-001736-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2027-01-01T00:47:30Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "An amended 13D filing indicates a change in ownership status for the subject company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "An amended 13D filing indicates a change in ownership status for the subject company.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tevogen Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -377432,9 +377426,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 416,
-    "news_picked_today": 95,
-    "news_dropped_today": 321
+    "news_seen_today": 431,
+    "news_picked_today": 98,
+    "news_dropped_today": 333
   },
   "book_momentum": {
     "live_count": 8,
