@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:17:31Z",
+  "generated_at": "2027-01-01T17:27:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-536",
+      "headline": "New York hotel group files for Chapter 11 bankruptcy",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/travel/new-york-hotel-group-premier-hotels-nine-files-for-chapter-11-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T17:19:18Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A hotel group filing for Chapter 11 bankruptcy is a survival event indicating total loss of equity value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A hotel group filing for Chapter 11 bankruptcy is a survival event indicating total loss of equity value.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "New York hotel group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1932,55 +1981,6 @@
         {
           "name": "Craftsman Automation Limited",
           "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-190",
-      "headline": "Sudarshan Chemical Industries Ltd (506655): Completion of Acquisition by a Step-Down Subsidiary of the Company",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d6d2f8d7-7fee-4532-95f4-cbd960833855.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:03:49Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Completion of an acquisition by a subsidiary, indicating inorganic growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Completion of an acquisition by a subsidiary, indicating inorganic growth.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sudarshan Chemical Industries Ltd",
-          "ticker": "506655",
           "listing_country": "IN"
         }
       ],
@@ -335199,78 +335199,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a04425a1c0fc",
-      "idea_version": "IDEAV-d22c14982450983e",
-      "idea_version_started_at": "2026-12-31T05:53:57Z",
-      "ticker": "EVD",
-      "company": "CTS Eventim",
-      "exchange": "XETRA",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of München Ticket consolidates the company's market position in the German ticketing sector, likely enhancing future cash flows.",
-      "why_now": "The deal was announced on December 31, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-72ac9ebfd47a"
-      ],
-      "primary_source_event_id": "EVT-72ac9ebfd47a",
-      "source_headlines": [
-        "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich"
-      ],
-      "source_headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
-      "source_url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T05:26:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T05:53:57Z",
-      "updated_at": "2026-12-31T05:53:57Z",
-      "decay_at": "2027-01-01T17:26:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-19c27e90e1f5",
       "idea_version": "IDEAV-d39d4bcb3d93d9d3",
       "idea_version_started_at": "2027-01-01T13:51:11Z",
@@ -338617,6 +338545,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a04425a1c0fc",
+      "idea_version": "IDEAV-d22c14982450983e",
+      "idea_version_started_at": "2026-12-31T05:53:57Z",
+      "ticker": "EVD",
+      "company": "CTS Eventim",
+      "exchange": "XETRA",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of München Ticket consolidates the company's market position in the German ticketing sector, likely enhancing future cash flows.",
+      "why_now": "The deal was announced on December 31, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-72ac9ebfd47a"
+      ],
+      "primary_source_event_id": "EVT-72ac9ebfd47a",
+      "source_headlines": [
+        "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich"
+      ],
+      "source_headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
+      "source_url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T05:26:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T05:53:57Z",
+      "updated_at": "2026-12-31T05:53:57Z",
+      "decay_at": "2027-01-01T17:26:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c5a44bdfe81b",
       "idea_version": "IDEAV-2175febe9e34f597",
       "idea_version_started_at": "2026-12-31T05:53:57Z",
@@ -341505,14 +341505,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 497,
-    "hidden_count": 63,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 285,
@@ -341536,6 +341536,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a04425a1c0fc",
+        "idea_version": "IDEAV-d22c14982450983e",
+        "idea_version_started_at": "2026-12-31T05:53:57Z",
+        "ticker": "EVD",
+        "company": "CTS Eventim",
+        "exchange": "XETRA",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of München Ticket consolidates the company's market position in the German ticketing sector, likely enhancing future cash flows.",
+        "why_now": "The deal was announced on December 31, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-72ac9ebfd47a"
+        ],
+        "primary_source_event_id": "EVT-72ac9ebfd47a",
+        "source_headlines": [
+          "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich"
+        ],
+        "source_headline": "CTS Eventim To Buy 100% Stake In München Ticket From The City Of Munich",
+        "source_url": "https://www.nasdaq.com/articles/cts-eventim-buy-100-stake-munchen-ticket-city-munich",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T05:26:51Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T05:53:57Z",
+        "updated_at": "2026-12-31T05:53:57Z",
+        "decay_at": "2027-01-01T17:26:51Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T17:26:51Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5d7e7121c615",
         "idea_version": "IDEAV-c1376050ce774a3c",
@@ -373874,80 +373949,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-4b467da5d4b8",
-        "idea_version": "IDEAV-4f2a83d3b9fd7c25",
-        "idea_version_started_at": "2026-12-17T23:49:37Z",
-        "ticker": "TSM",
-        "company": "Taiwan Semiconductor Manufacturing Company",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing a location for a massive $22.6 billion manufacturing expansion supports long-term capacity growth and geopolitical diversification of production.",
-        "why_now": "Announcement made on December 17, 2026, locking in the Texas county project location.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 74,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-dbc82a29b392",
-          "EVT-5a44391d84d1"
-        ],
-        "primary_source_event_id": "EVT-dbc82a29b392",
-        "source_headlines": [
-          "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
-          "Taiwan Semi Locks in on Texas County For $22.6 Billion Project"
-        ],
-        "source_headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
-        "source_url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
-        "source_name": "The Motley Fool",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T19:34:19Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T03:09:22Z",
-        "updated_at": "2026-12-17T23:49:37Z",
-        "decay_at": "2026-12-19T07:34:19Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T19:51:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b6714dc07906",
         "idea_version": "IDEAV-789484796b2764d7",
         "idea_version_started_at": "2026-12-17T17:53:50Z",
@@ -378500,7 +378501,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3876,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378519,9 +378520,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13144,
-    "news_picked_today": 1159,
-    "news_dropped_today": 8523
+    "news_seen_today": 13185,
+    "news_picked_today": 1165,
+    "news_dropped_today": 8558
   },
   "book_momentum": {
     "live_count": 8,
