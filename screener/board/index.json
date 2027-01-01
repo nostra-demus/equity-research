@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:41:46Z",
+  "generated_at": "2027-01-01T16:51:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -144,6 +144,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-533",
+      "headline": "SBI, TVS Supply Chain Solutions face GST demands worth ₹491 crore across 7 states",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/sbi-tvs-supply-chain-solutions-face-gst-demands-worth-rs-491-crore-across-7-states-20064321.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T16:46:51Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "SBI and TVS Supply Chain Solutions face combined GST demands of ₹491 crore, representing a significant regulatory and financial liability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SBI and TVS Supply Chain Solutions face combined GST demands of ₹491 crore, representing a significant regulatory and financial liability.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "State Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "TVS Supply Chain Solutions",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1925,55 +1979,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-494",
-      "headline": "ASML gets $7 billion cushion as Congress targets China sales",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/technology/asml-sk-hynix-order-congress-china",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T12:07:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "ASML secured a $7 billion financial cushion amid US-led export restrictions to China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "ASML secured a $7 billion financial cushion amid US-led export restrictions to China.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ASML",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378505,9 +378510,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13059,
-    "news_picked_today": 1140,
-    "news_dropped_today": 8457
+    "news_seen_today": 13092,
+    "news_picked_today": 1148,
+    "news_dropped_today": 8482
   },
   "book_momentum": {
     "live_count": 8,
