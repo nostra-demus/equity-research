@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:26:56Z",
+  "generated_at": "2027-01-01T15:35:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -144,6 +144,65 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-523",
+      "headline": "Oracle and Broadcom line up $15.7 billion bet on OpenAI",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/technology/oracle-and-broadcom-line-up-15-7-billion-bet-on-openai",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T15:32:37Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Oracle and Broadcom are reportedly investing $15.7 billion in OpenAI.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oracle and Broadcom are reportedly investing $15.7 billion in OpenAI.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1926,49 +1985,6 @@
           "listing_country": "NL"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-044",
-      "headline": "Trump hikes tariffs on cars, auto parts from Canada",
-      "headline_en": null,
-      "url": "https://www.wardsauto.com/news/trump-hikes-tariffs-on-cars-auto-parts-from-canada/886824/",
-      "source_name": "WardsAuto (Automotive Dive)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:55:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The US government hiked tariffs on cars and auto parts from Canada, creating a significant trade and cost shock for the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The US government hiked tariffs on cars and auto parts from Canada, creating a significant trade and cost shock for the automotive sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
@@ -336980,78 +336996,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a715901dbcb3",
-      "idea_version": "IDEAV-36dd83bc720b2522",
-      "idea_version_started_at": "2026-12-31T04:41:56Z",
-      "ticker": "DIXON",
-      "company": "Dixon Technologies",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The termination of the HKC joint venture represents a setback in the company's vertical integration and technology partnership strategy.",
-      "why_now": "The cancellation of the JV was confirmed on December 31, 2026, creating immediate uncertainty regarding long-term margin expansion plans.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0da41782fc72"
-      ],
-      "primary_source_event_id": "EVT-0da41782fc72",
-      "source_headlines": [
-        "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact"
-      ],
-      "source_headline": "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact",
-      "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-calls-off-hkc-jv-motilal-oswal-retains-buy-explains-why-growth-plans-remain-intact-12533094#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-31T03:34:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T01:54:34Z",
-      "updated_at": "2026-12-31T04:41:56Z",
-      "decay_at": "2027-01-01T15:34:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2a4c7bdeef74",
       "idea_version": "IDEAV-3bf3009030785f04",
       "idea_version_started_at": "2027-01-01T05:14:27Z",
@@ -340688,6 +340632,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a715901dbcb3",
+      "idea_version": "IDEAV-36dd83bc720b2522",
+      "idea_version_started_at": "2026-12-31T04:41:56Z",
+      "ticker": "DIXON",
+      "company": "Dixon Technologies",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The termination of the HKC joint venture represents a setback in the company's vertical integration and technology partnership strategy.",
+      "why_now": "The cancellation of the JV was confirmed on December 31, 2026, creating immediate uncertainty regarding long-term margin expansion plans.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0da41782fc72"
+      ],
+      "primary_source_event_id": "EVT-0da41782fc72",
+      "source_headlines": [
+        "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact"
+      ],
+      "source_headline": "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact",
+      "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-calls-off-hkc-jv-motilal-oswal-retains-buy-explains-why-growth-plans-remain-intact-12533094#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-31T03:34:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T01:54:34Z",
+      "updated_at": "2026-12-31T04:41:56Z",
+      "decay_at": "2027-01-01T15:34:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-714ea553d035",
       "idea_version": "IDEAV-a066be821de66948",
       "idea_version_started_at": "2026-12-30T02:49:54Z",
@@ -341491,9 +341507,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 497,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -341501,9 +341517,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 281,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 32
       }
     },
     "retention": {
@@ -341522,6 +341538,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a715901dbcb3",
+        "idea_version": "IDEAV-36dd83bc720b2522",
+        "idea_version_started_at": "2026-12-31T04:41:56Z",
+        "ticker": "DIXON",
+        "company": "Dixon Technologies",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The termination of the HKC joint venture represents a setback in the company's vertical integration and technology partnership strategy.",
+        "why_now": "The cancellation of the JV was confirmed on December 31, 2026, creating immediate uncertainty regarding long-term margin expansion plans.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0da41782fc72"
+        ],
+        "primary_source_event_id": "EVT-0da41782fc72",
+        "source_headlines": [
+          "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact"
+        ],
+        "source_headline": "Dixon Tech Calls Off HKC JV: MOFSL Retains 'Buy'; Explains Why Growth Plans Remain Intact",
+        "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-calls-off-hkc-jv-motilal-oswal-retains-buy-explains-why-growth-plans-remain-intact-12533094#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-31T03:34:28Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T01:54:34Z",
+        "updated_at": "2026-12-31T04:41:56Z",
+        "decay_at": "2027-01-01T15:34:28Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T15:34:28Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8b1545da16e5",
         "idea_version": "IDEAV-643d3013ff9e5134",
@@ -378403,87 +378494,12 @@
         "archived_at": "2026-12-16T11:08:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-45bf21610355",
-        "idea_version": "IDEAV-42c48de34d3c8214",
-        "idea_version_started_at": "2026-12-13T09:22:37Z",
-        "ticker": "6758.T",
-        "company": "Nidec",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Nidec is facing a substantial lawsuit from an activist fund against its former executives, which could lead to significant legal costs and reputational damage.",
-        "why_now": "The lawsuit was filed today, representing a new and immediate legal threat.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b61008f2beb6"
-        ],
-        "primary_source_event_id": "EVT-b61008f2beb6",
-        "source_headlines": [
-          "HK activist fund files 441 bil. yen suit against former Nidec executives"
-        ],
-        "source_headline": "HK activist fund files 441 bil. yen suit against former Nidec executives",
-        "source_url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0bu/025000c",
-        "source_name": "The Mainichi",
-        "materiality_max": 94,
-        "newest_source_at": "2026-12-13T08:30:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T09:22:37Z",
-        "updated_at": "2026-12-13T09:22:37Z",
-        "decay_at": "2026-12-14T20:30:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3874,
-    "live_count": 66,
+    "live_count": 65,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
