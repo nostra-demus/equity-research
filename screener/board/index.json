@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:06:16Z",
+  "generated_at": "2027-01-01T04:17:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-150",
@@ -1009,6 +1009,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-156",
+      "headline": "Cupid shares look to recover from 15% losses; Co says will exceed FY27 guidance",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/cupid-share-price-two-day-sell-off-48-percent-fall-q3-biz-update-reaction-aditya-halwasiya-stake-returns-20063800.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:04:43Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Cupid stated it will exceed its FY27 guidance, providing a positive outlook update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Cupid stated it will exceed its FY27 guidance, providing a positive outlook update.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-010",
       "headline": "Crisis-hit SpiceJet pushes June quarter earnings deadline to January 30",
       "headline_en": null,
@@ -1249,6 +1298,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-159",
+      "headline": "Cupid shares crash another 10% as Q3 business update fails to reverse sentiment; stock tanks 53% in 3 days",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/cupid-shares-in-focus-on-q3-business-update-after-48-plunge-in-just-two-trading-sessions/articleshow/137215001.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:36:47Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Cupid shares have declined 53% in three days following a negative Q3 business update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Cupid shares have declined 53% in three days following a negative Q3 business update.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1745,6 +1843,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-158",
+      "headline": "Tata Trusts deadlock: Mumbai Charity Commissioner sets January 15 deadline to appoint three trustees",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tata-trusts-deadlock-mumbai-charity-commissioner-sets-january-15-deadline-to-appoint-three-trustees-11798775861638.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:03:38Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The Mumbai Charity Commissioner has set a January 15 deadline for the appointment of three trustees to resolve the Tata Trusts deadlock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "The Mumbai Charity Commissioner has set a January 15 deadline for the appointment of three trustees to resolve the Tata Trusts deadlock.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Trusts",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-154",
       "headline": "Chemist Warehouse shuts down website to boost security",
       "headline_en": null,
@@ -1786,153 +1933,6 @@
           "name": "Chemist Warehouse",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-079",
-      "headline": "Cupid shares in focus after 48% fall in two sessions, Q3 business update optimism",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/cupid-share-price-two-day-sell-off-48-percent-fall-q3-biz-update-reaction-aditya-halwasiya-stake-returns-20063800.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:57:52Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Cupid shares are in focus following a 48% decline and subsequent optimism regarding a Q3 business update.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Cupid shares are in focus following a 48% decline and subsequent optimism regarding a Q3 business update.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cupid",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-062",
-      "headline": "Gucci parent Kering dumped 1.57 lakh luxury bags, shoes, clothes worth $78 million in 2025: Here's why",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/international-business/gucci-parent-kering-dumped-1-57-lakh-luxury-bags-shoes-clothes-worth-78-million-in-2025-heres-why/articleshow/137213694.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:46:13Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Kering destroyed $78 million worth of inventory, which is a material impact on margins and brand management.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Kering destroyed $78 million worth of inventory, which is a material impact on margins and brand management.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kering",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-015",
-      "headline": "Pick! Network hit by cyberbreach",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/pick-network-hit-cyberbreach",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:16:18Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Pick! Network has confirmed a cyberbreach, which poses operational and reputational risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Pick! Network has confirmed a cyberbreach, which poses operational and reputational risks.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pick! Network",
-          "ticker": null,
-          "listing_country": "SG"
         }
       ],
       "size_bucket": "unknown",
@@ -377679,9 +377679,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 670,
-    "news_picked_today": 178,
-    "news_dropped_today": 492
+    "news_seen_today": 955,
+    "news_picked_today": 185,
+    "news_dropped_today": 770
   },
   "book_momentum": {
     "live_count": 8,
