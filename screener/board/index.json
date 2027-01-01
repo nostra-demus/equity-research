@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:29:24Z",
+  "generated_at": "2027-01-01T11:42:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -1340,6 +1340,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-484",
+      "headline": "Craftsman Automation Limited: Craftsman Automation Limited has informed the Exchange about Completion of Acquisition of EATA Private Limited;",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/CRAFTSMAN_01012027165415_CRAFTSMANSEintimationeata.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T11:28:50Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The company has completed the acquisition of EATA Private Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The company has completed the acquisition of EATA Private Limited.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Craftsman Automation Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-190",
       "headline": "Sudarshan Chemical Industries Ltd (506655): Completion of Acquisition by a Step-Down Subsidiary of the Company",
       "headline_en": null,
@@ -1835,6 +1884,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-488",
+      "headline": "LIC Housing Finance Limited: LIC Housing Finance Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_946_WebXMLFile_20270101_170550841.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T11:35:52Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "LIC Housing Finance reported receiving orders or enforcement actions, which may imply regulatory or legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "LIC Housing Finance reported receiving orders or enforcement actions, which may imply regulatory or legal risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LIC Housing Finance Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-463",
       "headline": "Canara Bank: Canara Bank has informed the Exchange regarding 'Provisional Business Figures of the Bank for the period ended 31.12.2026'.",
       "headline_en": null,
@@ -1874,110 +1972,6 @@
       "companies": [
         {
           "name": "Canara Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-447",
-      "headline": "Wealth First Portfolio Managers Ltd (544536): Announcement under Regulation 30 (LODR)-Acquisition",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/5f8f1e19-5d18-4a2a-b449-886c5ba8666e.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T09:45:55Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Wealth First Portfolio Managers Ltd announced an acquisition under Regulation 30.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Wealth First Portfolio Managers Ltd announced an acquisition under Regulation 30.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Wealth First Portfolio Managers Ltd",
-          "ticker": "544536",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-371",
-      "headline": "Zydus Lifesciences Ltd (532321): Receipt of demand Order-In-Original by Zydus Healthcare Limited, a wholly owned subsidiary of the Company.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/665ea6f8-ea40-4001-830e-bd03be79a4a7.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T07:31:15Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A wholly owned subsidiary received a demand order from a tax or regulatory authority, with the amount not stated in the headline, which is a new liability to check.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A wholly owned subsidiary received a demand order from a tax or regulatory authority, with the amount not stated in the headline, which is a new liability to check.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Zydus Lifesciences Ltd",
-          "ticker": "ZYDUSLIFE",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Zydus Healthcare Limited",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -378307,9 +378301,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11826,
-    "news_picked_today": 821,
-    "news_dropped_today": 7550
+    "news_seen_today": 11885,
+    "news_picked_today": 840,
+    "news_dropped_today": 7590
   },
   "book_momentum": {
     "live_count": 8,
