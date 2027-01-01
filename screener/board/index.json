@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:16:52Z",
+  "generated_at": "2027-01-01T03:18:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-111",
@@ -333633,6 +333633,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-cda3c2bb6558",
+      "idea_version": "IDEAV-97c9119cbe3c226d",
+      "idea_version_started_at": "2027-01-01T03:17:14Z",
+      "ticker": "LI",
+      "company": "Li Auto",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported Q4 deliveries that exceeded the upper end of its own guidance range despite a sequential December dip, signaling better-than-expected demand and production execution.",
+      "why_now": "Fresh delivery data released January 1, 2027, provides a concrete catalyst for a post-guidance beat re-rating.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c82ff1d09c7c"
+      ],
+      "primary_source_event_id": "EVT-c82ff1d09c7c",
+      "source_headlines": [
+        "Li Auto December deliveries fall 6% to 41,553, Q4 beats upper end of guidance"
+      ],
+      "source_headline": "Li Auto December deliveries fall 6% to 41,553, Q4 beats upper end of guidance",
+      "source_url": "https://cnevpost.com/2027/01/01/li-auto-deliveries-dec-2026/?ref=rss",
+      "source_name": "CnEVPost",
+      "materiality_max": 96,
+      "newest_source_at": "2027-01-01T03:07:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T03:17:14Z",
+      "updated_at": "2027-01-01T03:17:14Z",
+      "decay_at": "2027-01-02T15:07:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-ddcb50900d52",
       "idea_version": "IDEAV-96d62956190bc99f",
       "idea_version_started_at": "2026-12-31T07:05:07Z",
@@ -335637,6 +335707,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-1dde35adf4a3",
+      "idea_version": "IDEAV-f0f80e9fd69ee134",
+      "idea_version_started_at": "2027-01-01T03:17:14Z",
+      "ticker": "MG",
+      "company": "Magna International",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The US decision to raise tariffs on Canadian vehicles and auto parts to 35% directly threatens the margins and competitive positioning of major Canadian-based suppliers with heavy US exposure.",
+      "why_now": "The tariff hike announcement on January 1, 2027, is a severe regulatory shock to the North American supply chain.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-70af18913d22"
+      ],
+      "primary_source_event_id": "EVT-70af18913d22",
+      "source_headlines": [
+        "US says tariffs on Canadian vehicles and auto parts to rise to 35%"
+      ],
+      "source_headline": "US says tariffs on Canadian vehicles and auto parts to rise to 35%",
+      "source_url": "https://www.businesstimes.com.sg/international/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 96,
+      "newest_source_at": "2027-01-01T03:10:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:00:44Z",
+      "updated_at": "2027-01-01T03:17:14Z",
+      "decay_at": "2027-01-02T15:10:11Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3a3daba4b79a",
       "idea_version": "IDEAV-a79ba3ccdd7eb4ca",
       "idea_version_started_at": "2027-01-01T02:56:23Z",
@@ -335704,79 +335847,6 @@
       "surfaced_at": "2027-01-01T02:56:23Z",
       "updated_at": "2027-01-01T02:56:23Z",
       "decay_at": "2027-01-02T14:49:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-1dde35adf4a3",
-      "idea_version": "IDEAV-2083e5d356d3725c",
-      "idea_version_started_at": "2027-01-01T01:00:44Z",
-      "ticker": "MG",
-      "company": "Magna International Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The US increase of tariffs on Canadian autos and parts from 25% to 35% directly compresses margins for Canadian-based suppliers with significant cross-border manufacturing footprints.",
-      "why_now": "The tariff hike is effective immediately as of January 1, 2027.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-29d2ba9c91a5",
-        "EVT-49bb26c8baff"
-      ],
-      "primary_source_event_id": "EVT-29d2ba9c91a5",
-      "source_headlines": [
-        "US raises tariffs on Canadian autos from 25 to 35 percent",
-        "Trump hikes tariffs on cars, auto parts from Canada"
-      ],
-      "source_headline": "US raises tariffs on Canadian autos from 25 to 35 percent",
-      "source_url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "materiality_max": 96,
-      "newest_source_at": "2027-01-01T00:17:15Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2027-01-01T01:00:44Z",
-      "updated_at": "2027-01-01T01:00:44Z",
-      "decay_at": "2027-01-02T12:17:15Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340290,78 +340360,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-e2df8bb11a50",
-      "idea_version": "IDEAV-dce94f131c7558d4",
-      "idea_version_started_at": "2026-12-29T03:25:54Z",
-      "ticker": "STAN",
-      "company": "Standard Chartered",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Repeated online banking outages in December suggest systemic IT infrastructure issues that threaten customer trust and invite regulatory penalties.",
-      "why_now": "The latest outage was reported on 2026-12-29, marking a recurring operational failure that increases reputational risk.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-faaee3354454"
-      ],
-      "primary_source_event_id": "EVT-faaee3354454",
-      "source_headlines": [
-        "Standard Chartered faces another online banking outage in December: What happened and which services were affected?"
-      ],
-      "source_headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
-      "source_url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
-      "source_name": "Mint",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-29T03:07:25Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T03:25:54Z",
-      "updated_at": "2026-12-29T03:25:54Z",
-      "decay_at": "2026-12-30T15:07:25Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e14bf167df36",
       "idea_version": "IDEAV-4d18144bc5c1b310",
       "idea_version_started_at": "2026-12-30T01:54:34Z",
@@ -340444,9 +340442,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 553,
     "shown_count": 497,
-    "hidden_count": 57,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -340454,23 +340452,23 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3236,
-      "oldest_retained_at": "2026-12-12T14:10:17Z",
+      "evicted_count": 3237,
+      "oldest_retained_at": "2026-12-12T14:30:41Z",
       "side_counts": {
         "long": {
           "evicted_count": 2009,
           "oldest_retained_at": "2026-12-17T17:58:27Z"
         },
         "short": {
-          "evicted_count": 1231,
-          "oldest_retained_at": "2026-12-12T14:10:17Z"
+          "evicted_count": 1232,
+          "oldest_retained_at": "2026-12-12T14:30:41Z"
         }
       }
     },
@@ -344716,8 +344714,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T15:07:25Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T03:17:33Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -377445,8 +377443,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3845,
-    "live_count": 54,
+    "surfaced_total": 3846,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

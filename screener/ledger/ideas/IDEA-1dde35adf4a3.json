@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-1dde35adf4a3",
-  "idea_version": "IDEAV-2083e5d356d3725c",
-  "idea_version_started_at": "2027-01-01T01:00:44Z",
+  "idea_version": "IDEAV-f0f80e9fd69ee134",
+  "idea_version_started_at": "2027-01-01T03:17:14Z",
   "ticker": "MG",
-  "company": "Magna International Inc.",
+  "company": "Magna International",
   "exchange": "NYSE",
   "ticker_verified": false,
   "listing_verified": false,
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "The US increase of tariffs on Canadian autos and parts from 25% to 35% directly compresses margins for Canadian-based suppliers with significant cross-border manufacturing footprints.",
-  "why_now": "The tariff hike is effective immediately as of January 1, 2027.",
-  "conviction": 75,
+  "reason": "The US decision to raise tariffs on Canadian vehicles and auto parts to 35% directly threatens the margins and competitive positioning of major Canadian-based suppliers with heavy US exposure.",
+  "why_now": "The tariff hike announcement on January 1, 2027, is a severe regulatory shock to the North American supply chain.",
+  "conviction": 70,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 19,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,6 +32,8 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
+    "price and market expectations",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -43,24 +45,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "unknown",
   "thesis_type": "policy_conditional",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-29d2ba9c91a5",
-    "EVT-49bb26c8baff"
+    "EVT-70af18913d22"
   ],
-  "primary_source_event_id": "EVT-29d2ba9c91a5",
+  "primary_source_event_id": "EVT-70af18913d22",
   "source_headlines": [
-    "US raises tariffs on Canadian autos from 25 to 35 percent",
-    "Trump hikes tariffs on cars, auto parts from Canada"
+    "US says tariffs on Canadian vehicles and auto parts to rise to 35%"
   ],
-  "source_headline": "US raises tariffs on Canadian autos from 25 to 35 percent",
-  "source_url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
-  "source_name": "Al Jazeera — All news",
+  "source_headline": "US says tariffs on Canadian vehicles and auto parts to rise to 35%",
+  "source_url": "https://www.businesstimes.com.sg/international/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35",
+  "source_name": "The Business Times (Singapore)",
   "materiality_max": 96,
-  "newest_source_at": "2027-01-01T00:17:15Z",
+  "newest_source_at": "2027-01-01T03:10:11Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -68,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2027-01-01T01:00:44Z",
-  "updated_at": "2027-01-01T01:00:44Z",
-  "decay_at": "2027-01-02T12:17:15Z",
+  "updated_at": "2027-01-01T03:17:14Z",
+  "decay_at": "2027-01-02T15:10:11Z",
   "status": "live",
   "promoted_signal_id": null
 }
