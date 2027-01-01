@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:07:29Z",
+  "generated_at": "2027-01-01T18:30:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -1768,6 +1768,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-547",
+      "headline": "Israeli drone strike kills Palestinian in Gaza’s Deir al-Balah",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-drone-strike-kills-palestinian-gazas-deir-al-balah",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T18:21:27Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Ongoing military conflict escalation in Gaza represents a significant geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Ongoing military conflict escalation in Gaza represents a significant geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-531",
       "headline": "Trump weighs fresh strikes on Iran as Tehran warns of retaliation: What is driving the decision?",
       "headline_en": null,
@@ -1942,49 +1985,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-143",
-      "headline": "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/international-business/oil-prices-jumps-as-trump-weighs-fresh-strikes-against-iran-brent-soars-7-to-90-per-barrel/articleshow/137214666.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:10:51Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Geopolitical escalation in the Middle East causing a 7% spike in oil prices to $90.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Geopolitical escalation in the Middle East causing a 7% spike in oil prices to $90.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333468,76 +333468,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ddcb50900d52",
-      "idea_version": "IDEAV-96d62956190bc99f",
-      "idea_version_started_at": "2026-12-31T07:05:07Z",
-      "ticker": "AEE",
-      "company": "Ameren Corporation",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Ameren Missouri has formally filed regulatory applications to build three fuel cell facilities totaling 157 MW, expanding its rate base and clean generation infrastructure.",
-      "why_now": "Regulatory filing announced on December 31, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 63,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 17,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b7e7f1b2f7da"
-      ],
-      "primary_source_event_id": "EVT-b7e7f1b2f7da",
-      "source_headlines": [
-        "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW"
-      ],
-      "source_headline": "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW",
-      "source_url": "https://www.nasdaq.com/articles/ameren-missouri-files-three-fuel-cell-facilities-totaling-157-mw",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T06:11:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T07:05:07Z",
-      "updated_at": "2026-12-31T07:05:07Z",
-      "decay_at": "2027-01-01T18:11:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0ac5d784c64f",
       "idea_version": "IDEAV-4cf399db06ebad7d",
       "idea_version_started_at": "2027-01-01T02:00:57Z",
@@ -337906,6 +337836,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ddcb50900d52",
+      "idea_version": "IDEAV-96d62956190bc99f",
+      "idea_version_started_at": "2026-12-31T07:05:07Z",
+      "ticker": "AEE",
+      "company": "Ameren Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Ameren Missouri has formally filed regulatory applications to build three fuel cell facilities totaling 157 MW, expanding its rate base and clean generation infrastructure.",
+      "why_now": "Regulatory filing announced on December 31, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 63,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 17,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b7e7f1b2f7da"
+      ],
+      "primary_source_event_id": "EVT-b7e7f1b2f7da",
+      "source_headlines": [
+        "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW"
+      ],
+      "source_headline": "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW",
+      "source_url": "https://www.nasdaq.com/articles/ameren-missouri-files-three-fuel-cell-facilities-totaling-157-mw",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T06:11:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T07:05:07Z",
+      "updated_at": "2026-12-31T07:05:07Z",
+      "decay_at": "2027-01-01T18:11:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8dba7cf9baa8",
       "idea_version": "IDEAV-f9db2746733eb72b",
       "idea_version_started_at": "2026-12-31T01:04:42Z",
@@ -341505,14 +341505,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 563,
     "shown_count": 497,
-    "hidden_count": 65,
+    "hidden_count": 66,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       },
       "short": {
         "total_count": 285,
@@ -341536,6 +341536,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ddcb50900d52",
+        "idea_version": "IDEAV-96d62956190bc99f",
+        "idea_version_started_at": "2026-12-31T07:05:07Z",
+        "ticker": "AEE",
+        "company": "Ameren Corporation",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Ameren Missouri has formally filed regulatory applications to build three fuel cell facilities totaling 157 MW, expanding its rate base and clean generation infrastructure.",
+        "why_now": "Regulatory filing announced on December 31, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 63,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 17,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b7e7f1b2f7da"
+        ],
+        "primary_source_event_id": "EVT-b7e7f1b2f7da",
+        "source_headlines": [
+          "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW"
+        ],
+        "source_headline": "Ameren Missouri Files For Three Fuel Cell Facilities Totaling 157 MW",
+        "source_url": "https://www.nasdaq.com/articles/ameren-missouri-files-three-fuel-cell-facilities-totaling-157-mw",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T06:11:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T07:05:07Z",
+        "updated_at": "2026-12-31T07:05:07Z",
+        "decay_at": "2027-01-01T18:11:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T18:11:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-599247a7d338",
         "idea_version": "IDEAV-7ba96e2c7f850473",
@@ -373804,79 +373877,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-9107e0bd5461",
-        "idea_version": "IDEAV-e4581d87d9966764",
-        "idea_version_started_at": "2026-12-18T00:11:15Z",
-        "ticker": "NVO",
-        "company": "Novo Nordisk",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Regulatory approval of CagriSema provides a new, first-in-class product to expand the company's dominant position in the high-growth weight loss drug market.",
-        "why_now": "Approval was granted on 2026-12-17, providing a clear catalyst for revenue expansion.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a97ef8b466ac"
-        ],
-        "primary_source_event_id": "EVT-a97ef8b466ac",
-        "source_headlines": [
-          "Novo wins approval for CagriSema, first in new class of weight loss drugs"
-        ],
-        "source_headline": "Novo wins approval for CagriSema, first in new class of weight loss drugs",
-        "source_url": "https://endpoints.news/novo-wins-approval-for-cagrisema-first-in-new-class-of-weight-loss-drugs/",
-        "source_name": "Endpoints News",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T22:48:45Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-18T00:11:15Z",
-        "updated_at": "2026-12-18T00:11:15Z",
-        "decay_at": "2026-12-19T10:48:45Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T22:56:29Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-65b6b76d0ad6",
         "idea_version": "IDEAV-5fd407d09b17da40",
         "idea_version_started_at": "2026-12-17T23:49:37Z",
@@ -378505,7 +378505,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3876,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378524,9 +378524,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13310,
-    "news_picked_today": 1186,
-    "news_dropped_today": 8662
+    "news_seen_today": 13356,
+    "news_picked_today": 1192,
+    "news_dropped_today": 8702
   },
   "book_momentum": {
     "live_count": 8,
