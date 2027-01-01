@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:07:21Z",
+  "generated_at": "2027-01-01T21:15:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-550",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-560",
+      "headline": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "headline_en": null,
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T21:08:31Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A potential breach of private recordings and conversations poses a significant privacy and security risk for users and reputational damage for Plaud.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A potential breach of private recordings and conversations poses a significant privacy and security risk for users and reputational damage for Plaud.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Plaud",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1934,49 +1983,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-547",
-      "headline": "Israeli drone strike kills Palestinian in Gaza’s Deir al-Balah",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-drone-strike-kills-palestinian-gazas-deir-al-balah",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T18:21:27Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Ongoing military conflict escalation in Gaza represents a significant geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Ongoing military conflict escalation in Gaza represents a significant geopolitical risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -378601,9 +378607,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13671,
-    "news_picked_today": 1237,
-    "news_dropped_today": 8972
+    "news_seen_today": 13684,
+    "news_picked_today": 1241,
+    "news_dropped_today": 8981
   },
   "book_momentum": {
     "live_count": 8,
