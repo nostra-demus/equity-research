@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:06:00Z",
+  "generated_at": "2027-01-01T23:17:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-550",
@@ -222,6 +222,49 @@
         "event": 0,
         "size": 0,
         "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-573",
+      "headline": "US, Israel relaunch war on Iran with large-scale strikes",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/us-israel-relaunch-war-iran-large-scale-strikes",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T22:04:51Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Large-scale military strikes by the US and Israel against Iran confirm a major conflict escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Large-scale military strikes by the US and Israel against Iran confirm a major conflict escalation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 95,
+      "rank_factors": {
+        "materiality": 95,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
@@ -1953,49 +1996,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-557",
-      "headline": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T21:01:48Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Geopolitical escalation involving potential military strikes creates significant market risk and uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Geopolitical escalation involving potential military strikes creates significant market risk and uncertainty.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339927,77 +339927,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-1242e9cb0820",
-      "idea_version": "IDEAV-b025aab41bac95c6",
-      "idea_version_started_at": "2026-12-29T23:17:16Z",
-      "ticker": "TEA",
-      "company": "TEA",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of the ABC Group acquisition allows TEA to immediately consolidate revenue and realize projected operational synergies.",
-      "why_now": "The acquisition was officially completed and filed on 2026-12-29.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3439bfdd4af5"
-      ],
-      "primary_source_event_id": "EVT-3439bfdd4af5",
-      "source_headlines": [
-        "TEA: Completion of ABC Group Acquisition"
-      ],
-      "source_headline": "TEA: Completion of ABC Group Acquisition",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TEA?key=2924-03179265-6A1362396",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T22:20:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T23:17:16Z",
-      "updated_at": "2026-12-29T23:17:16Z",
-      "decay_at": "2026-12-31T10:20:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e8bfbf10583a",
       "idea_version": "IDEAV-1d19da716c792094",
       "idea_version_started_at": "2026-12-30T10:35:21Z",
@@ -340207,77 +340136,6 @@
       "surfaced_at": "2026-12-30T00:29:55Z",
       "updated_at": "2026-12-30T00:29:55Z",
       "decay_at": "2026-12-31T11:54:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-a2d919a5299d",
-      "idea_version": "IDEAV-8fce159c25e906ac",
-      "idea_version_started_at": "2026-12-30T00:29:55Z",
-      "ticker": "0910",
-      "company": "China Sandi Holdings Ltd",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive 3-for-1 rights issue on a fully underwritten basis combined with convertible bond restructuring will cause severe equity dilution for existing shareholders.",
-      "why_now": "Trading is set to resume following the announcement of the restructuring and rights issue on December 29, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-af20fd215979"
-      ],
-      "primary_source_event_id": "EVT-af20fd215979",
-      "source_headlines": [
-        "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING"
-      ],
-      "source_headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-29T22:12:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T00:29:55Z",
-      "updated_at": "2026-12-30T00:29:55Z",
-      "decay_at": "2026-12-31T10:12:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -341516,33 +341374,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 563,
+    "total_count": 561,
     "shown_count": 497,
-    "hidden_count": 66,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 29
       },
       "short": {
-        "total_count": 286,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 35
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3256,
-      "oldest_retained_at": "2026-12-13T09:40:18Z",
+      "evicted_count": 3258,
+      "oldest_retained_at": "2026-12-13T11:59:14Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2022,
-          "oldest_retained_at": "2026-12-18T07:25:01Z"
+          "evicted_count": 2023,
+          "oldest_retained_at": "2026-12-18T07:28:03Z"
         },
         "short": {
-          "evicted_count": 1238,
-          "oldest_retained_at": "2026-12-13T09:40:18Z"
+          "evicted_count": 1239,
+          "oldest_retained_at": "2026-12-13T11:59:14Z"
         }
       }
     },
@@ -346391,8 +346249,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T10:20:40Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T23:16:45Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346465,8 +346323,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T10:12:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T23:16:45Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -378542,9 +378400,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13830,
-    "news_picked_today": 1276,
-    "news_dropped_today": 9092
+    "news_seen_today": 13847,
+    "news_picked_today": 1284,
+    "news_dropped_today": 9101
   },
   "book_momentum": {
     "live_count": 8,
