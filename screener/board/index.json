@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:19:15Z",
+  "generated_at": "2027-01-01T04:27:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-150",
@@ -1156,6 +1156,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-160",
+      "headline": "Cupid shares: Up 7,600% in 5 years, multibagger stock crashes another 15% despite record Q3 forecast, down 53% in 3 days",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/cupid-shares-up-7-600-in-5-years-multibagger-stock-crashes-another-15-despite-record-q3-forecast-down-53-in-3-days-11798775171149.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:13:26Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Cupid shares have fallen 53% in 3 days despite a record Q3 forecast, indicating extreme volatility and potential market concern.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Cupid shares have fallen 53% in 3 days despite a record Q3 forecast, indicating extreme volatility and potential market concern.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-116",
       "headline": "From 'Sell' To 'Hold': Yes Bank Gets Investec Upgrade As SMBC Deal May Double Net Worth; Target Price Raised 67%",
       "headline_en": null,
@@ -1794,6 +1843,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-165",
+      "headline": "A DEA Judge Just Rattled Marijuana Stocks. Here's Everything Tilray Investors Need to Know",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/31/a-dea-judge-just-rattled-marijuana-stocks-heres-everything-tilray-investors-need-to-know/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:15:02Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A DEA judge's ruling creates regulatory uncertainty for the marijuana sector, specifically impacting Tilray.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "A DEA judge's ruling creates regulatory uncertainty for the marijuana sector, specifically impacting Tilray.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tilray",
+          "ticker": "TLRY",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-120",
       "headline": "\"I Was Burning Rs 1,400 Crore A Year\": Gaurav Munjal On Arrogance, Denial And Unacademy's Crash",
       "headline_en": null,
@@ -1838,104 +1936,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-158",
-      "headline": "Tata Trusts deadlock: Mumbai Charity Commissioner sets January 15 deadline to appoint three trustees",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/tata-trusts-deadlock-mumbai-charity-commissioner-sets-january-15-deadline-to-appoint-three-trustees-11798775861638.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T04:03:38Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The Mumbai Charity Commissioner has set a January 15 deadline for the appointment of three trustees to resolve the Tata Trusts deadlock.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The Mumbai Charity Commissioner has set a January 15 deadline for the appointment of three trustees to resolve the Tata Trusts deadlock.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Trusts",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-154",
-      "headline": "Chemist Warehouse shuts down website to boost security",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/retail/chemist-warehouse-shuts-down-website-to-boost-security-20270101-p61pno?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:57:42Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Chemist Warehouse shut down its website due to security concerns, impacting operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Chemist Warehouse shut down its website due to security concerns, impacting operations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chemist Warehouse",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -377826,9 +377826,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 955,
-    "news_picked_today": 185,
-    "news_dropped_today": 770
+    "news_seen_today": 988,
+    "news_picked_today": 192,
+    "news_dropped_today": 796
   },
   "book_momentum": {
     "live_count": 8,
