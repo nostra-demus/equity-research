@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:21:42Z",
+  "generated_at": "2027-01-01T16:32:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -1567,6 +1567,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-531",
+      "headline": "Trump weighs fresh strikes on Iran as Tehran warns of retaliation: What is driving the decision?",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/mena/trump-weighs-fresh-strikes-on-iran-as-tehran-warns-of-retaliation-what-is-driving-the-decision-1.500802775",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T16:13:02Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Potential military escalation between the US and Iran poses a significant geopolitical risk to global markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Potential military escalation between the US and Iran poses a significant geopolitical risk to global markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-482",
       "headline": "China to keep up energy aid to Cuba in aftermath of US air strikes",
       "headline_en": null,
@@ -1931,50 +1974,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-144",
-      "headline": "$475 million in Iran-linked cryptocurrency seized, funds used to compensate attack victims: US",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/475-million-in-iran-linked-cryptocurrency-seized-funds-used-to-compensate-attack-victims-us-1.500802164",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:06:14Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The US government seized $475 million in Iran-linked cryptocurrency, representing a significant enforcement action against illicit financial flows.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The US government seized $475 million in Iran-linked cryptocurrency, representing a significant enforcement action against illicit financial flows.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332758,78 +332757,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-f8a69ff055df",
-      "idea_version": "IDEAV-d01904667762013e",
-      "idea_version_started_at": "2026-12-31T04:41:56Z",
-      "ticker": "F",
-      "company": "Ford Motor Company",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The legislative ban on Chinese cars until 2042 removes the primary low-cost competitive threat to domestic market share and pricing power.",
-      "why_now": "The legislation was signed into law on December 31, 2026, creating a permanent shift in the US automotive competitive landscape.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8c8a194c7c65",
-        "EVT-e5a51a1b8011"
-      ],
-      "primary_source_event_id": "EVT-8c8a194c7c65",
-      "source_headlines": [
-        "Trump signs legislation to ban Chinese cars from US market",
-        "Trump signs law barring Chinese cars from US until 2042, allows indefinite ban extension"
-      ],
-      "source_headline": "Trump signs legislation to ban Chinese cars from US market",
-      "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-31T04:30:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T04:41:56Z",
-      "updated_at": "2026-12-31T04:41:56Z",
-      "decay_at": "2027-01-01T16:30:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-623affde67af",
       "idea_version": "IDEAV-11de0cd7a12bb79c",
       "idea_version_started_at": "2027-01-01T10:33:50Z",
@@ -337341,6 +337268,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-f8a69ff055df",
+      "idea_version": "IDEAV-d01904667762013e",
+      "idea_version_started_at": "2026-12-31T04:41:56Z",
+      "ticker": "F",
+      "company": "Ford Motor Company",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The legislative ban on Chinese cars until 2042 removes the primary low-cost competitive threat to domestic market share and pricing power.",
+      "why_now": "The legislation was signed into law on December 31, 2026, creating a permanent shift in the US automotive competitive landscape.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8c8a194c7c65",
+        "EVT-e5a51a1b8011"
+      ],
+      "primary_source_event_id": "EVT-8c8a194c7c65",
+      "source_headlines": [
+        "Trump signs legislation to ban Chinese cars from US market",
+        "Trump signs law barring Chinese cars from US until 2042, allows indefinite ban extension"
+      ],
+      "source_headline": "Trump signs legislation to ban Chinese cars from US market",
+      "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-31T04:30:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T04:41:56Z",
+      "updated_at": "2026-12-31T04:41:56Z",
+      "decay_at": "2027-01-01T16:30:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-694e8421ae74",
       "idea_version": "IDEAV-5b890621a2b13403",
       "idea_version_started_at": "2026-12-30T19:02:16Z",
@@ -341494,14 +341493,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 497,
-    "hidden_count": 61,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 283,
@@ -341525,6 +341524,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f8a69ff055df",
+        "idea_version": "IDEAV-d01904667762013e",
+        "idea_version_started_at": "2026-12-31T04:41:56Z",
+        "ticker": "F",
+        "company": "Ford Motor Company",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The legislative ban on Chinese cars until 2042 removes the primary low-cost competitive threat to domestic market share and pricing power.",
+        "why_now": "The legislation was signed into law on December 31, 2026, creating a permanent shift in the US automotive competitive landscape.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 74,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8c8a194c7c65",
+          "EVT-e5a51a1b8011"
+        ],
+        "primary_source_event_id": "EVT-8c8a194c7c65",
+        "source_headlines": [
+          "Trump signs legislation to ban Chinese cars from US market",
+          "Trump signs law barring Chinese cars from US until 2042, allows indefinite ban extension"
+        ],
+        "source_headline": "Trump signs legislation to ban Chinese cars from US market",
+        "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+        "source_name": "BBC News — Business",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-31T04:30:42Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T04:41:56Z",
+        "updated_at": "2026-12-31T04:41:56Z",
+        "decay_at": "2027-01-01T16:30:42Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T16:30:42Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-19591059d7a9",
         "idea_version": "IDEAV-85e280e7ef623f45",
@@ -373711,79 +373785,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-dd573a10e780",
-        "idea_version": "IDEAV-e9992006a30225d6",
-        "idea_version_started_at": "2026-12-17T19:17:16Z",
-        "ticker": "CRTO",
-        "company": "Criteo",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "AppLovin has made a $1.5 billion acquisition offer for the company, which typically forces a valuation floor near the offer price.",
-        "why_now": "The offer was reported on 2026-12-17, creating an immediate arbitrage or takeover premium opportunity.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-519482b0d2cc"
-        ],
-        "primary_source_event_id": "EVT-519482b0d2cc",
-        "source_headlines": [
-          "AppLovin Is Buying Into Ad Tech With a $1.5 Billion Offer for Criteo"
-        ],
-        "source_headline": "AppLovin Is Buying Into Ad Tech With a $1.5 Billion Offer for Criteo",
-        "source_url": "https://247wallst.com/investing/2026/12/17/applovin-is-buying-into-ad-tech-with-a-1-5-billion-offer-for-criteo/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-17T17:13:42Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T19:03:31Z",
-        "updated_at": "2026-12-17T19:17:16Z",
-        "decay_at": "2026-12-19T05:13:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T17:42:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b6714dc07906",
         "idea_version": "IDEAV-789484796b2764d7",
         "idea_version_started_at": "2026-12-17T17:53:50Z",
@@ -378485,7 +378486,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3875,
-    "live_count": 64,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378504,9 +378505,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13002,
-    "news_picked_today": 1113,
-    "news_dropped_today": 8427
+    "news_seen_today": 13040,
+    "news_picked_today": 1130,
+    "news_dropped_today": 8448
   },
   "book_momentum": {
     "live_count": 8,
