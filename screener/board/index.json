@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:29:26Z",
+  "generated_at": "2027-01-01T06:34:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -1735,6 +1735,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-284",
+      "headline": "Imagicaaworld Entertainment Ltd (539056): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Malpani Parks Pvt Ltd",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6B28866D_730F_46D9_BE6D_F11A65524EC5_115946.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T06:29:50Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Disclosure of a substantial acquisition of shares under SEBI regulations indicates a change in ownership structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Disclosure of a substantial acquisition of shares under SEBI regulations indicates a change in ownership structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imagicaaworld Entertainment Ltd",
+          "ticker": "539056",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-278",
       "headline": "Ascensive Educare Ltd (543443): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Abhijit Chatterjee",
       "headline_en": null,
@@ -1877,61 +1926,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-240",
-      "headline": "Titagarh Rail Systems Ltd (532966): We wish to inform you that Ramkrishna Titagarh Rail Wheels Limited, Joint Venture of the Company, has successfully commenced commercial production with effect from today i.e. 1st January, 2027",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/34d6f5b8-792c-4838-a9bc-ef3de7e95e23.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:34:16Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Its joint venture Ramkrishna Titagarh Rail Wheels started commercial production on 1 January 2027, a confirmed operating milestone with no capacity or revenue figure given.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Its joint venture Ramkrishna Titagarh Rail Wheels started commercial production on 1 January 2027, a confirmed operating milestone with no capacity or revenue figure given.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 12,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Titagarh Rail Systems Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Ramkrishna Titagarh Rail Wheels Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378039,9 +378033,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4587,
-    "news_picked_today": 394,
-    "news_dropped_today": 3367
+    "news_seen_today": 4666,
+    "news_picked_today": 402,
+    "news_dropped_today": 3438
   },
   "book_momentum": {
     "live_count": 8,
