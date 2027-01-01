@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T04:36:24Z",
+  "generated_at": "2027-01-01T04:51:06Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-170",
+      "headline": "China court declares Evergrande’s main property unit bankrupt",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/property/china-court-declares-evergrandes-main-property-unit-bankrupt",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:47:14Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A Chinese court has declared the main property unit of Evergrande bankrupt, marking a significant escalation in the company's ongoing debt crisis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A Chinese court has declared the main property unit of Evergrande bankrupt, marking a significant escalation in the company's ongoing debt crisis.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Evergrande",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-150",
       "headline": "Cupid shares fall another 15% despite positive Q3 business update as losses intensify",
@@ -46,55 +95,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-137",
-      "headline": "China court declares Evergrande's main property unit bankrupt",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/china-court-declares-evergrandes-main-property-unit-bankrupt",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:26:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Bankruptcy declaration of a major property unit is a significant credit event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bankruptcy declaration of a major property unit is a significant credit event.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Evergrande",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1450,6 +1450,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-173",
+      "headline": "Refex Industries Ltd (532884): Refex Industries Limited (\"RIL\") has received ''Slab-wise Rate Contract for Pond Ash Transportation from one of the Maharatna Companies under the Ministry of Power''",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/39c8889e-5f48-43f0-80b3-482e27e7c89a.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T04:32:39Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Refex Industries secured a new rate contract for ash transportation from a Maharatna company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Refex Industries secured a new rate contract for ash transportation from a Maharatna company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Refex Industries Ltd",
+          "ticker": "532884",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-056",
       "headline": "Xiaomi Auto delivers over 430,000 cars in 2026, implying over 42,000 in December",
       "headline_en": null,
@@ -1883,55 +1932,6 @@
         {
           "name": "FB Financial",
           "ticker": "FBK",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-165",
-      "headline": "A DEA Judge Just Rattled Marijuana Stocks. Here's Everything Tilray Investors Need to Know",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/31/a-dea-judge-just-rattled-marijuana-stocks-heres-everything-tilray-investors-need-to-know/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T04:15:02Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A DEA judge's ruling creates regulatory uncertainty for the marijuana sector, specifically impacting Tilray.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "A DEA judge's ruling creates regulatory uncertainty for the marijuana sector, specifically impacting Tilray.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tilray",
-          "ticker": "TLRY",
           "listing_country": "US"
         }
       ],
@@ -333074,76 +333074,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5dc59772f97e",
-      "idea_version": "IDEAV-df259dc0869eb835",
-      "idea_version_started_at": "2026-12-30T17:39:24Z",
-      "ticker": "COIN",
-      "company": "Coinbase Global, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company confirmed an $87.5 million loss from a Christmas Day hack, which directly impacts quarterly earnings and raises concerns regarding security protocols.",
-      "why_now": "The confirmation of the specific loss amount and the attribution to a Solana bug occurred on December 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a3e800874b95"
-      ],
-      "primary_source_event_id": "EVT-a3e800874b95",
-      "source_headlines": [
-        "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug"
-      ],
-      "source_headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
-      "source_url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
-      "source_name": "Decrypt — Crypto News",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T16:36:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T04:26:17Z",
-      "updated_at": "2026-12-30T17:39:24Z",
-      "decay_at": "2027-01-01T04:36:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-021cb7d43110",
       "idea_version": "IDEAV-432ffc7476e85dd6",
       "idea_version_started_at": "2026-12-30T20:35:38Z",
@@ -337075,6 +337005,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5dc59772f97e",
+      "idea_version": "IDEAV-df259dc0869eb835",
+      "idea_version_started_at": "2026-12-30T17:39:24Z",
+      "ticker": "COIN",
+      "company": "Coinbase Global, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company confirmed an $87.5 million loss from a Christmas Day hack, which directly impacts quarterly earnings and raises concerns regarding security protocols.",
+      "why_now": "The confirmation of the specific loss amount and the attribution to a Solana bug occurred on December 30, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a3e800874b95"
+      ],
+      "primary_source_event_id": "EVT-a3e800874b95",
+      "source_headlines": [
+        "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug"
+      ],
+      "source_headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+      "source_url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+      "source_name": "Decrypt — Crypto News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T16:36:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T04:26:17Z",
+      "updated_at": "2026-12-30T17:39:24Z",
+      "decay_at": "2027-01-01T04:36:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-52cfc7fb7402",
       "idea_version": "IDEAV-6ce235e3ce17df65",
       "idea_version_started_at": "2026-12-30T15:56:53Z",
@@ -340805,9 +340805,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -340815,9 +340815,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -340836,6 +340836,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5dc59772f97e",
+        "idea_version": "IDEAV-df259dc0869eb835",
+        "idea_version_started_at": "2026-12-30T17:39:24Z",
+        "ticker": "COIN",
+        "company": "Coinbase Global, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company confirmed an $87.5 million loss from a Christmas Day hack, which directly impacts quarterly earnings and raises concerns regarding security protocols.",
+        "why_now": "The confirmation of the specific loss amount and the attribution to a Solana bug occurred on December 30, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a3e800874b95"
+        ],
+        "primary_source_event_id": "EVT-a3e800874b95",
+        "source_headlines": [
+          "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug"
+        ],
+        "source_headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+        "source_url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+        "source_name": "Decrypt — Crypto News",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T16:36:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T04:26:17Z",
+        "updated_at": "2026-12-30T17:39:24Z",
+        "decay_at": "2027-01-01T04:36:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T04:36:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c9952efd7ccf",
         "idea_version": "IDEAV-35b134109dafdf7b",
@@ -377729,85 +377802,12 @@
         "archived_at": "2026-12-16T01:26:50Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1a38d7aae72f",
-        "idea_version": "IDEAV-825f3cf44093a5b7",
-        "idea_version_started_at": "2026-12-13T00:00:09Z",
-        "ticker": "PEP",
-        "company": "PepsiCo",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Potential forced removal of Chief Executive Officer Ramon Laguarta introduces executive instability, strategic uncertainty, and leadership transition overhead.",
-        "why_now": "WSJ reported active board deliberations regarding the CEO ouster on December 12, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f4b0a6cdaad8"
-        ],
-        "primary_source_event_id": "EVT-f4b0a6cdaad8",
-        "source_headlines": [
-          "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports"
-        ],
-        "source_headline": "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/pepsico-s-board-considering-ousting-ceo-laguarta-wsj-reports",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T22:25:13Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T22:55:00Z",
-        "updated_at": "2026-12-13T00:00:09Z",
-        "decay_at": "2026-12-14T10:25:13Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T22:25:29Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3851,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
