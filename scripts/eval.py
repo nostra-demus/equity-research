@@ -3184,6 +3184,15 @@ if scope=="selftest":
         (BY_DATE,_bys("(4,952.2)")+_BYT,"",_byc(-8503.5),[]),                                         # HAIER
         (BY_DATE,_bys("$6,082.6m = $7,562.8m − $1,480.3m"),"",_byc(6082.571),[]),                     # AKAM
         (BY_DATE,_bys("$9.861 billion"),"",_byc(9861.0),[]),                                          # printed in billions
+        (BY_DATE,_bys("$1,000m"),"",_byc(1000000.0),["is 1,000"]),                                    # the sidecar is in millions: a real 1000x error
+        (BY_DATE,_bys("(4.95)").replace("Value","Value (CNY bn)"),"",_byc(-4950.0),[]),               # unit in the column header
+        (BY_DATE,"Amounts in USD billions.\n\n"+_bys("9.861"),"",_byc(9861.0),[]),                    # unit named in words
+        (BY_DATE,_bys("1,000").replace("14,731 − 4,870","2026 annual report"),"",_byc(2026.0),["is 1,000"]),  # a year in the Source column is not an anchor
+        (BY_DATE,_bys("Not meaningful (lender)").replace("14,731 − 4,870","Q2 FY2026 results"),"",_byc(-7811.0),[]),
+        (BY_DATE,_bys("$9,861m"),"balance-sheet-survival/01 has $9.861 billion; leases are the gap.",_byc(11000.0),[]),  # quoted in another unit
+        (BY_DATE,_bys("₹2,082 crore net cash"),"Amounts in ₹ crore.\n\n| Net debt (strict) | (2,082) | x |",None,[]),    # report figure with no unit of its own
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,scenarios=[{"label":"reset","derivation":{"net_debt":1400.0}}]),["'reset' derivation"]),  # inherits the run's strict basis
+        (BY_DATE,_bys("1,000","800"),"",_byc(800.0,"broad",scenarios=[{"label":"reset","derivation":{"net_debt":800.0}}]),None),        # inherits broad
         (BY_DATE,_bys("₹824.0 crore"),"",_byc(8240.0),[]),                                            # crore against millions
         (BY_DATE,_bys("$824.0m"),"",_byc(8240.0),["is 824"]),                                         # the crore allowance is for rupees only
         (BY_DATE,_bys("+1,596",label="Net cash / (debt) — strict"),"",_byc(-1596.0),[]),              # sign convention follows the label
