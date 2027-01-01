@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:35:20Z",
+  "generated_at": "2027-01-01T10:47:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -900,20 +900,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-451",
+      "inbox_id": "INB-20270101-455",
       "headline": "JSW Energy Limited: Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company or GEPIL ) and JSW Energy Limited ( Resulting Company or Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013",
       "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027155617_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "url": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160534_LettertoBSENSEEffectiveDateandRecordDate.pdf",
       "source_name": "NSE India — Corporate Announcements (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T10:26:35Z",
+      "found_at": "2027-01-01T10:37:34Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "JSW Energy and GE Power India have confirmed the effective date and record date for their scheme of arrangement.",
+      "prelim_note": "JSW Energy has confirmed the effective date and record date for the scheme of arrangement with GE Power India.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "JSW Energy and GE Power India have confirmed the effective date and record date for their scheme of arrangement.",
+      "triage_reason": "JSW Energy has confirmed the effective date and record date for the scheme of arrangement with GE Power India.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 65,
@@ -938,12 +938,115 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "JSW Energy Limited",
+          "name": "JSW Energy",
           "ticker": null,
           "listing_country": "IN"
         },
         {
-          "name": "GE Power India Limited",
+          "name": "GE Power India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-456",
+      "headline": "GE Power India Limited: GE Power India Limited has informed the Exchange that 15-Jan-2027 is fixed as Record date for the purpose of determining the Eligible Shareholders of the Company to whom equity shares of JSW Energy Limited will be allotted in accordance with Clause 6 of Part II of the Scheme, based on the Share Entitlement Ratio.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/GEPIL_01012027160454_GEPILSE_disclsoureOccurrenceofEDandFixingRecord_signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T10:35:43Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "GE Power India fixed January 15, 2027, as the record date for the allotment of JSW Energy shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "GE Power India fixed January 15, 2027, as the record date for the allotment of JSW Energy shares.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GE Power India",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "JSW Energy",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-457",
+      "headline": "JSW Energy Limited: JSW Energy Limited has informed the Exchange that Record date for the purpose of Intimation of (i) occurrence of the Effective Date & and (ii) fixation of the Record Date for the all is 15-Jan-2027.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160222_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T10:34:53Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "JSW Energy confirmed the record date for the scheme of arrangement as January 15, 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "JSW Energy confirmed the record date for the scheme of arrangement as January 15, 2027.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW Energy",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1886,104 +1989,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-217",
-      "headline": "Sudarshan Colorants India Limited: SUDARSHAN COLORANTS INDIA LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_1243_WebXMLFile_20270101_105855445.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:28:56Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Sudarshan Colorants India Limited announced an acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Sudarshan Colorants India Limited announced an acquisition.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sudarshan Colorants India Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-221",
-      "headline": "Sudarshan Colorants India Ltd (506390): Announcement under Regulation 30 - Completion of Asset Acquisition by Wholly Owned Subsidiary.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8451d2a5-e2e4-4719-80b9-5564e09f45ae.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:26:47Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Sudarshan Colorants India Ltd completed an asset acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Sudarshan Colorants India Ltd completed an asset acquisition.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sudarshan Colorants India Ltd",
-          "ticker": "506390",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378451,9 +378456,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11604,
-    "news_picked_today": 765,
-    "news_dropped_today": 7384
+    "news_seen_today": 11652,
+    "news_picked_today": 777,
+    "news_dropped_today": 7420
   },
   "book_momentum": {
     "live_count": 8,
