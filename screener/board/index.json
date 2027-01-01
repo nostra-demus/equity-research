@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:18:34Z",
+  "generated_at": "2027-01-01T03:26:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-111",
@@ -912,6 +912,55 @@
         {
           "name": "Yes Bank",
           "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-128",
+      "headline": "Kalpataru Projects International Ltd (522287): Press Release - KPIL SECURES NEW ORDERS OF RS. 1837 CRORES; FY 27 ORDER INFLOWS REACH RS. 31000 CRORES",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60aae3c7-7409-4550-b305-cca668345cb0.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T03:17:13Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The company secured new orders worth Rs 1837 crores, bringing total FY27 inflows to Rs 31000 crores.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "The company secured new orders worth Rs 1837 crores, bringing total FY27 inflows to Rs 31000 crores.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kalpataru Projects International Ltd",
+          "ticker": "522287",
           "listing_country": "IN"
         }
       ],
@@ -1853,21 +1902,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270101-112",
-      "headline": "Trump urges US probes under Cold War-era anti-communist law",
+      "inbox_id": "INB-20270101-134",
+      "headline": "Delhi To Implement Uniform Civil Code In 2027 As Rekha Gupta Announces Formation Of Panel To Draft Legislation",
       "headline_en": null,
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3380011/trump-urges-us-probes-under-cold-war-era-anti-communist-law",
-      "source_name": "South China Morning Post",
+      "url": "https://www.freepressjournal.in/india/delhi-to-implement-uniform-civil-code-in-2027-as-rekha-gupta-announces-formation-of-panel-to-draft-legislation",
+      "source_name": "Free Press Journal",
       "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:52:47Z",
+      "found_at": "2027-01-01T02:53:34Z",
       "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Potential use of Cold War-era anti-communist laws to probe companies increases regulatory and geopolitical risk for firms with China exposure.",
+      "prelim_note": "The implementation of a Uniform Civil Code in Delhi represents a major legislative and regulatory shift with potential social and political implications for the Indian market.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 81,
-      "triage_reason": "Potential use of Cold War-era anti-communist laws to probe companies increases regulatory and geopolitical risk for firms with China exposure.",
-      "region": "US",
+      "triage_reason": "The implementation of a Uniform Civil Code in Delhi represents a major legislative and regulatory shift with potential social and political implications for the Indian market.",
+      "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 50,
       "rank_factors": {
@@ -1889,49 +1938,6 @@
         "regulatory"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-110",
-      "headline": "Digital fraud, misselling: RBI rolls out stricter customer protection norms",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbis-new-rules-on-fraud-misselling-kick-in-today/articleshow/137214211.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:36:56Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The RBI is introducing stricter customer protection norms which will increase compliance costs and operational risk for the banking sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The RBI is introducing stricter customer protection norms which will increase compliance costs and operational risk for the banking sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -377463,9 +377469,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 532,
-    "news_picked_today": 133,
-    "news_dropped_today": 399
+    "news_seen_today": 561,
+    "news_picked_today": 143,
+    "news_dropped_today": 418
   },
   "book_momentum": {
     "live_count": 8,
