@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T03:57:39Z",
+  "generated_at": "2027-01-01T04:06:16Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-150",
+      "headline": "Cupid shares fall another 15% despite positive Q3 business update as losses intensify",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/cupid-share-price-two-day-sell-off-48-percent-fall-q3-biz-update-reaction-aditya-halwasiya-stake-returns-20063800.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:54:56Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Cupid shares fell 15% following a business update that highlighted intensifying losses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cupid shares fell 15% following a business update that highlighted intensifying losses.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-137",
       "headline": "China court declares Evergrande's main property unit bankrupt",
@@ -1696,6 +1745,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-154",
+      "headline": "Chemist Warehouse shuts down website to boost security",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/chemist-warehouse-shuts-down-website-to-boost-security-20270101-p61pno?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T03:57:42Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Chemist Warehouse shut down its website due to security concerns, impacting operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Chemist Warehouse shut down its website due to security concerns, impacting operations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chemist Warehouse",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-079",
       "headline": "Cupid shares in focus after 48% fall in two sessions, Q3 business update optimism",
       "headline_en": null,
@@ -1838,104 +1936,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-148",
-      "headline": "L&T Tech shares in focus after bagging $68.6 million five-year deal from global software leader",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/lt-technology-services-ltts-five-year-deal-global-software-leader-68-million-dollars-contours-fy27-guidance-20063835.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T03:28:53Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Company secured a specific $68.6 million contract over five years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Company secured a specific $68.6 million contract over five years.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "L&T Technology Services",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-101",
-      "headline": "Vedanta Aluminium’s Rs 3,400 crore buyback opens today: How much return can investors expect?",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/vedanta-aluminiums-rs-3400-crore-buyback-opens-today-how-much-return-can-investors-expect/articleshow/137213946.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:24:27Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Vedanta Aluminium is initiating a Rs 3,400 crore buyback, which is a significant capital return event for shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Vedanta Aluminium is initiating a Rs 3,400 crore buyback, which is a significant capital return event for shareholders.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta Aluminium",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -377679,9 +377679,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 640,
-    "news_picked_today": 171,
-    "news_dropped_today": 469
+    "news_seen_today": 670,
+    "news_picked_today": 178,
+    "news_dropped_today": 492
   },
   "book_momentum": {
     "live_count": 8,
