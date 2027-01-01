@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:07:26Z",
+  "generated_at": "2027-01-01T17:09:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -333749,6 +333749,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-33b530d06c04",
+      "idea_version": "IDEAV-e5d2fc1297e6c3f1",
+      "idea_version_started_at": "2027-01-01T17:07:48Z",
+      "ticker": "MARUTI",
+      "company": "Maruti Suzuki India Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A supplier fire has caused a 25% year-over-year drop in December production and is projected to reduce output by up to 35,000 units through fiscal year 2027.",
+      "why_now": "The production data and the specific 35,000-unit guidance impact were just released on January 1, 2027.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f50815ca69be"
+      ],
+      "primary_source_event_id": "EVT-f50815ca69be",
+      "source_headlines": [
+        "Maruti Suzuki December production falls 25% YoY amid supplier fire; FY27 impact pegged at up to 35,000 units"
+      ],
+      "source_headline": "Maruti Suzuki December production falls 25% YoY amid supplier fire; FY27 impact pegged at up to 35,000 units",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/maruti-suzuki-december-production-falls-25-yoy-amid-supplier-fire-fy27-impact-pegged-at-up-to-35000-units/articleshow/137229530.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T16:42:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T17:07:48Z",
+      "updated_at": "2027-01-01T17:07:48Z",
+      "decay_at": "2027-01-03T04:42:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-401ac6a03e88",
       "idea_version": "IDEAV-58ec21f54e0ee693",
       "idea_version_started_at": "2027-01-01T13:51:11Z",
@@ -338191,77 +338263,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-b9aeb42ab704",
-      "idea_version": "IDEAV-eee3dfe84eab98da",
-      "idea_version_started_at": "2026-12-29T17:38:04Z",
-      "ticker": "SRFM",
-      "company": "Surf Air Mobility",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Surf Air Mobility is acquiring Tuvoli, a private aviation payments platform, to enhance its software capabilities.",
-      "why_now": "The acquisition was announced on December 29, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 61,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6c751f8bdcfb"
-      ],
-      "primary_source_event_id": "EVT-6c751f8bdcfb",
-      "source_headlines": [
-        "Surf Air to Buy Private Aviation Payments Platform Tuvoli in Software Push"
-      ],
-      "source_headline": "Surf Air to Buy Private Aviation Payments Platform Tuvoli in Software Push",
-      "source_url": "https://www.benzinga.com/m-a/26/12/64483449/surf-air-to-buy-private-aviation-payments-platform-tuvoli-in-software-push",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T17:05:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T17:38:04Z",
-      "updated_at": "2026-12-29T17:38:04Z",
-      "decay_at": "2026-12-31T05:05:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-aef165ca8deb981e",
       "idea_version_started_at": "2026-12-31T04:16:29Z",
@@ -341504,14 +341505,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 561,
+    "total_count": 560,
     "shown_count": 497,
-    "hidden_count": 64,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 28
       },
       "short": {
         "total_count": 285,
@@ -341521,12 +341522,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3252,
+      "evicted_count": 3253,
       "oldest_retained_at": "2026-12-13T08:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2019,
-          "oldest_retained_at": "2026-12-18T06:25:59Z"
+          "evicted_count": 2020,
+          "oldest_retained_at": "2026-12-18T06:26:08Z"
         },
         "short": {
           "evicted_count": 1237,
@@ -346296,8 +346297,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T05:05:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T17:08:00Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -378498,8 +378499,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3875,
-    "live_count": 61,
+    "surfaced_total": 3876,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
