@@ -1809,6 +1809,8 @@ def eval_by_net_debt_anchor(judged_date, solvency_md, valuation_md, sidecar):
 
     if isinstance(sidecar, dict):
         claim("valuation_summary.json", sidecar)
+        if isinstance(sidecar.get("sotp_bridge"), dict):
+            claim("valuation_summary.json sotp_bridge", sidecar["sotp_bridge"])
         for s in sidecar.get("scenarios") if isinstance(sidecar.get("scenarios"), list) else []:
             for key in ("bridge", "derivation"):
                 if isinstance(s, dict) and isinstance(s.get(key), dict):

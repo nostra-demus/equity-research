@@ -3191,6 +3191,8 @@ if scope=="selftest":
         (BY_DATE,_bys("Not meaningful (lender)").replace("14,731 − 4,870","Q2 FY2026 results"),"",_byc(-7811.0),[]),
         (BY_DATE,_bys("$9,861m"),"balance-sheet-survival/01 has $9.861 billion; leases are the gap.",_byc(11000.0),[]),  # quoted in another unit
         (BY_DATE,_bys("₹2,082 crore net cash"),"Amounts in ₹ crore.\n\n| Net debt (strict) | (2,082) | x |",None,[]),    # report figure with no unit of its own
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,sotp_bridge={"net_debt":1400.0}),["sotp_bridge uses"]),  # the SOTP deducts its own debt
+        (BY_DATE,_bys("1,000"),"",_byc(1000.0,sotp_bridge={"net_debt":1000.0}),[]),
         (BY_DATE,_bys("1,000"),"",_byc(1000.0,scenarios=[{"label":"reset","derivation":{"net_debt":1400.0}}]),["'reset' derivation"]),  # inherits the run's strict basis
         (BY_DATE,_bys("1,000","800"),"",_byc(800.0,"broad",scenarios=[{"label":"reset","derivation":{"net_debt":800.0}}]),None),        # inherits broad
         (BY_DATE,_bys("₹824.0 crore"),"",_byc(8240.0),[]),                                            # crore against millions
