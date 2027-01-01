@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:53:23Z",
+  "generated_at": "2027-01-01T17:01:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -193,6 +193,55 @@
         },
         {
           "name": "TVS Supply Chain Solutions",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-535",
+      "headline": "Maruti Suzuki December production falls 25% YoY amid supplier fire; FY27 impact pegged at up to 35,000 units",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/maruti-suzuki-december-production-falls-25-yoy-amid-supplier-fire-fy27-impact-pegged-at-up-to-35000-units/articleshow/137229530.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T16:42:14Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Maruti Suzuki reported a 25% YoY production decline due to a supplier fire, with a quantified impact of 35,000 units for FY27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Maruti Suzuki reported a 25% YoY production decline due to a supplier fire, with a quantified impact of 35,000 units for FY27.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maruti Suzuki",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1936,49 +1985,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-499",
-      "headline": "India cuts windfall tax on diesel exports to nil from ₹0.5 per litre",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/economy/india-cuts-windfall-tax-on-diesel-exports-to-nil-from-rs0-5-per-litre-20064250.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T12:52:01Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The Indian government cut the windfall tax on diesel exports to nil from 0.5 rupees per litre, improving margins for oil exporters.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The Indian government cut the windfall tax on diesel exports to nil from 0.5 rupees per litre, improving margins for oil exporters.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335266,78 +335272,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c5a44bdfe81b",
-      "idea_version": "IDEAV-2175febe9e34f597",
-      "idea_version_started_at": "2026-12-31T05:53:57Z",
-      "ticker": "002607",
-      "company": "Offcn Education Technology",
-      "exchange": "SZSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces imminent delisting risk due to severe debt distress and financial instability.",
-      "why_now": "The report highlights the current, active threat of delisting as of December 31, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4b99d01d3d99"
-      ],
-      "primary_source_event_id": "EVT-4b99d01d3d99",
-      "source_headlines": [
-        "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes"
-      ],
-      "source_headline": "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes",
-      "source_url": "https://www.scmp.com/business/china-business/article/3379881/boom-and-bust-chinas-civil-servant-exam-giant-faces-delisting-risk-amid-debt-woes",
-      "source_name": "South China Morning Post",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T05:00:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T05:53:57Z",
-      "updated_at": "2026-12-31T05:53:57Z",
-      "decay_at": "2027-01-01T17:00:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-19c27e90e1f5",
       "idea_version": "IDEAV-d39d4bcb3d93d9d3",
       "idea_version_started_at": "2027-01-01T13:51:11Z",
@@ -338682,6 +338616,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c5a44bdfe81b",
+      "idea_version": "IDEAV-2175febe9e34f597",
+      "idea_version_started_at": "2026-12-31T05:53:57Z",
+      "ticker": "002607",
+      "company": "Offcn Education Technology",
+      "exchange": "SZSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces imminent delisting risk due to severe debt distress and financial instability.",
+      "why_now": "The report highlights the current, active threat of delisting as of December 31, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4b99d01d3d99"
+      ],
+      "primary_source_event_id": "EVT-4b99d01d3d99",
+      "source_headlines": [
+        "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes"
+      ],
+      "source_headline": "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes",
+      "source_url": "https://www.scmp.com/business/china-business/article/3379881/boom-and-bust-chinas-civil-servant-exam-giant-faces-delisting-risk-amid-debt-woes",
+      "source_name": "South China Morning Post",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T05:00:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T05:53:57Z",
+      "updated_at": "2026-12-31T05:53:57Z",
+      "decay_at": "2027-01-01T17:00:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-19591059d7a9",
       "idea_version": "IDEAV-85e280e7ef623f45",
       "idea_version_started_at": "2026-12-31T04:41:56Z",
@@ -341498,9 +341504,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 497,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -341508,9 +341514,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       }
     },
     "retention": {
@@ -341529,6 +341535,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c5a44bdfe81b",
+        "idea_version": "IDEAV-2175febe9e34f597",
+        "idea_version_started_at": "2026-12-31T05:53:57Z",
+        "ticker": "002607",
+        "company": "Offcn Education Technology",
+        "exchange": "SZSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company faces imminent delisting risk due to severe debt distress and financial instability.",
+        "why_now": "The report highlights the current, active threat of delisting as of December 31, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4b99d01d3d99"
+        ],
+        "primary_source_event_id": "EVT-4b99d01d3d99",
+        "source_headlines": [
+          "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes"
+        ],
+        "source_headline": "Boom and bust: China’s civil servant exam giant faces delisting risk amid debt woes",
+        "source_url": "https://www.scmp.com/business/china-business/article/3379881/boom-and-bust-chinas-civil-servant-exam-giant-faces-delisting-risk-amid-debt-woes",
+        "source_name": "South China Morning Post",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T05:00:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T05:53:57Z",
+        "updated_at": "2026-12-31T05:53:57Z",
+        "decay_at": "2027-01-01T17:00:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T17:00:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f8a69ff055df",
         "idea_version": "IDEAV-d01904667762013e",
@@ -378412,86 +378493,12 @@
         "archived_at": "2026-12-16T11:08:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b876e9ca521f",
-        "idea_version": "IDEAV-76fcfd8178b856df",
-        "idea_version_started_at": "2026-12-13T10:19:04Z",
-        "ticker": "00293",
-        "company": "Cathay Pacific",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Swire Pacific is offloading a significant block of Cathay Pacific shares, which creates a massive supply overhang and immediate downward pressure on the stock price.",
-        "why_now": "The major transaction filing was released on 2026-12-13, signaling an imminent increase in float and selling pressure.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-31401e9f24ec"
-        ],
-        "primary_source_event_id": "EVT-31401e9f24ec",
-        "source_headlines": [
-          "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY"
-        ],
-        "source_headline": "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300003.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T10:02:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T10:19:04Z",
-        "updated_at": "2026-12-13T10:19:04Z",
-        "decay_at": "2026-12-14T22:02:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3875,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -378510,9 +378517,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13092,
-    "news_picked_today": 1148,
-    "news_dropped_today": 8482
+    "news_seen_today": 13112,
+    "news_picked_today": 1152,
+    "news_dropped_today": 8498
   },
   "book_momentum": {
     "live_count": 8,
