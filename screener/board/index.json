@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:58:32Z",
+  "generated_at": "2027-01-01T11:27:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-483",
+      "headline": "Adani Green Gets ₹1,550 Crore New Year Boost From TotalEnergies, Eyes Massive 7 GW Renewable Energy Expansion",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/adani-green-gets-1550-crore-new-year-boost-from-totalenergies-eyes-massive-7-gw-renewable-energy-expansion",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T10:51:38Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Company receives a ₹1,550 crore investment for a 7 GW renewable energy expansion project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company receives a ₹1,550 crore investment for a 7 GW renewable energy expansion project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Green Energy",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1112,6 +1161,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-482",
+      "headline": "China to keep up energy aid to Cuba in aftermath of US air strikes",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3380078/china-keep-energy-aid-cuba-aftermath-us-air-strikes",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T11:05:47Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Geopolitical escalation involving US air strikes and subsequent energy aid commitments to Cuba.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Geopolitical escalation involving US air strikes and subsequent energy aid commitments to Cuba.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-294",
       "headline": "Brent Surges Over 7% As Trump Weighs Fresh Military Strikes On Iran",
       "headline_en": null,
@@ -1743,6 +1835,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-463",
+      "headline": "Canara Bank: Canara Bank has informed the Exchange regarding 'Provisional Business Figures of the Bank for the period ended 31.12.2026'.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/CANBK_01012027164700_LettertoSE.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T11:17:17Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Canara Bank released provisional business figures for the period ended December 31, 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Canara Bank released provisional business figures for the period ended December 31, 2026.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Canara Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-447",
       "headline": "Wealth First Portfolio Managers Ltd (544536): Announcement under Regulation 30 (LODR)-Acquisition",
       "headline_en": null,
@@ -1842,153 +1983,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-287",
-      "headline": "Neogen Chemicals Ltd (542665): The Exchange has received the disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Cadamba Solutions Pvt Ltd",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/232037EC_42FA_4C68_8CB7_E182F3662CA5_120739.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:37:48Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Disclosure of substantial share acquisition indicates a change in ownership structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Neogen Chemicals Ltd",
-          "ticker": "542665",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-281",
-      "headline": "APL Apollo Tubes Limited: APL Apollo Tubes Limited has informed the Exchange regarding a press release dated January 01, 2027, titled \"Q3FY27 Performance\".",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/APLAPOLLO_01012027115303_Stock_Exchange_Release_Q3.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:24:56Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "APL Apollo Tubes Limited released Q3FY27 performance data.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "APL Apollo Tubes Limited released Q3FY27 performance data.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "APL Apollo Tubes Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-283",
-      "headline": "Gujarat State Investments Limited: Confirmation of Redemption/Payment of Interest and Principal",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/content/debt/WDM/GSILHK06_01012027114906_Interestpayment31122026.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T06:19:14Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Gujarat State Investments Limited confirmed payment of interest and principal on debt.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Gujarat State Investments Limited confirmed payment of interest and principal on debt.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gujarat State Investments Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
