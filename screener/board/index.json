@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T02:19:04Z",
+  "generated_at": "2027-01-01T02:31:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-093",
+      "headline": "Meta to pay Texas $150 million over Cambridge Analytica scandal",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/americas/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal-1.500802142",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:59:42Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Meta has agreed to pay a $150 million settlement to the state of Texas regarding the Cambridge Analytica data privacy scandal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meta has agreed to pay a $150 million settlement to the state of Texas regarding the Cambridge Analytica data privacy scandal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": "META",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-068",
       "headline": "SpiceJet delays overdue June-quarter results amid funding crisis",
@@ -1264,6 +1313,65 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-089",
+      "headline": "Ambuja Cements announces record dates for ACC, Orient Cement merger - What shareholders need to know",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/ambuja-cements-share-price-record-date-for-orient-cement-acc-merger-announced-details-shareholders-retail-eligibility-returns-20063790.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T02:19:30Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Ambuja Cements set record dates for the merger with ACC and Orient Cement, a procedural step in the ongoing consolidation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Ambuja Cements set record dates for the merger with ACC and Orient Cement, a procedural step in the ongoing consolidation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ambuja Cements",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "ACC",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Orient Cement",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-036",
       "headline": "U.S. Central Command Seizes $475 Million In Iranian Cryptocurrency",
       "headline_en": null,
@@ -1793,109 +1901,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-032",
-      "headline": "SCHEDULE 13D/A - Saadi Ryan H. (0002011728) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/2011728/000112329226001736/0001123292-26-001736-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2027-01-01T00:47:30Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "An amended 13D filing indicates a change in ownership status for the reporting person.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "An amended 13D filing indicates a change in ownership status for the reporting person.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tevogen Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-014",
-      "headline": "Warren Buffett Dumped Airline Stocks in 2020 but Berkshire Now Owns $5.4 Billion of Delta",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/31/warren-buffett-dumped-airline-stocks-in-2020-but-berkshire-now-owns-5-4-billion-of-delta/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:07:18Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Berkshire Hathaway's reported $5.4 billion stake in Delta Air Lines represents a significant capital allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Berkshire Hathaway's reported $5.4 billion stake in Delta Air Lines represents a significant capital allocation.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Delta Air Lines",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335527,78 +335532,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c9952efd7ccf",
-      "idea_version": "IDEAV-35b134109dafdf7b",
-      "idea_version_started_at": "2026-12-30T18:33:41Z",
-      "ticker": "CSNA3",
-      "company": "Companhia Siderúrgica Nacional",
-      "exchange": "BVMF",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is unlocking $1.2 billion in liquidity through the sale of its cement business to Huaxin Cement, which will significantly deleverage its balance sheet.",
-      "why_now": "The transaction details were reported on 2026-12-30, providing a clear catalyst for balance sheet improvement.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-68437e2dcd19"
-      ],
-      "primary_source_event_id": "EVT-68437e2dcd19",
-      "source_headlines": [
-        "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin"
-      ],
-      "source_headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T14:21:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T18:33:41Z",
-      "updated_at": "2026-12-30T18:33:41Z",
-      "decay_at": "2027-01-01T02:21:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -337229,6 +337162,78 @@
       "surfaced_at": "2026-12-30T02:13:34Z",
       "updated_at": "2026-12-30T02:13:34Z",
       "decay_at": "2026-12-31T13:59:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-c9952efd7ccf",
+      "idea_version": "IDEAV-35b134109dafdf7b",
+      "idea_version_started_at": "2026-12-30T18:33:41Z",
+      "ticker": "CSNA3",
+      "company": "Companhia Siderúrgica Nacional",
+      "exchange": "BVMF",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is unlocking $1.2 billion in liquidity through the sale of its cement business to Huaxin Cement, which will significantly deleverage its balance sheet.",
+      "why_now": "The transaction details were reported on 2026-12-30, providing a clear catalyst for balance sheet improvement.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-68437e2dcd19"
+      ],
+      "primary_source_event_id": "EVT-68437e2dcd19",
+      "source_headlines": [
+        "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin"
+      ],
+      "source_headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T14:21:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T18:33:41Z",
+      "updated_at": "2026-12-30T18:33:41Z",
+      "decay_at": "2027-01-01T02:21:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340406,14 +340411,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 497,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       },
       "short": {
         "total_count": 279,
@@ -340437,6 +340442,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c9952efd7ccf",
+        "idea_version": "IDEAV-35b134109dafdf7b",
+        "idea_version_started_at": "2026-12-30T18:33:41Z",
+        "ticker": "CSNA3",
+        "company": "Companhia Siderúrgica Nacional",
+        "exchange": "BVMF",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is unlocking $1.2 billion in liquidity through the sale of its cement business to Huaxin Cement, which will significantly deleverage its balance sheet.",
+        "why_now": "The transaction details were reported on 2026-12-30, providing a clear catalyst for balance sheet improvement.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-68437e2dcd19"
+        ],
+        "primary_source_event_id": "EVT-68437e2dcd19",
+        "source_headlines": [
+          "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin"
+        ],
+        "source_headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T14:21:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T18:33:41Z",
+        "updated_at": "2026-12-30T18:33:41Z",
+        "decay_at": "2027-01-01T02:21:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T02:21:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-52cfc7fb7402",
         "idea_version": "IDEAV-6ce235e3ce17df65",
@@ -372254,80 +372334,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-45575b696a7f",
-        "idea_version": "IDEAV-507d740f659c88cc",
-        "idea_version_started_at": "2026-12-17T04:13:19Z",
-        "ticker": "PHX",
-        "company": "Pharmx",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing a $3 million debt facility from Commonwealth Bank of Australia provides immediate liquidity and validates the company's creditworthiness, reducing near-term insolvency risk.",
-        "why_now": "The facility was disclosed in a price-sensitive ASX filing on 2026-12-17.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6a55740c9cc5"
-        ],
-        "primary_source_event_id": "EVT-6a55740c9cc5",
-        "source_headlines": [
-          "PHX: Pharmx secures $3 million debt facility from CBA [price-sensitive]"
-        ],
-        "source_headline": "PHX: Pharmx secures $3 million debt facility from CBA [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PHX?key=2924-03175954-2A1717554",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-17T03:40:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T04:13:19Z",
-        "updated_at": "2026-12-17T04:13:19Z",
-        "decay_at": "2026-12-18T15:40:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T03:58:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8b4dd8fff709",
         "idea_version": "IDEAV-b8a387bd207ba021",
         "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -377407,7 +377413,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3843,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -377426,9 +377432,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 389,
-    "news_picked_today": 90,
-    "news_dropped_today": 299
+    "news_seen_today": 416,
+    "news_picked_today": 95,
+    "news_dropped_today": 321
   },
   "book_momentum": {
     "live_count": 8,
