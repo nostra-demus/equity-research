@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:22:02Z",
+  "generated_at": "2027-01-01T10:32:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -890,6 +890,60 @@
         },
         {
           "name": "Bharat Heavy Electricals",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-451",
+      "headline": "JSW Energy Limited: Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company or GEPIL ) and JSW Energy Limited ( Resulting Company or Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027155617_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T10:26:35Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "JSW Energy and GE Power India have confirmed the effective date and record date for their scheme of arrangement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "JSW Energy and GE Power India have confirmed the effective date and record date for their scheme of arrangement.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW Energy Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "GE Power India Limited",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1930,55 +1984,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-192",
-      "headline": "BASF India Ltd (500042): Intimation of the Effective and Appointed date of the Scheme of Arrangement amongst BASF India Limited and BASF Agricultural Solutions India Limited and its shareholders in respect of the Demerger of Agricultural Solutions Business.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c17af62b-ba43-44b3-b1bc-923a0230afd3.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T05:02:35Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Formalization of a demerger scheme for the agricultural solutions business.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Formalization of a demerger scheme for the agricultural solutions business.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "strategic_review",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BASF India Ltd",
-          "ticker": "500042",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378378,9 +378383,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11555,
-    "news_picked_today": 750,
-    "news_dropped_today": 7350
+    "news_seen_today": 11604,
+    "news_picked_today": 765,
+    "news_dropped_today": 7384
   },
   "book_momentum": {
     "live_count": 8,
