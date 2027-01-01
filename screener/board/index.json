@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:00:31Z",
+  "generated_at": "2027-01-01T02:02:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-052",
@@ -332478,27 +332478,27 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-0ac5d784c64f",
-      "idea_version": "IDEAV-13732c5df9af71c2",
-      "idea_version_started_at": "2026-12-31T04:16:29Z",
-      "ticker": "TSLA",
-      "company": "Tesla, Inc.",
-      "exchange": "NASDAQ",
+      "idea_id": "IDEA-fbaf750de821",
+      "idea_version": "IDEAV-7a4acdef0836c8a6",
+      "idea_version_started_at": "2027-01-01T02:00:57Z",
+      "ticker": "STLA",
+      "company": "Stellantis",
+      "exchange": "NYSE",
       "direction": "short",
       "pair_with": null,
-      "reason": "Tesla is a prominent Chinese car manufacturer that will be directly impacted by the US ban on Chinese cars.",
-      "why_now": "The legislation banning Chinese cars from the US market was signed into law, effective immediately.",
-      "conviction": 55,
+      "reason": "New tariffs on Canadian vehicles and parts will increase costs and reduce sales for automakers with significant Canadian production.",
+      "why_now": "President Trump announced plans to raise tariffs to 35% on Canadian cars and auto parts, effective immediately.",
+      "conviction": 70,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 76,
+      "trade_score": 74,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 20,
+        "impact": 21,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 10,
+        "corroboration": 7,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
@@ -332517,36 +332517,32 @@
         "evidenceIds": []
       },
       "priced_in": "room",
-      "thesis_type": "policy_conditional",
+      "thesis_type": "macro_conditional",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-462f58d3df05",
-        "EVT-5ceb98ca8167",
-        "EVT-10fb2d129fc7",
-        "EVT-f0ca07da7fde"
+        "EVT-599f9decbb9f",
+        "EVT-9bcdbfae80de"
       ],
-      "primary_source_event_id": "EVT-462f58d3df05",
+      "primary_source_event_id": "EVT-599f9decbb9f",
       "source_headlines": [
-        "Trump imposes 15% tariff on refined copper imports from January 2027",
-        "Trump signs legislation to ban Chinese cars through at least 2042",
-        "Trump signs legislation banning Chinese cars from US market through 2042",
-        "Trump Signs Bill Banning Chinese Cars From US, Reuters Says"
+        "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+        "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
       ],
-      "source_headline": "Trump imposes 15% tariff on refined copper imports from January 2027",
-      "source_url": "https://www.thehindubusinessline.com/markets/commodities/trump-imposes-15-tariff-on-refined-copper-imports-from-january-2027/article71875215.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-31T03:59:17Z",
+      "source_headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+      "source_url": "https://timesofindia.indiatimes.com/business/international-business/trump-raises-tariffs-on-canadian-cars-and-auto-parts-to-35-escalating-trade-war-carney-reacts/articleshow/137213542.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T01:19:33Z",
       "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/TSLA_2026-07-25",
-        "latest_decision": "Short Candidate",
-        "data_pool_present": true
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
       },
-      "surfaced_at": "2026-12-31T04:16:29Z",
-      "updated_at": "2026-12-31T04:16:29Z",
-      "decay_at": "2027-01-01T15:59:17Z",
+      "surfaced_at": "2027-01-01T02:00:57Z",
+      "updated_at": "2027-01-01T02:00:57Z",
+      "decay_at": "2027-01-02T13:19:33Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333821,6 +333817,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0ac5d784c64f",
+      "idea_version": "IDEAV-4cf399db06ebad7d",
+      "idea_version_started_at": "2027-01-01T02:00:57Z",
+      "ticker": "TSLA",
+      "company": "Tesla",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Increased tariffs on battery components from China will raise production costs for electric vehicle manufacturers.",
+      "why_now": "China has imposed a 15% tariff on copper imports, a key component in EV batteries, impacting Tesla's supply chain.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f256e70ff5c5"
+      ],
+      "primary_source_event_id": "EVT-f256e70ff5c5",
+      "source_headlines": [
+        "China just handed Tesla a battery problem"
+      ],
+      "source_headline": "China just handed Tesla a battery problem",
+      "source_url": "https://www.thestreet.com/automotive/china-just-handed-tesla-a-battery-problem",
+      "source_name": "TheStreet",
+      "materiality_max": 87,
+      "newest_source_at": "2027-01-01T01:07:00Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/TSLA_2026-07-25",
+        "latest_decision": "Short Candidate",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-31T04:16:29Z",
+      "updated_at": "2027-01-01T02:00:57Z",
+      "decay_at": "2027-01-02T13:07:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-aef165ca8deb981e",
       "idea_version_started_at": "2026-12-31T04:16:29Z",
@@ -333885,6 +333951,76 @@
       "surfaced_at": "2026-12-31T04:16:29Z",
       "updated_at": "2026-12-31T04:16:29Z",
       "decay_at": "2027-01-01T15:21:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-aad7fd245829",
+      "idea_version": "IDEAV-339fa332b4907916",
+      "idea_version_started_at": "2027-01-01T02:00:57Z",
+      "ticker": "BYDDY",
+      "company": "BYD Electronic",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The arrest of an executive director creates uncertainty and potential disruption for the company's management and operations.",
+      "why_now": "An executive director has been held in criminal custody, with the matter unrelated to the company's core operations.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 61,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1ef6f492cc3"
+      ],
+      "primary_source_event_id": "EVT-f1ef6f492cc3",
+      "source_headlines": [
+        "BYD Electronic says executive director held in criminal custody, matter unrelated to operations"
+      ],
+      "source_headline": "BYD Electronic says executive director held in criminal custody, matter unrelated to operations",
+      "source_url": "https://cnevpost.com/2027/01/01/byd-electronic-executive-director-held-in-criminal-custody/?ref=rss",
+      "source_name": "CnEVPost",
+      "materiality_max": 87,
+      "newest_source_at": "2027-01-01T01:02:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T02:00:57Z",
+      "updated_at": "2027-01-01T02:00:57Z",
+      "decay_at": "2027-01-02T13:02:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -377283,8 +377419,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3841,
-    "live_count": 53,
+    "surfaced_total": 3843,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
