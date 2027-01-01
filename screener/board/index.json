@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T02:02:23Z",
+  "generated_at": "2027-01-01T02:14:49Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-068",
+      "headline": "SpiceJet delays overdue June-quarter results amid funding crisis",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/earnings/spicejet-delays-overdue-june-quarter-results-amid-funding-crisis/articleshow/137213754.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:52:32Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Delaying financial results amid a funding crisis indicates severe operational and liquidity distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Delaying financial results amid a funding crisis indicates severe operational and liquidity distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-052",
       "headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
@@ -41,55 +90,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-028",
-      "headline": "SpiceJet delays overdue June-quarter results amid funding crisis",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/companies/spicejet-delays-overdue-june-quarter-results-amid-funding-crisis-4274014",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:18:07Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "SpiceJet is delaying its June-quarter financial results, signaling potential financial distress or accounting issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is delaying its June-quarter financial results, signaling potential financial distress or accounting issues.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -577,6 +577,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-086",
+      "headline": "Leapmotor delivers record 118,848 cars in December, topping 100,000 for sixth straight month",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2027/01/01/leapmotor-deliveries-dec-2026/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T02:04:20Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Leapmotor reported record deliveries of 118,848 cars in December, indicating strong operational growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Leapmotor reported record deliveries of 118,848 cars in December, indicating strong operational growth.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leapmotor",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-053",
       "headline": "Tata Trusts seeks clarity on RBI's 'beneficiary' definition in proposed NBFC rules: Sources",
       "headline_en": null,
@@ -818,6 +867,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-079",
+      "headline": "Cupid shares in focus after 48% fall in two sessions, Q3 business update optimism",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/cupid-share-price-two-day-sell-off-48-percent-fall-q3-biz-update-reaction-aditya-halwasiya-stake-returns-20063800.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:57:52Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Cupid shares are in focus following a 48% decline and subsequent optimism regarding a Q3 business update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Cupid shares are in focus following a 48% decline and subsequent optimism regarding a Q3 business update.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1387,6 +1485,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-080",
+      "headline": "Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping Minister Sonowal",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/transportation/shipping-/-transport/two-indian-seafarers-missing-after-liberia-flagged-oil-tanker-attacked-near-strait-of-hormuz-shipping-minister-sonowal/articleshow/137213746.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:49:34Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "An attack on an oil tanker near the Strait of Hormuz poses a significant risk to global shipping and energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "An attack on an oil tanker near the Strait of Hormuz poses a significant risk to global shipping and energy supply chains.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-051",
       "headline": "Oil surges 7% as Trump weighs resuming Iran strikes",
       "headline_en": null,
@@ -1466,6 +1607,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-085",
+      "headline": "Tanker reports explosion off Oman's Sohar, UKMTO says",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/world/west-asia/tanker-reports-explosion-off-omans-sohar-ukmto-says-4274031",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T01:37:54Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "An explosion on a tanker near a major shipping route represents a potential supply shock and geopolitical risk to energy and maritime logistics.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "An explosion on a tanker near a major shipping route represents a potential supply shock and geopolitical risk to energy and maritime logistics.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -1712,202 +1896,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-007",
-      "headline": "Beyond phishing: what the Maybank Singapore cyberattack reveals about banking risks",
-      "headline_en": null,
-      "url": "https://www.scmp.com/week-asia/economics/article/3379948/beyond-phishing-what-maybank-singapore-cyberattack-reveals-about-banking-risks",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:00:16Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A cyberattack on Maybank Singapore highlights operational and cybersecurity risks in the banking sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "A cyberattack on Maybank Singapore highlights operational and cybersecurity risks in the banking sector.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maybank",
-          "ticker": null,
-          "listing_country": "MY"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-038",
-      "headline": "Canadian telcos continue to use Huawei equipment as government deadline for removal nears",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-telcos-huawei-equipment-bell-telus-industry-canada/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:42:54Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Canadian telecommunications companies face ongoing operational and regulatory risks regarding the mandated removal of Huawei equipment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Canadian telecommunications companies face ongoing operational and regulatory risks regarding the mandated removal of Huawei equipment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Huawei",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-024",
-      "headline": "Tech Mahindra to Hire More Freshers in FY27, says Richard Lobo",
-      "headline_en": null,
-      "url": "https://www.outlookbusiness.com/corporate/tech-mahindra-to-hire-more-freshers-in-fy27-says-richard-lobo",
-      "source_name": "Outlook Business",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T00:32:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Tech Mahindra's plan to increase hiring suggests positive growth expectations for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Tech Mahindra's plan to increase hiring suggests positive growth expectations for the company.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 30,
-      "rank_factors": {
-        "materiality": 30,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tech Mahindra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-031",
-      "headline": "Jonjua Overseas Ltd (542446): Press Release regarding grant of US Copyright is attached.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/325755f1-e0c1-4be6-9bed-469280f71efd.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T00:47:30Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Jonjua Overseas Ltd received a US copyright, which is a minor operational development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Jonjua Overseas Ltd received a US copyright, which is a minor operational development.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jonjua Overseas Ltd",
-          "ticker": "542446",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335681,77 +335669,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cbfede11282d",
-      "idea_version": "IDEAV-397524da35d85a3b",
-      "idea_version_started_at": "2026-12-30T18:33:41Z",
-      "ticker": "01919",
-      "company": "COSCO Shipping Holdings",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is expanding its fleet capacity with an order for twelve 6,000 TEU-class container vessels, signaling management's confidence in long-term shipping demand and potential for future revenue growth.",
-      "why_now": "The announcement was filed on 2026-12-30, making the capital expenditure commitment live news.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0ee76afea175"
-      ],
-      "primary_source_event_id": "EVT-0ee76afea175",
-      "source_headlines": [
-        "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS"
-      ],
-      "source_headline": "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001681.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T14:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T18:33:41Z",
-      "updated_at": "2026-12-30T18:33:41Z",
-      "decay_at": "2027-01-01T02:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -337312,6 +337229,77 @@
       "surfaced_at": "2026-12-30T02:13:34Z",
       "updated_at": "2026-12-30T02:13:34Z",
       "decay_at": "2026-12-31T13:59:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-cbfede11282d",
+      "idea_version": "IDEAV-397524da35d85a3b",
+      "idea_version_started_at": "2026-12-30T18:33:41Z",
+      "ticker": "01919",
+      "company": "COSCO Shipping Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is expanding its fleet capacity with an order for twelve 6,000 TEU-class container vessels, signaling management's confidence in long-term shipping demand and potential for future revenue growth.",
+      "why_now": "The announcement was filed on 2026-12-30, making the capital expenditure commitment live news.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0ee76afea175"
+      ],
+      "primary_source_event_id": "EVT-0ee76afea175",
+      "source_headlines": [
+        "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS"
+      ],
+      "source_headline": "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001681.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T14:05:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T18:33:41Z",
+      "updated_at": "2026-12-30T18:33:41Z",
+      "decay_at": "2027-01-01T02:05:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340418,14 +340406,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       },
       "short": {
         "total_count": 279,
@@ -340449,6 +340437,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cbfede11282d",
+        "idea_version": "IDEAV-397524da35d85a3b",
+        "idea_version_started_at": "2026-12-30T18:33:41Z",
+        "ticker": "01919",
+        "company": "COSCO Shipping Holdings",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is expanding its fleet capacity with an order for twelve 6,000 TEU-class container vessels, signaling management's confidence in long-term shipping demand and potential for future revenue growth.",
+        "why_now": "The announcement was filed on 2026-12-30, making the capital expenditure commitment live news.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0ee76afea175"
+        ],
+        "primary_source_event_id": "EVT-0ee76afea175",
+        "source_headlines": [
+          "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS"
+        ],
+        "source_headline": "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001681.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T14:05:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-30T18:33:41Z",
+        "updated_at": "2026-12-30T18:33:41Z",
+        "decay_at": "2027-01-01T02:05:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T02:05:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4845e9b52f26",
         "idea_version": "IDEAV-2d67f04d56ebe225",
@@ -372342,80 +372404,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7ce80b338414",
-        "idea_version": "IDEAV-19d8532c5559d48f",
-        "idea_version_started_at": "2026-12-17T03:57:24Z",
-        "ticker": "SKS",
-        "company": "SKS Technologies Group",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing a $100 million data center contract provides immediate revenue backlog growth and validates the company's expansion into high-demand infrastructure.",
-        "why_now": "The contract was announced via exchange filing on 2026-12-17.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f67ab9078b9f"
-        ],
-        "primary_source_event_id": "EVT-f67ab9078b9f",
-        "source_headlines": [
-          "SKS: SKS Announces $100M Data Centre Early Works Contract [price-sensitive]"
-        ],
-        "source_headline": "SKS: SKS Announces $100M Data Centre Early Works Contract [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SKS?key=2924-03175909-3A709252",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 99,
-        "newest_source_at": "2026-12-17T02:10:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-17T03:57:24Z",
-        "updated_at": "2026-12-17T03:57:24Z",
-        "decay_at": "2026-12-18T14:10:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-20T02:21:52Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-df7fd101fc49",
         "idea_version": "IDEAV-6711828670494489",
         "idea_version_started_at": "2026-12-17T02:02:11Z",
@@ -377420,7 +377408,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3843,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -377439,9 +377427,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 327,
-    "news_picked_today": 65,
-    "news_dropped_today": 262
+    "news_seen_today": 384,
+    "news_picked_today": 88,
+    "news_dropped_today": 296
   },
   "book_momentum": {
     "live_count": 8,
