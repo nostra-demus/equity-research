@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:57:52Z",
+  "generated_at": "2027-01-01T12:12:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -92,6 +92,55 @@
           "name": "Moneyboxx Finance Limited",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-496",
+      "headline": "Bridgepoint eyes take-private of London-listed EKF Diagnostics",
+      "headline_en": null,
+      "url": "https://news.sky.com/story/bridgepoint-eyes-take-private-of-london-listed-ekf-diagnostics-13629063",
+      "source_name": "Sky News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T11:19:00Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Bridgepoint is exploring a take-private acquisition of EKF Diagnostics, which is a material event for the target company's shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bridgepoint is exploring a take-private acquisition of EKF Diagnostics, which is a material event for the target company's shareholders.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EKF Diagnostics",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "small",
@@ -1438,6 +1487,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-494",
+      "headline": "ASML gets $7 billion cushion as Congress targets China sales",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/technology/asml-sk-hynix-order-congress-china",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T12:07:00Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "ASML secured a $7 billion financial cushion amid US-led export restrictions to China.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "ASML secured a $7 billion financial cushion amid US-led export restrictions to China.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ASML",
+          "ticker": null,
+          "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-144",
       "headline": "$475 million in Iran-linked cryptocurrency seized, funds used to compensate attack victims: US",
       "headline_en": null,
@@ -1879,104 +1977,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-488",
-      "headline": "LIC Housing Finance Limited: LIC Housing Finance Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_946_WebXMLFile_20270101_170550841.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T11:35:52Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "LIC Housing Finance reported receiving orders or enforcement actions, which may imply regulatory or legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "LIC Housing Finance reported receiving orders or enforcement actions, which may imply regulatory or legal risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LIC Housing Finance Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-463",
-      "headline": "Canara Bank: Canara Bank has informed the Exchange regarding 'Provisional Business Figures of the Bank for the period ended 31.12.2026'.",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/CANBK_01012027164700_LettertoSE.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T11:17:17Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Canara Bank released provisional business figures for the period ended December 31, 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Canara Bank released provisional business figures for the period ended December 31, 2026.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Canara Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378444,9 +378444,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11944,
-    "news_picked_today": 856,
-    "news_dropped_today": 7633
+    "news_seen_today": 12005,
+    "news_picked_today": 865,
+    "news_dropped_today": 7685
   },
   "book_momentum": {
     "live_count": 8,
