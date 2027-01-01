@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:41:40Z",
+  "generated_at": "2027-01-01T01:43:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-052",
@@ -332546,6 +332546,148 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-40819af81f1f",
+      "idea_version": "IDEAV-0449032c941133bb",
+      "idea_version_started_at": "2027-01-01T01:42:06Z",
+      "ticker": "F",
+      "company": "Ford Motor Company",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Ford relies heavily on integrated Canadian manufacturing operations, making it highly vulnerable to a 35% tariff on cross-border automotive goods.",
+      "why_now": "The tariff announcement on January 1, 2027, forces an immediate re-evaluation of the company's North American cost structure.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-599f9decbb9f",
+        "EVT-9bcdbfae80de"
+      ],
+      "primary_source_event_id": "EVT-599f9decbb9f",
+      "source_headlines": [
+        "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+        "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
+      ],
+      "source_headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+      "source_url": "https://timesofindia.indiatimes.com/business/international-business/trump-raises-tariffs-on-canadian-cars-and-auto-parts-to-35-escalating-trade-war-carney-reacts/articleshow/137213542.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T01:19:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:42:06Z",
+      "updated_at": "2027-01-01T01:42:06Z",
+      "decay_at": "2027-01-02T13:19:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-7880bfd6f22e",
+      "idea_version": "IDEAV-ece7c1d1e6189909",
+      "idea_version_started_at": "2027-01-01T01:42:06Z",
+      "ticker": "GM",
+      "company": "General Motors",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 35% tariff on Canadian-manufactured vehicles and parts significantly increases production costs for North American automakers with heavy cross-border supply chains.",
+      "why_now": "The policy was announced on January 1, 2027, creating immediate uncertainty for automotive margins and supply chain logistics.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-599f9decbb9f",
+        "EVT-9bcdbfae80de"
+      ],
+      "primary_source_event_id": "EVT-599f9decbb9f",
+      "source_headlines": [
+        "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+        "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
+      ],
+      "source_headline": "Trump raises tariffs on Canadian cars and auto parts to 35%, escalating trade war",
+      "source_url": "https://timesofindia.indiatimes.com/business/international-business/trump-raises-tariffs-on-canadian-cars-and-auto-parts-to-35-escalating-trade-war-carney-reacts/articleshow/137213542.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-01T01:19:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-01T01:42:06Z",
+      "updated_at": "2027-01-01T01:42:06Z",
+      "decay_at": "2027-01-02T13:19:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-f8a69ff055df",
       "idea_version": "IDEAV-d01904667762013e",
       "idea_version_started_at": "2026-12-31T04:41:56Z",
@@ -337033,76 +337175,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-e7da8e109977",
-      "idea_version": "IDEAV-3963d386257349d6",
-      "idea_version_started_at": "2026-12-29T02:31:14Z",
-      "ticker": "PPTA",
-      "company": "Perpetua Resources Corp.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing an equipment agreement for the Stibnite Gold Project de-risks key infrastructure procurement and advances development timelines toward production.",
-      "why_now": "The agreement was formalized and reported on December 29, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 59,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-38f0fca12680"
-      ],
-      "primary_source_event_id": "EVT-38f0fca12680",
-      "source_headlines": [
-        "Perpetua Resources Corp. Enters Into Equipment Agreement for Stibnite Gold Project"
-      ],
-      "source_headline": "Perpetua Resources Corp. Enters Into Equipment Agreement for Stibnite Gold Project",
-      "source_url": "https://www.nasdaq.com/articles/perpetua-resources-corp-enters-equipment-agreement-stibnite-gold-project",
-      "source_name": "Nasdaq",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-29T01:28:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T02:31:14Z",
-      "updated_at": "2026-12-29T02:31:14Z",
-      "decay_at": "2026-12-30T13:28:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-4845e9b52f26",
       "idea_version": "IDEAV-2d67f04d56ebe225",
       "idea_version_started_at": "2026-12-30T11:37:53Z",
@@ -339544,78 +339616,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ea02bd32e8ae",
-      "idea_version": "IDEAV-f00c3f4213ab8b7b",
-      "idea_version_started_at": "2026-12-29T02:31:14Z",
-      "ticker": "BANDHANBNK",
-      "company": "Bandhan Bank Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Bandhan Bank has reported a cyber data breach, expanding a systematic cyber breach issue among Indian lenders that brings elevated regulatory scrutiny and potential financial damages.",
-      "why_now": "The breach disclosure occurred on December 29, 2026, as part of a widening multi-lender incident.",
-      "conviction": 58,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-23dd42196505"
-      ],
-      "primary_source_event_id": "EVT-23dd42196505",
-      "source_headlines": [
-        "Bandhan Bank Reports Cyber Incident, Takes Number Of Affected Indian Lenders To Nine; Jeevansathi, Zwayam Flag Data Breach"
-      ],
-      "source_headline": "Bandhan Bank Reports Cyber Incident, Takes Number Of Affected Indian Lenders To Nine; Jeevansathi, Zwayam Flag Data Breach",
-      "source_url": "https://www.ndtvprofit.com/business/bandhan-bank-reports-cyber-incident-takes-number-of-affected-indian-lenders-to-nine-info-edges-jeevansathi-zwayam-report-data-breach-12524064#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 91,
-      "newest_source_at": "2026-12-29T01:22:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T02:31:14Z",
-      "updated_at": "2026-12-29T02:31:14Z",
-      "decay_at": "2026-12-30T13:22:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-714ea553d035",
       "idea_version": "IDEAV-a066be821de66948",
       "idea_version_started_at": "2026-12-30T02:49:54Z",
@@ -340263,78 +340263,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-a03514da97e9",
-      "idea_version": "IDEAV-5ad6f69ae286b73b",
-      "idea_version_started_at": "2026-12-29T02:31:14Z",
-      "ticker": "AZAD",
-      "company": "Azad Engineering Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Shares worth ₹3,147 crore are being released from post-IPO lock-in, creating substantial potential secondary supply overhang on the market.",
-      "why_now": "The lock-in expiration is effective immediately as reported on December 29, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-65bea155e3d3"
-      ],
-      "primary_source_event_id": "EVT-65bea155e3d3",
-      "source_headlines": [
-        "Azad Engineering shares worth ₹3,147 crore free up for trade as lock-in period ends"
-      ],
-      "source_headline": "Azad Engineering shares worth ₹3,147 crore free up for trade as lock-in period ends",
-      "source_url": "https://www.cnbctv18.com/market/azad-engineering-share-price-shareholder-lock-in-ends-today-3147-crore-returns-from-ipo-shareholding-20061795.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-29T01:27:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T02:31:14Z",
-      "updated_at": "2026-12-29T02:31:14Z",
-      "decay_at": "2026-12-30T13:27:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -340347,33 +340275,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 553,
     "shown_count": 497,
-    "hidden_count": 59,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       },
       "short": {
-        "total_count": 281,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 29
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3231,
-      "oldest_retained_at": "2026-12-12T13:08:40Z",
+      "evicted_count": 3234,
+      "oldest_retained_at": "2026-12-12T13:28:37Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2007,
-          "oldest_retained_at": "2026-12-17T16:48:42Z"
+          "evicted_count": 2008,
+          "oldest_retained_at": "2026-12-17T16:58:27Z"
         },
         "short": {
-          "evicted_count": 1228,
-          "oldest_retained_at": "2026-12-12T13:08:40Z"
+          "evicted_count": 1230,
+          "oldest_retained_at": "2026-12-12T13:28:37Z"
         }
       }
     },
@@ -344621,8 +344549,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T13:28:51Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T01:42:26Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -344696,8 +344624,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T13:27:08Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T01:42:26Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -344771,8 +344699,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-30T13:22:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-01T01:42:26Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -377348,8 +377276,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3839,
-    "live_count": 51,
+    "surfaced_total": 3841,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
