@@ -222,6 +222,12 @@ def main():
         print("  [XX] full.md Step 10B.1 BH call is missing or does NOT gate on `_live_date`")
     else:
         print("  [ok] full.md Step 10B.1 BH call gates on `_live_date`")
+    # Static guard: the live BY call (one strict net-debt figure per run), same rationale as BH.
+    if not re.search(r"eval_by_net_debt_anchor\(\s*_live_date\s*,", block):
+        bad += 1
+        print("  [XX] full.md Step 10B.1 BY call is missing or does NOT gate on `_live_date`")
+    else:
+        print("  [ok] full.md Step 10B.1 BY call gates on `_live_date`")
     # Static guard: the live BI call (§27 FX-conversion consistency) must also gate on _live_date — a rerun
     # regenerates the module reports and thesis it reads, exactly as AJ/BH.
     if not re.search(r"eval_bi_fx_conversion_consistency\(\s*_live_date\s*,", block):
@@ -384,6 +390,36 @@ def main():
             else:
                 bad += 1
                 print(f"  [XX] {name}: expected {verdict} with {diagnostics!r} / note {note!r}. Got:\n{output}")
+        # BY wiring: the gate reads both modules' own 01 reports and the sidecar. The landing date is moved back
+        # so the wiring is proven before the date arrives; `eval.py selftest` pins the date itself.
+        early = os.path.join(tmp, "step10b1_by.py")
+        needle = "import headline_checks as hc\n"
+        assert block.count(needle) == 1, "the hc import moved — update this test"
+        with open(early, "w", encoding="utf-8") as f:
+            f.write(block.replace(needle, needle + "hc.BY_DATE = '2026-01-01'\n"))
+        for index, (name, solvency, verdict, diagnostic) in enumerate([
+            ("strict net debt is the solvency module's broad figure", "9,861", "PROVISIONAL", "BROAD figure"),
+            ("one strict net debt", "9,340", "PASS", ""),
+        ]):
+            sandbox = os.path.join(tmp, f"by{index}", "sandbox")
+            os.makedirs(sandbox, exist_ok=True)
+            run_root = os.path.join(sandbox, "analyses", f"TEST_{PRE_CUTOFF_DATE}")
+            write_fixture(run_root, THESIS_WITH_DAT)
+            path = os.path.join(run_root, "valuation", "valuation_summary.json")
+            with open(path, encoding="utf-8") as f:
+                sidecar = json.load(f)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({**sidecar, "net_debt": 9340.0, "net_debt_basis": "strict"}, f)
+            os.makedirs(os.path.join(run_root, "balance-sheet-survival"))
+            with open(os.path.join(run_root, "balance-sheet-survival", "01_capital-structure-and-leverage.md"),
+                      "w", encoding="utf-8") as f:
+                f.write(f"| Metric | Value |\n|---|---:|\n| **Net debt (strict, §15)** | **{solvency}** |\n"
+                        "| **Net debt (broad, incl. investments)** | **9,340** |\n")
+            output = run_block(early, run_root, sandbox)
+            gates = [line for line in output.splitlines() if line.startswith("GATE:")]
+            ok = len(gates) == 1 and gates[0].startswith(f"GATE: {verdict} — ") and diagnostic in gates[0]
+            bad += not ok
+            print(f"  [{'ok' if ok else 'XX'}] check BY live, {name} -> {verdict}" + ("" if ok else f". Got:\n{output}"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
