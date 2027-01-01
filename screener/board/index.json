@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:22:30Z",
+  "generated_at": "2027-01-01T09:26:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-397",
@@ -95,6 +95,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-441",
+      "headline": "Kuwait’s Zain Group launches Syria operations with $800m investment plan",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/economy/2027/01/01/kuwaits-zain-group-launches-syria-operations-with-800m-investment-plan/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T09:20:20Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Zain Group announced a major $800 million investment plan to launch operations in Syria.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Zain Group announced a major $800 million investment plan to launch operations in Syria.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zain Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-439",
+      "headline": "Adani bets ₹2.5 lakh cr on nuclear power, $100 bn on AI data centres in five-sector push",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/adani-bets-25-lakh-cr-on-nuclear-power-100-bn-on-ai-data-centres-in-five-sector-push/article71879652.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T09:16:53Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Adani Group announced a massive ₹2.5 lakh crore investment in nuclear power and $100 billion in AI data centers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Group announced a massive ₹2.5 lakh crore investment in nuclear power and $100 billion in AI data centers.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1867,93 +1965,6 @@
         "regulatory"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-277",
-      "headline": "Beijing vows 'countermeasures' after US bans Chinese car sales",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/americas/beijing-vows-countermeasures-after-us-bans-chinese-car-sales-1.500802219",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T05:45:05Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Beijing vows countermeasures after US bans Chinese car sales, indicating trade friction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Beijing vows countermeasures after US bans Chinese car sales, indicating trade friction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-206",
-      "headline": "Beijing vows retaliation after Trump signs law banning Chinese cars from US market",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/auto/beijing-vows-retaliation-after-trump-signs-law-banning-chinese-cars-from-us-market-20063936.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T04:59:47Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The US government has enacted a law banning Chinese cars, which creates a significant trade barrier and risks retaliatory measures from Beijing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US government has enacted a law banning Chinese cars, which creates a significant trade barrier and risks retaliatory measures from Beijing.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -378353,9 +378364,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11257,
-    "news_picked_today": 643,
-    "news_dropped_today": 7159
+    "news_seen_today": 11334,
+    "news_picked_today": 673,
+    "news_dropped_today": 7206
   },
   "book_momentum": {
     "live_count": 8,
