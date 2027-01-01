@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-01T05:02:21Z",
+  "generated_at": "2027-01-01T05:13:29Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270101-188",
+      "headline": "Moneyboxx Finance Limited: Moneyboxx Finance Limited has informed the Exchange regarding a press release dated January 01, 2027, titled \"Moneyboxx Finance Raises ₹168.6 Crore in December 2026; Secures Additional Debt Term Sheets of ₹150 Crore\".",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/MONEYBOXX_01012027103250_Press_Release_Signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T05:03:11Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Moneyboxx Finance raised 168.6 crore in capital and secured additional debt term sheets of 150 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Moneyboxx Finance raised 168.6 crore in capital and secured additional debt term sheets of 150 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Moneyboxx Finance Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270101-170",
       "headline": "China court declares Evergrande’s main property unit bankrupt",
@@ -394,6 +443,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-190",
+      "headline": "Sudarshan Chemical Industries Ltd (506655): Completion of Acquisition by a Step-Down Subsidiary of the Company",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d6d2f8d7-7fee-4532-95f4-cbd960833855.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T05:03:49Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Completion of an acquisition by a subsidiary, indicating inorganic growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Completion of an acquisition by a subsidiary, indicating inorganic growth.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sudarshan Chemical Industries Ltd",
+          "ticker": "506655",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-144",
       "headline": "$475 million in Iran-linked cryptocurrency seized, funds used to compensate attack victims: US",
       "headline_en": null,
@@ -595,6 +693,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-192",
+      "headline": "BASF India Ltd (500042): Intimation of the Effective and Appointed date of the Scheme of Arrangement amongst BASF India Limited and BASF Agricultural Solutions India Limited and its shareholders in respect of the Demerger of Agricultural Solutions Business.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c17af62b-ba43-44b3-b1bc-923a0230afd3.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T05:02:35Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Formalization of a demerger scheme for the agricultural solutions business.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Formalization of a demerger scheme for the agricultural solutions business.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BASF India Ltd",
+          "ticker": "500042",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-099",
       "headline": "L&T Technology Services Limited: L&T Technology Services Limited (\"LTTS\") has secured a USD 68.62 million five-year agreement with a global enterprise software leader. Intimation in this regard is attached.",
       "headline_en": null,
@@ -639,6 +786,50 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-206",
+      "headline": "Beijing vows retaliation after Trump signs law banning Chinese cars from US market",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/auto/beijing-vows-retaliation-after-trump-signs-law-banning-chinese-cars-from-us-market-20063936.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T04:59:47Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "The US government has enacted a law banning Chinese cars, which creates a significant trade barrier and risks retaliatory measures from Beijing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The US government has enacted a law banning Chinese cars, which creates a significant trade barrier and risks retaliatory measures from Beijing.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1744,203 +1935,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-086",
-      "headline": "Leapmotor delivers record 118,848 cars in December, topping 100,000 for sixth straight month",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2027/01/01/leapmotor-deliveries-dec-2026/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T02:04:20Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Leapmotor reported record deliveries of 118,848 cars in December, indicating strong operational growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Leapmotor reported record deliveries of 118,848 cars in December, indicating strong operational growth.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Leapmotor",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-053",
-      "headline": "Tata Trusts seeks clarity on RBI's 'beneficiary' definition in proposed NBFC rules: Sources",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/tata-trusts-rbi-draft-nbfc-norms-shareholding-control-beneficiary-definition-trustee-approval-tata-sons-20063798.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:35:36Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Tata Trusts is seeking regulatory clarification on NBFC rules, which could impact the operational structure and compliance requirements for their financial entities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Tata Trusts is seeking regulatory clarification on NBFC rules, which could impact the operational structure and compliance requirements for their financial entities.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Trusts",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-060",
-      "headline": "Why JetBlue Stock Dived by Almost 14% Today",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/why-jetblue-stock-dived-almost-14-today",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:30:35Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "JetBlue experienced a significant 14% single-day stock decline, indicating a material market reaction to company-specific news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "JetBlue experienced a significant 14% single-day stock decline, indicating a material market reaction to company-specific news.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JetBlue Airways",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-048",
-      "headline": "China just handed Tesla a battery problem",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/automotive/china-just-handed-tesla-a-battery-problem",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:07:00Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Tesla faces potential operational and supply chain headwinds due to new regulatory or battery-related issues in China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Tesla faces potential operational and supply chain headwinds due to new regulatory or battery-related issues in China.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
