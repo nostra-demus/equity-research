@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:30:46Z",
+  "generated_at": "2027-01-01T18:34:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -1811,6 +1811,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-549",
+      "headline": "Iran plans regional meeting as fears rise of new US military strikes",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T17:36:34Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Rising geopolitical tensions and potential military strikes in the Middle East represent a significant risk to global markets and energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Rising geopolitical tensions and potential military strikes in the Middle East represent a significant risk to global markets and energy supply chains.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-531",
       "headline": "Trump weighs fresh strikes on Iran as Tehran warns of retaliation: What is driving the decision?",
       "headline_en": null,
@@ -1935,56 +1978,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-241",
-      "headline": "Petronet LNG falls 3% as force majeure continues; uncertainty over Qatar gas supplies persists",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/petronet-lng-share-price-falls-force-majeure-qatarenergy-gas-supply-uncertainty-impact-20063946.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T05:27:34Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A continuing force majeure on Qatar gas supply is a live LNG supply shock for Petronet LNG, and the stock fell 3% on the uncertainty; no volume figure is given.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A continuing force majeure on Qatar gas supply is a live LNG supply shock for Petronet LNG, and the stock fell 3% on the uncertainty; no volume figure is given.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 13,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Petronet LNG Ltd",
-          "ticker": "PETRONET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378524,9 +378517,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13356,
-    "news_picked_today": 1192,
-    "news_dropped_today": 8702
+    "news_seen_today": 13369,
+    "news_picked_today": 1194,
+    "news_dropped_today": 8713
   },
   "book_momentum": {
     "live_count": 8,
