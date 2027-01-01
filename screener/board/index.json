@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:50:27Z",
+  "generated_at": "2027-01-01T08:00:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-188",
@@ -890,6 +890,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-372",
+      "headline": "Kalahridhaan Trendz Limited: Re-Constitution of CoC under Regulation 13(2)(C) of IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/KALAHRIDHAAN_01012027131324_CoC_Re-Constitution_Signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-01T07:43:45Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Kalahridhaan Trendz Limited is undergoing an insolvency resolution process, which is a material distress event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Kalahridhaan Trendz Limited is undergoing an insolvency resolution process, which is a material distress event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kalahridhaan Trendz Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-246",
       "headline": "BASF India Limited: BASF INDIA LIMITED has informed the Exchange regarding De-merger",
       "headline_en": null,
@@ -1440,6 +1489,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270101-390",
+      "headline": "Trump signs into law 15-year ban on imports of Chinese vehicles",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T07:56:11Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "A 15-year ban on Chinese vehicle imports into the US represents a major trade barrier and supply chain disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A 15-year ban on Chinese vehicle imports into the US represents a major trade barrier and supply chain disruption.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270101-275",
       "headline": "China vows countermeasures over US law banning Chinese cars",
       "headline_en": null,
@@ -1830,105 +1922,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-337",
-      "headline": "Yes Bank Limited: YES BANK LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_2304_WebXMLFile_20270101_123627099.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T07:06:28Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "Yes Bank disclosed a regulatory or court action or order against itself (Reg 30, para 20), but the headline names neither the authority nor any fine or amount.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Yes Bank disclosed a regulatory or court action or order against itself (Reg 30, para 20), but the headline names neither the authority nor any fine or amount.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank Limited",
-          "ticker": "YESBANK",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-320",
-      "headline": "Bhageria Industries Ltd (530803): We are pleased to inform you that the Company has Successfully commissioned the expand capacity and commenced commercial production of H-Acid capacity expansion at Boisar Tarapur Plant.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1be7aa8e-0b97-49c7-93ff-426271951bac.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-01T07:03:07Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "The company says its expanded H-Acid capacity at the Boisar Tarapur plant is commissioned and in commercial production; the headline gives no capacity figure or cost.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "The company says its expanded H-Acid capacity at the Boisar Tarapur plant is commissioned and in commercial production; the headline gives no capacity figure or cost.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bhageria Industries Ltd",
-          "ticker": "530803",
-          "listing_country": "IN"
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -332997,76 +332990,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-021cb7d43110",
-      "idea_version": "IDEAV-432ffc7476e85dd6",
-      "idea_version_started_at": "2026-12-30T20:35:38Z",
-      "ticker": "MU",
-      "company": "Micron Technology",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "SK hynix's $7 billion investment in ASML equipment accelerates the competitive gap in AI memory (HBM), forcing Micron into a high-cost capex race to maintain market share.",
-      "why_now": "The massive scale of the SK hynix/ASML deal announced today signals a significant shift in the competitive landscape for AI-grade memory.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "sector_cycle",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dbecbc7c295e"
-      ],
-      "primary_source_event_id": "EVT-dbecbc7c295e",
-      "source_headlines": [
-        "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies"
-      ],
-      "source_headline": "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies",
-      "source_url": "https://www.nasdaq.com/articles/sk-hynixs-7-billion-asml-deal-raises-stakes-micron-ai-memory-race-intensifies",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T19:59:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-30T20:35:38Z",
-      "decay_at": "2027-01-01T07:59:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-8b1545da16e5",
       "idea_version": "IDEAV-643d3013ff9e5134",
       "idea_version_started_at": "2026-12-31T04:16:29Z",
@@ -337642,6 +337565,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-021cb7d43110",
+      "idea_version": "IDEAV-432ffc7476e85dd6",
+      "idea_version_started_at": "2026-12-30T20:35:38Z",
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "SK hynix's $7 billion investment in ASML equipment accelerates the competitive gap in AI memory (HBM), forcing Micron into a high-cost capex race to maintain market share.",
+      "why_now": "The massive scale of the SK hynix/ASML deal announced today signals a significant shift in the competitive landscape for AI-grade memory.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dbecbc7c295e"
+      ],
+      "primary_source_event_id": "EVT-dbecbc7c295e",
+      "source_headlines": [
+        "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies"
+      ],
+      "source_headline": "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies",
+      "source_url": "https://www.nasdaq.com/articles/sk-hynixs-7-billion-asml-deal-raises-stakes-micron-ai-memory-race-intensifies",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T19:59:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-30T20:35:38Z",
+      "decay_at": "2027-01-01T07:59:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-7be5a1652401",
       "idea_version": "IDEAV-ef302088dc473db7",
       "idea_version_started_at": "2026-12-29T12:50:10Z",
@@ -341087,9 +341080,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 497,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -341097,9 +341090,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -341118,6 +341111,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-021cb7d43110",
+        "idea_version": "IDEAV-432ffc7476e85dd6",
+        "idea_version_started_at": "2026-12-30T20:35:38Z",
+        "ticker": "MU",
+        "company": "Micron Technology",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "SK hynix's $7 billion investment in ASML equipment accelerates the competitive gap in AI memory (HBM), forcing Micron into a high-cost capex race to maintain market share.",
+        "why_now": "The massive scale of the SK hynix/ASML deal announced today signals a significant shift in the competitive landscape for AI-grade memory.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "sector_cycle",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dbecbc7c295e"
+        ],
+        "primary_source_event_id": "EVT-dbecbc7c295e",
+        "source_headlines": [
+          "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies"
+        ],
+        "source_headline": "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies",
+        "source_url": "https://www.nasdaq.com/articles/sk-hynixs-7-billion-asml-deal-raises-stakes-micron-ai-memory-race-intensifies",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-30T19:59:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T01:37:30Z",
+        "updated_at": "2026-12-30T20:35:38Z",
+        "decay_at": "2027-01-01T07:59:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-01T07:59:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-694e8421ae74",
         "idea_version": "IDEAV-5b890621a2b13403",
@@ -378012,85 +378078,12 @@
         "archived_at": "2026-12-16T05:37:53Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-7880bfd6f22e",
-        "idea_version": "IDEAV-70d57f856b37a24e",
-        "idea_version_started_at": "2026-12-13T01:40:13Z",
-        "ticker": "GM",
-        "company": "General Motors",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "China has summoned GM and other automakers to express opposition to a US bill banning Chinese vehicles, signaling potential retaliatory regulatory pressure or market access restrictions in a critical region.",
-        "why_now": "The summoning of executives follows the US bill and coincides with the G20 summit on December 13, 2026, creating an immediate geopolitical overhang.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-01cf4c92c730"
-        ],
-        "primary_source_event_id": "EVT-01cf4c92c730",
-        "source_headlines": [
-          "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20"
-        ],
-        "source_headline": "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20",
-        "source_url": "https://www.livemint.com/news/world/china-opposes-us-bill-to-ban-chinese-vehicles-through-at-least-2042-summons-gm-other-automakers-xi-in-miami-for-g20-11797123901164.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T01:29:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T01:40:13Z",
-        "updated_at": "2026-12-13T01:40:13Z",
-        "decay_at": "2026-12-14T13:29:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T02:02:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3858,
-    "live_count": 65,
+    "live_count": 64,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
