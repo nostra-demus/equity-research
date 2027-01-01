@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:37:54Z",
+  "generated_at": "2027-01-01T15:46:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20270101-509",
@@ -200,6 +200,55 @@
           "name": "OpenAI",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270101-529",
+      "headline": "Stellantis Is Selling Its Entire Stake In An Indiana Battery Venture For $812 Million",
+      "headline_en": null,
+      "url": "https://www.carscoops.com/2361617/stellantis-selling-joint-venture-stake-battery-factory/",
+      "source_name": "Carscoops",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T15:24:42Z",
+      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
+      "prelim_note": "Stellantis is divesting its stake in a battery venture for a quantified $812 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Stellantis is divesting its stake in a battery venture for a quantified $812 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -1926,66 +1975,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270101-050",
-      "headline": "Trump Plans 35% Tariff on Canadian Vehicles and Parts",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/trump-plans-35-tariff-on-canadian-vehicles-and-parts-12536780#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T01:01:01Z",
-      "sweep_file": "screener/inbox/2027-01-01_sweep.json",
-      "prelim_note": "A proposed 35% tariff on Canadian vehicles and parts represents a major trade barrier affecting the automotive supply chain.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A proposed 35% tariff on Canadian vehicles and parts represents a major trade barrier affecting the automotive supply chain.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "General Motors",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Ford Motor Company",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Stellantis",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378446,9 +378435,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12874,
-    "news_picked_today": 1076,
-    "news_dropped_today": 8336
+    "news_seen_today": 12896,
+    "news_picked_today": 1084,
+    "news_dropped_today": 8350
   },
   "book_momentum": {
     "live_count": 8,
