@@ -51,9 +51,9 @@ const swarms = listSwarms(true)
 check('the screener manifest declares the themes board, resolved to repo-relative paths', () => {
   const s = swarms.find((x) => x.id === 'screener')
   assert.ok(s, 'screener SWARM.md not discovered')
-  assert.deepEqual(s!.themeBoard, { path: 'screener/themes/board.json', sources: 'frameworks/screener/theme_sources.json', command: 'themes', screen: 'screener/themes/screen_map.json' })
+  assert.deepEqual(s!.themeBoard, { path: 'screener/themes/board.json', sources: 'frameworks/screener/theme_sources.json', command: 'themes', screen: 'screener/themes/screen_map.json', impact: 'screener/themes/impact_map.json' })
   assert.equal(themeBoardRefreshCommand(s!), '/screener:themes')
-  for (const rel of [s!.themeBoard!.sources!, 'frameworks/screener/screen_map.schema.json', 'frameworks/screener/theme_board.schema.json', 'frameworks/screener/THEME_BOARD.md', '.claude/commands/screener/themes.md']) {
+  for (const rel of [s!.themeBoard!.sources!, s!.themeBoard!.impact!, 'frameworks/screener/screen_map.schema.json', 'frameworks/screener/impact_map.schema.json', 'frameworks/screener/theme_board.schema.json', 'frameworks/screener/THEME_BOARD.md', '.claude/commands/screener/themes.md']) {
     assert.ok(fs.existsSync(path.join(repoRoot, rel)), `${rel} is declared or referenced but missing`)
   }
 })
@@ -102,6 +102,9 @@ check('a theme_board block outside its narrow shape declares nothing', () => {
   write('tbscreen', 'theme_board:\n  path: tbscreen/board.json\n  screen: tbscreen/map.json\n')
   write('tbscreenaway', 'theme_board:\n  path: tbscreenaway/board.json\n  screen: analyses/map.json\n') // another store's root
   write('tbscreenmd', 'theme_board:\n  path: tbscreenmd/board.json\n  screen: tbscreenmd/map.md\n')
+  write('tbimpact', 'theme_board:\n  path: tbimpact/board.json\n  impact: tbimpact/rules.json\n')
+  write('tbimpactaway', 'theme_board:\n  path: tbimpactaway/board.json\n  impact: ../rules.json\n')
+  write('tbimpactmd', 'theme_board:\n  path: tbimpactmd/board.json\n  impact: tbimpactmd/rules.md\n')
   write('tbtitled', 'theme_board:\n  path: tbtitled/board.json\n  title: Weather themes\n  voices: weather offices\n')
   write('tblongtitle', `theme_board:\n  path: tblongtitle/board.json\n  title: ${'long '.repeat(20)}\n`)
 
@@ -119,6 +122,8 @@ check('a theme_board block outside its narrow shape declares nothing', () => {
   const by = (id: string) => { const s = out.find((x) => x.id === id); assert.ok(s, `tmp swarm ${id} not discovered: ${r.stdout}`); return s!.themeBoard }
   assert.deepEqual(by('tbscreen'), { path: 'tbscreen/board.json', screen: 'tbscreen/map.json' })
   for (const id of ['tbscreenaway', 'tbscreenmd']) assert.equal(by(id), null, `${id}: a company map outside the swarm's own data declares nothing`)
+  assert.deepEqual(by('tbimpact'), { path: 'tbimpact/board.json', impact: 'tbimpact/rules.json' })
+  for (const id of ['tbimpactaway', 'tbimpactmd']) assert.equal(by(id), null, `${id}: company rules outside the swarm's own data declare nothing`)
   assert.deepEqual(by('tbfull'), { path: 'tbfull/themes/board.json', sources: 'frameworks/tb/list.json', command: 'themes' })
   assert.deepEqual(by('tbminimal'), { path: 'tbminimal/board.json' }, 'path alone is a valid declaration')
   assert.deepEqual(by('tbtitled'), { path: 'tbtitled/board.json', title: 'Weather themes', voices: 'weather offices' })

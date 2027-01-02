@@ -8,6 +8,8 @@
  *     which listed companies sit in a sector is our reading, and a company a source does name is marked.
  */
 
+import type { ScreenImpact } from './theme-impact'
+
 export type ScreenSide = 'beneficiary' | 'harmed' | 'supplier'
 
 export interface ScreenGroup {
@@ -198,7 +200,9 @@ export type ThemeScreenRead =
       filings_end: string | null
       news: ScreenNewsRead
       /** The themes that say AI undercuts a kind of business, with the rows that say it. Behind every `ai_undercut`. */
-      undercut_by: { theme: string; rows: string[] }[] }
+      undercut_by: { theme: string; rows: string[] }[]
+      /** What the theme would do to the companies' own numbers. Absent from an older engine, and read with `readImpact` only. */
+      impact?: ScreenImpact }
   | { state: 'loading' }
   /** The first collection of the company numbers failed. The engine tries again by itself at `retry_at`. */
   | { state: 'unavailable'; retry_at: string | null }
