@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, agreementWords, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, countingNotes, factIsDue, foldedCount, glideBehavior, lookedAtRows, missedRefresh, readingOf, sourceGroups,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, agreementWords, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, countingNotes, dissentOf, dissentWeight, factIsDue, foldedCount, glideBehavior, lookedAtRows, minorityViews, missedRefresh, readingOf, sourceGroups,
   sourceNames, stanceLine, viewTags, viewsBySourceKind, voteWords,
 } from './themeDesk'
 import {
@@ -219,6 +219,37 @@ assert.equal(boardAgeDays('not a date'), null)
   assert.deepEqual(lookedAtRows({ sources: [{ name: 'A', checked: '2026-12-28', outcome: 'gated', reason: 'Asks first.' }, { name: 'B', url: 'https://b.test', checked: '2026-12-28', outcome: 'same_house', reason: 'Owned by A.' }] }), [
     { id: 'A', name: 'A', state: 'gated', reason: 'Asks first.', last_try: '2026-12-28' }, { id: 'B', name: 'B', url: 'https://b.test', state: 'not_used', reason: 'Owned by A.', last_try: '2026-12-28' },
   ])
+}
+
+// ---- what a few say, never shown as what most say ----
+{
+  const doc: ThemeDocument = { doc_id: 'd', title: 'd', url: 'https://example.test/x', published: '2026-12-01', retrieved: '2026-12-28', access: 'primary' }
+  const source = (source_id: string, kind: ThemeBoard['sources'][number]['kind'] = 'sell_side'): ThemeBoard['sources'][number] => ({ ...board.sources[0], source_id, name: source_id, kind, documents: [doc] })
+  const sources = [source('yes'), source('also'), source('no'), source('risky'), source('fund', 'venture_capital')]
+  const view = (source_id: string, stance: ThemeView['stance'], more: Partial<ThemeView> = {}): ThemeView => ({ source_id, doc_id: 'd', stance, claim: `${source_id} ${stance}`, ...more })
+  const themed = (views: ThemeView[]) => ({ ...board.themes[0], theme_id: 't', views })
+  const ids = (list: { source: { source_id: string }; views: { view: ThemeView }[] }[]) => list.map((e) => [e.source.source_id, ...e.views.map(({ view: v }) => v.claim)])
+
+  // One dissenter of three votes, with the words of the dissent alone; a venture firm's is told apart; a risk is no vote.
+  const views = [view('yes', 'supports'), view('also', 'supports'), view('no', 'supports', { claim: 'no, beside it' }), view('no', 'challenges'), view('risky', 'related', { said_as: 'risk' }), view('fund', 'challenges')]
+  const theme = themed(views); const tally = themeTally(theme, sources); const found = dissentOf(theme, sources)!
+  assert.deepEqual([ids(found.disagree), ids(found.notCounted), ids(found.risks)], [[['no', 'no challenges']], [['fund', 'fund challenges']], [['risky', 'risky related']]])
+  assert.equal(found.disagree.length, tally.challenges, 'as many as the label counts')
+  assert.equal(dissentWeight(tally), 'Minority view')
+  assert.equal(dissentOf(themed([view('yes', 'supports'), view('also', 'mixed')]), sources), null, 'nobody disagrees and no risk is named: nothing is shown')
+
+  // Where most disagree it is no minority, and the board-wide list leaves it out. The risk in it stays.
+  const against = themed([view('yes', 'supports'), view('no', 'challenges'), view('also', 'challenges'), view('risky', 'related', { said_as: 'risk' })])
+  assert.equal(dissentWeight(themeTally(against, sources)), 'More than agree'); assert.equal(dissentWeight({ supports: 2, challenges: 2 }), 'As many as agree')
+  const all = (themes: ThemeBoard['themes'], claims: { claim: string; sources: string[] }[] = []) => {
+    const at = { themes, sources, watch: { sources: [], retired: [], claims: claims.map((c) => ({ ...c, first_seen: '2026-12-28', checked: '2026-12-28', missing: 'One house says it.' })) } }
+    return minorityViews(at, new Map(themes.map((t) => [t.theme_id, themeTally(t, sources)])))
+  }
+  assert.deepEqual(all([against])!.themes.map(({ dissent }) => [ids(dissent.disagree), ids(dissent.risks)]), [[[], [['risky', 'risky related']]]])
+  assert.equal(all([themed([view('yes', 'supports'), view('no', 'challenges'), view('also', 'challenges')])]), null)
+  // A claim of one or two houses is their own warning. With three it is a theme in the making, listed under the sources.
+  assert.deepEqual(all([], [{ claim: 'one', sources: ['a'] }, { claim: 'two', sources: ['a', 'b'] }, { claim: 'three', sources: ['a', 'b', 'c'] }])!.claims.map((c) => c.claim), ['one', 'two'])
+  assert.equal(all([]), null)
 }
 
 console.log('themeDesk: ok')

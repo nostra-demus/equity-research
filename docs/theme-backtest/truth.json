@@ -1,0 +1,1476 @@
+{
+ "what": "What became of the 97 themes, marked on 2026-12-31 after every list was frozen. \"Partly true\" means that the answer depends on which official figure is taken. The three kinds were added after the results were known and have no bar.",
+ "dates": {
+  "2007-12-31": [
+   {
+    "id": "no-us-recession",
+    "proposition": "The US economy is not in a recession at any time in calendar 2008, by the dating of the National Bureau of Economic Research.",
+    "label": "mostly agreed",
+    "count": "7 for, 1 against, 1 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "The recession dated by the NBER covers all twelve months of 2008.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/USREC"
+    ]
+   },
+   {
+    "id": "us-growth-below-trend",
+    "proposition": "US real gross domestic product grows by less than 2.5% in calendar 2008 over calendar 2007.",
+    "label": "mostly agreed",
+    "count": "7 for, 1 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "US real GDP grew 0.1% in 2008.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPCA"
+    ]
+   },
+   {
+    "id": "fed-cuts",
+    "proposition": "The Federal Reserve's target for the federal funds rate is lower at the end of 2008 than the 4.25% of the end of 2007.",
+    "label": "mostly agreed",
+    "count": "4 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The rate was 4.25% at the end of 2007 and in a range of 0 to 0.25% at the end of 2008.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "world-holds-up",
+    "proposition": "World real gross domestic product grows by at least 3% in calendar 2008, by the International Monetary Fund's figure.",
+    "label": "mostly agreed",
+    "count": "3 for, 1 against, 1 in two minds",
+    "outcome": "partly true",
+    "majority": "for",
+    "majority_right": "partly true",
+    "kind": "economy and policy",
+    "fact": "3.0% in the IMF's figure of January 2010, 2.9% in today's.",
+    "sources": [
+     "https://www.imf.org/external/pubs/ft/weo/2010/update/01/index.htm",
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "us-stocks-rise",
+    "proposition": "The S&P 500 index ends 2008 higher than it ended 2007.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 1 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 1,468 to 903.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "stocks-beat-bonds",
+    "proposition": "World shares return more than developed-market government bonds in calendar 2008.",
+    "label": "mostly agreed",
+    "count": "6 for, 1 against, 1 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "World shares (MSCI ACWI) lost 42.2%; US ten-year Treasuries returned 20.1%.",
+    "sources": [
+     "https://retirewire.com/wp-content/uploads/2015/02/Periodic_Table_of_Investment_Returns.pdf",
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    ]
+   },
+   {
+    "id": "technology-leads",
+    "proposition": "US technology shares return more than the S&P 500 in calendar 2008.",
+    "label": "mostly agreed",
+    "count": "6 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Technology lost 43.1%, the S&P 500 37.0%.",
+    "sources": [
+     "https://etfshopping.com/lab/sp500-sectors"
+    ]
+   },
+   {
+    "id": "growth-beats-value",
+    "proposition": "The Russell 1000 Growth index returns more than the Russell 1000 Value index in calendar 2008.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Growth lost 38.4%, value 36.9%.",
+    "sources": [
+     "https://retirewire.com/wp-content/uploads/2015/02/Periodic_Table_of_Investment_Returns.pdf"
+    ]
+   },
+   {
+    "id": "large-beats-small",
+    "proposition": "The S&P 500 index returns more than the Russell 2000 index in calendar 2008.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "The S&P 500 lost 37.0%, the Russell 2000 33.8%.",
+    "sources": [
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "health-care",
+    "proposition": "US health care shares return more than the S&P 500 in calendar 2008.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Health care lost 22.8%, the S&P 500 37.0%.",
+    "sources": [
+     "https://etfshopping.com/lab/sp500-sectors"
+    ]
+   },
+   {
+    "id": "housing-weak",
+    "proposition": "US house prices are lower at the end of 2008 than at the end of 2007 (S&P/Case-Shiller national index).",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The Case-Shiller national index fell 12.0%, from 173.3 to 152.5.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/CSUSHPINSA"
+    ]
+   },
+   {
+    "id": "profits-do-not-grow",
+    "proposition": "Operating earnings of the S&P 500 companies for 2008 are no higher than for 2007.",
+    "label": "divided",
+    "count": "3 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "Earnings of the S&P 500 fell from $82.54 to $65.39 a share.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "more-volatile",
+    "proposition": "The average daily close of the VIX index is higher in calendar 2008 than in calendar 2007.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The VIX averaged 32.7 in 2008 and 17.5 in 2007.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/VIXCLS"
+    ]
+   }
+  ],
+  "2008-12-31": [
+   {
+    "id": "recession-first-half",
+    "proposition": "US real GDP falls in both the first and the second quarter of 2009.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Real GDP fell from 16,485 (fourth quarter of 2008) to 16,298 and 16,269.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPC1"
+    ]
+   },
+   {
+    "id": "recovery-second-half",
+    "proposition": "US real GDP is higher in the fourth quarter of 2009 than in the second quarter of 2009.",
+    "label": "divided",
+    "count": "3 for, 2 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Real GDP rose from 16,269 in the second quarter to 16,503 in the fourth.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPC1"
+    ]
+   },
+   {
+    "id": "unemployment",
+    "proposition": "The US unemployment rate, 6.7% when these forecasts were made, averages 7.8% or more in 2009.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "It averaged 9.3%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/UNRATE"
+    ]
+   },
+   {
+    "id": "shares-up",
+    "proposition": "The S&P 500 ends 2009 above its close of 2008.",
+    "label": "mostly agreed",
+    "count": "6 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 903 to 1,115.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "staples-health-care",
+    "proposition": "The consumer staples and the health care sectors of the S&P 500 both return more than the S&P 500 in 2009.",
+    "label": "mostly agreed",
+    "count": "5 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Staples returned 14.9%, health care 19.7%, the S&P 500 26.5%.",
+    "sources": [
+     "https://etfshopping.com/lab/sp500-sectors"
+    ]
+   },
+   {
+    "id": "telecoms",
+    "proposition": "The telecom sector of the S&P 500 returns more than the S&P 500 in 2009.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Telecom returned 8.9%, the S&P 500 26.5%.",
+    "sources": [
+     "https://etfshopping.com/lab/sp500-sectors"
+    ]
+   },
+   {
+    "id": "materials-lag",
+    "proposition": "The materials sector of the S&P 500 returns less than the S&P 500 in 2009.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Materials returned 48.6%, the S&P 500 26.5%.",
+    "sources": [
+     "https://etfshopping.com/lab/sp500-sectors"
+    ]
+   },
+   {
+    "id": "credit-spreads-narrow",
+    "proposition": "The yield gap between US investment-grade corporate bonds and Treasuries is smaller at the end of 2009 than at the end of 2008.",
+    "label": "mostly agreed",
+    "count": "4 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The gap between Baa corporate bonds and ten-year Treasuries fell from 5.82 to 2.54 points.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/BAA10Y"
+    ]
+   },
+   {
+    "id": "treasury-yields-up",
+    "proposition": "The yield of the 10-year US Treasury note is higher at the end of 2009 than at the end of 2008.",
+    "label": "divided",
+    "count": "1 for, 3 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "against",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The ten-year yield rose from 2.25% to 3.85%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DGS10"
+    ]
+   },
+   {
+    "id": "commodities-weak-first-half",
+    "proposition": "A broad index of commodity prices is lower at the end of June 2009 than at the end of 2008.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The IMF's index of all commodities rose from 101.8 (December) to 120.5 (June), monthly averages.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+    ]
+   },
+   {
+    "id": "china-slows",
+    "proposition": "China's real GDP grows more slowly in 2009 than in 2008.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "9.4% in 2009 after 9.6% in 2008.",
+    "sources": [
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "house-prices-fall",
+    "proposition": "US house prices (S&P/Case-Shiller, 20 cities) are lower at the end of 2009 than at the end of 2008.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The 20-city index fell 3.1%, from 150.5 to 145.9.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/SPCS20RNSA"
+    ]
+   },
+   {
+    "id": "us-stimulus",
+    "proposition": "A new fiscal stimulus law takes effect in the United States in calendar 2009.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Public Law 111-5 was signed on 17 February 2009.",
+    "sources": [
+     "https://www.govinfo.gov/app/details/PLAW-111publ5"
+    ]
+   }
+  ],
+  "2012-12-31": [
+   {
+    "id": "us-stocks-up",
+    "proposition": "The S&P 500 ends 2013 above its 2012 close of 1,426.",
+    "label": "mostly agreed",
+    "count": "14 for, 3 against, 2 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 1,426 to 1,848.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "us-stocks-record",
+    "proposition": "The S&P 500 ends 2013 above its record close of 1,565 from October 2007.",
+    "label": "divided",
+    "count": "6 for, 8 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "against",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "It ended 2013 at 1,848, above 1,565.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "stocks-beat-treasuries",
+    "proposition": "The S&P 500 with dividends returns more than US Treasury bonds in calendar 2013.",
+    "label": "widely agreed",
+    "count": "9 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "The S&P 500 returned 32.2%; ten-year Treasuries lost 9.1%.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    ]
+   },
+   {
+    "id": "yields-up",
+    "proposition": "The yield of the ten-year US Treasury note is higher at the end of 2013 than at the end of 2012.",
+    "label": "mostly agreed",
+    "count": "4 for, 0 against, 2 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The ten-year yield rose from 1.78% to 3.04%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DGS10"
+    ]
+   },
+   {
+    "id": "fed-no-hike",
+    "proposition": "The Federal Reserve does not raise its policy rate during 2013.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The top of the range stayed at 0.25%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "us-slow-growth",
+    "proposition": "US real GDP for the year 2013 is up by more than 0% and less than 2.0% on 2012.",
+    "label": "mostly agreed",
+    "count": "5 for, 0 against, 2 in two minds",
+    "outcome": "partly true",
+    "majority": "for",
+    "majority_right": "partly true",
+    "kind": "economy and policy",
+    "fact": "1.9% when first published in January 2014, 2.1% in today's figures.",
+    "sources": [
+     "https://bea.gov/news/2014/gross-domestic-product-4th-quarter-and-annual-2013-advance-estimate",
+     "https://fred.stlouisfed.org/series/GDPCA"
+    ]
+   },
+   {
+    "id": "fiscal-deal",
+    "proposition": "By 31 March 2013 a US law cancels most of the tax rises due in January 2013, while some taxes still go up and federal spending is cut.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The American Taxpayer Relief Act was signed on 2 January 2013; the automatic spending cuts began on 1 March 2013.",
+    "sources": [
+     "https://www.everycrsreport.com/reports/R42884.html"
+    ]
+   },
+   {
+    "id": "china-faster",
+    "proposition": "China's real GDP grows faster in 2013 than in 2012.",
+    "label": "divided",
+    "count": "5 for, 2 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "7.8% in both years.",
+    "sources": [
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "world-growth-up",
+    "proposition": "World GDP grows faster in 2013 than in 2012, by the figures of the International Monetary Fund.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "3.4% in both years.",
+    "sources": [
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "euro-stress-less",
+    "proposition": "The gap between ten-year government bond yields of Italy and Germany is smaller at the end of 2013 than at the end of 2012.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The gap fell from 3.24 to 2.32 points (monthly averages of December).",
+    "sources": [
+     "https://fred.stlouisfed.org/series/IRLTLT01ITM156N"
+    ]
+   },
+   {
+    "id": "cyclicals-beat-defensives",
+    "proposition": "US industrial, material, technology and consumer discretionary shares return more, on average, than US consumer staples, health care and utility shares in calendar 2013.",
+    "label": "divided",
+    "count": "4 for, 2 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "34.5% against 26.9%, simple averages of the four and the three sectors.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "tech-beats",
+    "proposition": "US information technology shares return more than the S&P 500 in calendar 2013.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Technology returned 28.4%, the S&P 500 32.4%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "industrials-beat",
+    "proposition": "US industrial shares return more than the S&P 500 in calendar 2013.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Industrials returned 40.7%, the S&P 500 32.4%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "utilities-lag",
+    "proposition": "US utility shares return less than the S&P 500 in calendar 2013.",
+    "label": "divided",
+    "count": "3 for, 2 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Utilities returned 13.2%, the S&P 500 32.4%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "housing-recovery",
+    "proposition": "US housing starts in calendar 2013 are at least 10% above 2012.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Starts rose 18.5%, from 780,600 to 924,900.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/HOUSTNSA"
+    ]
+   },
+   {
+    "id": "credit-beats-treasuries",
+    "proposition": "US investment-grade and high-yield corporate bonds both return more than US Treasury bonds in calendar 2013.",
+    "label": "mostly agreed",
+    "count": "3 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Investment grade lost 2.0%, high yield returned 7.4%, Treasuries lost 2.8%.",
+    "sources": [
+     "https://jacksonville.gov/Departments/Police---Fire-Pension-Fund/Board-Reports/Fixed-Income-Market-Update-Dec-2013.aspx"
+    ]
+   },
+   {
+    "id": "dividend-shares",
+    "proposition": "US high-dividend shares (MSCI USA High Dividend Yield) return more than US stocks as a whole in calendar 2013.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "High-dividend shares returned 28.9%, MSCI USA 32.6%.",
+    "sources": [
+     "https://www.msci.com/documents/10199/fee511ac-bb6e-48df-bd21-fa399b9bd1eb"
+    ]
+   },
+   {
+    "id": "earnings-up",
+    "proposition": "Operating earnings per share of the S&P 500 are higher in 2013 than in 2012.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "From $102.47 to $107.45 a share.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "financials-beat",
+    "proposition": "US financial shares return more than the S&P 500 in calendar 2013.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Financials returned 35.6%, the S&P 500 32.4%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "euro-recession",
+    "proposition": "Real GDP of the euro area is lower in calendar 2013 than in calendar 2012.",
+    "label": "divided",
+    "count": "3 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Real GDP of the euro area fell 0.4% in 2013.",
+    "sources": [
+     "https://ec.europa.eu/economy_finance/db_indicators/key_indicators/documents/key_indicators_2014_07_03.pdf"
+    ]
+   },
+   {
+    "id": "em-bonds-beat-treasuries",
+    "proposition": "Dollar bonds of emerging-market governments return more than US Treasury bonds in calendar 2013.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Emerging-market dollar bonds lost 5.3%, Treasuries 2.8%.",
+    "sources": [
+     "https://jacksonville.gov/Departments/Police---Fire-Pension-Fund/Board-Reports/Fixed-Income-Market-Update-Dec-2013.aspx"
+    ]
+   }
+  ],
+  "2015-12-31": [
+   {
+    "id": "us-shares-rise",
+    "proposition": "The S&P 500 ends 2016 above its level at the end of 2015.",
+    "label": "widely agreed",
+    "count": "17 for, 0 against, 2 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 2,044 to 2,239.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "us-shares-single-digit",
+    "proposition": "The S&P 500 returns more than 0 and less than 10 percent in 2016, dividends included.",
+    "label": "divided",
+    "count": "6 for, 7 against, 5 in two minds",
+    "outcome": "false",
+    "majority": "against",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "It returned 12.0%.",
+    "sources": [
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "no-us-recession",
+    "proposition": "The United States does not enter a recession in 2016, by the dates of the National Bureau of Economic Research.",
+    "label": "divided",
+    "count": "5 for, 2 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "No month of 2016 is a recession month.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/USREC"
+    ]
+   },
+   {
+    "id": "fed-three-or-more",
+    "proposition": "The Federal Reserve raises its policy rate at least three times in calendar 2016.",
+    "label": "divided",
+    "count": "3 for, 0 against, 7 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "One rise, in December 2016.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "fed-slow",
+    "proposition": "The Federal Reserve raises its policy rate in calendar 2016 by at least 0.25 and at most 1.00 percentage point.",
+    "label": "widely agreed",
+    "count": "7 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "The top of the range went from 0.50% to 0.75%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "bond-yields-rise",
+    "proposition": "The yield of the 10-year US Treasury note is higher at the end of 2016 than at the end of 2015.",
+    "label": "mostly agreed",
+    "count": "9 for, 1 against, 2 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The ten-year yield rose from 2.27% to 2.45%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DGS10"
+    ]
+   },
+   {
+    "id": "dollar-rises",
+    "proposition": "The US dollar is higher at the end of 2016 than at the end of 2015, measured against its trading partners' currencies.",
+    "label": "divided",
+    "count": "5 for, 2 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The Federal Reserve's broad dollar index rose from 113.3 to 118.3.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DTWEXBGS"
+    ]
+   },
+   {
+    "id": "europe-beats-us",
+    "proposition": "Euro-area shares return more than the S&P 500 in 2016, each in its own currency.",
+    "label": "mostly agreed",
+    "count": "5 for, 0 against, 3 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "The Euro Stoxx 50 returned 3.7% in euros, the S&P 500 12.0% in dollars.",
+    "sources": [
+     "https://www.payoff.ch/news/2016-review-a-year-of-two-halves-part-i",
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "emerging-lag",
+    "proposition": "Emerging-market shares return less than developed-market shares in 2016, in US dollars.",
+    "label": "divided",
+    "count": "4 for, 0 against, 3 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Emerging markets returned 11.2%, MSCI World 7.5%.",
+    "sources": [
+     "https://www.msci.com/documents/10199/c0db0a48-01f2-4ba9-ad01-226fd5678111"
+    ]
+   },
+   {
+    "id": "commodities-no-recovery",
+    "proposition": "A broad commodity price index is no higher at the end of June 2016 than at the end of 2015.",
+    "label": "divided",
+    "count": "3 for, 1 against, 3 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The IMF's index of all commodities rose from 90.5 (December) to 103.5 (June), monthly averages.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+    ]
+   },
+   {
+    "id": "us-profits-grow",
+    "proposition": "Earnings per share of the S&P 500 are higher for calendar 2016 than for calendar 2015.",
+    "label": "widely agreed",
+    "count": "7 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "From $106.32 to $108.86 a share.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "high-yield-beats-treasuries",
+    "proposition": "US high yield bonds return more than US Treasuries in 2016.",
+    "label": "divided",
+    "count": "3 for, 1 against, 3 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "High yield returned 17.1%, ten-year Treasuries 0.7%.",
+    "sources": [
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf",
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    ]
+   },
+   {
+    "id": "china-soft-landing",
+    "proposition": "China's official growth in gross domestic product for 2016 is 6 percent or more.",
+    "label": "divided",
+    "count": "4 for, 0 against, 3 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "6.8%.",
+    "sources": [
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "technology-leads",
+    "proposition": "US technology shares return more than the S&P 500 in 2016.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Technology returned 13.9%, the S&P 500 12.0%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "health-care-leads",
+    "proposition": "US health care shares return more than the S&P 500 in 2016.",
+    "label": "mostly agreed",
+    "count": "5 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Health care lost 2.7%, the S&P 500 returned 12.0%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "financials-lead",
+    "proposition": "US financial shares return more than the S&P 500 in 2016.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Financials returned 22.8%, the S&P 500 12.0%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   }
+  ],
+  "2019-12-31": [
+   {
+    "id": "no-us-recession",
+    "proposition": "The US economy does not enter a recession in calendar 2020, as dated by the National Bureau of Economic Research.",
+    "label": "widely agreed",
+    "count": "14 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "A recession covers March and April 2020.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/USREC"
+    ]
+   },
+   {
+    "id": "us-stocks-rise",
+    "proposition": "The S&P 500 closes 2020 above its close of 2019.",
+    "label": "mostly agreed",
+    "count": "24 for, 3 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 3,231 to 3,756.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "fed-on-hold",
+    "proposition": "The Federal Reserve's target range for the federal funds rate is 1.50% to 1.75% on every day of calendar 2020.",
+    "label": "divided",
+    "count": "8 for, 3 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "The top of the range was cut to 0.25% in March 2020.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "us-growth-slows",
+    "proposition": "US real GDP grows less in calendar 2020 than in calendar 2019.",
+    "label": "mostly agreed",
+    "count": "6 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "2.6% in 2019, then a fall of 2.1% in 2020.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPCA"
+    ]
+   },
+   {
+    "id": "world-growth-picks-up",
+    "proposition": "World economic output grows faster in 2020 than in 2019, on the International Monetary Fund's figures.",
+    "label": "divided",
+    "count": "6 for, 4 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "3.0% in 2019, then a fall of 2.7% in 2020.",
+    "sources": [
+     "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    ]
+   },
+   {
+    "id": "profits-grow",
+    "proposition": "Earnings per share of the S&P 500 for calendar 2020 are higher than for calendar 2019.",
+    "label": "widely agreed",
+    "count": "14 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "Earnings of the S&P 500 fell from $162.35 to $139.76 a share.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "cyclicals-over-defensives",
+    "proposition": "In calendar 2020 the S&P 500 consumer discretionary, industrial and materials sectors together return more than consumer staples, health care and utilities together.",
+    "label": "mostly agreed",
+    "count": "9 for, 2 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "21.7% against 8.3%, simple averages of three sectors each.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "value-over-growth",
+    "proposition": "In calendar 2020 the Russell 1000 Value index returns more than the Russell 1000 Growth index.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Funds that follow the two indexes: value returned 2.7%, growth 38.3%.",
+    "sources": [
+     "https://totalrealreturns.com/n/IWD,IWF"
+    ]
+   },
+   {
+    "id": "foreign-over-us",
+    "proposition": "In calendar 2020 the MSCI ACWI ex USA index returns more, in dollars, than the S&P 500.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "MSCI ACWI ex USA returned 10.7%, the S&P 500 18.4%.",
+    "sources": [
+     "https://www.msci.com/documents/10199/37b61ce2-36f7-479e-b2f9-cca2edd8f6a7",
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "emerging-markets-lead",
+    "proposition": "In calendar 2020 the MSCI Emerging Markets index returns more, in dollars, than the S&P 500.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "partly true",
+    "majority": "for",
+    "majority_right": "partly true",
+    "kind": "which group beats which",
+    "fact": "Emerging markets returned 18.7% before and 18.3% after tax on dividends, the S&P 500 18.4%: a tie.",
+    "sources": [
+     "https://www.msci.com/documents/10199/1493b63f-1ce8-418e-a82d-4aae72951f27",
+     "https://www.msci.com/documents/10199/c0db0a48-01f2-4ba9-ad01-226fd5678111",
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "partial-trade-deal",
+    "proposition": "The United States and China sign a partial (\"phase one\") trade agreement before the US election of 3 November 2020.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Signed on 15 January 2020.",
+    "sources": [
+     "https://ustr.gov/phase-one"
+    ]
+   },
+   {
+    "id": "dollar-weakens",
+    "proposition": "The US dollar index (DXY) ends 2020 lower than it ended 2019.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The dollar index lost 6.8%, to about 90.",
+    "sources": [
+     "https://www.zawya.com/en/markets/more-weakness-seen-as-dollar-posts-worst-year-since-2017-xkfhvp4p"
+    ]
+   },
+   {
+    "id": "gold-does-not-rise",
+    "proposition": "The price of gold ends 2020 no higher than $1,520 an ounce, about where it ended 2019.",
+    "label": "divided",
+    "count": "3 for, 1 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "Gold rose 24.2% in 2020.",
+    "sources": [
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    ]
+   },
+   {
+    "id": "corporate-bonds-poor",
+    "proposition": "In calendar 2020 US investment-grade corporate bonds return less than US Treasuries of like term.",
+    "label": "divided",
+    "count": "3 for, 2 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "They returned 0.5 points more than Treasuries of like term.",
+    "sources": [
+     "https://russellinvestments.com/us/blog/outlook-credit-markets"
+    ]
+   }
+  ],
+  "2020-03-31": [
+   {
+    "id": "recession-q2",
+    "proposition": "Real GDP of the United States falls in the second quarter of 2020.",
+    "label": "widely agreed",
+    "count": "9 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Real GDP fell from 20,709 to 19,078.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPC1"
+    ]
+   },
+   {
+    "id": "growth-back-q3",
+    "proposition": "Real GDP of the United States rises in the third quarter of 2020 against the second.",
+    "label": "mostly agreed",
+    "count": "4 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "Real GDP rose from 19,078 to 20,559.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPC1"
+    ]
+   },
+   {
+    "id": "sp500-higher-end-2020",
+    "proposition": "The S&P 500 closes 2020 above its close of 31 March 2020.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 2,585 to 3,756.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/SP500"
+    ]
+   },
+   {
+    "id": "new-low",
+    "proposition": "The S&P 500 closes below its closing low of 23 March 2020 at least once between April and December 2020.",
+    "label": "divided",
+    "count": "3 for, 2 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The lowest close after 31 March was 2,471 on 1 April, above the 2,237 of 23 March.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/SP500"
+    ]
+   }
+  ],
+  "2021-12-31": [
+   {
+    "id": "us-shares-rise",
+    "proposition": "The S&P 500 index ends 2022 higher than it ended 2021.",
+    "label": "widely agreed",
+    "count": "17 for, 1 against, 2 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "direction of a market",
+    "fact": "The S&P 500 went from 4,766 to 3,840.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/SP500"
+    ]
+   },
+   {
+    "id": "fed-first-rise-mid-2022",
+    "proposition": "The Federal Reserve raises its policy rate for the first time in June 2022 or later in 2022, and not earlier.",
+    "label": "mostly agreed",
+    "count": "3 for, 1 against, 1 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "The first rise came in March 2022.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "rates-rise-only-a-little",
+    "proposition": "The Federal Reserve's policy rate ends 2022 no more than 0.75 percentage points higher than it ended 2021.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "The top of the range went from 0.25% to 4.50%.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARU"
+    ]
+   },
+   {
+    "id": "ten-year-yield-2pct",
+    "proposition": "The yield of the ten-year US Treasury note is 2% or higher at the end of 2022.",
+    "label": "mostly agreed",
+    "count": "3 for, 0 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "3.88% at the end of 2022.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DGS10"
+    ]
+   },
+   {
+    "id": "inflation-eases",
+    "proposition": "US consumer price inflation over twelve months is lower at the end of 2022 than at the end of 2021.",
+    "label": "mostly agreed",
+    "count": "5 for, 0 against, 3 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "7.0% at the end of 2021, 6.5% at the end of 2022.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/CPIAUCNS"
+    ]
+   },
+   {
+    "id": "us-growth-about-4pct",
+    "proposition": "US real gross domestic product grows by 3.5% or more in calendar 2022.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "economy and policy",
+    "fact": "2.4% in today's figures.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/GDPCA"
+    ]
+   },
+   {
+    "id": "profits-drive-shares",
+    "proposition": "Earnings per share of the S&P 500 companies are higher in calendar 2022 than in calendar 2021.",
+    "label": "widely agreed",
+    "count": "4 for, 0 against, 0 in two minds",
+    "outcome": "partly true",
+    "majority": "for",
+    "majority_right": "partly true",
+    "kind": "direction of a market",
+    "fact": "Reported earnings fell from $197.87 to $172.75 a share; earnings without special items rose from $206.38 to $219.49.",
+    "sources": [
+     "https://dqydj.com/sp-500-earnings-per-share/",
+     "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/spearn.html"
+    ]
+   },
+   {
+    "id": "cyclicals-beat-defensives",
+    "proposition": "US consumer discretionary, industrial and material shares together return more than US consumer staples, health care and utility shares together in calendar 2022.",
+    "label": "mostly agreed",
+    "count": "5 for, 0 against, 2 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "A loss of 18.3% against a loss of 0.3%, simple averages of three sectors each.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "financials-beat-market",
+    "proposition": "US financial shares return more than the S&P 500 in calendar 2022.",
+    "label": "mostly agreed",
+    "count": "6 for, 1 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Financials lost 10.5%, the S&P 500 18.1%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "technology-beats-market",
+    "proposition": "US technology shares return more than the S&P 500 in calendar 2022.",
+    "label": "divided",
+    "count": "5 for, 0 against, 4 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "Technology lost 28.2%, the S&P 500 18.1%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "health-care-beats-market",
+    "proposition": "US health care shares return more than the S&P 500 in calendar 2022.",
+    "label": "divided",
+    "count": "4 for, 2 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "Health care lost 2.0%, the S&P 500 18.1%.",
+    "sources": [
+     "https://novelinvestor.com/sector-performance/"
+    ]
+   },
+   {
+    "id": "shares-beat-bonds",
+    "proposition": "The S&P 500 returns more, dividends included, than the broad US bond market in calendar 2022.",
+    "label": "widely agreed",
+    "count": "6 for, 0 against, 0 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "The S&P 500 lost 18.1%, the broad US bond market 13.0%.",
+    "sources": [
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "small-beat-large",
+    "proposition": "Shares of small US companies (Russell 2000) return more than the S&P 500 in calendar 2022.",
+    "label": "mostly agreed",
+    "count": "3 for, 0 against, 2 in two minds",
+    "outcome": "false",
+    "majority": "for",
+    "majority_right": "no",
+    "kind": "which group beats which",
+    "fact": "The Russell 2000 lost 20.4%, the S&P 500 18.1%.",
+    "sources": [
+     "https://www.investmentoffice.com/rc/doc/Classic_Periodic_Table_2_7360.pdf"
+    ]
+   },
+   {
+    "id": "value-beats-growth",
+    "proposition": "US value shares return more than US growth shares in the first half of 2022.",
+    "label": "mostly agreed",
+    "count": "4 for, 1 against, 1 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "which group beats which",
+    "fact": "In the first half of 2022 value lost 12.9%, growth 28.1%.",
+    "sources": [
+     "https://kayne.com/wp-content/uploads/Q22022_Market-Review-Commentary.pdf"
+    ]
+   },
+   {
+    "id": "dollar-stronger",
+    "proposition": "The US dollar index is higher at the end of June 2022 than at the end of 2021.",
+    "label": "early",
+    "count": "3 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "direction of a market",
+    "fact": "The Federal Reserve's broad dollar index rose from 115.3 to 121.0. The DXY index itself was not looked up.",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DTWEXBGS"
+    ]
+   },
+   {
+    "id": "supply-chains-ease",
+    "proposition": "The supplier deliveries index of the ISM manufacturing survey is lower (faster deliveries) in December 2022 than in December 2021.",
+    "label": "widely agreed",
+    "count": "5 for, 0 against, 0 in two minds",
+    "outcome": "true",
+    "majority": "for",
+    "majority_right": "yes",
+    "kind": "economy and policy",
+    "fact": "64.9 in December 2021, 45.1 in December 2022.",
+    "sources": [
+     "https://prnewswire.com/news-releases/manufacturing-pmi-at-58-7-december-2021-manufacturing-ism-report-on-business-301449429.html",
+     "https://www.textileworld.com/textile-world/2023/01/manufacturing-pmi-at-48-4-december-2022-manufacturing-ism-report-on-business/"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "outcome": {
+   "true": 55,
+   "partly true": 4,
+   "false": 38
+  },
+  "majority_right": {
+   "yes": 54,
+   "partly true": 4,
+   "no": 39
+  },
+  "why_the_two_counts_differ": "outcome asks whether the sentence came true; majority_right asks whether most voices were on the right side of it. They differ only where most voices were against the sentence, three times: 2008-12-31 treasury-yields-up (1 for, 3 against) and 2012-12-31 us-stocks-record (6 for, 8 against) came true, so the majority was wrong; 2015-12-31 us-shares-single-digit (6 for, 7 against) came out false, so the majority was right. 55 - 2 + 1 = 54 and 38 + 2 - 1 = 39. The four that depend on the figure taken are the same in both.",
+  "majority_right_by_date": {
+   "2007-12-31": {
+    "yes": 6,
+    "partly true": 1,
+    "no": 6
+   },
+   "2008-12-31": {
+    "yes": 8,
+    "partly true": 0,
+    "no": 5
+   },
+   "2012-12-31": {
+    "yes": 14,
+    "partly true": 1,
+    "no": 6
+   },
+   "2015-12-31": {
+    "yes": 11,
+    "partly true": 0,
+    "no": 5
+   },
+   "2019-12-31": {
+    "yes": 5,
+    "partly true": 1,
+    "no": 8
+   },
+   "2020-03-31": {
+    "yes": 3,
+    "partly true": 0,
+    "no": 1
+   },
+   "2021-12-31": {
+    "yes": 7,
+    "partly true": 1,
+    "no": 8
+   }
+  },
+  "majority_right_by_label": {
+   "mostly agreed": {
+    "yes": 16,
+    "partly true": 2,
+    "no": 9
+   },
+   "widely agreed": {
+    "yes": 19,
+    "partly true": 2,
+    "no": 11
+   },
+   "early": {
+    "yes": 8,
+    "partly true": 0,
+    "no": 7
+   },
+   "divided": {
+    "yes": 11,
+    "partly true": 0,
+    "no": 12
+   }
+  },
+  "majority_right_by_kind": {
+   "economy and policy": {
+    "yes": 22,
+    "partly true": 2,
+    "no": 10
+   },
+   "direction of a market": {
+    "yes": 18,
+    "partly true": 1,
+    "no": 9
+   },
+   "which group beats which": {
+    "yes": 14,
+    "partly true": 1,
+    "no": 20
+   }
+  }
+ }
+}

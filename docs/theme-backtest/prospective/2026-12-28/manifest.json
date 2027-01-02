@@ -1,0 +1,1946 @@
+{
+ "what": "How the investor themes board of 2026-12-28 will be scored. Written on 2026-12-31, before the first day it is about.",
+ "board": {
+  "file": "board.json",
+  "sha256": "133e5d21a221e33da43c766731883f2327281f9bbae86c8c61a2d1f480854c99",
+  "bytes": 328706,
+  "as_of": "2026-12-28",
+  "generated_at": "2026-12-28T16:45:55Z",
+  "horizon": "next 6 to 12 months (calendar 2027)",
+  "themes": 22,
+  "from": "screener/themes/board.json at commit 58375d50c8, the first board ever published (2026-12-28 18:30 UTC, PR 860). Copied byte for byte.",
+  "later_versions_not_scored": [
+   {
+    "commit": "5c04c10eea",
+    "published": "2026-12-29",
+    "why": "a sector for every company"
+   },
+   {
+    "commit": "77abfca72c",
+    "published": "2026-12-29",
+    "why": "the agreement label follows the balance of views"
+   },
+   {
+    "commit": "1ec382a89e",
+    "published": "2026-12-29",
+    "why": "hype cycle"
+   },
+   {
+    "commit": "64e68dd031",
+    "published": "2026-12-30",
+    "why": "hype cycle, more sources"
+   },
+   {
+    "commit": "ab60b7badd",
+    "published": "2026-12-30",
+    "why": "votes corrected against the sources"
+   },
+   {
+    "commit": "51c22c2ead",
+    "published": "2026-12-30",
+    "why": "each vote tied to one claim"
+   }
+  ]
+ },
+ "window": {
+  "start": "2026-12-31",
+  "first_look": "2027-06-30",
+  "end": "2027-12-31",
+  "read_not_before": {
+   "first_look": "2027-08-01",
+   "end": "2028-02-15"
+  },
+  "note": "The start is the last trading day of 2026. The figures come out weeks later, so nothing is read before those days."
+ },
+ "written_after_the_board": [
+  "The propositions. The first board had none. Those of 21 themes are the sentences of draft PR 923, written on 30 and 31 December 2026 by another thread, for a later board. That of the last theme was written for this file.",
+  "The measures, and which industries a row of the board stands for.",
+  "All before the first day of the window, and before anybody could see a result."
+ ],
+ "scoring": {
+  "program": "../score-board.mjs",
+  "data": "49 industry portfolios of the Ken French data library, total returns with dividends, value-weighted; the SEC’s lists for single prices; the sources named with each measure",
+  "industries": "PROTOCOL.md section 6, with a theme in the place of a voice: a row that gains is a vote for its industries, one that loses a vote against. An industry with at least 3 votes for, at least 3 in 5 for and fewer than 1 in 4 against is a likely winner, and the other way round a likely loser.",
+  "main": "Rows of both fits. Named beforehand as a second reading: only the rows that name a whole industry. The first counts, whatever the second shows.",
+  "counts_as": "Date number eight of the historical test: winners beat losers or not, and the share of random pairs beaten. One date proves nothing. The bar stays 5 of 7 with 75%, so with this date 6 of 8 with 75%.",
+  "by_theme": "For each theme its gaining industries less its losing ones, 12 months and 6 months. Shown, without a bar: the themes share industries and are not independent.",
+  "propositions": "True, partly true, false or cannot be told, by the measure alone. The majority was right when the sentence came true and more sources agreed than disagreed, or the other way round. Compared with the 54 of 97 of the historical test. A stand-in is counted apart.",
+  "how_hard": "Our own judgement of the bar, not measured.",
+  "answers": "Written into answers.json beside this file, with the value, the day it was read and the link. This file and board.json are never changed."
+ },
+ "missing": [
+  "The companies that the Screening panel showed. The panel was first published on 2026-12-30, works its list out on the live server each time, and saves none. The live app asks for a sign-in that this thread does not have, and it was not gone around. So no company list of 28 December exists, and none can be scored.",
+  "The companies that sources named on this board are in board.json. They are no screening result and get no score; if somebody follows them, it is price only and an anecdote.",
+  "Closing prices of 2026-12-31. They were not out when this was written and will be read from the public sources above.",
+  "Whether the pages behind the board said what the board says: the board of 30 December corrected some votes. This is the board as it was published, with its mistakes."
+ ],
+ "themes": [
+  {
+   "theme_id": "ai-must-prove-it-pays",
+   "title": "AI has to prove it pays: adopters over builders",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 18,
+    "in_two_minds": 5,
+    "disagree": 2
+   },
+   "proposition": "In 2027 investors ask AI companies for proof that the spending pays, in earnings, cash flow or returns.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Pharmaceuticals, biotechnology and health services",
+     "said_by": "the sources",
+     "industries": [
+      "Drugs",
+      "Hlth"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Industrial companies automating production",
+     "said_by": "the sources",
+     "industries": [
+      "Mach",
+      "ElcEq"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Banks and diversified financials",
+     "said_by": "the sources",
+     "industries": [
+      "Banks",
+      "Fin"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Application software that can charge for AI features",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Air freight and logistics",
+     "said_by": "the sources",
+     "industries": [
+      "Trans"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Semiconductors and AI hardware (relative to users)",
+     "said_by": "the sources",
+     "industries": [
+      "Chips",
+      "Hardw"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Companies whose product AI can copy cheaply",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Start-ups and software firms that sell finished work",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "The largest spenders on AI capacity",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    }
+   ]
+  },
+  {
+   "theme_id": "ai-buildout-continues",
+   "title": "The AI build-out keeps growing, but returns get uneven",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 17,
+    "in_two_minds": 9,
+    "disagree": 2
+   },
+   "proposition": "Spending on AI chips, data centres and networks is higher in 2027 than in 2026.",
+   "measure": {
+    "what": "Purchases of property and equipment of Amazon, Alphabet, Microsoft, Meta and Oracle together, from their 10-K and 10-Q",
+    "true_when": "The sum for calendar 2027 is higher than for calendar 2026",
+    "sources": [
+     "https://www.sec.gov/edgar/search/"
+    ],
+    "how_hard": "Low bar: such spending rises in most years. True says little, false says a lot",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Semiconductors: memory chips",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Chip manufacturing and chip-making equipment",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Communications equipment: optical networking",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Technology hardware in emerging markets",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Electrical equipment: cooling and heat management",
+     "said_by": "the sources",
+     "industries": [
+      "ElcEq"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Data-centre property trusts",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Chip makers exposed to data-centre orders",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "AI developers and renters of computing outside the largest four",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Speculative data-centre capacity without signed customers",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Custom AI chips designed for cloud companies",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Smaller AI cloud companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    }
+   ]
+  },
+  {
+   "theme_id": "ai-funded-by-debt",
+   "title": "The AI build-out is now funded with debt",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 10,
+    "in_two_minds": 2,
+    "disagree": 2
+   },
+   "proposition": "Debt pays for a larger share of AI spending in 2027 than it did in 2026.",
+   "measure": {
+    "what": "New long-term debt of the same five companies, from the cash flow statement, divided by purchases of property and equipment of Amazon, Alphabet, Microsoft, Meta and Oracle together, from their 10-K and 10-Q",
+    "true_when": "The share for calendar 2027 is higher than for calendar 2026",
+    "sources": [
+     "https://www.sec.gov/edgar/search/"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Investment banks that underwrite bonds",
+     "said_by": "our inference",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Private lenders and alternative asset managers",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Cloud companies with several ways to raise money",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Data-centre operators funded with debt and without long contracts",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Regulated utilities and other heavy regular bond issuers",
+     "said_by": "our inference",
+     "industries": [
+      "Util"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Highly indebted cable and telecom companies",
+     "said_by": "our inference",
+     "industries": [
+      "Telcm"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Lenders whose loans share one AI risk",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    }
+   ]
+  },
+  {
+   "theme_id": "power-is-the-bottleneck",
+   "title": "Power is the bottleneck: grids, electrical gear, copper",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 15,
+    "in_two_minds": 2,
+    "disagree": 1
+   },
+   "proposition": "A shortage of electricity, grid connections or electrical equipment limits data centres and factories in 2027.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Electric utilities and grid owners",
+     "said_by": "the sources",
+     "industries": [
+      "Util"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Electrical equipment",
+     "said_by": "the sources",
+     "industries": [
+      "ElcEq"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Copper miners",
+     "said_by": "the sources",
+     "industries": [
+      "Mines"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Critical minerals: rare earths, tungsten, antimony",
+     "said_by": "the sources",
+     "industries": [
+      "Mines"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Uranium producers",
+     "said_by": "the sources",
+     "industries": [
+      "Mines"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Gas pipelines and oilfield services that supply on-site power",
+     "said_by": "the sources",
+     "industries": [
+      "Oil"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Builders of grids and power plants in Asia",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Independent power producers",
+     "said_by": "the sources",
+     "industries": [
+      "Util"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Heavy electricity users: aluminium, steel, basic chemicals",
+     "said_by": "our inference",
+     "industries": [
+      "Steel",
+      "Chems"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Solar and battery-storage developers",
+     "said_by": "the sources",
+     "industries": [
+      "Util"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Liquefied natural gas exporters",
+     "said_by": "the sources",
+     "industries": [
+      "Oil"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Regulated utilities facing complaints about bills",
+     "said_by": "the sources",
+     "industries": [
+      "Util"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Data-centre developers without permits",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    }
+   ]
+  },
+  {
+   "theme_id": "rates-stay-high",
+   "title": "Rates stay high: central banks are raising them again",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 21,
+    "in_two_minds": 2,
+    "disagree": 4
+   },
+   "proposition": "The US policy rate ends 2027 no lower than today's 4.00% to 4.25%.",
+   "measure": {
+    "what": "Lower end of the Federal Reserve’s target range",
+    "true_when": "On 2027-12-31 it is 4.00% or more. First look: the same on 2027-06-30",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DFEDTARL"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Banks",
+     "said_by": "the sources",
+     "industries": [
+      "Banks"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Retail brokers",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Insurers",
+     "said_by": "our inference",
+     "industries": [
+      "Insur"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Listed property overall",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Homebuilding and construction-linked retail",
+     "said_by": "the sources",
+     "industries": [
+      "Cnstr"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Companies that sell to lower-income households",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Unprofitable growth companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Offices and housing",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Big-ticket consumer goods",
+     "said_by": "the sources",
+     "industries": [
+      "Autos"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "government-debt-strain",
+   "title": "Government debt strain: long bonds and the French election",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 13,
+    "in_two_minds": 3,
+    "disagree": 0
+   },
+   "proposition": "Worry about government debt pushes long-dated government bond yields higher in 2027.",
+   "measure": {
+    "what": "Yield of the 30-year US Treasury bond",
+    "true_when": "The last value of 2027 is above the last value of 2026. First look: the last value of June 2027",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DGS30"
+    ],
+    "how_hard": "Can go either way. It tests the yield and not the reason given for it",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Banks, where long rates rise more than short rates",
+     "said_by": "the sources",
+     "industries": [
+      "Banks"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Gold miners and royalty companies",
+     "said_by": "the sources",
+     "industries": [
+      "Gold"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "French and other euro-area banks holding their own government's bonds",
+     "said_by": "our inference",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Regulated utilities and other bond-like shares",
+     "said_by": "our inference",
+     "industries": [
+      "Util"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "European commercial property",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indonesian banks",
+     "said_by": "our inference",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    }
+   ]
+  },
+  {
+   "theme_id": "self-reliance-and-defence",
+   "title": "Self-reliance: defence, reshoring and strategic industries",
+   "label_on_the_board": "consensus",
+   "sources": {
+    "agree": 16,
+    "in_two_minds": 0,
+    "disagree": 0
+   },
+   "proposition": "Governments and companies spend more in 2027 on defence, energy security and supply chains at home.",
+   "measure": {
+    "what": "NATO’s own estimate of the defence spending of its European members and Canada, in constant prices",
+    "true_when": "2027 is higher than 2026",
+    "sources": [
+     "https://www.nato.int/"
+    ],
+    "how_hard": "Low bar: it has been rising for years. True says little, false says a lot",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Aerospace and defence",
+     "said_by": "the sources",
+     "industries": [
+      "Aero",
+      "Guns",
+      "Ships"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Construction, engineering and machinery for new plants",
+     "said_by": "the sources",
+     "industries": [
+      "Cnstr",
+      "Mach"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Energy infrastructure and home-grown energy supply",
+     "said_by": "the sources",
+     "industries": [
+      "Oil"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Critical minerals",
+     "said_by": "the sources",
+     "industries": [
+      "Mines"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Defence electronics, autonomous systems and sovereign AI",
+     "said_by": "the sources",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Importers and retailers with long overseas supply chains",
+     "said_by": "our inference",
+     "industries": [
+      "Rtail"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Shipping and freight tied to long-haul trade",
+     "said_by": "our inference",
+     "industries": [
+      "Trans"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "European grid, defence and German security suppliers",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Older US defence contractors",
+     "said_by": "our inference",
+     "industries": [
+      "Aero",
+      "Guns"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "ai-cyber-threat",
+   "title": "AI-made cyber attacks lift security spending",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 7,
+    "in_two_minds": 1,
+    "disagree": 0
+   },
+   "proposition": "AI makes cyber attacks worse, and spending on cyber security rises in 2027 because of it.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Cyber-security software",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Hardware for encryption that resists quantum computers",
+     "said_by": "the sources",
+     "industries": [
+      "Hardw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "European banks and insurers",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Incumbent security vendors that AI developers could undercut",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "broadening-beyond-us-megacaps",
+   "title": "Leadership broadens beyond US mega-caps",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 17,
+    "in_two_minds": 7,
+    "disagree": 2
+   },
+   "proposition": "In 2027 shares outside the largest US technology companies do better than those companies.",
+   "measure": {
+    "what": "Total return in dollars, calendar 2027: S&P 500 Equal Weight index, MSCI World ex USA index, and the simple average of Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla",
+    "true_when": "Both indexes beat the average of the seven. One of the two: partly true",
+    "sources": [
+     "https://www.spglobal.com/spdji/",
+     "https://www.msci.com/"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Japanese industrial and trading companies under reform",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "German and European infrastructure builders",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Emerging-market technology hardware",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Banks outside the US",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "The largest US technology stocks (relative to the rest)",
+     "said_by": "the sources",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "China's consumer and property companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "US financials",
+     "said_by": "the sources",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "US health care",
+     "said_by": "the sources",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Companies tied to home demand in Europe and Japan",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    }
+   ]
+  },
+  {
+   "theme_id": "india-earnings-recovery",
+   "title": "India: earnings recovery and private investment",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 12,
+    "in_two_minds": 2,
+    "disagree": 0
+   },
+   "proposition": "Indian companies' earnings growth picks up in 2027.",
+   "measure": {
+    "what": "Growth of net profit of listed private non-financial companies, from the Reserve Bank of India’s quarterly release",
+    "true_when": "The average of the four quarters of 2027 is above that of the four quarters of 2026",
+    "sources": [
+     "https://www.rbi.org.in/"
+    ],
+    "how_hard": "Can go either way. Banks are not in it",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian capital goods and engineering",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian private banks and consumer lenders",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian consumer companies serving higher-income households",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian IT services",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian energy companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian metals and materials",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian utilities",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian health care and pharmaceuticals",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian hospitals",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian power companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Indian electronics manufacturing",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian IT services (contested)",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Indian consumer staples",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    }
+   ]
+  },
+  {
+   "theme_id": "energy-shock-fades",
+   "title": "The energy shock fades: oil drifts lower",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 8,
+    "in_two_minds": 5,
+    "disagree": 3
+   },
+   "proposition": "Oil is cheaper at the end of 2027 than it is now.",
+   "measure": {
+    "what": "Spot price of Brent crude oil",
+    "true_when": "The last value of 2027 is below the last value of 2026. First look: the last value of June 2027",
+    "sources": [
+     "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Airlines",
+     "said_by": "our inference",
+     "industries": [
+      "Trans"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "European chemicals and other heavy energy users",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Named for a country or region outside the US, and only US shares are measured"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Consumer companies in the US and Europe",
+     "said_by": "the sources",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Oil and gas producers",
+     "said_by": "the sources",
+     "industries": [
+      "Oil"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "High-cost oil producers",
+     "said_by": "our inference",
+     "industries": [
+      "Oil"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "gold-as-the-hedge",
+   "title": "Gold as the hedge against debt and politics",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 11,
+    "in_two_minds": 2,
+    "disagree": 2
+   },
+   "proposition": "Gold costs more at the end of 2027 than it does now.",
+   "measure": {
+    "what": "Monthly average price of gold, World Bank commodity price data",
+    "true_when": "December 2027 is above December 2026. First look: June 2027",
+    "sources": [
+     "https://www.worldbank.org/en/research/commodity-markets"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Gold miners",
+     "said_by": "the sources",
+     "industries": [
+      "Gold"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Gold streaming and royalty companies",
+     "said_by": "the sources",
+     "industries": [
+      "Gold"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Jewellery makers and retailers",
+     "said_by": "our inference",
+     "industries": [],
+     "why_none": "Jewellery is a small part of household goods in this data"
+    }
+   ]
+  },
+  {
+   "theme_id": "health-care-rebound",
+   "title": "Health care and biotech come back",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 11,
+    "in_two_minds": 2,
+    "disagree": 1
+   },
+   "proposition": "Health-care shares do at least as well as the wider market in 2027.",
+   "measure": {
+    "what": "Total return of the S&P 500 Health Care sector and of the S&P 500, calendar 2027",
+    "true_when": "The sector is not below the index. First look: the first half of 2027",
+    "sources": [
+     "https://www.spglobal.com/spdji/"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Biotechnology",
+     "said_by": "the sources",
+     "industries": [
+      "Drugs"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Life-science tools and services",
+     "said_by": "the sources",
+     "industries": [
+      "LabEq"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Large drug makers with new products",
+     "said_by": "the sources",
+     "industries": [
+      "Drugs"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Health insurers and services that use AI",
+     "said_by": "the sources",
+     "industries": [
+      "Hlth"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Medical devices",
+     "said_by": "the sources",
+     "industries": [
+      "MedEq"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Drug makers with large patent expiries and nothing to replace them",
+     "said_by": "our inference",
+     "industries": [
+      "Drugs"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Medical technology and genomics",
+     "said_by": "the sources",
+     "industries": [
+      "MedEq"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Brain and nerve disease medicines",
+     "said_by": "the sources",
+     "industries": [
+      "Drugs"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "physical-ai-and-robots",
+   "title": "Physical AI: robots leave the lab",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 4,
+    "in_two_minds": 0,
+    "disagree": 0
+   },
+   "proposition": "Robots and other physical AI move from trials to paid commercial work in 2027.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Industrial machinery: robots and factory automation",
+     "said_by": "the sources",
+     "industries": [
+      "Mach"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Chips and sensors that go inside machines",
+     "said_by": "our inference",
+     "industries": [
+      "Chips"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Transport and delivery businesses whose main cost is drivers' labour",
+     "said_by": "the sources",
+     "industries": [
+      "Trans"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Makers of pre-programmed robots that do not adapt",
+     "said_by": "our inference",
+     "industries": [
+      "Mach"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Drones, self-driving vehicles and defence robots",
+     "said_by": "the sources",
+     "industries": [
+      "Aero"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Home robots",
+     "said_by": "our inference",
+     "industries": [],
+     "why_none": "Home robots are a small part of household goods in this data"
+    }
+   ]
+  },
+  {
+   "theme_id": "ai-disrupts-software-and-services",
+   "title": "AI undercuts software and white-collar services",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 8,
+    "in_two_minds": 2,
+    "disagree": 2
+   },
+   "proposition": "AI takes business away from established software and office-service companies in 2027.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "harmed",
+     "sub_sector": "Application software without proprietary data",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Professional services: consulting, legal and staffing support",
+     "said_by": "the sources",
+     "industries": [
+      "BusSv"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "IT consulting and outsourcing",
+     "said_by": "our inference",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Search advertising",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Cable, satellite and integrated telecoms",
+     "said_by": "the sources",
+     "industries": [
+      "Telcm"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Office property",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Software that owns unique data or can charge for AI features",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "The largest cloud and platform companies",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Software makers that change their own pricing",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Private-equity owners of, and lenders to, software companies",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "credit-stress-at-the-weak-end",
+   "title": "Credit stress builds at the weak end",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 11,
+    "in_two_minds": 3,
+    "disagree": 2
+   },
+   "proposition": "Defaults and losses rise among the weakest company borrowers in 2027.",
+   "measure": {
+    "what": "Charge-offs on business loans, all US commercial banks, seasonally adjusted",
+    "true_when": "The fourth quarter of 2027 is above the fourth quarter of 2026. First look: the second quarter of 2027",
+    "sources": [
+     "https://fred.stlouisfed.org/series/CORBLACBS"
+    ],
+    "how_hard": "Can go either way. It covers all business borrowers of banks, not only the weakest",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "harmed",
+     "sub_sector": "Listed private lenders (business development companies)",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Mortgage trusts and lenders on commercial property",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Office and other commercial property with debt due in 2027",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Regional banks with large commercial-property loan books",
+     "said_by": "our inference",
+     "industries": [
+      "Banks"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Asset managers that provide rescue financing and buy second-hand fund stakes",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Large banks with strong balance sheets",
+     "said_by": "our inference",
+     "industries": [
+      "Banks"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Highly indebted consumer companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Highly indebted software companies",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "two-speed-consumer",
+   "title": "The two-speed consumer",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 6,
+    "in_two_minds": 4,
+    "disagree": 0
+   },
+   "proposition": "In 2027 higher-income households keep carrying consumer spending while lower-income households are squeezed.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "harmed",
+     "sub_sector": "Retailers and restaurants serving lower-income households",
+     "said_by": "the sources",
+     "industries": [
+      "Rtail",
+      "Meals"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Homebuilding",
+     "said_by": "the sources",
+     "industries": [
+      "Cnstr"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Building products and construction",
+     "said_by": "the sources",
+     "industries": [
+      "BldMt",
+      "Cnstr"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Packaged food and household products",
+     "said_by": "the sources",
+     "industries": [
+      "Food",
+      "Hshld"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Premium brands and travel for higher earners",
+     "said_by": "our inference",
+     "industries": [
+      "Clths",
+      "Meals"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Grocery retailers and drinks makers",
+     "said_by": "the sources",
+     "industries": [
+      "Rtail",
+      "Soda"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Home-improvement and auto-parts retailers",
+     "said_by": "the sources",
+     "industries": [
+      "Rtail"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Discount shops and shop-brand goods",
+     "said_by": "the sources",
+     "industries": [
+      "Rtail"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Alcohol and large packs of snacks",
+     "said_by": "the sources",
+     "industries": [
+      "Beer"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Mid-priced brands with nothing to set them apart",
+     "said_by": "the sources",
+     "industries": [
+      "Food",
+      "Hshld"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "real-assets-replace-the-bond-hedge",
+   "title": "Real assets and private markets replace part of the bond hedge",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 12,
+    "in_two_minds": 2,
+    "disagree": 1
+   },
+   "proposition": "Government bonds no longer cushion falls in shares well enough, so real and private assets take over part of that job in 2027.",
+   "measure": {
+    "what": "The deepest fall of the S&P 500 in 2027 from a high to a later low, by closing prices, and the total return of US Treasuries of 20 years and more over the same days",
+    "true_when": "The fall is at least 5% and the bonds lost too. No fall of 5%: cannot be told",
+    "sources": [
+     "https://www.spglobal.com/spdji/"
+    ],
+    "how_hard": "Can go either way. It tests the bonds, not the assets that are said to replace them",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Listed infrastructure: regulated networks and pipelines",
+     "said_by": "the sources",
+     "industries": [
+      "Util"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Industrial, apartment and data-centre property",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Alternative asset managers",
+     "said_by": "our inference",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Managers of plain stock-and-bond funds",
+     "said_by": "our inference",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Timber trusts and listed property overall",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "Property is not an industry of its own in this data"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Asset-backed lenders",
+     "said_by": "the sources",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "ai-content-and-ad-shift",
+   "title": "AI floods content: ad money moves to new places",
+   "label_on_the_board": "emerging",
+   "sources": {
+    "agree": 2,
+    "in_two_minds": 0,
+    "disagree": 0
+   },
+   "proposition": "In 2027 advertising money moves from traditional search and publishers to AI services, video and apps.",
+   "measure": null,
+   "why_no_measure": "No official or public figure answers it. It is scored by its industries only.",
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Advertising technology with its own data",
+     "said_by": "the sources",
+     "industries": [
+      "BusSv"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Game engines and gaming platforms with large audiences",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Traditional search advertising",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Content studios without their own audience",
+     "said_by": "our inference",
+     "industries": [
+      "Fun"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Large platforms that add AI search and assistants",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "AI entertainment and creation tools",
+     "said_by": "the sources",
+     "industries": [
+      "Softw"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Online shops that accept orders from AI agents",
+     "said_by": "the sources",
+     "industries": [
+      "Rtail"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Desktop web publishers",
+     "said_by": "the sources",
+     "industries": [
+      "Books"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "grains-and-el-nino",
+   "title": "Grains and El Nino: food supply risk",
+   "label_on_the_board": "contested",
+   "sources": {
+    "agree": 4,
+    "in_two_minds": 1,
+    "disagree": 0
+   },
+   "proposition": "World stocks of the main food crops are lower when the 2026/27 seasons close, in the course of 2027, than a year earlier.",
+   "measure": {
+    "what": "World ending stocks, “Total Grains” in the supply and demand report (WASDE) of the US Department of Agriculture of December 2027",
+    "true_when": "2026/27 is below 2025/26. First look: the report of June 2027",
+    "sources": [
+     "https://www.usda.gov/oce/commodity/wasde"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": false
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Grain growers, handlers and traders",
+     "said_by": "the sources",
+     "industries": [
+      "Agric"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Fertilisers and crop chemicals",
+     "said_by": "our inference",
+     "industries": [
+      "Chems"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Farm machinery",
+     "said_by": "our inference",
+     "industries": [
+      "Mach"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Packaged food makers",
+     "said_by": "our inference",
+     "industries": [
+      "Food"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Restaurants",
+     "said_by": "our inference",
+     "industries": [
+      "Meals"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Potash producers",
+     "said_by": "the sources",
+     "industries": [
+      "Chems"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Coffee and sugar growers",
+     "said_by": "the sources",
+     "industries": [
+      "Agric"
+     ],
+     "fit": "part"
+    }
+   ]
+  },
+  {
+   "theme_id": "new-share-supply-tests-stocks",
+   "title": "A flood of new shares tests the stock market",
+   "label_on_the_board": "emerging",
+   "sources": {
+    "agree": 1,
+    "in_two_minds": 1,
+    "disagree": 0
+   },
+   "proposition": "New share sales and early owners selling weigh on share prices in 2027.",
+   "measure": {
+    "what": "Price change of the Renaissance IPO fund (ticker IPO) and of the S&P 500 fund SPY, calendar 2027",
+    "true_when": "The IPO fund does worse. First look: the first half of 2027",
+    "sources": [
+     "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Investment banks and stock exchanges",
+     "said_by": "our inference",
+     "industries": [
+      "Fin"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Highly valued AI and growth companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Newly listed space companies",
+     "said_by": "the sources",
+     "industries": [],
+     "why_none": "A trait (debt, size, contracts, how easy to copy) that no industry code shows"
+    }
+   ]
+  },
+  {
+   "theme_id": "live-experiences-over-digital",
+   "title": "Live events and travel gain as digital content floods in",
+   "label_on_the_board": "emerging",
+   "sources": {
+    "agree": 1,
+    "in_two_minds": 0,
+    "disagree": 0
+   },
+   "proposition": "US spending on live entertainment, parks and sports grows faster in 2027 than consumer spending overall.",
+   "measure": {
+    "what": "Personal consumption expenditures of the US Bureau of Economic Analysis: “Membership clubs, sports centers, parks, theaters, and museums” against the total, in current dollars",
+    "true_when": "Growth of calendar 2027 over 2026 is higher than that of the total",
+    "sources": [
+     "https://www.bea.gov/data/consumer-spending/main"
+    ],
+    "how_hard": "Can go either way",
+    "stand_in": true
+   },
+   "rows": [
+    {
+     "side": "beneficiary",
+     "sub_sector": "Live entertainment and sports teams",
+     "said_by": "the sources",
+     "industries": [
+      "Fun"
+     ],
+     "fit": "whole"
+    },
+    {
+     "side": "beneficiary",
+     "sub_sector": "Theme parks, cruises and full-service hotels",
+     "said_by": "the sources",
+     "industries": [
+      "Meals",
+      "Fun"
+     ],
+     "fit": "part"
+    },
+    {
+     "side": "harmed",
+     "sub_sector": "Digital entertainment without a loyal audience",
+     "said_by": "our inference",
+     "industries": [
+      "Fun"
+     ],
+     "fit": "part"
+    }
+   ]
+  }
+ ]
+}

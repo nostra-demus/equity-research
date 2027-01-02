@@ -1,0 +1,943 @@
+{
+ "cutoff": "2015-12-31",
+ "evidence_sha256": "c189eca4ae0672eed6f9ca0cfa71cc2787dced134f1b67eeb0d38fc365a82880",
+ "voices": [
+  {
+   "voice": "UBS",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care (US), overweight",
+     "document": "d1",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "eurozone shares, overweight",
+     "document": "d10",
+     "industries": []
+    },
+    {
+     "words": "high yield bonds",
+     "document": "d10",
+     "industries": []
+    },
+    {
+     "words": "banks, US$ earners (Australian market)",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "government bonds",
+     "document": "d10",
+     "industries": []
+    },
+    {
+     "words": "mining (Australian market)",
+     "document": "d23",
+     "industries": []
+    },
+    {
+     "words": "consumer staples, telcos (Australian market)",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Deutsche Bank",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care",
+     "document": "d1",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "a broad spread over asset classes, regions and sectors",
+     "document": "d11",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Goldman Sachs",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "companies that sell mostly in the US",
+     "document": "d7",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Bank of America Merrill Lynch",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "Information Technology, Health Care",
+     "document": "d8",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "select Industrials",
+     "document": "d8",
+     "industries": [
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans"
+     ]
+    },
+    {
+     "words": "housing, the consumer (dividends)",
+     "document": "d8",
+     "industries": [
+      "Cnstr"
+     ]
+    },
+    {
+     "words": "Japanese and European shares",
+     "document": "d8",
+     "industries": []
+    },
+    {
+     "words": "municipal bonds, high-quality credit",
+     "document": "d8",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "emerging market shares",
+     "document": "d8",
+     "industries": []
+    },
+    {
+     "words": "high yield bonds",
+     "document": "d8",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "energy",
+     "document": "d8",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "energy, miners, emerging markets, industrials for the longer term",
+     "document": "d8",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "BofA Merrill Lynch fund manager survey",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "banks",
+     "document": "d20",
+     "industries": [
+      "Banks"
+     ]
+    },
+    {
+     "words": "consumer discretionary, banks",
+     "document": "d20",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Banks"
+     ]
+    },
+    {
+     "words": "technology",
+     "document": "d20",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "European and Japanese shares",
+     "document": "d3",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "energy, materials",
+     "document": "d20",
+     "industries": [
+      "Oil",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "defensives, like staples",
+     "document": "d20",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    },
+    {
+     "words": "commodities",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "emerging market shares",
+     "document": "d20",
+     "industries": []
+    },
+    {
+     "words": "bonds",
+     "document": "d20",
+     "industries": []
+    },
+    {
+     "words": "US shares, against other regions",
+     "document": "d20",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Barclays",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "health care, underweight",
+     "document": "d1",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "consumer staples: the safety premium should fall",
+     "document": "d1",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Russell Investments",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "eurozone shares, overweight",
+     "document": "d4",
+     "industries": []
+    },
+    {
+     "words": "Japanese shares",
+     "document": "d4",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "US shares, against other regions",
+     "document": "d4",
+     "industries": []
+    },
+    {
+     "words": "emerging markets",
+     "document": "d4",
+     "industries": []
+    },
+    {
+     "words": "corporate bonds",
+     "document": "d4",
+     "industries": []
+    },
+    {
+     "words": "government bonds",
+     "document": "d4",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "KWR International",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "small and medium-sized regional banks",
+     "document": "d5",
+     "industries": [
+      "Banks"
+     ]
+    },
+    {
+     "words": "technology",
+     "document": "d5",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "Ireland, northern Europe, India",
+     "document": "d5",
+     "industries": []
+    },
+    {
+     "words": "high grade corporate bonds",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "energy: the big call, but perhaps not before late 2016",
+     "document": "d5",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "basic materials, metals: the big call, but toxic now",
+     "document": "d5",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    }
+   ]
+  },
+  {
+   "voice": "JPMorgan",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "European shares",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "developed markets over emerging ones",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "high yield bonds",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "sectors close to the domestic consumer (UK)",
+     "document": "d9",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "commodity stocks",
+     "document": "d9",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "core bonds",
+     "document": "d9",
+     "industries": []
+    },
+    {
+     "words": "the top momentum shares of 2015",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Credit Suisse",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care, technology",
+     "document": "d15",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "shares worldwide",
+     "document": "d15",
+     "industries": []
+    },
+    {
+     "words": "eurozone shares",
+     "document": "d15",
+     "industries": []
+    },
+    {
+     "words": "Swiss shares",
+     "document": "d15",
+     "industries": []
+    },
+    {
+     "words": "China, Korea, India, Mexico, Malaysia, Turkey (shares)",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "utilities: rate-sensitive, expected to lag health care and technology",
+     "document": "d15",
+     "industries": [
+      "Util"
+     ]
+    },
+    {
+     "words": "core government bonds",
+     "document": "d15",
+     "industries": []
+    },
+    {
+     "words": "US shares, against other regions",
+     "document": "d23",
+     "industries": []
+    },
+    {
+     "words": "Brazil, Russia, Thailand, Philippines, Poland (shares)",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "BlackRock",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "technology, builders",
+     "document": "d12",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Cnstr"
+     ]
+    },
+    {
+     "words": "prime US commercial real estate",
+     "document": "d12",
+     "industries": []
+    },
+    {
+     "words": "European and Japanese shares",
+     "document": "d12",
+     "industries": []
+    },
+    {
+     "words": "financials and cable (investment-grade BONDS)",
+     "document": "d12",
+     "industries": []
+    },
+    {
+     "words": "selected high yield, investment grade, hard-currency emerging debt",
+     "document": "d12",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "materials, manufacturing, consumer products (investment-grade BONDS)",
+     "document": "d12",
+     "industries": []
+    },
+    {
+     "words": "bonds",
+     "document": "d12",
+     "industries": []
+    },
+    {
+     "words": "energy prices",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "emerging market shares",
+     "document": "d12",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Vanguard",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "T. Rowe Price",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "European and Japanese shares",
+     "document": "d14",
+     "industries": []
+    },
+    {
+     "words": "emerging and credit markets (bonds)",
+     "document": "d14",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "emerging market shares",
+     "document": "d14",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "U.S. Bank Wealth Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "technology, health care, industrial and consumer",
+     "document": "d17",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Mach",
+      "ElcEq",
+      "Aero"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "energy, transportation: until the second half of 2016",
+     "document": "d17",
+     "industries": [
+      "Oil",
+      "Trans"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "A. Stotz Investment Research",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "health care",
+     "document": "d17",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "real estate investment trusts",
+     "document": "d17",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BPV Capital Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "travel, airlines, leisure",
+     "document": "d17",
+     "industries": [
+      "Trans",
+      "Meals",
+      "Fun"
+     ]
+    },
+    {
+     "words": "rental housing",
+     "document": "d17",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Leuthold Group",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "financials, insurers most",
+     "document": "d24",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Morgan Stanley",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "the usual choice after a first rate rise (energy, metals and mining, low-quality shares, cyclicals; not financials or consumer discretionary)",
+     "document": "d2",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Citigroup",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "Chinese currency",
+     "document": "d16",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Jerome Levy Forecasting Center",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "solid companies that sell mostly in the US",
+     "document": "d16",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "RBC Capital Markets",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "four technology shares, not named",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Wells Fargo",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BMO",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Nomura",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Canaccord Genuity",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "LPL Financial",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Kelley School of Business, Indiana University",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US government bonds",
+     "document": "d22",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Guild Investment Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": [
+    {
+     "words": "US shares",
+     "document": "d21",
+     "industries": []
+    },
+    {
+     "words": "Canada, Australia, once commodities have found a floor",
+     "document": "d21",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "HSBC",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "US government bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "CIBC World Markets",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US government bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Raymond James",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US government bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "High Frequency Economics",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US government bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Amherst Pierpont",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "US government bonds",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "IHS Global Insight",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "PNC",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "homebuilding, as a driver of the economy",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "University of Missouri",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "car sales",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "University of Cincinnati Economics Center",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Blackwell Global",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "the euro against the dollar",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Ord Minnett",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "Australian shares",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "FireApps",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Nuveen Asset Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Allianz Global Investors",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Solaris Group",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Federated Investors",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  }
+ ]
+}
