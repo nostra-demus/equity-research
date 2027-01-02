@@ -1395,7 +1395,7 @@ def selftest() -> int:
     chain = [{**row, "same_voice_as": registry["sources"][index + 1]["source_id"]} if index < 2 else row for index, row in enumerate(registry["sources"])]
     expect_exact("list: a voice of a voice", lambda b: None, "name the house", {**registry, "sources": chain})
     expect_exact("exact: a vote on a document that is not on the board", lambda b: vote0(b).update({"doc_id": "ghost-doc"}), "ghost-doc")
-    expect_exact("list: a new source with no proof", lambda b: None, "carry no `admitted`", {**registry, "founding_sources": len(registry["sources"]) - 1})
+    expect_exact("list: a new source with no proof", lambda b: None, "carry no `admitted`", {**registry, "founding_sources": sum("admitted" not in row for row in registry["sources"]) - 1})
     expect_exact("list: proof older than the limit", lambda b: None, ".published —", {**registry, "sources": [{**registry["sources"][0], "admitted": {"on": "2026-12-30", "page": "https://example.com/x", "published": "2024"}}, *registry["sources"][1:]]})
     related = copy.deepcopy(good_exact)
     vote0(related).update({"stance": "related", "horizon": "longer", "said_as": "risk", "speaks_for_source": False, "speaker": "A panel guest"})
