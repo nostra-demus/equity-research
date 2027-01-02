@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T11:02:42Z",
+  "generated_at": "2027-01-02T11:04:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-262",
@@ -334395,6 +334395,79 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-943b52b43a3e",
+      "idea_version": "IDEAV-57e127464b3c7e56",
+      "idea_version_started_at": "2027-01-02T11:03:19Z",
+      "ticker": "SHEL",
+      "company": "Shell PLC",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "As a major global LNG producer with significant non-Middle Eastern assets, Shell captures the immediate price spike in spot LNG caused by the total suspension of operations at Qatar's Ras Laffan, the world's largest export hub.",
+      "why_now": "The suspension of port operations by QatarEnergy on January 2, 2027, creates an immediate supply shock to 20% of global LNG trade.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 77,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d46a18663f44",
+        "EVT-bbf29efb6365",
+        "EVT-bfdec34e47f3"
+      ],
+      "primary_source_event_id": "EVT-bbf29efb6365",
+      "source_headlines": [
+        "World’s Biggest LNG Hub Goes Quiet: QatarEnergy Suspends All Port Operations Amid 'Direct Threat’",
+        "QatarEnergy suspends port operations after Iran threatens oil tankers",
+        "Why have the US and Israel launched fresh strikes on Iran?"
+      ],
+      "source_headline": "World’s Biggest LNG Hub Goes Quiet: QatarEnergy Suspends All Port Operations Amid 'Direct Threat’",
+      "source_url": "https://www.ndtvprofit.com/world/world-s-biggest-lng-hub-goes-quiet-qatarenergy-suspends-all-port-operations-amid-direct-threat-12541873#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-02T10:52:36Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T11:03:19Z",
+      "updated_at": "2027-01-02T11:03:19Z",
+      "decay_at": "2027-01-03T22:52:36Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-1364ce1c5750",
       "idea_version": "IDEAV-4c9ccbbf5772349a",
       "idea_version_started_at": "2027-01-02T08:07:44Z",
@@ -379850,8 +379923,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3902,
-    "live_count": 73,
+    "surfaced_total": 3903,
+    "live_count": 74,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
