@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:13:13Z",
+  "generated_at": "2027-01-02T05:27:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-178",
@@ -652,6 +652,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-184",
+      "headline": "Trump's fresh strikes on Iran bring oil back in focus: What it means for India",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/trump-escalates-us-iran-war-again-with-fresh-strikes-what-it-means-for-india-crude-oil-lpg-lng-rupee-inflation-stock-market/articleshow/137239743.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T05:15:59Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Geopolitical escalation in the Middle East impacting global oil markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Geopolitical escalation in the Middle East impacting global oil markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-170",
       "headline": "Ottawa raises Middle East travel risk levels amid renewed military strikes",
       "headline_en": null,
@@ -1045,6 +1088,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-180",
+      "headline": "Fonebox Retail Limited: Fonebox Retail Limited has informed the Exchange regarding Amalgamation/ Merger",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22630_WebXMLFile_20270102_105105573.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T05:21:06Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Company announced a formal merger process.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Company announced a formal merger process.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fonebox Retail Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-182",
+      "headline": "Fonebox Retail Limited: Fonebox Retail Limited has informed the Exchange regarding approval of draft scheme of amalgamation between Fonebox Retail Limited (Transferee Company) and NWOM Retailers Private Limited (Transferor Company) at its Board Meeting held on January 01, 2027.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/FONEBOX_02012027104604_FRL_OUTCOME.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T05:17:16Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Board approval of a merger scheme.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Board approval of a merger scheme.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fonebox Retail Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "NWOM Retailers Private Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-020",
       "headline": "The Pentagon gave SpaceX a no-bid deal worth up to $2.84 billion. Eight days later, Elon Musk got a seat on its future-of-war panel",
       "headline_en": null,
@@ -1139,6 +1285,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-189",
+      "headline": "Qatar-backed £20bn plan to turn Britain’s Drax power station into AI data centre hub",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/qatar-backed-20bn-plan-to-turn-britains-drax-power-station-into-ai-data-centre-hub",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T05:12:59Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Major £20bn infrastructure investment announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Major £20bn infrastructure investment announcement.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Drax Group",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1289,6 +1484,60 @@
           "name": "Dunamu",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-181",
+      "headline": "Merger News: ACC-Ambuja Cements amalgamation becomes effective; check share swap ratio, record date",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/merger-news-acc-ambuja-cements-amalgamation-becomes-effective-check-share-swap-ratio-record-date-11798865708540.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T05:05:05Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Confirmed effective date for a major cement industry merger.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Confirmed effective date for a major cement industry merger.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ACC",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Ambuja Cements",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1635,251 +1884,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-104",
-      "headline": "TIM's Billing AI Cuts Call Handling Time by 86%",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/tims-billing-ai-cuts-call-handling-time-86",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:24:25Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "TIM reported an 86% reduction in call handling time using its new AI billing tool, indicating potential operational efficiency gains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "TIM reported an 86% reduction in call handling time using its new AI billing tool, indicating potential operational efficiency gains.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TIM",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-093",
-      "headline": "American Integrity's Net Income More Than Doubles",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/american-integritys-net-income-more-doubles",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:07:09Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "American Integrity reported net income more than doubled.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "American Integrity reported net income more than doubled.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "American Integrity",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-132",
-      "headline": "Anthropic Apologises For Sharing Claude Chat, Location Data",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/technology/anthropic-apologises-for-sharing-claude-chat-location-data-12540545#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:26:24Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Anthropic has apologized for a data privacy incident involving the sharing of user chat and location data.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Anthropic has apologized for a data privacy incident involving the sharing of user chat and location data.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-133",
-      "headline": "JetBlue Aircraft's Nose Gear Collapses On Landing In Florida",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/world/jetblue-aircrafts-nose-gear-collapses-on-landing-in-florida-12540531#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:18:14Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "A JetBlue aircraft experienced a nose gear collapse upon landing, representing a significant operational and safety incident.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "A JetBlue aircraft experienced a nose gear collapse upon landing, representing a significant operational and safety incident.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JetBlue",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-126",
-      "headline": "Satellogic Posts Record Q3 Revenue of $16 Million",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/satellogic-posts-record-q3-revenue-16-million",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:00:14Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Satellogic reported record Q3 revenue of $16 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Satellogic reported record Q3 revenue of $16 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Satellogic",
-          "ticker": "SATL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335281,76 +335285,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3f51490c72db",
-      "idea_version": "IDEAV-b79eeb1e9126c257",
-      "idea_version_started_at": "2026-12-31T17:47:21Z",
-      "ticker": "KR",
-      "company": "Kroger Co.",
-      "exchange": "NYSE",
-      "direction": "pair",
-      "pair_with": "ACI",
-      "reason": "Kroger's raised earnings outlook demonstrates superior market share retention and pricing power relative to Albertsons, which withdrew its guidance.",
-      "why_now": "Guidance updates were published on December 31, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a9cf2bb014b6"
-      ],
-      "primary_source_event_id": "EVT-a9cf2bb014b6",
-      "source_headlines": [
-        "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends"
-      ],
-      "source_headline": "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends",
-      "source_url": "https://247wallst.com/investing/2026/12/31/kroger-raised-its-earnings-outlook-while-albertsons-withdrew-its-own-heres-what-that-means-for-dividends/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T17:17:52Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T17:47:21Z",
-      "updated_at": "2026-12-31T17:47:21Z",
-      "decay_at": "2027-01-02T05:17:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b014adfcf2af",
       "idea_version": "IDEAV-07d54c9e762fddc3",
       "idea_version_started_at": "2027-01-01T01:00:44Z",
@@ -339797,6 +339731,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3f51490c72db",
+      "idea_version": "IDEAV-b79eeb1e9126c257",
+      "idea_version_started_at": "2026-12-31T17:47:21Z",
+      "ticker": "KR",
+      "company": "Kroger Co.",
+      "exchange": "NYSE",
+      "direction": "pair",
+      "pair_with": "ACI",
+      "reason": "Kroger's raised earnings outlook demonstrates superior market share retention and pricing power relative to Albertsons, which withdrew its guidance.",
+      "why_now": "Guidance updates were published on December 31, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a9cf2bb014b6"
+      ],
+      "primary_source_event_id": "EVT-a9cf2bb014b6",
+      "source_headlines": [
+        "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends"
+      ],
+      "source_headline": "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends",
+      "source_url": "https://247wallst.com/investing/2026/12/31/kroger-raised-its-earnings-outlook-while-albertsons-withdrew-its-own-heres-what-that-means-for-dividends/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T17:17:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T17:47:21Z",
+      "updated_at": "2026-12-31T17:47:21Z",
+      "decay_at": "2027-01-02T05:17:52Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6da37c6084e5",
       "idea_version": "IDEAV-7714f1d3a355d871",
       "idea_version_started_at": "2026-12-31T17:47:21Z",
@@ -342890,19 +342894,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
-    "shown_count": 498,
-    "hidden_count": 51,
+    "total_count": 550,
+    "shown_count": 497,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -342921,6 +342925,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3f51490c72db",
+        "idea_version": "IDEAV-b79eeb1e9126c257",
+        "idea_version_started_at": "2026-12-31T17:47:21Z",
+        "ticker": "KR",
+        "company": "Kroger Co.",
+        "exchange": "NYSE",
+        "direction": "pair",
+        "pair_with": "ACI",
+        "reason": "Kroger's raised earnings outlook demonstrates superior market share retention and pricing power relative to Albertsons, which withdrew its guidance.",
+        "why_now": "Guidance updates were published on December 31, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a9cf2bb014b6"
+        ],
+        "primary_source_event_id": "EVT-a9cf2bb014b6",
+        "source_headlines": [
+          "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends"
+        ],
+        "source_headline": "Kroger Raised Its Earnings Outlook While Albertsons Withdrew Its Own. Here’s What That Means for Dividends",
+        "source_url": "https://247wallst.com/investing/2026/12/31/kroger-raised-its-earnings-outlook-while-albertsons-withdrew-its-own-heres-what-that-means-for-dividends/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T17:17:52Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T17:47:21Z",
+        "updated_at": "2026-12-31T17:47:21Z",
+        "decay_at": "2027-01-02T05:17:52Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-02T05:17:52Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6da37c6084e5",
         "idea_version": "IDEAV-7714f1d3a355d871",
@@ -375269,81 +375346,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-394758414b6a",
-        "idea_version": "IDEAV-33d29275093a24a4",
-        "idea_version_started_at": "2026-12-18T02:34:02Z",
-        "ticker": "NFL",
-        "company": "National Fertilizers Limited",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The board has approved a major ₹10,382 crore investment for a new urea manufacturing unit in Punjab, significantly expanding the company's long-term production capacity.",
-        "why_now": "Board approval was reported on December 18, 2026, serving as a formal catalyst for the stock's growth trajectory.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d2b9690d003c"
-        ],
-        "primary_source_event_id": "EVT-d2b9690d003c",
-        "source_headlines": [
-          "National Fertilizers shares in focus on board nod for new ₹10,382 crore urea manufacturing unit in Punjab"
-        ],
-        "source_headline": "National Fertilizers shares in focus on board nod for new ₹10,382 crore urea manufacturing unit in Punjab",
-        "source_url": "https://www.cnbctv18.com/market/national-fertilizers-share-price-board-approves-10382-crore-brownfield-urea-producing-unit-nangal-demand-kashmir-himachal-capacity-augmentation-20056772.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-18T02:10:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-18T02:34:02Z",
-        "updated_at": "2026-12-18T02:34:02Z",
-        "decay_at": "2026-12-19T14:10:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-21T02:23:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-021cb7d43110",
         "idea_version": "IDEAV-34263241adb1a87f",
         "idea_version_started_at": "2026-12-18T00:28:10Z",
@@ -379893,87 +379895,12 @@
         "archived_at": "2026-12-17T01:20:02Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-23cddb317624",
-        "idea_version": "IDEAV-5a698bcdb6b8af8f",
-        "idea_version_started_at": "2026-12-13T17:38:55Z",
-        "ticker": "MIND",
-        "company": "Mind Gym",
-        "exchange": "LSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is facing a critical liquidity crisis following a failed takeover bid and a reported cash shortage that threatens its operational viability.",
-        "why_now": "The stock is currently slumping as the market reacts to the immediate distress signal of the failed bid and funding gap reported on December 13.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-740895aef704"
-        ],
-        "primary_source_event_id": "EVT-740895aef704",
-        "source_headlines": [
-          "AIM weekly movers: Mind Gym slumps after no bid and cash shortage"
-        ],
-        "source_headline": "AIM weekly movers: Mind Gym slumps after no bid and cash shortage",
-        "source_url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-mind-gym-slumps-after-no-bid-and-cash-shortage/",
-        "source_name": "UK Investor Magazine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T17:31:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T17:38:55Z",
-        "updated_at": "2026-12-13T17:38:55Z",
-        "decay_at": "2026-12-15T05:31:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T19:04:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3892,
-    "live_count": 66,
+    "live_count": 65,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -379992,9 +379919,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 683,
-    "news_picked_today": 261,
-    "news_dropped_today": 422
+    "news_seen_today": 714,
+    "news_picked_today": 275,
+    "news_dropped_today": 439
   },
   "book_momentum": {
     "live_count": 8,
