@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-15T05:00:37Z",
+  "archived_at": "2027-01-02T08:43:18Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-5cafd3edd0bd",
-    "idea_version": "IDEAV-8525b42b9a1095c2",
-    "idea_version_started_at": "2026-12-12T06:27:10Z",
-    "ticker": "VTY",
-    "company": "Vistry Group",
-    "exchange": "LSE",
+    "idea_id": "IDEA-e8bfbf10583a",
+    "idea_version": "IDEAV-1d19da716c792094",
+    "idea_version_started_at": "2026-12-30T10:35:21Z",
+    "ticker": "01608",
+    "company": "VPower Group",
+    "exchange": "HKEX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
-    "direction": "short",
+    "direction": "long",
     "pair_with": null,
-    "reason": "Shareholder opposition to a £500 million cash call indicates significant dilution concerns and potential governance friction regarding capital allocation.",
-    "why_now": "The shareholder pushback was reported on December 12, 2026.",
-    "conviction": 60,
+    "reason": "VPower Group has had winding-up petitions withdrawn, indicating a resolution to its distress.",
+    "why_now": "The withdrawal of petitions was announced today, December 30, 2026.",
+    "conviction": 50,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 19,
+      "evidence": 25,
+      "impact": 18,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -49,30 +48,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-9a15c912fdf2"
+      "EVT-8e8424b47482"
     ],
-    "primary_source_event_id": "EVT-9a15c912fdf2",
+    "primary_source_event_id": "EVT-8e8424b47482",
     "source_headlines": [
-      "Vistry shareholders balk at housebuilder’s £500mn cash call"
+      "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS"
     ],
-    "source_headline": "Vistry shareholders balk at housebuilder’s £500mn cash call",
-    "source_url": "https://www.ft.com/content/edff627c-f6c5-44bb-9bd1-9abda7748310?syn-25a6b1a6=1",
-    "source_name": "Financial Times",
-    "materiality_max": 97,
-    "newest_source_at": "2026-12-12T05:00:37Z",
+    "source_headline": "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS",
+    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000285.pdf",
+    "source_name": "HKEXnews (HK Exchange Filing)",
+    "materiality_max": 99,
+    "newest_source_at": "2026-12-30T08:31:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-12T06:27:10Z",
-    "updated_at": "2026-12-12T06:27:10Z",
-    "decay_at": "2026-12-13T17:00:37Z",
+    "surfaced_at": "2026-12-30T10:35:21Z",
+    "updated_at": "2026-12-30T10:35:21Z",
+    "decay_at": "2026-12-31T20:31:00Z",
     "status": "live",
     "promoted_signal_id": null
   }
