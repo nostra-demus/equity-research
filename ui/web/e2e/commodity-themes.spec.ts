@@ -40,7 +40,7 @@ test('the Themes tab opens the commodity board beside the news rail, under its o
   await expect(bar.locator('.tdesk__asof')).toContainText(/^As of .+ · \d+ of \d+ sources read(, \d+ not in full)?$/)
   await expect(page.getByRole('button', { name: 'Resize or collapse the events rail' })).toBeVisible()
   // The views this board has, and not the one it lacks. No link to news themes while there are none.
-  await expect(bar.locator('.tdesk__view')).toHaveText(['Where prices are heading', 'Leading companies worldwide', 'Sources we read'])
+  await expect(bar.locator('.tdesk__view')).toHaveText(['Where prices are heading', 'Leading companies worldwide', 'Minority views and risks', 'Sources we read'])
   await expect(bar.getByRole('button', { name: /Themes from the news/ })).toHaveCount(0)
   await expect(page.getByText('No validated theme yet', { exact: false })).toHaveCount(0)
 })
@@ -52,7 +52,7 @@ test('one theme: who says what price, the leading companies with proof of size, 
   const reader = page.getByRole('article')
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
   await expect(reader.getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button'))
-    .toHaveText(['What is changing', 'Price forecasts', 'Who gains, who loses', 'Leading companies', 'Who says what'])
+    .toHaveText(['What is changing', 'Who disagrees', 'Price forecasts', 'Who gains, who loses', 'Leading companies', 'Who says what'])
 
   // Every forecaster's own number, its period and a link to the document, all readable without the picture.
   const price = theme.price_outlook![0]

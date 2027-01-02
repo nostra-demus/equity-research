@@ -121,6 +121,9 @@ RETROSPECTIVE_ONLY = {
     "eval_bv_review_comparison":
         "DECISION_LEDGER.md §8 outcome-review contract — live at the publication gate beside BT, for the "
         "same reason: a review is filed weeks after the thesis is published.",
+    "eval_bz_miss_cause":
+        "DECISION_LEDGER.md §8 outcome-review contract — live at the publication gate beside BT and BV, for "
+        "the same reason: only a later review can say why a forecast missed.",
     "eval_bs_audit_drift":
         "CLAUDE.md §3 re-audit consistency check — live in the audit commands themselves "
         "(pre-mortem.md / expectations-gap.md run `research_audit_outcome.py --drift` on the report "
