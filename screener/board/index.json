@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:57:32Z",
+  "generated_at": "2027-01-02T10:07:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-262",
@@ -1143,6 +1143,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-292",
+      "headline": "QatarEnergy suspends port operations after Iran threatens oil tankers",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2027/01/02/iran-says-it-will-ban-oil-tankers-from-docking-at-arabian-gulf-and-gulf-of-oman-terminals/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T08:29:18Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Suspension of port operations by QatarEnergy due to threats against oil tankers poses a direct risk to global energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Suspension of port operations by QatarEnergy due to threats against oil tankers poses a direct risk to global energy supply chains.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "QatarEnergy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-251",
       "headline": "Iranian missile attack triggers alert at British base in Cyprus, report says",
       "headline_en": null,
@@ -1789,55 +1838,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-245",
-      "headline": "US restricts China’s access to AI chips following Nvidia scandal",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/global/us-restricts-chinas-access-ai-chips-following-nvidia-scandal",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T06:59:40Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "US government is restricting China's access to AI chips, impacting the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "US government is restricting China's access to AI chips, impacting the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -380015,9 +380015,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1956,
-    "news_picked_today": 573,
-    "news_dropped_today": 1359
+    "news_seen_today": 2017,
+    "news_picked_today": 589,
+    "news_dropped_today": 1404
   },
   "book_momentum": {
     "live_count": 8,
