@@ -65,9 +65,84 @@ try {
   assert.equal(installed(), '2.1.358')
   await running
 
+  // Two copies on one computer, as on the live one: the engine runs the copy under `own`, and that copy's
+  // `update` upgrades the copy under `other` and reports success. The copy in use never moved, nothing was
+  // logged, and Codex stayed "not ready" for weeks. The engine now installs the newest version into the
+  // folder of the copy it runs.
+  const own = path.join(fixture, 'own')
+  const other = path.join(fixture, 'other')
+  const registry = path.join(fixture, 'registry-newest')
+  const packageBin = path.join(own, 'lib', 'node_modules', '@openai', 'codex', 'bin')
+  fs.mkdirSync(packageBin, { recursive: true })
+  fs.mkdirSync(path.join(own, 'bin'), { recursive: true })
+  fs.mkdirSync(other, { recursive: true })
+  const ownVersion = path.join(own, 'version')
+  const otherVersion = path.join(other, 'version')
+  fs.writeFileSync(path.join(packageBin, 'codex.js'), `#!/bin/sh
+case "$1" in
+  --version) echo "codex-cli $(cat '${ownVersion}')" ;;
+  update) cat '${registry}' > '${otherVersion}' ;;
+esac
+`, { mode: 0o755 })
+  const codex = path.join(own, 'bin', 'codex')
+  fs.symlinkSync(path.join(packageBin, 'codex.js'), codex)
+  const npmCalls = path.join(fixture, 'npm-calls')
+  const npm = path.join(fixture, 'npm')
+  const npmBroken = path.join(fixture, 'npm-broken')
+  fs.writeFileSync(npm, `#!/bin/sh
+echo "$*" >> '${npmCalls}'
+if [ -f '${npmBroken}' ]; then echo "npm error code E401" >&2; echo "npm error Check if you need to log in: npm whoami" >&2; exit 1; fi
+if [ "$1" = view ]; then cat '${registry}'; exit 0; fi
+if [ "$1" = install ] && [ "$2" = -g ] && [ "$3" = --prefix ]; then echo "\${5##*@}" > "$4/version"; exit 0; fi
+exit 2
+`, { mode: 0o755 })
+  const ownInstalled = () => fs.readFileSync(ownVersion, 'utf8').trim()
+  const npmLog = () => { try { return fs.readFileSync(npmCalls, 'utf8').trim().split('\n').filter(Boolean) } catch { return [] } }
+  const updateCodex = (works: (version: string) => boolean | null) => updateClis(['codex'], {
+    command: () => codex, env: () => ({ PATH: process.env.PATH }), stateDir, npm,
+    log: (line) => { logs.push(line) }, works: async () => works(ownInstalled()),
+  })
+  const reset = (installedVersion: string, newestVersion: string) => {
+    fs.writeFileSync(ownVersion, installedVersion); fs.writeFileSync(otherVersion, installedVersion); fs.writeFileSync(registry, newestVersion)
+    fs.rmSync(npmCalls, { force: true }); fs.rmSync(npmBroken, { force: true }); logs.length = 0
+  }
+
+  reset('0.149.0', '0.180.0')
+  assert.deepEqual(await updateCodex((current) => current === '0.180.0'),
+    [{ provider: 'codex', from: '0.149.0', to: '0.180.0', outcome: 'updated' }], 'the copy the engine runs is the one that moves')
+  assert.equal(ownInstalled(), '0.180.0')
+  assert.deepEqual(npmLog(), ['view @openai/codex version', `install -g --prefix ${fs.realpathSync(own)} @openai/codex@0.180.0`])
+  assert.deepEqual(logs, ['codex 0.149.0 -> 0.180.0'])
+
+  // Already the newest: one cheap question to the registry, no install, no log line.
+  reset('0.180.0', '0.180.0')
+  assert.equal((await updateCodex(() => true))?.[0].outcome, 'current')
+  assert.deepEqual(npmLog(), ['view @openai/codex version'])
+  assert.deepEqual(logs, [])
+
+  // The registry's "newest" is never a reason to step back from a later copy.
+  reset('0.181.0', '0.180.0')
+  assert.equal((await updateCodex(() => true))?.[0].outcome, 'current')
+  assert.equal(ownInstalled(), '0.181.0')
+  assert.deepEqual(npmLog(), ['view @openai/codex version'])
+
+  // An update that cannot be done is said out loud, with the installer's own words. It used to be silent.
+  reset('0.149.0', '0.180.0')
+  fs.writeFileSync(npmBroken, '')
+  assert.equal((await updateCodex(() => false))?.[0].outcome, 'failed')
+  assert.equal(ownInstalled(), '0.149.0')
+  assert.equal(logs.length, 1)
+  assert.match(logs[0], /^codex 0\.149\.0 could not be updated: the newest version could not be read: .*npm whoami/)
+
+  // A direct install that breaks a copy that worked is put back into the same folder.
+  reset('0.149.0', '0.180.0')
+  assert.equal((await updateCodex((current) => current !== '0.180.0'))?.[0].outcome, 'rolled_back')
+  assert.equal(ownInstalled(), '0.149.0')
+  assert.equal(npmLog().at(-1), `install -g --prefix ${fs.realpathSync(own)} @openai/codex@0.149.0`)
+
   assert.deepEqual([{}, { XPC_SERVICE_NAME: 'com.nostradamus.engine' }, { XPC_SERVICE_NAME: 'com.nostradamus.engine', ENGINE_CLI_AUTO_UPDATE: '0' }].map((env) => cliUpdatesEnabled(env)),
     [false, true, false], 'only the installed engine service updates its CLIs')
-  console.log('CLI updates: newest version, never under a run, put back when it breaks')
+  console.log('CLI updates: newest version, the copy the engine runs, never under a run, put back when it breaks')
 } finally {
   fs.rmSync(fixture, { recursive: true, force: true })
 }

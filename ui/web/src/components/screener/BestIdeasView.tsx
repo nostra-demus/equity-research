@@ -17,8 +17,8 @@ import { isLaunchHealthBlocked, useStore } from '../../lib/store'
 import type { ArchivedBoardIdea, BoardIdea, IdeasArchive, IdeasArchiveHealth, IdeasArchiveRetentionSide, IdeasArchiveSideCounts, QualifiedIdeaEvaluation, QualifiedIdeasBoard } from '../../lib/types'
 import { ideaIsStaleNow, qualifiedIdeaFreshnessNow } from '../../lib/ideasView'
 import { ChainLane, normalizeSupplyChainBoard } from './ChainLane'
-import { ProviderMiniSelector } from '../ProviderMiniSelector'
-import { providerLaunchBlockedReason } from '../../lib/provider'
+import { RunWithMini } from '../RunWithMini'
+import { providerLabel, providerLaunchBlockedReason } from '../../lib/provider'
 
 const MACRO_TYPES = new Set(['macro_conditional', 'commodity_conditional', 'policy_conditional', 'fx_rates', 'liquidity_positioning'])
 
@@ -1095,11 +1095,11 @@ function PromoteButton({ idea, onAction }: { idea: BoardIdea; onAction?: () => P
         className={`bidea__cta${phase === 'armed' ? ' bidea__cta--armed' : ''}`}
         disabled={!!healthProblem}
         onClick={onClick}
-        title={launchProblem || (phase === 'armed' ? `Click again to launch with ${runProvider === 'codex' ? 'the selected Codex plan' : 'Claude'}` : 'Send this idea into the full paid screener gauntlet for a deep check')}
+        title={launchProblem || (phase === 'armed' ? `Click again to launch with ${providerLabel(runProvider)}` : 'Send this idea into the full paid screener gauntlet for a deep check')}
       >
         {label}
       </button>
-      <ProviderMiniSelector />
+      <RunWithMini />
       {err && <span className="bidea__err" role="alert">{err}</span>}
     </span>
   )

@@ -11,11 +11,11 @@ import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
 import { MemoryEngineRow } from './memory/MemoryEngineRow'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
-import { providerLabel, selectedProviderProfile, type RunProvider } from '../lib/provider'
-import { planRows, providerNotice, providerStateText } from '../lib/runPopup'
+import { providerLabel, selectedProviderProfile } from '../lib/provider'
+import { planRows, providerNotice } from '../lib/runPopup'
 import { codexParityCanarySelection, providerParityCanaryPrefill, providerParityCanaryResponseMatches, providerParityCanaryRunRootIsValid, providerParityCanarySubject } from '../lib/parityCanary'
 import { Spin } from './Spin'
-import { PlanUsage, RunChoice } from './RunParts'
+import { PlanUsage, RunWith } from './RunParts'
 import { PerformancePanel, PerformanceStatusChip } from './PerformancePanel'
 
 // A menu of the top bar closes on a click anywhere else, or on Escape. A full-page click-catcher cannot do
@@ -500,11 +500,10 @@ function ReadinessStrip() {
 }
 
 function ProviderSelector() {
+  // The app's own choice: the first provider that can run, on its newest model (lib/provider.ts).
   const selected = useStore((s) => s.runProvider)
-  const setSelected = useStore((s) => s.setRunProvider)
   const providers = useStore((s) => s.providers)
   const profileKey = useStore((s) => s.runProfileKeys[selected])
-  const setProfile = useStore((s) => s.setRunProfile)
   const readyProvider = useStore((s) => s.readyProvider)
   const staticMode = useStore((s) => s.staticMode)
   const refreshActiveRuns = useStore((s) => s.refreshActiveRuns)
@@ -577,18 +576,11 @@ function ProviderSelector() {
   // static showcase has no Claude usage to report — the "read-only showcase" chip already says so
   if (staticMode) return null
 
-  const used = (provider: RunProvider) => {
-    const profile = selectedProviderProfile(providers[provider], provider === selected ? profileKey : undefined)
-    return Math.max(-1, ...planRows(providers[provider].usage, profile?.label).map((row) => row.percent ?? 100))
-  }
-  const compact = (provider: RunProvider): string => {
-    const state = providerStateText(provider, providers)
-    return state.tone === 'good' && used(provider) >= 0 ? `${used(provider)}%` : state.text.toLowerCase()
-  }
+  const used = Math.max(-1, ...planRows(providers[selected].usage, selectedProviderProfile(providers[selected], profileKey)?.label).map((row) => row.percent ?? 100))
   const notice = providerNotice(selected, providers)
+  const compact = notice ? (notice.tone === 'wait' ? 'checking…' : 'can’t run') : used >= 0 ? `${used}%` : ''
   const dotColor = notice ? (notice.tone === 'bad' ? 'var(--bad)' : 'var(--text-faint)')
-    : usageColor(providers[selected].usage?.status, Math.max(0, used(selected)) / 100)
-  const choose = (provider: RunProvider) => { setSelected(provider); readyProvider(provider) }
+    : usageColor(providers[selected].usage?.status, Math.max(0, used) / 100)
 
   const canarySubject = providerParityCanarySubject(canaryRunRoot)
   const canaryReady = canLaunchCanary && providerParityCanaryRunRootIsValid(canaryRunRoot)
@@ -629,20 +621,12 @@ function ProviderSelector() {
 
   return (
     <div className="tickerpick providerpick" ref={wrap}>
-      <div className="providerseg providerseg--top" role="radiogroup" aria-label="Run new work with">
-        {(['claude', 'codex'] as RunProvider[]).map((provider) => (
-          <button key={provider} role="radio" aria-checked={selected === provider} className={`providerseg__btn${selected === provider ? ' providerseg__btn--on' : ''}`} disabled={providers[provider].checked && !providers[provider].enabled} title={used(provider) >= 0 ? `${used(provider)}% of the plan is used` : undefined} onClick={() => choose(provider)}>
-            <span>{providerLabel(provider)}</span><small>{compact(provider)}</small>
-          </button>
-        ))}
-      </div>
       <button className="creditbadge creditbadge--details" aria-label="Model and plan usage" aria-expanded={open} onClick={() => { setOpen((o) => !o); if (!open) readyProvider(selected) }} title="Model and plan usage">
-        <span className="creditbadge__dot" style={{ background: dotColor }} />Usage<span aria-hidden>▾</span>
+        <span className="creditbadge__dot" style={{ background: dotColor }} />{providerLabel(selected)}{compact && <small>{compact}</small>}<span aria-hidden>▾</span>
       </button>
       {open && (
         <div className="tickerpick__menu providermenu">
-          <span className="runpop__k" title="Your choice is remembered. A run that is already going keeps the model it started with.">New runs use</span>
-          <RunChoice provider={selected} profileKey={profileKey} onProvider={choose} onProfile={(key) => setProfile(selected, key)} />
+          <RunWith provider={selected} profileKey={profileKey} />
           <PlanUsage provider={selected} profileKey={profileKey} />
           {providers[selected].usage?.isUsingOverage && <div className="planuse__warn">Runs are using paid extra usage right now.</div>}
         </div>
