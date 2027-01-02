@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:44:16Z",
+  "generated_at": "2027-01-02T08:52:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-262",
@@ -1647,6 +1647,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-269",
+      "headline": "Qatar confirms drone attack on Wadi Aba Saleel logistics facility",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T08:25:53Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "A confirmed drone attack on a logistics facility in Qatar represents a significant security and operational risk in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "A confirmed drone attack on a logistics facility in Qatar represents a significant security and operational risk in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Qatar Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-245",
       "headline": "US restricts China’s access to AI chips following Nvidia scandal",
       "headline_en": null,
@@ -1789,56 +1838,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-209",
-      "headline": "Karnataka Bank Ltd (532652): Imposition of monetary penalty by RBI",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e6b18a5-f272-480b-bc46-13c7c050a3af.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T06:14:52Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "The Karnataka Bank received a monetary penalty from the RBI.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The Karnataka Bank received a monetary penalty from the RBI.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Karnataka Bank Ltd",
-          "ticker": "532652",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -380088,9 +380087,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1469,
-    "news_picked_today": 483,
-    "news_dropped_today": 986
+    "news_seen_today": 1503,
+    "news_picked_today": 491,
+    "news_dropped_today": 1012
   },
   "book_momentum": {
     "live_count": 8,
