@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T08:08:51Z",
+  "generated_at": "2027-01-02T08:17:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-262",
+      "headline": "Maiden Forgings Ltd (543874): Maiden Forgings sustains growth momentum in Q3 FY27: Revenue soars29.6% YoY to 68.30 Cr. ; Sales Volume jumps 11.8% YoY.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/e206c93e-ce01-40e6-8236-3495d671f079.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T08:11:37Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Company reported 29.6% YoY revenue growth to 68.30 Cr.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company reported 29.6% YoY revenue growth to 68.30 Cr.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maiden Forgings Ltd",
+          "ticker": "543874",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-247",
       "headline": "Gayatri Highways Ltd (541546): Quarterly Disclosures by listed entities of defaults on payment of interest/ repayment of principal amount on loans from banks / financial institutions and unlisted debt securities",
@@ -1771,55 +1820,6 @@
         "size": 1,
         "recency": 5,
         "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Birla Corporation Ltd",
-          "ticker": "500335",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-196",
-      "headline": "Birla Corporation Ltd (500335): We wish to inform you that RCCPL Private Limited, wholly owned material subsidiary of the Company has received a demand order from the Joint Commissioner, Central Goods and Services Tax & Central Excise, Nagpur-I, pertaining to excess availment of Input Tax Credit on railway siding setup.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0dfe0c23-90ba-4f1a-9c2c-50c787a56e1f.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T05:49:39Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Birla Corporation's subsidiary received a tax demand order, indicating potential financial liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Birla Corporation's subsidiary received a tax demand order, indicating potential financial liability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -380088,9 +380088,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1349,
-    "news_picked_today": 443,
-    "news_dropped_today": 906
+    "news_seen_today": 1386,
+    "news_picked_today": 460,
+    "news_dropped_today": 926
   },
   "book_momentum": {
     "live_count": 8,
