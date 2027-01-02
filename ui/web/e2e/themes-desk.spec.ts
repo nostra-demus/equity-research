@@ -170,12 +170,43 @@ test('the agreement label follows the balance of views, with a bar of the same c
     await expect(held.locator('.agree__counts > span')).toHaveText(parts.map((k) => new RegExp(`^${tally[k]} `)))
     await expect(held.locator('.tdesk__label')).toHaveAttribute('title', new RegExp(`^${CONSENSUS_MEANING[theme.consensus].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
     await expect(held).not.toContainText(CONSENSUS_MEANING[theme.consensus]) // the rule is the label's tooltip, not a sentence under it
+    await expect(held.getByText('Not a probability', { exact: true })).toHaveAttribute('title', /not how likely it is to come true/)
     if (parts.length > 1) {
       const widths = await held.locator('.agree--full .agree__part').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width))
       const order = parts.map((k) => tally[k])
       for (let a = 0; a < order.length; a++) for (let b = 0; b < order.length; b++) if (order[a] > order[b]) expect(widths[a]).toBeGreaterThan(widths[b])
     }
   }
+})
+
+test('who disagrees stands near the top with its share of the votes, and is called a minority only where it is one', async ({ page, context }) => {
+  // One theme with a single vote against, one with more against than for.
+  const raw = structuredClone(rawBoard); const [few, most] = raw.themes
+  for (const v of few.views) if (v.stance === 'challenges') v.stance = 'mixed'
+  few.views[0].stance = 'challenges'
+  for (const v of most.views) v.stance = 'challenges'
+  const recut = parseThemeBoard(raw)
+  if (!recut.ok) throw new Error(`the re-cut board is invalid: ${recut.errors.join('; ')}`)
+  const [a, b] = recut.board.themes.map((t) => themeTally(t, recut.board.sources))
+  expect([a.challenges < a.supports, b.challenges > b.supports]).toEqual([true, true])
+  await serveBoard(context, () => ({ json: { ...okRead, board: raw } }))
+  await page.goto('/e2e/themes.html')
+  const bar = page.getByRole('navigation', { name: 'Investor themes' }); const reader = page.getByRole('article')
+  const against = reader.locator('#treader-against')
+  await expect(against.getByRole('heading')).toHaveText(`Who disagrees${a.challenges} of ${a.votes} votesMinority view`)
+  await expect(against.getByRole('listitem').first()).toContainText(few.views[0].claim)
+  await bar.getByRole('listitem').nth(1).getByRole('button').click()
+  await expect(against.getByRole('heading')).toHaveText(`Who disagrees${b.challenges} of ${b.votes} votesMore than agree`)
+  // The rest of a long list is under "Who says what", with that filter on.
+  await against.getByRole('button', { name: `Show all ${b.challenges}` }).click()
+  await expect(reader.locator('#treader-views').getByRole('button', { name: /^Disagree/ })).toHaveAttribute('aria-pressed', 'true')
+  // The list of minority views has the first theme and not the second, and leads back to it.
+  await bar.getByRole('button', { name: 'Minority views and risks' }).click()
+  const minority = page.getByRole('region', { name: 'Minority views and risks' })
+  await expect(minority.getByRole('region', { name: few.title })).toContainText(`Disagrees, ${a.challenges} of ${a.votes} votes`)
+  await expect(minority.getByRole('region', { name: most.title })).toHaveCount(0)
+  await minority.getByRole('button', { name: few.title }).click()
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(few.title)
 })
 
 test('a vote is told apart from context and from venture firms, and the page says what was not fully read', async ({ page, context }) => {
@@ -218,6 +249,11 @@ test('a vote is told apart from context and from venture firms, and the page say
   await expect(reader.locator('.treader__latest')).toContainText('Fed policy rate: 3.75% to 4%, 27 Dec 2026')
   await expect(reader.locator('.treader__latest .treader__tag')).toHaveText('Due a check')
 
+  // Nobody votes against it, so nothing says so. A risk that a source names is there, and is no forecast.
+  await expect(reader.getByRole('heading', { name: /^Who disagrees/ })).toHaveCount(0)
+  await expect(reader.locator('#treader-against li')).toHaveCount(1)
+  await expect(reader.locator('#treader-against .treader__tag').first()).toHaveText('A risk, not a forecast')
+
   // Each filter shows exactly the sources it counts; the venture firms are in none of the vote filters.
   const views = reader.locator('#treader-views')
   for (const [name, n] of [[/^Agree/, tally.supports], [/^Related/, tally.related], [/^Venture capital firms/, tally.sources - tally.votes - tally.related]] as const) {
@@ -229,6 +265,10 @@ test('a vote is told apart from context and from venture firms, and the page say
   await expect(views.locator('.treader__tag').filter({ hasText: 'Beyond 12 months' })).toHaveCount(1)
   await views.getByRole('button', { name: /^Agree/ }).click()
   await expect(views.getByText('Read in part', { exact: true }).first()).toHaveAttribute('title', 'The first two pages.')
+
+  // Over the whole board: what one house warns of, though it is no theme.
+  await bar.getByRole('button', { name: 'Minority views and risks' }).click()
+  await expect(page.getByRole('region', { name: 'Minority views and risks' }).getByRole('region', { name: 'Not a theme' })).toContainText('Some HouseThe dollar falls in 2027.')
 
   // The sources view: a partial read and a gate are never a plain "Read", and what was not added is listed.
   await bar.getByRole('button', { name: 'Sources we read' }).click()

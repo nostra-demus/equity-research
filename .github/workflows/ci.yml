@@ -318,6 +318,9 @@ jobs:
       - name: Validate screener + commodity JSON schemas against committed fixtures
         run: python3 scripts/validate_screener_json.py --fixture
 
+      - name: Historical test of the themes — its scoring, and the saved boards that will be scored later are unchanged
+        run: node docs/theme-backtest/score.test.mjs && node docs/theme-backtest/prospective/score-board.test.mjs
+
       - name: Themes boards — validator selftest, frozen fixtures, the published boards, and the company map
         run: |
           python3 scripts/validate_theme_board.py --selftest

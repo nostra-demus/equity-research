@@ -505,10 +505,23 @@ export function newsGap(bad: ScreenNews[] | null, c: ScreenCompany, news: Screen
 }
 export const NEWS_STATE = { reading: 'News not read yet', old: 'No new report for two days, so the news says nothing', failed: 'The news could not be read' } as const
 
-/** Of the companies left at the end, how many pass every step that is on. The others stand there with something not known. */
-export function clean(left: ScreenCompany[], settings: Settings): number {
-  const on = STEPS.filter((s) => !settings.off.includes(s.id))
-  return left.filter((c) => on.every((step) => verdictOf(step, c, settings) === 'pass')).length
+/** The filters that are on, up to the open one, that gave no answer for a company. It stays in the list there, but it has
+ *  not passed. `apart`: it has two numbers, one on each side of the level. */
+export function notKnown(c: ScreenCompany, settings: Settings, upTo: StepId | null = null): { step: Step; apart: boolean }[] {
+  const reached = upTo === null ? STEPS : STEPS.slice(0, STEPS.findIndex((s) => s.id === upTo) + 1)
+  return reached.filter((s) => !settings.off.includes(s.id) && verdictOf(s, c, settings) === 'unknown').map((step) => ({ step, apart: disputed(step, c, settings) }))
+}
+/** The companies left after a step, or at the end: those that passed every filter so far, and those kept with something not known. */
+export function splitKnown(left: ScreenCompany[], settings: Settings, upTo: StepId | null = null): { passed: ScreenCompany[]; gaps: ScreenCompany[] } {
+  const gaps = new Set(left.filter((c) => notKnown(c, settings, upTo).length))
+  return { passed: left.filter((c) => !gaps.has(c)), gaps: [...gaps] }
+}
+/** What the filters that are on say of one company, in one line of words. */
+function resultWords(c: ScreenCompany, settings: Settings): string {
+  const names = (steps: Step[]) => steps.map((s) => s.label).join('; ')
+  const fails = STEPS.filter((s) => !settings.off.includes(s.id) && verdictOf(s, c, settings) === 'fail')
+  const gaps = notKnown(c, settings).map(({ step }) => step)
+  return [fails.length && `Fails: ${names(fails)}`, gaps.length && `Not known: ${names(gaps)}`].filter(Boolean).join('. ') || 'Passes all'
 }
 
 /** Who gives this company's number for a step, and the day it stands for. */
@@ -700,12 +713,12 @@ export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Se
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const linked = hasLinks(list)
   const ties = (c: ScreenCompany) => { const link = linkNow(c, groups, picks); return [LINK_LABEL[link.kind], link.url ?? link.also?.url ?? null] }
-  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', ...(linked ? ['Link to the theme', 'Evidence link'] : []), 'Filters passed', 'Filters not known', 'Filters in the list', 'Share price (USD)', 'Share price of', 'Share price source', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
+  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', ...(linked ? ['Link to the theme', 'Evidence link'] : []), 'Filters that are on', 'Filters passed', 'Filters not known', 'Filters in the list', 'Share price (USD)', 'Share price of', 'Share price source', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
     'Sales growth % on a year ago', 'Order book growth %', 'Bad governance reports, 90 days', 'Bad reports on lawsuits and regulators, 90 days', 'Latest results or outlook news', 'Share price change 1 year %', 'Plant and equipment growth %', ...EXTRA.map((s) => `${s.label}${s.level!.unit === '%' ? ' %' : ''}`), ...SOURCED.map((key) => `Source: ${key}`)]
   const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${reported(s.from) ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const reports = (bad: ScreenNews[] | null, c: ScreenCompany) => (c.in_news || bad?.length ? bad?.length ?? null : null)
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
-    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), ...(linked ? ties(c) : []), s.passed, s.unknown, s.of, c.share_price?.value ?? null, c.share_price ? (c.share_price.close ? c.share_price.at.slice(0, 10) : c.share_price.at) : null, c.share_price ? SOURCE_NAME[c.share_price.from] : null, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
+    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), ...(linked ? ties(c) : []), resultWords(c, settings), s.passed, s.unknown, s.of, c.share_price?.value ?? null, c.share_price ? (c.share_price.close ? c.share_price.at.slice(0, 10) : c.share_price.at) : null, c.share_price ? SOURCE_NAME[c.share_price.from] : null, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), reports(c.red_flags, c), reports(c.legal, c), n, c.price_change_1y_pct, growth(c.plant), ...EXTRA.map((s) => s.level!.at(c)), ...SOURCED.map((key) => source(c.sources[key]))] })
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n')
 }
