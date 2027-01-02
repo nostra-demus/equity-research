@@ -349,7 +349,10 @@ test('"Check now" asks first: nothing starts on the first press, on a doubled En
   await page.keyboard.press('Enter')
   await expect(strip(page)).toBeVisible()
   await expect(strip(page)).toContainText('Run this idea’s next check now? It is one run on your plan.')
-  await expect(strip(page).getByRole('radiogroup', { name: 'Run with' })).toBeVisible() // who runs it can be changed here
+  // what will run it is named beside the question; nobody chooses it
+  await expect(strip(page).locator('.provider-mini')).toHaveText('Claude · Opus')
+  await expect(strip(page).getByRole('radio')).toHaveCount(0)
+  await expect(strip(page).getByRole('combobox')).toHaveCount(0)
   await expect(button).toHaveAttribute('aria-expanded', 'true')
   // focus is on the question, not on Start: a second Enter starts nothing
   await expect(strip(page)).toBeFocused()
@@ -373,15 +376,14 @@ test('"Check now" asks first: nothing starts on the first press, on a doubled En
   expect(checks).toEqual([])
 })
 
-test('"Start the check" starts exactly one check, on the provider chosen in the question', async ({ page, context }) => {
+test('"Start the check" starts exactly one check, on the provider named in the question', async ({ page, context }) => {
   const { checks, asked } = await serve(context, BOOK, OTHERS, ALL)
   await page.goto('/e2e/runs-list.html')
   await checkNow(page, 'Late').click()
-  await strip(page).getByRole('radio', { name: 'Codex' }).click()
   await strip(page).getByRole('button', { name: 'Start the check' }).click()
 
   await expect(page.getByRole('status')).toContainText('Check started. The idea updates here when it finishes.')
-  expect(checks).toEqual([{ thesisId: thesisOf('jio'), checkpointId: 'c1', provider: 'codex', expectedProfileKey: CODEX_EXECUTION_PROFILE.key }])
+  expect(checks).toEqual([{ thesisId: thesisOf('jio'), checkpointId: 'c1', provider: 'claude', expectedProfileKey: 'claude:opus:default' }])
   // the row now says a check is running and offers no second one; the other ideas keep their button
   await expect(rows(page, 'Late')).toContainText('Checking now')
   await expect(checkNow(page, 'Late')).toHaveCount(0)

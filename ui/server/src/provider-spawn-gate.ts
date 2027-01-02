@@ -49,7 +49,24 @@ export type ProviderSpawnGateState =
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const SHA256 = /^sha256:[0-9a-f]{64}$/
-const RUN_ROOT = /^analyses\/[A-Z0-9.\-]{1,15}_\d{4}-\d{2}-\d{2}$/
+// The gate records which run folder a provider process belongs to; it never opens that folder. launch() has
+// already resolved and contained the folder for its swarm, and every swarm names its folders differently
+// (`analyses/<TICKER>_<DATE>`, `commodity/runs/<COMMODITY>`, `screener/runs/<SIG_ID>`, `screener/inbox`, a
+// future swarm's own template). So this boundary accepts any canonical repo-relative folder and rejects only
+// what would make the record ambiguous: an absolute path, a backslash, or an empty, `.` or `..` segment.
+// Naming one swarm's pattern here stopped every other swarm's run before its provider started.
+const RUN_ROOT_SEGMENT = /^[A-Za-z0-9._-]{1,128}$/
+const RUN_ROOT_MAX_LENGTH = 400
+const RUN_ROOT_MAX_DEPTH = 12
+
+/** The one swarm-neutral shape of the run folder a spawn gate is bound to. Exported for the regression that
+ * walks every discovered swarm's run folders through it. */
+export function isProviderSpawnRunRoot(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length === 0 || value.length > RUN_ROOT_MAX_LENGTH) return false
+  const segments = value.split('/')
+  return segments.length >= 2 && segments.length <= RUN_ROOT_MAX_DEPTH
+    && segments.every((segment) => RUN_ROOT_SEGMENT.test(segment) && segment !== '.' && segment !== '..')
+}
 const GATE_ROOT_NAME = 'provider-spawn-gates'
 const INTENT_FILE = 'intent.json'
 const RELEASE_FILE = 'released'
@@ -124,7 +141,7 @@ function validIntent(value: unknown, gateId: string): value is ProviderSpawnGate
     && typeof intent.runId === 'string' && UUID.test(intent.runId)
     && typeof intent.attemptId === 'string' && intent.attemptId.length > 0 && intent.attemptId.length <= 200
     && typeof intent.providerAttemptId === 'string' && UUID.test(intent.providerAttemptId)
-    && typeof intent.runRoot === 'string' && RUN_ROOT.test(intent.runRoot)
+    && isProviderSpawnRunRoot(intent.runRoot)
     && typeof intent.commandDigest === 'string' && SHA256.test(intent.commandDigest)
     && typeof intent.release_token_sha256 === 'string' && SHA256.test(intent.release_token_sha256)
     && typeof intent.created_at === 'string' && Number.isFinite(Date.parse(intent.created_at))
@@ -158,7 +175,7 @@ export function createProviderSpawnGate(
   if (!UUID.test(identity.requestId) || !UUID.test(identity.runId)
       || !identity.attemptId || identity.attemptId.length > 200
       || !UUID.test(identity.providerAttemptId)
-      || !RUN_ROOT.test(identity.runRoot) || !SHA256.test(identity.commandDigest)) {
+      || !isProviderSpawnRunRoot(identity.runRoot) || !SHA256.test(identity.commandDigest)) {
     throw new Error('invalid provider spawn gate identity')
   }
   const root = gateRoot(stateDir)

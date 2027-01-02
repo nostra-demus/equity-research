@@ -1,8 +1,8 @@
-// Model + style + theme, the desktop drawer's three pickers as one sheet. The blurbs are the desktop's
-// vocabulary and stickiness. Ask model, style, and theme share their desktop localStorage contracts.
+// What new runs use (the app's own choice, shown read-only) and the three pickers of the desktop drawer: Ask
+// model, style and theme, which share their desktop localStorage contracts.
 import { Sheet } from './Sheet'
 import { applyTheme, readTheme, saveChatStyle, type ChatStyle } from '../prefs'
-import { PlanUsage, RunChoice } from '../../components/RunParts'
+import { PlanUsage, RunWith } from '../../components/RunParts'
 import { useStore } from '../../lib/store'
 import { useChatModelChoices } from '../../lib/useChatModels'
 
@@ -22,16 +22,12 @@ export function PrefsSheet({ open, model, style, onModel, onStyle, onClose }: {
 }) {
   const provider = useStore((s) => s.runProvider)
   const profileKey = useStore((s) => s.runProfileKeys[provider])
-  const setProvider = useStore((s) => s.setRunProvider)
-  const setProfile = useStore((s) => s.setRunProfile)
-  const readyProvider = useStore((s) => s.readyProvider)
   const chatModels = useChatModelChoices(model)
   return (
     <Sheet open={open} onClose={onClose} label="Chat preferences">
       <div className="msheet__scroll">
-      <div className="msheet__head">New runs use</div>
       <div className="mrun__body">
-        <RunChoice provider={provider} profileKey={profileKey} onProvider={(next) => { setProvider(next); readyProvider(next) }} onProfile={(key) => setProfile(provider, key)} />
+        <RunWith provider={provider} profileKey={profileKey} />
         <PlanUsage provider={provider} profileKey={profileKey} />
       </div>
       <div className="msheet__head">Ask model</div>

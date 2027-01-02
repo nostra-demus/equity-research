@@ -5,7 +5,7 @@ import { displayHeadline, originalHeadline, plainRoute } from '../../lib/plain'
 import { isLaunchHealthBlocked, useStore } from '../../lib/store'
 import type { BoardThesis } from '../../lib/types'
 import { BookHealth, CheckpointTimeline, ConvictionStrip, convDir } from './ConvictionCard'
-import { ProviderMiniSelector } from '../ProviderMiniSelector'
+import { RunWithMini } from '../RunWithMini'
 import { BookFilters, type BookRow, bookComparator, bookFiltersActive, emptyBookFilters, matchesBookFilters, rowHeadline } from './BookFilters'
 import './booklist.css'
 
@@ -281,7 +281,7 @@ function CheckConfirm({ id, headline, starting, onStart, onCancel }: { id: strin
   return (
     <div className="bookrow__confirm" id={id} ref={ref} tabIndex={-1} role="group" aria-label={`Check now: ${headline}`}>
       <span className="bookrow__ask">Run this idea’s next check now? It is one run on your plan.</span>
-      <ProviderMiniSelector />
+      <RunWithMini />
       <span className="bookrow__confirmacts">
         <button type="button" className="btn btn--amber bookrow__start" disabled={starting || blocked} title={blocked ? 'The engine is updating or offline. New runs start again when it is back.' : undefined} onClick={onStart}>
           {starting ? 'Starting…' : 'Start the check'}

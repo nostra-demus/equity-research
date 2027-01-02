@@ -7,7 +7,7 @@ import type { FeedItem, SignalState } from '../../lib/types'
 import type { ReportMenuAnchor } from '../ActivityReportMenu'
 import '../swarm/CoreOrb.css' // reuse the .reportpop / __item / __label / __hint / __scrim popover look
 import { useRunPrice } from '../RunParts'
-import { ProviderMiniSelector } from '../ProviderMiniSelector'
+import { RunWithMini } from '../RunWithMini'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // "Run the checks" — ONE split button that folds the old (Run button + "or run only through" footer) into a
@@ -164,7 +164,7 @@ export function RunChecksMenu({ it }: Props) {
           {busy ? <><Spin /> Starting…</> : loading ? <><Spin /> Checking…</> : <>{buttonLabel}<span className="runsplit__chev" aria-hidden style={{ transform: open ? 'rotate(180deg)' : 'none' }}>▾</span></>}
         </button>
       </div>
-      <ProviderMiniSelector />
+      <RunWithMini />
       {showEst && price && <span className="evdetail__est" title="A check stops early when a step says no, so it can cost less.">Past checks: {price}</span>}
 
       {open && anchor && createPortal(
