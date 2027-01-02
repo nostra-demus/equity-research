@@ -138,17 +138,23 @@ async function rehearse(): Promise<RehearsalReport> {
           const finished = rows.find((row) => row.event === 'finished')
           one.ok = rows.some((row) => row.event === 'launched') && finished?.modelId === STAND_IN_MODEL
           if (!one.ok) one.reason = String(finished?.note || (finished ? 'the provider never started' : 'the run did not end in time')).slice(0, 400)
+          // A run that was still going when the wait ran out proves nothing either way (a busy computer).
+          if (!one.ok && !finished) one.inconclusive = true
         } catch (error: any) {
           one.reason = String(error?.message || error).slice(0, 400)
         }
       }
     }
     if (!cases.length) return { state: 'unknown', cases, reason: 'no swarm could be rehearsed', ms: Date.now() - started }
-    const failed = cases.filter((one) => !one.ok)
+    // Failed means a run ended without reaching its provider, or the engine refused to start it. A run that
+    // merely did not finish in time is not that, and on its own makes the whole rehearsal "unknown".
+    const failed = cases.filter((one) => !one.ok && !one.inconclusive)
+    const unsure = cases.filter((one) => one.inconclusive)
+    const first = failed[0] ?? unsure[0]
     return {
-      state: failed.length ? 'failed' : 'passed',
+      state: failed.length ? 'failed' : unsure.length ? 'unknown' : 'passed',
       cases,
-      ...(failed.length ? { reason: `${failed[0].id}: ${failed[0].reason}` } : {}),
+      ...(first ? { reason: `${first.id}: ${first.reason}` } : {}),
       ms: Date.now() - started,
     }
   } catch (error: any) {

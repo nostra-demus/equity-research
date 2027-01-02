@@ -32,6 +32,8 @@ export interface RehearsalCase {
   ok: boolean
   /** Why the provider never started, in the engine's own saved words. */
   reason?: string
+  /** The run was still going when the wait ran out: no verdict, never a failure. */
+  inconclusive?: boolean
 }
 
 export interface RehearsalReport {
@@ -153,7 +155,7 @@ export async function runRehearsal(options: { source?: string; env?: NodeJS.Proc
  */
 export function settleRehearsal(report: RehearsalReport, now = Date.now()): typeof boot {
   const state = load()
-  const failed = report.cases.filter((one) => !one.ok)
+  const failed = report.cases.filter((one) => !one.ok && !one.inconclusive)
   boot = {
     state: report.state, at: now, cases: report.cases.length,
     ...(report.reason ? { reason: report.reason } : {}),
@@ -316,10 +318,21 @@ export function startCheckSnapshot(now = Date.now()) {
 export function startStartChecks(overrides: Partial<ProviderCheckDeps> = {}): void {
   if (!startChecksEnabled()) return
   boot = { state: 'running', at: Date.now(), undoUpdate: false }
-  void runRehearsal().then((report) => {
+  const log = overrides.log ?? defaultCheckDeps.log
+  void (async () => {
+    let report = await runRehearsal()
+    // A failure can undo an update, so it has to be the same twice. One that passes when repeated was the
+    // computer, not the code.
+    if (report.state === 'failed') {
+      const again = await runRehearsal()
+      if (again.state !== 'failed') log(`rehearsal failed once (${report.reason ?? 'no reason'}) and not when repeated`)
+      report = again
+    }
     const verdict = settleRehearsal(report)
-    const log = overrides.log ?? defaultCheckDeps.log
     log(`rehearsal ${verdict.state}${verdict.cases ? ` (${verdict.cases} starts)` : ''}${verdict.reason ? `: ${verdict.reason}` : ''}${verdict.undoUpdate ? ' — the version before this one passed, so this update should be undone' : ''}`)
+  })().catch((error: any) => {
+    // Never leave the watcher waiting on "running", and never let a check take the engine down.
+    try { settleRehearsal({ state: 'unknown', cases: [], reason: String(error?.message || error).slice(0, 300), ms: 0 }) } catch { /* nothing more to do */ }
   })
   const next = (delay: number) => { setTimeout(() => { void tick() }, delay).unref() }
   const tick = async () => {

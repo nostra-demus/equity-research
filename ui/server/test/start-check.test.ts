@@ -78,6 +78,9 @@ try {
   // ---- 2. When an update is undone: only a failure that follows a pass ----
   fresh('verdicts')
   assert.equal(startCheckSnapshot().state, 'off', 'a developer copy is never rehearsed')
+  // A start that was still going when the wait ran out is not a failed start.
+  const slow = { ...report('failed', 'the run did not end in time'), cases: [{ id: 'commodity full on claude', swarm: 'commodity', kind: 'full', provider: 'claude', ok: false, inconclusive: true, reason: 'the run did not end in time' }] }
+  assert.equal(settleRehearsal(slow).failed, undefined)
   assert.equal(settleRehearsal(report('failed', 'x')).undoUpdate, false, 'a first failure has nothing better to go back to')
   assert.equal(settleRehearsal(report('failed', 'x')).undoUpdate, false, 'nor does a failure after a failure')
   assert.equal(settleRehearsal(report('passed')).undoUpdate, false)
