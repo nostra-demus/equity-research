@@ -2326,6 +2326,12 @@ export const codexProviderAdapter: ProviderAdapter = {
   // malformed, or timed-out response stays null so the cockpit never renders it as zero usage. It is free.
   readUsage: async () => await queryCodexRateLimits(),
   checkUsage: async () => await queryCodexRateLimits(),
+  // Codex has no one-word turn outside a tracked run. Its account answers a free question, and the readiness
+  // proof already lists the account's models, so an answer here proves the sign-in and silence proves nothing.
+  proveSignIn: async () => {
+    const usage = await queryCodexRateLimits()
+    return usage ? { ok: true, usage } : null
+  },
   async warmup() {
     await codexProbeCoordinator.warmup()
   },

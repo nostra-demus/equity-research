@@ -344,16 +344,39 @@ try {
     await click()
     assert.equal(checks, 1)
     assert.equal(useStore.getState().runProvider, 'codex', 'Claude cannot run, Codex can: the app moves by itself')
-    assert.equal(useStore.getState().toast?.msg, 'Claude can’t run right now, so this now uses Codex. Check it, then start it.',
-      'and nothing is started on a provider the person has not been shown')
+    // Owner decision, 2027-01-02: the same click goes ahead on the provider that can run. No second click,
+    // and never silently: what happens next is said together with which provider it happened on.
+    assert.match(useStore.getState().toast?.msg || '', /^Claude can’t run right now, so this run uses Codex\. .*exact call record is missing/,
+      'the same click moves on to its own checks, and says which provider it used')
     await click()
     assert.equal(checks, 1, 'the next click needs no further check')
-    assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'and moves on to its own checks')
+    assert.doesNotMatch(useStore.getState().toast?.msg || '', /can’t run right now/, 'and has no move to announce')
 
     api.providerCheck = async () => { checks++; return codexReady as any }
     clickRun({ ...scoped, providers: { ...onlyCodex, codex: codexOut } })
     await click()
     assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'an old refusal does not hold a click back once the provider runs')
+  }
+
+  // The same for a button that starts a run at once (a news scan): one click, on the provider that can run,
+  // with the move named in front of whatever the engine answers. The request itself carries Codex.
+  {
+    const sent: string[] = []
+    const originalSweep = api.launchSweep
+    api.launchSweep = (async (selection: any) => {
+      sent.push(selection.provider)
+      throw Object.assign(new Error('A news scan is already running.'), { body: { code: 'sweep_running' } })
+    }) as typeof api.launchSweep
+    api.providerCheck = async (provider) => (provider === 'claude' ? claudeOut : codexReady) as any
+    clickRun({ activeSwarm: 'screener', runProvider: 'claude', providers: { ...bothReady, claude: claudeOut } })
+    await useStore.getState().runSweep()
+    assert.deepEqual(sent, ['codex'], 'one click, one request, on the provider that can run')
+    assert.equal(useStore.getState().toast?.msg, 'Claude can’t run right now, so this run uses Codex. A news scan is already running.')
+    // A click that needed no move says nothing about providers.
+    await useStore.getState().runSweep()
+    assert.deepEqual(sent, ['codex', 'codex'])
+    assert.equal(useStore.getState().toast?.msg, 'A news scan is already running.')
+    api.launchSweep = originalSweep
   }
 
   let answer!: (value: any) => void

@@ -20,6 +20,7 @@ import type {
   ProviderExitContext,
   ProviderLaunchContext,
   ProviderLaunchSpec,
+  ProviderSignInProof,
   ProviderStreamEvent,
   ResolvedProviderProfile,
 } from './types'
@@ -1133,11 +1134,9 @@ function classifyExit(context: ProviderExitContext): ProviderExitClassification 
   return { outcome: 'success' }
 }
 
-async function checkUsage(): Promise<CreditPreflight | null> {
-  // The plan can be read for free with a full sign-in. A setup-token cannot read it, so only then ask with
-  // one word to the smallest model: its reply carries the plan's numbers.
-  const free = await readUsage()
-  if (free) return free
+/** One word to the smallest model. Its reply carries the plan's numbers, and it is also the only proof that
+ * the sign-in still works: `claude auth status` reads the computer, it never asks Anthropic. */
+async function askOneWord(): Promise<ProviderSignInProof | null> {
   try {
     const flags = await detectClaudeFlags()
     const child = execa(CLAUDE_BIN, claudePlanQuestionArgs(flags), {
@@ -1146,27 +1145,40 @@ async function checkUsage(): Promise<CreditPreflight | null> {
     const { stdout } = await child
     let lastUsage: CreditPreflight | null = null
     let sawRateLimit = false
+    let refusal: string | null = null
+    let answered = false
     for (const line of stdout.split('\n')) {
       let raw: any
       try { raw = JSON.parse(line) } catch { raw = null }
       const events = parseStreamLine(line)
       for (const event of events) {
         if (event.type === 'usage') { lastUsage = event.usage; sawRateLimit = true }
-        if (event.type === 'result' && !sawRateLimit) {
-          // Preserve the legacy probe's whole-result match: Claude may put the quota diagnostic in a
-          // structured field other than `result`, while ordinary run streaming stays normalized above.
-          if (event.cliResult.isError && /credit|overage|rate/i.test(JSON.stringify(raw ?? event.message ?? ''))) {
-            lastUsage = { ok: false, reason: 'rate_limited', checked: true }
-          } else if (!event.cliResult.isError) {
-            lastUsage = { ok: true, reason: 'ok', checked: true }
-          }
+        if (event.type !== 'result') continue
+        answered = true
+        // Preserve the legacy probe's whole-result match: Claude may put the quota diagnostic in a
+        // structured field other than `result`, while ordinary run streaming stays normalized above.
+        const planLimit = event.cliResult.isError && /credit|overage|rate/i.test(JSON.stringify(raw ?? event.message ?? ''))
+        if (!sawRateLimit) {
+          if (planLimit) lastUsage = { ok: false, reason: 'rate_limited', checked: true }
+          else if (!event.cliResult.isError) lastUsage = { ok: true, reason: 'ok', checked: true }
+        }
+        // A plan that is used up answered: the sign-in works. Any other error is Claude refusing the message.
+        if (event.cliResult.isError && !planLimit) {
+          refusal = String(raw?.result || event.message || event.cliResult.subtype || 'Claude returned an error').slice(0, 300)
         }
       }
     }
-    return lastUsage
+    if (!answered && !lastUsage) return null
+    return refusal ? { ok: false, reason: refusal, usage: lastUsage } : { ok: true, usage: lastUsage }
   } catch {
     return null
   }
+}
+
+async function checkUsage(): Promise<CreditPreflight | null> {
+  // The plan can be read for free with a full sign-in. A setup-token cannot read it, so only then ask with
+  // one word to the smallest model: its reply carries the plan's numbers.
+  return await readUsage() ?? (await askOneWord())?.usage ?? null
 }
 
 export const claudeProviderAdapter: ProviderAdapter = {
@@ -1193,6 +1205,11 @@ export const claudeProviderAdapter: ProviderAdapter = {
   classifyExit,
   readUsage,
   checkUsage,
+  // A full sign-in answers for free, and that answer is the proof. Only a setup-token needs the one word.
+  proveSignIn: async () => {
+    const free = await readUsage()
+    return free ? { ok: true, usage: free } : await askOneWord()
+  },
   warmup: async () => {
     await getAvailability()
     await detectClaudeFlags()
