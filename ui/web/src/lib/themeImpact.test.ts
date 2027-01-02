@@ -19,7 +19,7 @@ assert.deepEqual([priceSpan(driver), price(90.8, '$ a barrel'), price(12837.07, 
 assert.deepEqual(impactLines({ ...oil, past_of: { low_pct: -28, high_pct: -3.9, income_m: 20_000, end: '2026-09-30', url: 'https://www.sec.gov/x' } }, driver), [
   { from: 'Against the past year', change: '−$5.6bn to −$780m', at: '$86.3 a barrel on average, Oct 2025 to Sept 2026', part: '−28% to −4% of net income, year to 30 Sept 2026' },
   { from: 'Against the latest price', change: '−$8.3bn to −$3.5bn', at: '$90.8 a barrel on 24 Dec, held for a year' }])
-assert.deepEqual(impactLines({ ...oil, past: undefined, now: undefined, outlook: { low: 131.6, high: 313.1, low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } }, driver), [{ from: 'Against its 2027 outlook', change: '+$132m to +$313m', at: '$3.4bn, counted from $90.8 a barrel on 24 Dec', part: '+4% to +9%' }])
+assert.deepEqual(impactLines({ ...oil, past: undefined, now: { low: 131.6, high: 313.1 }, now_of: { low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } }, driver), [{ from: 'Against the latest price', change: '+$132m to +$313m', at: '$90.8 a barrel on 24 Dec, held for a year', part: '+4% to +9% of the $3.4bn it expects for 2027' }], 'an outlook is a size to compare with and never what the change is measured from')
 assert.deepEqual([metricOf(oil), metricOf({ ...oil, metric: 'Fuel bill', basis: 'cost' }), metricOf({ ...oil, basis: 'not_stated' })], ['Earnings, after tax', 'Fuel bill, before tax', 'Earnings, before or after tax not stated'])
 
 // How far the rule was carried, its date, and what is marked on it.

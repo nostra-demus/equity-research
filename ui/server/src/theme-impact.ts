@@ -115,9 +115,9 @@ function impactOf(company: MapCompany, driver: MapDriver, price: ImpactDriver, f
   const part = (n: number) => tidy(n * 100 / outlook!.value_m, 1)
   return {
     metric: company.metric, basis: company.basis, currency: rule.currency, rule: useOf(rule, unit, ends, [price.now.value, ...(past ? [price.past.value] : [])]), year: company.year, ...(old ? { old } : {}), says: company.says, gap: company.gap, page: page(company.source),
-    ...(company.assumes ? { assumes: company.assumes } : {}), ...(past ? { past } : {}), ...(past_of ? { past_of } : {}),
-    // An outlook was made at about the latest price, so the change from that price is the change from the outlook.
-    ...(outlook ? { outlook: { ...now, low_pct: part(now.low), high_pct: part(now.high), ...outlook } } : { now }),
+    ...(company.assumes ? { assumes: company.assumes } : {}), ...(past ? { past } : {}), ...(past_of ? { past_of } : {}), now,
+    // Only how large the change is beside the outlook. The outlook was made at a price the company does not give for the driver.
+    ...(outlook ? { now_of: { low_pct: part(now.low), high_pct: part(now.high), ...outlook } } : {}),
   }
 }
 

@@ -39,8 +39,7 @@ export interface ImpactLine { from: string; change: string; at: string; part?: s
 export function impactLines(c: CompanyImpact, driver: ImpactDriver): ImpactLine[] {
   return [
     ...(c.past ? [{ from: 'Against the past year', change: changeSpan(c.past, c.currency), at: `${price(driver.past.value, driver.unit)} on average, ${month(driver.past.from)} to ${month(driver.past.to)}`, ...(c.past_of ? { part: `${partSpan(c.past_of.low_pct, c.past_of.high_pct)} of net income, year to ${day(c.past_of.end, true)}` } : {}) }] : []),
-    ...(c.now ? [{ from: 'Against the latest price', change: changeSpan(c.now, c.currency), at: `${price(driver.now.value, driver.unit)} on ${day(driver.now.at)}, held for a year` }] : []),
-    ...(c.outlook ? [{ from: `Against its ${c.outlook.period} outlook`, change: changeSpan(c.outlook, c.currency), at: `${change(c.outlook.value_m, c.currency).slice(1)}, counted from ${price(driver.now.value, driver.unit)} on ${day(driver.now.at)}`, part: partSpan(c.outlook.low_pct, c.outlook.high_pct) }] : []),
+    ...(c.now ? [{ from: 'Against the latest price', change: changeSpan(c.now, c.currency), at: `${price(driver.now.value, driver.unit)} on ${day(driver.now.at)}, held for a year`, ...(c.now_of ? { part: `${partSpan(c.now_of.low_pct, c.now_of.high_pct)} of the ${change(c.now_of.value_m, c.currency).slice(1)} it expects for ${c.now_of.period}` } : {}) }] : []),
   ]
 }
 const TAX: Record<ImpactBasis, string> = { after_tax: 'after tax', before_tax: 'before tax', ebitda: 'before tax', revenue: 'before tax', cost: 'before tax', not_stated: 'before or after tax not stated' }

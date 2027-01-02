@@ -61,9 +61,13 @@ const none = (r: ScreenImpact) => { assert.equal(r.state, 'none', JSON.stringify
   // $0.01 a pound is $20 a tonne: 10 and 30 dollars are worth 15 and 45.
   assert.deepEqual([r.companies.PND.now, r.companies.PND.currency], [{ low: 15, high: 45 }, 'CAD'])
   assert.deepEqual(r.companies.BUY.now, { low: -150, high: -50 }, 'a buyer loses by a higher price, and the low end stays the low one')
-  // 120 is 9.09% above 110: 200 for each 10% is 181.8. Against its own outlook of 4,000 that is 4.5%.
-  assert.deepEqual(r.companies.PCT.outlook, { low: -545.5, high: -181.8, low_pct: -13.6, high_pct: -4.5, value_m: 4000, period: '2027' })
-  assert.deepEqual([r.companies.PCT.now, r.companies.PCT.past, r.companies.PCT.assumes], [undefined, undefined, 'Fuel follows the metal'], 'one change is not shown under two names')
+  // 120 is 9.09% above 110: 200 for each 10% is 181.8. Its own outlook of 4,000 is there for the size: 4.5% of it.
+  const pct = (found: typeof r) => { const { now, now_of, past, assumes } = found.companies.PCT; return { now, now_of, past, assumes } }
+  assert.deepEqual(pct(r), { now: { low: -545.5, high: -181.8 }, now_of: { low_pct: -13.6, high_pct: -4.5, value_m: 4000, period: '2027' }, past: undefined, assumes: 'Fuel follows the metal' })
+  // A newer price on the board moves the change, and the outlook stays what the company said: so the change is from the price.
+  const later = ok(ask('up', [co('PCT', 'Percent Lines')], map(), outlook([['bank', 120, '2027 average'], ['house', 140, '2027 average']], 100)))
+  assert.deepEqual([later.driver.now.value, pct(later).now, pct(later).now_of], [100, { low: -800, high: -400 }, { low_pct: -20, high_pct: -10, value_m: 4000, period: '2027' }])
+  assert.deepEqual(Object.keys(later.companies.PCT).filter((k) => /outlook/.test(k)), [], 'nothing is called a change from the outlook')
   const down = ok(ask('down', [co('AAA', 'Alpha')])); assert.deepEqual([down.driver.low, down.driver.high, down.companies.AAA.now], [90, 90, { low: -200, high: -200 }])
 }
 { // 3. No number, and the reason.

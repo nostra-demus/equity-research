@@ -124,7 +124,7 @@
           "stale": { "type": "string", "minLength": 1, "maxLength": 140, "description": "Why the rule may be out of date before its year has ended, such as a newer version nobody could open." },
           "outlook": {
             "type": "object", "additionalProperties": false, "required": ["value_m", "period"],
-            "description": "The company's own outlook for the figure the rule moves.",
+            "description": "What the company itself expects for the figure the rule moves. Shown beside the change for its size, and never as what the change is measured from.",
             "properties": { "value_m": { "type": "number", "exclusiveMinimum": 0 }, "period": { "type": "string", "pattern": "^\\d{4}$" } }
           },
           "assumes": { "type": "string", "minLength": 1, "maxLength": 120, "description": "What ties the driver to the price the rule is written for, where they are not the same price." },

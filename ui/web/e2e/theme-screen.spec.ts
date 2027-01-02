@@ -804,6 +804,10 @@ test('what a theme would do to a company’s numbers is a range with its base, i
   // Looked at without a rule, and nobody looked: both are gaps, and they do not say the same.
   shown = await card('MINE'); await expect(shown.locator('dd').first()).toHaveText('Not estimated Its outlook gives no effect of a price change Page ↗')
   shown = await card('GAPS'); await expect(shown.locator('dd')).toHaveText(['Not estimated Nobody has looked yet for its rule on Brent crude oil'])
+  // What a company expects for itself is a size beside the change. The change is from the latest price, and nothing says otherwise.
+  impact = { ...IMPACT, companies: { BEST: { ...(IMPACT as Extract<ScreenImpact, { state: 'ok' }>).companies.BEST, past: undefined, past_of: undefined, now: { low: 132, high: 313 }, now_of: { low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } } } }; await page.reload()
+  shown = await card('BEST')
+  await expect(shown.locator('dd').nth(1)).toHaveText('Against the latest price +$132m to +$313m $90.8 a barrel on 24 Dec, held for a year · +4% to +9% of the $3.4bn it expects for 2027')
   // A theme without a price says so, and an older engine or an unknown shape shows nothing and keeps the screen.
   impact = { state: 'none', why: 'No price or rate behind this theme has been worked out' }; await page.reload()
   await expect(head).toHaveText('If it plays outNot estimatednot a filter'); await head.click(); await expect(panel(page).locator('.timpact__none')).toHaveText('No price or rate behind this theme has been worked out. ')

@@ -49,8 +49,9 @@ export interface CompanyImpact {
   past_of?: { low_pct: number; high_pct: number; income_m: number; end: string; url: string }
   /** Against the latest price, held for a year. */
   now?: ImpactRange
-  /** Against the company's own outlook, for a rule that belongs to one. */
-  outlook?: ImpactRange & { low_pct: number; high_pct: number; value_m: number; period: string }
+  /** `now` beside the figure the company itself expects, for its size only. It is no change from that outlook: the price the
+   *  outlook was made at is not known. */
+  now_of?: { low_pct: number; high_pct: number; value_m: number; period: string }
 }
 
 /** `via`: who retells the forecast, where the page is not the forecaster's own. */
@@ -89,7 +90,7 @@ const isRule = (v: unknown): v is ImpactRule => obj(v) && text(v.price) && text(
 const isCompany = (v: unknown): v is CompanyImpact => obj(v) && text(v.metric) && IMPACT_BASES.includes(v.basis) && text(v.currency) && isRule(v.rule) && text(v.year) && (v.old === undefined || text(v.old)) && text(v.says) && text(v.gap) && isPage(v.page)
   && (v.assumes === undefined || text(v.assumes)) && (v.past === undefined || isRange(v.past)) && (v.now === undefined || isRange(v.now))
   && (v.past_of === undefined || obj(v.past_of) && num(v.past_of.low_pct) && num(v.past_of.high_pct) && num(v.past_of.income_m) && text(v.past_of.end) && web(v.past_of.url))
-  && (v.outlook === undefined || isRange(v.outlook) && num(v.outlook.low_pct) && num(v.outlook.high_pct) && num(v.outlook.value_m) && text(v.outlook.period))
+  && (v.now_of === undefined || obj(v.now_of) && num(v.now_of.low_pct) && num(v.now_of.high_pct) && num(v.now_of.value_m) && text(v.now_of.period))
 const isDriver = (v: unknown): v is ImpactDriver => obj(v) && text(v.name) && text(v.unit) && text(v.period) && ['up', 'down'].includes(v.direction) && num(v.low) && num(v.high)
   && Array.isArray(v.agree) && v.agree.length > 0 && v.agree.every(isCall) && Array.isArray(v.against) && v.against.every(isCall)
   && obj(v.now) && num(v.now.value) && text(v.now.at) && text(v.now.name) && web(v.now.url)
