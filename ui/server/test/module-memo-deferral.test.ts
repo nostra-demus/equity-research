@@ -222,7 +222,7 @@ const legal = prompt('12_regulatory-legal-and-compliance.md')
 const synthesis = prompt('99_management-governance-synthesis.md')
 assert.match(rules, /Exact-resume boundary overrides cross-run refresh/)
 assert.match(rules, /Agents `07`, `12`, and `99` MUST NOT Glob, search, or read a prior-dated/)
-assert.match(rules, /self-resolves balance-sheet-survival \(`10`, `11`, or `12`\)/)
+assert.match(rules, /every specialist that reads balance-sheet-survival \(`10`, `11`, or `12`\)/)
 for (const [name, text] of [['07', people], ['12', legal], ['99', synthesis]] as const) {
   assert.match(text, /NOSTRA_EXACT_MODULE_RESUME=1/, `${name} must recognize exact-resume mode`)
   assert.match(text, /do NOT Glob, search, or read any prior-dated management-governance folder/,

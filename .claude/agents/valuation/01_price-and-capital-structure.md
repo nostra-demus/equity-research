@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/01_price-and-capital-structure.md`, `DATE`
-- `UPSTREAM_INPUTS` — none in-module. Optionally reads `earnings/01_historical-financials.md` (cross-module) for the latest balance-sheet items and share count, if available. Optionally reads `balance-sheet-survival/01_capital-structure-and-leverage.md` (cross-module) for its Leverage Anchor Summary — the CANONICAL gross-debt / net-debt figure, built directly from the filing's own debt note. `/research:full` runs `balance-sheet-survival` before `valuation`, so this file is present in the run root whenever this agent runs inside a full pipeline; a standalone valuation run may not have it.
+- `UPSTREAM_INPUTS` — `00_valuation-data-triage.md` (listing jurisdiction). Optionally cross-module: reads `earnings/01_historical-financials.md` (cross-module) for the latest balance-sheet items and share count, if available. Optionally reads `balance-sheet-survival/01_capital-structure-and-leverage.md` (cross-module) for its Leverage Anchor Summary — the CANONICAL gross-debt / net-debt figure, built directly from the filing's own debt note. `/research:full` runs `balance-sheet-survival` before `valuation`, so this file is present in the run root whenever this agent runs inside a full pipeline; a standalone valuation run may not have it.
 
 # PARTIAL-DATA RULE
 

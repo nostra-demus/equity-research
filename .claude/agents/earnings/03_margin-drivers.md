@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/earnings/03_margin-drivers.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `01_historical-financials.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/earnings/01_historical-financials.md` — REQUIRED
 
 # CROSS-MODULE INPUTS (optional)
@@ -40,6 +40,7 @@ You DO NOT:
 - `{BUSINESS_MODEL_PATH}/03_segment-map.md` — segment structure
 - `{BUSINESS_MODEL_PATH}/06_value-chain.md` — pricing power context
 - `{BUSINESS_MODEL_PATH}/10_external-dependency.md` — cyclical/policy exposure, for the cycle-position read (Cycle-Position Rule in MODULE_RULES)
+- `{BUSINESS_MODEL_PATH}/13_industry-and-growth-runway.md` — the industry's supply-cycle position and capacity coming, for whether today's margin can hold
 - `frameworks/SECTOR_OVERLAYS.md` — sector-specific metric grammar (margin KPIs, cost drivers, red flags); read directly if `02_business-identity.md` is unavailable
 
 If the business-model segment-map exists, read it and decompose margin drivers by segment.

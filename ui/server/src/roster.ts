@@ -441,7 +441,7 @@ export function latestModuleFolder(ticker: string, module: string): string | nul
   return dirs.length ? path.join(ANALYSES_DIR, dirs[0]) : null
 }
 
-function hasFailFastModuleOutcome(folder: string, module: ModuleNode | undefined): boolean {
+export function hasFailFastModuleOutcome(folder: string, module: ModuleNode | undefined): boolean {
   if (!module) return false
   const triageFiles = Object.values(module.layers).flat()
     .filter((agent) => agent.nn === '00' && agent.failFast)

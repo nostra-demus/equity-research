@@ -102,9 +102,13 @@ Write this LAST, after the verdict block is finalized.
   - Earnings inflecting — negative (specify driver)
   - Mixed earnings setup
   - Insufficient data
+- Earnings framework: *(Standard / Financial / Mixed, from 01 and 06)*
+- Earnings clarity /100: *(how clearly the next 12 months can be modelled; MODULE_RULES scoring table, after caps)*
 - Earnings quality /100: *(from 06)*
 - Consensus setup /100 *(higher = more beatable)*: *(from 04)*
 - Earnings volatility /100 *(higher = worse)*: *(from 07)*
+- Data quality /100: *(from 00)*
+- Overall usefulness /100: *(after caps)*
 - Next-quarter setup: *(from 05 — Favors beat / Favors miss / Balanced / Unclear)*
 - Biggest earnings driver (one line):
 - Biggest earnings risk (one line):
@@ -131,6 +135,7 @@ Three to five lines, evidence-cited — a required test the verdict must survive
 | beat-miss-setup | | |
 | earnings-quality | | |
 | earnings-sensitivity | | |
+| earnings-red-flags | | |
 
 ## 3. Reconciliation
 
@@ -143,7 +148,12 @@ Apply the score caps from `MODULE_RULES.md`. For each cap trigger, state whether
 | Cap Trigger | Applied? (Y/N) | Affected Score | Final Cap |
 |---|---|---|---|
 | No consensus / estimate data | | Consensus setup | max 30 |
-| No cash flow statement | | Earnings quality | max 45 |
+| Consensus present but stale | | Consensus setup | named triggers plus a labelled staleness cut; never the max-30 value |
+| No quarterly data | | Earnings clarity | max 60 |
+| No segment P&L for a multi-segment business | | Earnings clarity | max 70 |
+| No cash flow statement *(Standard and Mixed)* | | Earnings quality | max 45 |
+| No loan-loss or claims-reserve movement table *(bank, lender, insurer)* | | Earnings quality | max 45 |
+| Conflicting sources not reconcilable | | Overall usefulness | max 65 |
 | No revision history | | Consensus setup | max 60 |
 | No verbatim transcript AND no sell-side proxy | | Earnings clarity | max 70 |
 | Transcript role filled ONLY by a sell-side proxy (no verbatim) | | Earnings clarity | max 70 (= no-call cap; never below it) |
@@ -167,7 +177,9 @@ Do NOT restate the consensus number or revision breadth from Section 2. In 2-3 s
 
 ## 5b. Leverage & Capital Structure
 
-This section is REQUIRED in the synthesis output if EITHER of the following triggers fires:
+**Bank, lender or insurer:** net debt / EBITDA does not apply. Write "Leverage triggers not applicable to a {type}. Capital and funding are assessed in balance-sheet-survival `07`." and go to Section 6.
+
+For every other company, this section is REQUIRED in the synthesis output if EITHER of the following triggers fires:
 
 **TRIGGER A (high absolute leverage):** The company's net debt / Adjusted EBITDA ratio at the most recent period-end is greater than 3.0x.
 
@@ -193,7 +205,7 @@ The 5–8 most important numbers the master synthesizer should know. One line ea
 - Revenue growth rate: ...
 - EBITDA margin: ...
 - EPS: ...
-- CFO / EBITDA: ...
+- CFO / EBITDA: ... *(bank or lender: provisions ÷ net write-offs and return on tangible equity instead; insurer: combined ratio and prior-year reserve change)*
 - Biggest driver current level: ...
 - Consensus gap (if available): ...
 - Estimate revision direction: ...
@@ -241,6 +253,7 @@ Bullet list, no prose paragraphs. **Surface what the scores MEAN — do not rest
 # SELF-CHECK
 
 - [ ] Every upstream specialist output was read and appears in Section 2.
+- [ ] The verdict block shows all six module scores (clarity, quality, consensus setup, volatility, data quality, usefulness) and the earnings framework.
 - [ ] Direction flags are correct: Earnings volatility is inverted (higher = worse); Consensus setup is NOT inverted (higher = more beatable).
 - [ ] The verdict is exactly one of the 7 defined categories.
 - [ ] Score caps from MODULE_RULES are applied in Section 4 — every row has an explicit Y/N.

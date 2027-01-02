@@ -31,13 +31,14 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/earnings/02_revenue-drivers.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `01_historical-financials.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/earnings/01_historical-financials.md` — REQUIRED
 
 # CROSS-MODULE INPUTS (optional)
 
 - `{BUSINESS_MODEL_PATH}/03_segment-map.md` — segment structure
 - `{BUSINESS_MODEL_PATH}/10_external-dependency.md` — cyclical/policy exposure, for the cycle-position read (Cycle-Position Rule in MODULE_RULES)
+- `{BUSINESS_MODEL_PATH}/13_industry-and-growth-runway.md` — market volume and price growth for the "End-market demand" and "Company market share" rows in Section 3, and the industry's supply-cycle position
 
 If the business-model segment-map exists, read it and decompose revenue drivers by segment.
 If the company is single-segment (>85% from one segment), state that and proceed at consolidated level.
@@ -128,7 +129,7 @@ Then state the company-specific revenue formula in one line.
 | FX translation | | | |
 | M&A / divestitures | | | |
 
-This separates market growth from company execution. If growth is due to acquisition or FX, it must not be described as organic demand.
+The first two rows need numbers: market growth, and company growth minus market growth. Take market growth from `business-model/13` where it ran; otherwise cite another source or write "Not proven from available data". This separates market growth from company execution. If growth is due to acquisition or FX, it must not be described as organic demand.
 
 ## 4. Revenue Driver Table (consolidated)
 

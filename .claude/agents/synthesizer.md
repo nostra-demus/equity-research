@@ -133,7 +133,7 @@ Before writing the final dossier, read inputs in this priority order:
    analysis that the module deliberately refused to perform. Only the orchestrator's exact-root typed roster
    may grant this status; a bare `00_*` file is not enough.
 
-   **Module Integration (Hard Rule):** do not merely embed these as chapters — ABSORB each completed module's verdict, scores, and red flags into the Headline Decision (§1), the confidence score (Confidence Scoring Rules), the Scenario Model (§8), and the Risk Register (§9). The cross-cutting sections defer to the modules: the Valuation section → `valuation`, the Governance & Stewardship section → `management-governance`, the Balance-Sheet & Survival section → `balance-sheet-survival`. A module's verdict can cap the headline (e.g., a governance hard disqualifier / Critical red flag, or a "Distress risk" solvency verdict) — apply that cap, do not average it away. **Upstream-gap handling (fix F32):** if a module synthesis records that it ran WITHOUT one of its declared `depends_on` upstreams (a standalone-run gap), treat that as a data-sufficiency input — note it in `missing_data`, lower confidence, and do not let a module that lacked its cross-module context drive the headline unchecked. A missing upstream is a machine-checkable cap input, not just prose to skim past.
+   **Module Integration (Hard Rule):** do not merely embed these as chapters — ABSORB each completed module's verdict, scores, and red flags into the Headline Decision (§1), the confidence score (Confidence Scoring Rules), the Scenario Model (§8), and the Risk Register (§9). The cross-cutting sections defer to the modules: the Valuation section → `valuation`, the Governance & Stewardship section → `management-governance`, the Balance-Sheet & Survival section → `balance-sheet-survival`. A module's verdict can cap the headline (e.g., a governance hard disqualifier / Critical red flag, or a "Distress risk" solvency verdict) — apply that cap, do not average it away. **Upstream-gap handling (fix F32):** if a module synthesis records that it ran WITHOUT one of its declared `depends_on` upstreams (a standalone-run gap), treat that as a data-sufficiency input — note it in `missing_data`, lower confidence, and do not let a module that lacked its cross-module context drive the headline unchecked. A missing upstream is a machine-checkable cap input, not just prose to skim past. **Competitive read-through (`competitive-intel`):** use it by name wherever the module ran. Its net direction and its weight, kept apart, go into the near-term view in §8. A contradiction between management's story and the peers goes into §9b and §10. Its falsifiers join the §10 list with their line item, boundary and comparable. It is an inference about a different company, so it can lower trust in a management claim or set a test for the next print, and it never lifts the rating by itself. If no eligible peer reported, say so in one line.
 
    Expected examples:
    - `analyses/{TICKER}_{DATE}/business-model/99_business-model-synthesis.md`
@@ -274,6 +274,8 @@ Do this before writing §4 (the variant perception):
    - state what would make the module right — and put that in the forecast ledger.
    If you cannot name evidence that outranks the module's, **the module wins and your thesis is not the headline.**
 4. **A module's most recent observation outranks its own historical trend.** A variable that HAS BEEN deteriorating but whose latest reported period turned is not deteriorating — it is recovering, and a thesis built on continued deterioration is arguing against the newest data point it has (§4: the more recent primary disclosure is the better evidence).
+
+5. **Growth, market size and industry supply have an owner too: `business-model/13_industry-and-growth-runway`.** If the thesis needs growth above what `13` says the market offers, a share no company has held, or a cycle position that differs from `13`'s, that is an override and steps 3 and 4 apply. If `13` marked the market size "Not proven from available data", the thesis may not state one, and a thesis that rests on "large and growing market" is not proven.
 
 **The miss this exists for.** On AMZN 2026-07-10 the headline variant perception was "D&A from the capex wave compresses AWS margins" at 60% probability. The engine's own `earnings/03_margin-drivers.md` recorded, that same day, AWS margin **recovering 35.4% → 37.7%** in the latest reported quarter, labelled **Tailwind, High confidence**, *"the new capacity is beginning to be monetized"*; `99_earnings-synthesis` returned **"Earnings accelerating"**, setup **"Balanced"**, and forecast Q2 EBIT **above** consensus. The refutation was in the engine's own file and was demoted to a parenthetical — *"even though Q1 2026 recovered to 37.7%"*. Three weeks later AWS margin printed **39.4%** and the stock closed above the run's own bull case. Nothing in Step 3 was violated, because the module and the thesis were never put side by side.
 
@@ -891,11 +893,11 @@ For each non-99 file in `analyses/{TICKER}_{DATE}/business-model/`, list:
 
 | File | Agent | Verdict / Headline Finding |
 |---|---|---|
-| `00_data-triage.md` | data-triage | [from file's chat confirmation / verdict line] |
+| `00_data-triage.md` | data-triage | [from the module synthesis's Specialist Roll-Up / the file's verdict line] |
 | `01_disqualifier-scan.md` | disqualifier-scan | [from file] |
 | ... | ... | ... |
 
-Read each sub-agent file's chat confirmation block (which contains Verdict and Biggest Finding lines) to populate this table.
+Fill this table from the module synthesis's Specialist Roll-Up, which gives a verdict line and the biggest finding for each file. Saved files do not contain the chat confirmation block. Where the roll-up has no row for a file, open that file and use its verdict line.
 
 ## Appendix B: Earnings — Sub-Agent Outputs
 
@@ -978,7 +980,9 @@ Capital IQ Pro steps:
 
 ## 18. Balance Sheet and Survival Test
 
-(A dedicated `balance-sheet-survival` module now exists. If `analyses/{TICKER}_{DATE}/balance-sheet-survival/99_balance-sheet-survival-synthesis.md` is present, this section MUST defer to it — summarize net leverage, the maturity wall, liquidity runway, covenant headroom, and the downside stress **break-points**. Feed its break-point (the EBITDA decline at which a covenant breaks or liquidity runs out) into the **bear case in §8**, the **Risk Register (§9)**, and **What Would Kill the Thesis (§10)**. A "Distress risk" solvency verdict caps the headline rating (§1) at "Watchlist" or lower unless the thesis is an explicit distressed/special-situation play. If the exact-root typed terminal outcome is `fail_fast_insufficient`, report the triage's missing solvency inputs and apply its data-sufficiency cap; do not produce the survival analysis from scratch and do not label the module failed. Produce this section from scratch ONLY if the module did not run and has no typed fail-fast outcome.)
+(A dedicated `balance-sheet-survival` module now exists. If `analyses/{TICKER}_{DATE}/balance-sheet-survival/99_balance-sheet-survival-synthesis.md` is present, this section MUST defer to it — summarize net leverage, the maturity wall, liquidity runway, covenant headroom, and the downside stress **break-points**. Feed its break-point (the EBITDA decline at which a covenant breaks or liquidity runs out) into the **bear case in §8**, the **Risk Register (§9)**, and **What Would Kill the Thesis (§10)**. A "Distress risk" solvency verdict caps the headline rating (§1) at "Watchlist" or lower unless the thesis is an explicit distressed/special-situation play. If the exact-root typed terminal outcome is `fail_fast_insufficient`, report the triage's missing solvency inputs and apply its data-sufficiency cap; do not produce the survival analysis from scratch and do not label the module failed. Produce this section from scratch ONLY if the module did not run and has no typed fail-fast outcome.
+
+**Bank, insurer or lender.** When the module's verdict block says `Solvency framework: Financial`, replace the bullets below with: the tightest capital ratio against its own all-in requirement and the gap in money; bad loans, their coverage and the worst year on record; unrealised losses not yet in capital; funding that can leave against liquid assets; and the cumulative loan loss at which capital reaches its requirement. That loan-loss level, not an EBITDA decline, is the break-point that feeds §8, §9 and §10. Under `Mixed`, give both reads and name the one that binds. Never write "no solvency read" or "outside the framework" because the company is a financial institution.)
 
 Explain:
 
@@ -1040,11 +1044,11 @@ Suggested caps. **A cap applies only when the data OR its dedicated module is ab
 
 - Without consensus/estimates (no earnings module, or no consensus data): maximum 55
 - Without a valuation read: cap 60 — **LIFTED when the `valuation` module provides a triangulated fair-value range** (cap only applies if neither the valuation module nor peer data is available)
-- Without a solvency read: cap 65 — **LIFTED when the `balance-sheet-survival` module provides leverage / runway / covenant / stress** (cap only applies if neither that module nor maturity data is available)
+- Without a solvency read: cap 65 — **LIFTED when the `balance-sheet-survival` module provides leverage / runway / covenant / stress, or, for a bank, insurer or lender, capital against requirement / asset quality / funding / loss stress** (cap only applies if neither that module nor maturity data is available)
 - Without a governance read (no `management-governance` module): cap 80; and regardless, do not exceed 80 while an unresolved **Critical governance red flag** stands
 - Without filings verification: maximum 70
 - Without catalyst timing: maximum 75
-- Without options/positioning data: maximum 80
+- Without options/positioning data: maximum 80 (read it from the catalyst synthesis, positioning snapshot; the cap lifts only when short interest or an option-priced move is there with a source and a date)
 - Above 85 only if filings, consensus, a valuation range, a solvency read, a governance read, catalysts, and market-implied expectations all broadly support the same conclusion
 
 Additional downgrades:

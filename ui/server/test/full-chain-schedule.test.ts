@@ -275,7 +275,7 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     assert.equal(retry.poolClaimHeld(), false, 'the ordinary child failure still releases the same lease')
   })
 
-  await check('schedules BM -> earnings -> {bss || mgov} -> valuation -> catalyst -> master; marker dropped', async () => {
+  await check('schedules BM -> earnings -> {bss || peers} -> mgov -> valuation -> catalyst -> master; marker dropped', async () => {
     const f = makeFake()
     const out = await launchFullChained('TESTX', 'tester', 'local', { provider: 'claude' }, f.deps)
 
@@ -302,42 +302,30 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     f.finish('business-model')
     assert.deepEqual(sorted(f.mods()), sorted(['business-model', 'earnings']), 'earnings launches after business-model')
 
-    // earnings done -> balance-sheet-survival + management-governance + competitive-intel launch CONCURRENTLY
-    // (all three declare business-model + earnings). valuation must NOT yet: it declares BOTH
-    // management-governance (the RF-OWN-004 / §24 Filter-6 read) and balance-sheet-survival (its
-    // filing-based debt note is the canonical net-debt source for the EV bridge, CLAUDE.md §15), so it
-    // waits for both. competitive-intel is a pure sink — nothing depends on it — but the master still
-    // waits for it (see below).
+    // earnings done -> balance-sheet-survival + competitive-intel launch CONCURRENTLY. management-governance
+    // must NOT: its contingency, forensics and lender checks read the survival module's debt stack.
     f.finish('earnings')
-    const afterEarnings = f.mods()
-    assert.equal(afterEarnings.length, 5, 'bss + mgov + competitive-intel join after earnings — but NOT valuation')
-    assert.ok(afterEarnings.includes('balance-sheet-survival') && afterEarnings.includes('management-governance'), 'bss + mgov launch in the wave')
-    assert.ok(afterEarnings.includes('competitive-intel'), 'competitive-intel launches in the after-earnings wave (deps business-model + earnings)')
-    assert.ok(!afterEarnings.includes('valuation'), 'valuation must NOT launch until BOTH its declared upstreams are done')
-    assert.ok(!afterEarnings.includes('catalyst'), 'catalyst waits for all five of its upstreams')
-    assert.ok(!f.launches.some((l) => l.kind === 'rerun'), 'master waits for every module')
+    assert.deepEqual(sorted(f.mods().slice(2)), ['balance-sheet-survival', 'competitive-intel'],
+      'only the two modules whose upstream has finished join after earnings')
 
-    // one of the two upstreams done is NOT enough — valuation needs both, so it still waits.
-    f.finish('management-governance')
-    assert.ok(!f.mods().includes('valuation'), 'valuation still waits — balance-sheet-survival has not finished yet')
-
-    // both upstreams done -> valuation becomes ready and launches (competitive-intel may still run)
     f.finish('balance-sheet-survival')
-    assert.ok(f.mods().includes('valuation'), 'valuation launches once BOTH management-governance and balance-sheet-survival are done')
+    assert.deepEqual(f.mods().slice(4), ['management-governance'], 'governance starts once survival has finished')
 
-    // remaining upstreams done -> catalyst launches (it needs its five declared upstreams; NOT competitive-intel)
+    // valuation declares BOTH management-governance (the RF-OWN-004 / §24 Filter-6 read) and
+    // balance-sheet-survival (its debt note is the canonical net-debt source for the EV bridge, §15).
+    f.finish('management-governance')
+    assert.deepEqual(f.mods().slice(5), ['valuation'], 'valuation launches once both of its late upstreams are done')
+
+    // catalyst also reads when each peer reports, so it waits for competitive-intel as well as valuation.
     f.finish('valuation')
-    assert.ok(f.mods().includes('catalyst'), 'catalyst launches once all five of its upstreams are done')
-    assert.equal(f.mods().length, 7, 'all seven modules have launched')
-    assert.ok(!f.launches.some((l) => l.kind === 'rerun'), 'master still waits for catalyst AND competitive-intel')
-
-    // competitive-intel is a pure sink (catalyst does not depend on it), but the master waits for EVERY module,
-    // so finishing catalyst alone must NOT launch the master while competitive-intel is still running.
-    f.finish('catalyst')
-    assert.ok(!f.launches.some((l) => l.kind === 'rerun'), 'master still waits — competitive-intel has not finished yet')
+    assert.ok(!f.mods().includes('catalyst'), 'catalyst still waits: the peer read has not finished')
     f.finish('competitive-intel')
+    assert.ok(f.mods().includes('catalyst'), 'catalyst launches once all six of its upstreams are done')
+    assert.equal(f.mods().length, 7, 'all seven modules have launched')
+    assert.ok(!f.launches.some((l) => l.kind === 'rerun'), 'master still waits for catalyst')
+    f.finish('catalyst')
     const masters = f.launches.filter((l) => l.kind === 'rerun' && l.module === 'master' && l.agent === 'synthesizer')
-    assert.equal(masters.length, 1, 'master synthesizer launches exactly once, after every module (incl. competitive-intel) is done')
+    assert.equal(masters.length, 1, 'master synthesizer launches exactly once, after every module is done')
     const capturedRoot = f.getMarkerRoot()
     assert.ok(capturedRoot, 'the chain freezes one dated root before its first child')
     assert.ok(f.launches.every((child) => child.runRoot === capturedRoot),
@@ -797,14 +785,14 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
       for (const module of ['business-model', 'earnings', 'balance-sheet-survival', 'management-governance', 'competitive-intel', 'valuation', 'catalyst']) {
         if (!f.launches.some((launch) => launch.module === module)) {
           const prerequisite = module === 'earnings' ? 'business-model'
-            : ['balance-sheet-survival', 'management-governance', 'competitive-intel'].includes(module) ? 'earnings'
+            : module === 'balance-sheet-survival' ? 'earnings'
+            : module === 'management-governance' ? 'balance-sheet-survival'
             : module === 'valuation' ? 'management-governance'
             : 'valuation'
-          if (prerequisite === 'management-governance') f.finish('balance-sheet-survival')
+          if (module === 'catalyst') f.finish('competitive-intel')
           f.finish(prerequisite)
         }
       }
-      f.finish('competitive-intel')
       f.finish('catalyst')
       assert.ok(f.launches.some((launch) => launch.kind === 'rerun' && launch.module === 'master'))
       for (const launch of f.launches) {
@@ -834,8 +822,8 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     assert.equal(f.getMarkerRoot(), runRoot, 'the scheduler marker is bound to the isolated canary root')
     f.finish('business-model')
     f.finish('earnings')
-    f.finish('management-governance')
     f.finish('balance-sheet-survival')
+    f.finish('management-governance')
     f.finish('valuation')
     f.finish('competitive-intel')
     f.finish('catalyst')
@@ -906,11 +894,9 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     }, f.deps, undefined, undefined, { runRoot, parityCanary: { runRoot, freezeReceipt } })
     f.finish('business-model')
     f.finish('earnings')
-    f.finish('management-governance', 'incomplete')
+    f.finish('balance-sheet-survival', 'incomplete')
     assert.equal(getParityCanaryChainStatus(runRoot)?.status, 'running',
       'one failed child cannot publish a terminal status while siblings still write')
-    f.finish('balance-sheet-survival')
-    assert.equal(getParityCanaryChainStatus(runRoot)?.status, 'running')
     f.finish('competitive-intel')
     const terminal = getParityCanaryChainStatus(runRoot)
     assert.equal(terminal?.status, 'incomplete')
@@ -962,8 +948,8 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     await launchFullChained('TESTMASTERFAIL', 'tester', 'local', { provider: 'claude' }, f.deps)
     f.finish('business-model')
     f.finish('earnings')
-    f.finish('management-governance')
     f.finish('balance-sheet-survival')
+    f.finish('management-governance')
     f.finish('valuation')
     f.finish('competitive-intel')
     f.finish('catalyst')
@@ -1027,18 +1013,16 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     await launchFullChained('TESTS', 'tester', 'local', { provider: 'claude' }, f.deps)
     f.finish('business-model')
     f.finish('earnings')
-    // after earnings, bss + mgov are in-flight; valuation waits for mgov (declared dependency).
-    f.finish('management-governance', 'incomplete') // mgov fails -> chain stops; valuation never becomes ready
+    // after earnings, bss + competitive-intel are in-flight; governance and valuation wait for bss.
+    f.finish('balance-sheet-survival', 'incomplete') // bss fails -> chain stops; governance never becomes ready
     assert.equal(f.poolClaimHeld(), true,
       'a failed sibling cannot release the chain receipt/lease while same-wave providers are still active')
-    f.finish('balance-sheet-survival') // the other in-flight sibling still finishes on its own
-    assert.equal(f.poolClaimHeld(), true,
-      'the chain receipt remains bound until the last same-wave sibling drains')
-    f.finish('competitive-intel')
+    f.finish('competitive-intel') // the other in-flight sibling still finishes on its own
     assert.equal(f.poolClaimHeld(), false,
       'the failed chain releases its receipt/lease exactly after the final sibling drains')
-    // valuation never launched (its mgov dependency did not complete); catalyst never ready; master never launches
-    assert.ok(!f.mods().includes('valuation'), 'valuation never launches when its management-governance dependency did not complete')
+    // nothing downstream of the failed module launched; master never launches
+    assert.ok(!f.mods().includes('management-governance'), 'governance never launches on a survival module that did not finish')
+    assert.ok(!f.mods().includes('valuation'), 'valuation never launches when an upstream did not complete')
     assert.ok(!f.mods().includes('catalyst'), 'catalyst never starts when a sibling did not complete')
     assert.ok(!f.launches.some((l) => l.kind === 'rerun'), 'master never launches on an incomplete pipeline')
     assert.equal(f.wasMarkerCleared(), true, 'an incomplete pipeline clears the defer-memo marker (no orphan)')
@@ -1048,10 +1032,10 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     const f = makeFake({ fail429Once: ['balance-sheet-survival'] })
     await launchFullChained('TEST429', 'tester', 'local', { provider: 'claude' }, f.deps)
     f.finish('business-model')
-    f.finish('earnings') // -> pump launches bss + mgov + competitive-intel; bss rejects with a 429, the others launch
+    f.finish('earnings') // -> pump launches bss + competitive-intel; bss rejects with a 429, the other launches
     await f.tick()       // let bss's rejection .catch run
     assert.ok(!f.mods().includes('balance-sheet-survival'), 'bss did not launch on the 429 (un-reserved, not recorded)')
-    assert.ok(f.mods().includes('management-governance'), 'its sibling mgov still launched in the same wave')
+    assert.ok(!f.mods().includes('management-governance'), 'governance waits for a delayed survival module instead of starting without it')
     assert.ok(f.mods().includes('competitive-intel'), 'its sibling competitive-intel still launched in the same wave')
     assert.equal(f.wasMarkerCleared(), false, 'a transient 429 must NOT clear the marker — the chain has not failed')
     assert.ok(f.pendingRetries() >= 1, 'a re-pump was scheduled for the 429')
@@ -1061,27 +1045,27 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     assert.ok(f.mods().includes('balance-sheet-survival'), 'bss launches on retry once capacity frees')
 
     // the chain proceeds normally all the way to master — proving the transient 429 did not poison it
-    f.finish('management-governance')
     f.finish('balance-sheet-survival')
+    f.finish('management-governance')
     assert.ok(f.mods().includes('valuation'), 'valuation launches once both of its declared upstreams are done')
     f.finish('valuation')
-    assert.ok(f.mods().includes('catalyst'), 'catalyst launches after all five of its upstreams')
-    f.finish('competitive-intel') // the pure-sink module must finish too before the master may launch
+    f.finish('competitive-intel')
+    assert.ok(f.mods().includes('catalyst'), 'catalyst launches after all six of its upstreams')
     f.finish('catalyst')
     assert.ok(f.launches.some((l) => l.kind === 'rerun'), 'master launches — the transient 429 did not kill the chain')
     assert.equal(f.mods().length, 7, 'all seven modules launched despite the mid-wave 429')
   })
 
   await check('the chain-wide pool claim survives child transitions and an all-child capacity backoff', async () => {
-    // the whole after-earnings wave (bss + mgov + competitive-intel) 429s at once, so there is a genuine
+    // the whole after-earnings wave (bss + competitive-intel) 429s at once, so there is a genuine
     // zero-child transition/backoff gap the chain claim must survive.
-    const f = makeFake({ fail429Once: ['balance-sheet-survival', 'management-governance', 'competitive-intel'] })
+    const f = makeFake({ fail429Once: ['balance-sheet-survival', 'competitive-intel'] })
     await launchFullChained('TESTPOOL', 'tester', 'local', { provider: 'claude' }, f.deps)
     assert.equal(f.poolClaimHeld(), true, 'claim is held after the first child ACK')
     f.finish('business-model')
     assert.equal(f.poolClaimHeld(), true, 'claim survives the business-model → earnings transition')
     f.finish('earnings')
-    await f.tick() // all three next-wave attempts reject 429; no child RunState exists during backoff
+    await f.tick() // both next-wave attempts reject 429; no child RunState exists during backoff
     assert.ok(f.pendingRetries() >= 1, 'the chain is waiting in a capacity backoff')
     assert.equal(f.poolClaimHeld(), true, 'claim remains held while every child launch is backed off')
     assert.equal(subjectChainActive('TESTPOOL'), true,
@@ -1101,9 +1085,9 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
     )
     f.fireRetries()
     await f.tick()
-    f.finish('management-governance')
-    f.finish('competitive-intel') // the pure-sink module must finish too before the master may launch
     f.finish('balance-sheet-survival')
+    f.finish('management-governance')
+    f.finish('competitive-intel')
     f.finish('valuation')
     f.finish('catalyst')
     assert.equal(f.poolClaimHeld(), true, 'master ACK does not release the chain claim')
@@ -1211,10 +1195,38 @@ assert.equal(extractTriageStatus('Verdict: Partial\n\nVerdict: Sufficient'), nul
       }
       assert.ok(f.launches.every((child) => child.requireExistingFrozenPoolReceipt === true),
         'implicit same-root reuse must load the old exact generation instead of freezing live data again')
-      // both deps of bss + mgov are seeded done, so they are the newly-ready wave and launch immediately
-      assert.ok(f.mods().includes('balance-sheet-survival') && f.mods().includes('management-governance'), 'the next-ready modules launch straight away on resume')
+      // both deps of bss + competitive-intel are seeded done, so they are the newly-ready wave
+      assert.deepEqual(sorted(f.mods()), ['balance-sheet-survival', 'competitive-intel'], 'the next-ready modules launch straight away on resume')
     } finally {
       fs.rmSync(runRootAbs, { recursive: true, force: true })
+    }
+  })
+
+  await check('RESUME: governance starts at once on a reused survival module, or on one its triage stopped', async () => {
+    for (const outcome of ['finished', 'stopped at triage', 'half-written'] as const) {
+      const TICK = 'ZZREUSECHAIN'
+      const runRoot = `analyses/${TICK}_2026-08-28`
+      const runRootAbs = path.join(REPO_ROOT, runRoot)
+      try {
+        for (const m of ['business-model', 'earnings', 'competitive-intel']) {
+          fs.mkdirSync(path.join(runRootAbs, m), { recursive: true })
+          fs.writeFileSync(path.join(runRootAbs, m, `99_${m}-synthesis.md`), '# done\n')
+        }
+        const survival = path.join(runRootAbs, 'balance-sheet-survival')
+        fs.mkdirSync(survival, { recursive: true })
+        if (outcome === 'finished') fs.writeFileSync(path.join(survival, '99_balance-sheet-survival-synthesis.md'), '# done\n')
+        if (outcome === 'stopped at triage') writeFailFastTriage(runRoot, buildSwarmGraph(), 'balance-sheet-survival')
+        if (outcome === 'half-written') fs.writeFileSync(path.join(survival, '01_capital-structure-and-leverage.md'), '# half\n')
+        const f = makeFake()
+        await launchFullChained(TICK, 'tester', 'local', { provider: 'claude' }, f.deps,
+          undefined, undefined, { runRoot, continuation: true })
+        assert.deepEqual(f.mods(), [outcome === 'half-written' ? 'balance-sheet-survival' : 'management-governance'],
+          `survival ${outcome}: the next module to run`)
+        await cancelSubject(TICK, 'research')
+        f.finish(f.mods()[0], 'cancelled')
+      } finally {
+        fs.rmSync(runRootAbs, { recursive: true, force: true })
+      }
     }
   })
 

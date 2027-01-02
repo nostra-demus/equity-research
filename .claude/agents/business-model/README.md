@@ -43,16 +43,17 @@ The master synthesizer reads each module's synthesis output (including this modu
 | 00 | `data-triage` | — | Inventory + fail-fast verdict |
 | 01 | `disqualifier-scan` | — | 8 hard disqualifiers, Y/N each |
 | 02 | `business-identity` | — | What it does + revenue formula |
-| 03 | `segment-map` | — | Segment table + dominant segment |
+| 03 | `segment-map` | — | Segment table, amounts and returns by segment over 3–5 years, dominant segment |
 | 04 | `unit-economics` | 03 | Natural unit + 5-row table |
 | 05 | `customer-geography` | — | Customer + geography concentration |
 | 06 | `value-chain` | 02 | Value-chain position |
-| 07 | `business-quality` | 03, 05 | 10-factor quality table |
+| 07 | `business-quality` | 03, 05 | 11-factor quality table |
 | 08 | `competitive-map` | 02, 03 | 2–3 named competitors |
 | 09 | `moat` | 08 (07, 10 optional) | Moat sources + competitive economics |
 | 10 | `external-dependency` | — | External variables + classification |
 | 11 | `capital-allocation-governance` | — | 13-signal governance table |
 | 12 | `red-flags-sweep` | most prior | Catch-all flags |
+| 13 | `industry-and-growth-runway` | 02, 03, 08, 10 | Market size, growth, supply cycle, profit by step, room left |
 | 99 | `business-model-synthesis` | ALL | Abstract + verdict + summary |
 
 ## Execution layers
@@ -60,9 +61,8 @@ The master synthesizer reads each module's synthesis output (including this modu
 - **Layer 0** (sequential, fail-fast): `data-triage`
 - **Layer 1** (parallel): `disqualifier-scan`, `business-identity`, `segment-map`, `customer-geography`, `external-dependency`, `capital-allocation-governance`
 - **Layer 2** (parallel): `unit-economics`, `value-chain`, `competitive-map`, `business-quality`
-- **Layer 3**: `moat`
-- **Layer 4**: `red-flags-sweep`
-- **Layer 5**: `business-model-synthesis`
+- **Layer 3** (parallel): `moat`, `industry-and-growth-runway`, `red-flags-sweep`
+- **Layer 4**: `business-model-synthesis`
 
 ## Independent reads
 

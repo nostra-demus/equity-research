@@ -48,7 +48,8 @@ The master synthesizer reads `99_balance-sheet-survival-synthesis.md` and, per i
 | 03 | `liquidity-runway` | 01, 02 | Committed liquidity vs near-term obligations |
 | 04 | `coverage-and-covenants` | 01 | Coverage ratios + covenant headroom |
 | 05 | `off-balance-sheet-and-contingencies` | 01 | Leases, pensions, guarantees, litigation |
-| 06 | `downside-stress-test` | 01–05 | EBITDA −30/−40/−60% survival test |
+| 07 | `financial-institution-solvency` | 00, 01, 02, 05 | Bank / insurer / lender: capital vs requirement, asset quality, funding that can leave ("Not applicable" otherwise) |
+| 06 | `downside-stress-test` | 01–05, 07 | EBITDA −30/−40/−60% survival test; for a financial institution, credit-loss + rate + funding-outflow test on capital |
 | 99 | `balance-sheet-survival-synthesis` | ALL | Verdict + survival score |
 
 ## Execution layers
@@ -56,16 +57,20 @@ The master synthesizer reads `99_balance-sheet-survival-synthesis.md` and, per i
 - **Layer 0** (sequential, fail-fast): `solvency-data-triage`
 - **Layer 1** (sequential, the foundation): `capital-structure-and-leverage`
 - **Layer 2** (parallel, depend on 01): `maturity-wall-and-refinancing`, `coverage-and-covenants`, `off-balance-sheet-and-contingencies`
-- **Layer 3** (depends on 02 — needs the maturity wall): `liquidity-runway`
+- **Layer 3** (depends on 02 — needs the maturity wall): `liquidity-runway`; also `financial-institution-solvency`, the baseline the stress test needs for a bank, insurer or lender
 - **Layer 4** (the survival test): `downside-stress-test`
 - **Layer 5**: `balance-sheet-survival-synthesis`
 
 ## Cross-module inputs
 
-- business-model: `10_external-dependency` (cyclicality → stress depth), `11_capital-allocation-governance` (debt trajectory, pledging), `03_segment-map` (asset-sale capacity)
+- business-model: `02_business-identity` (business type → solvency framework), `10_external-dependency` (cyclicality → stress depth), `11_capital-allocation-governance` (debt trajectory, pledging), `03_segment-map` (asset-sale capacity)
 - earnings: `01_historical-financials` (EBITDA/CFO/FCF/net debt), `06_earnings-quality` (is the EBITDA cash-backed?), `03_margin-drivers` (downside margin)
 
 If an upstream module hasn't run, each affected agent proceeds independently and flags it.
+
+## Banks, insurers and lenders
+
+The triage names a solvency framework: Standard, Financial or Mixed (an industrial company with its own lending arm). Under Financial the debt ÷ EBITDA, coverage and cash-runway metrics are marked "Not applicable", `07` measures capital, asset quality and funding, and `06` stresses capital instead of EBITDA. Until this framework was added the module stopped at triage for every bank and insurer.
 
 ## Stopping early
 

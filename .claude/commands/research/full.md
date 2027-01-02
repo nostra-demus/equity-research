@@ -122,7 +122,7 @@ For each discovered module, read `depends_on` from its `99_*-synthesis.md` front
 
 Order the modules by a **topological sort** of that dependency graph: a module runs only AFTER every module in its `depends_on`. Among modules whose dependencies are all already placed, pick the next in **alphabetical order** (stable and deterministic). If a dependency cycle makes a topological order impossible, fall back to alphabetical order and note the cycle in `RUN_METADATA.md`.
 
-(With today's modules this yields: business-model → earnings → balance-sheet-survival → management-governance → valuation. No module name is hardcoded — the order is derived entirely from `depends_on`.)
+(With today's modules this yields: business-model → earnings → balance-sheet-survival → competitive-intel → management-governance → valuation → catalyst. No module name is hardcoded — the order is derived entirely from `depends_on`.)
 
 Capture the ordered list as `<MODULES_PLANNED>`, and keep each module's `depends_on` list (used in step 8A).
 
@@ -243,7 +243,8 @@ After the shared pipeline returns:
 
 - If `fail_fast_triggered = true`: record this module under "Modules aborted" with a brief note (which agent triggered, output file path). **Continue to the next module — do not abort the whole run.**
 - Else, if all expected agents wrote files including the module's `99_*-synthesis.md`: record this module under "Modules completed".
-- Else (partial failure with no fail-fast): record under "Modules aborted" with the failed agent names.
+- Else, if the `99_*-synthesis.md` exists and some specialists failed: record it under "Modules completed" with the failed agent names. Its synthesis ran on what exists and names the gap, `MODULE_PIPELINE.md` treats it as finished, and step 11 lists it by the same test.
+- Else (no `99_*-synthesis.md`, no fail-fast): record under "Modules aborted" with the failed agent names.
 
 ---
 
@@ -1323,7 +1324,7 @@ Record both gate lines (`GATE:` before and after) for step 13, plus which violat
 The PROVISIONAL banner lives only at the top of `final_thesis.md`. Everything else downstream — the decision ledger, `/research:track`, the cockpit, the calibration harness, anyone reading `decision_record.json` directly — reads the record, sees clean numbers, and has no idea the engine flagged them. That is how a thesis the engine itself would not stand behind gets counted as a clean call. Close it by writing the verdict where the machines actually look:
 
 ```bash
-python3 - <<'PY'
+RUN_ROOT="analyses/${ARGUMENTS}_<DATE>" python3 - <<'PY'
 import json, os, re
 RUN_ROOT = os.environ["RUN_ROOT"]
 dr_path = os.path.join(RUN_ROOT, "decision_record.json")
@@ -1805,4 +1806,4 @@ Print a final summary to the user containing:
 - Do not hardcode any module name. Run order (step 4) and cross-module context (step 8A) are both derived from each module's `depends_on:` frontmatter — adding a module requires only its files plus its `depends_on` list, with zero edits to this orchestrator.
 - Adding a new module — e.g. dropping `.claude/agents/valuation/` with specialists and a `99_valuation-synthesis.md` — must require zero changes to this orchestrator beyond optionally updating the ordering rule in step 4 if cross-module dependencies need it.
 - Never invoke another slash command from within this command. The shared pipeline is followed *inline* via the instructions in `frameworks/MODULE_PIPELINE.md`; the standalone module commands at `.claude/commands/research/<module>.md` are NOT called.
-- Exactly two commits per run: one run-artifacts commit and one metadata-backfill commit that fills in the commit SHA of the first. Per-module commits do not happen here.
+- This command itself makes exactly two commits: one run-artifacts commit and one metadata-backfill commit that fills in the commit SHA of the first. It makes no per-module commits. The best-effort layer checkpoints in `MODULE_PIPELINE.md` Step 4B.4 are separate and come before both.

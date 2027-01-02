@@ -35,7 +35,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/01_disqualifier-scan.md`, `DATE`
-- `UPSTREAM_INPUTS` — none
+- `UPSTREAM_INPUTS` — `00_data-triage.md` (filing regime and the list of documents in the pool)
 
 # WORKFLOW
 

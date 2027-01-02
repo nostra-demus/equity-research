@@ -409,7 +409,7 @@ back to a full dossier.
 - [ ] The lineage & phoenix test was answered — including a swept "no predecessor exists" with the evidence checked, not a silent absence.
 - [ ] Provenance counts reported: {n} filing-supplied vs {n} independently discovered vs {n} user-supplied (A17-08).
 - [ ] All four machine-readable blocks emitted and each parses as valid JSON — findings, `people_register.json`, `entity_network.json`, `discovery_summary.json` — with every enum value drawn from its permitted list, and `null` used only where a fact is genuinely unknown (never as a stand-in for "no").
-- [ ] Every person on the Person Register has a dossier and a grade — nobody skipped.
+- [ ] Every person on the Person Register has a grade and either a full dossier or a compact roll-up row (Output Budget) — nobody skipped. The Section 1 roll-up is the evidence for A16-16.
 - [ ] No adverse record is attributed on a bare name-match: every attribution names the identifier or ≥2 corroborators; unanchorable hits say "possible namesake — not attributed."
 - [ ] Party posture is verbatim (petitioner / respondent / accused); allegations and convictions are never conflated — in either direction.
 - [ ] Every "clean" claim traces to a Sweep Log row; unreachable databases are logged as coverage-limited, and the caps applied.

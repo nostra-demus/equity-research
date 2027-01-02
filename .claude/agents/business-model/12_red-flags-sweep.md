@@ -35,7 +35,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/12_red-flags-sweep.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `01_disqualifier-scan.md`, `03_segment-map.md`, `05_customer-geography.md`, `07_business-quality.md`, `10_external-dependency.md`, `11_capital-allocation-governance.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/business-model/01_disqualifier-scan.md`
   - `analyses/{TICKER}_{DATE}/business-model/03_segment-map.md`
   - `analyses/{TICKER}_{DATE}/business-model/05_customer-geography.md`

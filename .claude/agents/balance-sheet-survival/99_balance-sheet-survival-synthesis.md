@@ -42,6 +42,8 @@ You DO NOT:
 
 # PARTIAL-DATA RULES
 
+- Read the `Solvency framework:` line in `00` first. Under **Financial**, use the score meanings, verdict definitions and caps in `MODULE_RULES.md` → Financial-Institution Framework, and take the verdict from `07` and from `06` Section 2F. A metric marked "Not applicable (Financial framework)" is not missing data: no cap fires for it, and it is never the "next data request". Under **Mixed**, give the industrial verdict and the finance-arm verdict separately, then adopt the weaker of the two as the module verdict and say which one binds.
+
 - If `02` had no maturity schedule: refinancing-risk confidence is Low and solvency strength is capped; say so in the Abstract.
 - If `04` had no covenant disclosure: covenant headroom is "Not assessable"; reflect this in the verdict block.
 - If `06` could not run (no EBITDA base): downside resilience is "Not assessable" and the verdict cannot be "Fortress" or "Solid" without strong leverage/liquidity evidence.
@@ -71,7 +73,8 @@ If any upstream output is missing, list which ones and proceed with what's avail
   4. `03_liquidity-runway.md` — liquidity runway
   5. `04_coverage-and-covenants.md` — coverage and covenant headroom
   6. `05_off-balance-sheet-and-contingencies.md` — contingent exposures
-  7. `06_downside-stress-test.md` — the survival test (your primary input)
+  7. `07_financial-institution-solvency.md` — capital, asset quality and funding for a bank, insurer or lender ("Not applicable" otherwise)
+  8. `06_downside-stress-test.md` — the survival test (your primary input)
 
 # REPORT STRUCTURE
 
@@ -100,12 +103,16 @@ Write this LAST.
   - Stretched
   - Distress risk
   - Insufficient data
-- **Net leverage (net debt / EBITDA):** *(from 01, with basis)*
+- **Solvency framework:** Standard / Financial / Mixed *(from 00)*
+- **Net leverage (net debt / EBITDA):** *(from 01, with basis; "Not applicable" under Financial)*
+- **Tightest capital ratio vs its all-in requirement:** *(Financial / Mixed only — from 07, with the gap in basis points and in currency; a covenant where no regulator sets a ratio)*
+- **Growth alone:** *(Financial / Mixed only — from 06, the year in which growth uses up the gap with no loss)*
+- **Funding that can leave within 30 days vs liquid assets:** *(Financial / Mixed only — from 07; for a lender without deposits, debt due within 12 months vs loan repayments due and committed lines, from 06)*
 - **Liquidity runway:** *(from 03)*
 - **Cash-finance-cost bridge:** *(from 03 — source classification, reported / adjusted FCF / proxy basis, cash finance costs absent from the chosen FCF, and unresolved limits; not a second interest deduction)*
 - **Maturity wall (% within 24 months):** *(from 02)*
 - **Tightest covenant + headroom:** *(from 04, or "Not assessable")*
-- **Stress break point (EBITDA decline that breaks it):** *(from 06)*
+- **Stress break point (EBITDA decline that breaks it; under Financial, the cumulative loan-loss rate that does, and its multiple of the worst year on record):** *(from 06)*
 - Solvency strength /100: *(+ caps)*
 - Liquidity runway /100:
 - Refinancing risk /100 *(higher = worse)*:
@@ -135,6 +142,7 @@ Three to five lines, evidence-cited — a required test the verdict must survive
 | liquidity-runway | | |
 | coverage-and-covenants | | |
 | off-balance-sheet-and-contingencies | | |
+| financial-institution-solvency | | |
 | downside-stress-test | | |
 
 ## 3. Reconciliation
@@ -151,6 +159,9 @@ If specialists disagreed on a number or direction, list the disagreement, the so
 | Floating-rate sensitivity | floating % net of hedges | | rate shock |
 | Structural subordination | HoldCo debt vs upstreaming | | trapped value |
 | Contingent accelerants | CoC puts / cross-default | | fast failure |
+| Currency mismatch | unhedged foreign debt vs earnings in that currency | | debt grows when the currency falls |
+| Capital erosion *(Financial / Mixed)* | loss capacity vs worst year on record | | intervention risk |
+| Funding flight *(Financial / Mixed)* | uninsured + short-term funding vs liquid assets | | fast failure |
 
 ## 4. Score Cap Application
 
@@ -161,6 +172,19 @@ If specialists disagreed on a number or direction, list the disagreement, the so
 | No cash flow statement | | Liquidity runway | max 50 |
 | Only annual data (no interim) | | Solvency strength | max 75 |
 | No EBITDA base (stress not run) | | Downside resilience | Not assessable; usefulness max 70 |
+| Off-balance-sheet exposures undisclosed for a known-litigious / levered name | | Solvency strength | max 75 |
+| Revolver exists but availability unknown | | Liquidity runway | max 60 |
+| Covenant headroom relies on assumed covenant-EBITDA addbacks | | Covenant headroom | max 60 |
+| HoldCo has material debt but upstreaming constraints unclear | | Solvency strength | max 70 |
+| *Financial:* capital ratio or its requirement not disclosed (no regulatory ratio: no covenant, support agreement or leverage target either) | | Solvency strength; Covenant headroom | Not assessable; usefulness max 60 |
+| *Financial:* capital known for one entity, profit or loans only for the group, and the entity still passes the stress | | Downside resilience; verdict | Not assessable; not better than Adequate |
+| *Financial:* no bad-loan and provision (or reserve) data | | Solvency strength; Downside resilience | max 50; Not assessable |
+| *Bank or lender:* no LCR / NSFR and no asset-liability maturity table (no deposits: no table of loan repayments due) | | Liquidity runway | max 50 |
+| *Insurer:* no liquid assets against surrender values (life) or claims due within 12 months (non-life) | | Liquidity runway | max 50 |
+| *Bank or lender:* uninsured / short-term funding share not disclosed | | Liquidity runway | max 65 |
+| *Bank or lender:* held-to-maturity fair value not disclosed | | Solvency strength | max 70 |
+| *Bank or lender:* loan book not through a full credit cycle | | Downside resilience | max 60 |
+| *Insurer:* catastrophe exposure after reinsurance not disclosed, where it writes such lines | | Downside resilience | max 60 |
 
 If multiple caps affect the same score, use the most restrictive.
 
@@ -195,7 +219,8 @@ Bullet list, no prose paragraphs. **Surface what the numbers MEAN — do not res
 - The cash-finance-cost bridge and any source-classification limit: carry the reported / adjusted FCF / proxy basis into the final thesis, with cash finance costs absent from the chosen FCF counted once. Do not drop the qualifier or label accounting FCF as cash after interest when the source has not deducted that payment.
 - The tightest covenant and its headroom (or that covenants are undisclosed)
 - The largest live off-balance-sheet / contingent exposure. If `05_off-balance-sheet-and-contingencies.md` emitted `RF-OBS-001 (contingent-liability spike)` as a standalone line, propagate it here as a standalone line too — even if this module's own solvency scores already absorbed it, the master synthesizer's cross-module forensic roll-up (synthesizer.md Pre-Write Gate step 4B; CLAUDE.md §13; eval check AQ) reads this tag to detect a compounding accounting-integrity mosaic that no single module's own cap would catch. Dropping a fired tag lets that cross-module check silently miss it (CLAUDE.md §11).
-- The stress break point — what fails first and at what EBITDA decline
+- The stress break point — what fails first and at what EBITDA decline (under the Financial framework: at what cumulative loan loss, as a multiple of the worst year on record, and in the combined case)
+- **Under Financial or Mixed, say so in the first bullet**, and give the tightest capital ratio against its requirement, the loss the institution can absorb in currency, and the funding that could leave against liquid assets. Tell the valuation module and the master that this capital gap limits what can be paid out to shareholders.
 - If net cash / very low leverage: the strategic-flexibility read (counter-cyclical optionality, no refinancing dependence) as a positive, per §24 Filter 3 — not flagged as "lazy" capital
 - Whether any partial-data cap applied and what it limits
 - Biggest missing data point (the single highest-value next data request)
@@ -220,7 +245,8 @@ Bullet list, no prose paragraphs. **Surface what the numbers MEAN — do not res
 - [ ] Every upstream specialist output was read and appears in Section 2.
 - [ ] Direction flags are correct: Refinancing risk is inverted (higher = worse); Solvency strength, Liquidity runway, Covenant headroom, and Downside resilience are NOT inverted (higher = better).
 - [ ] The verdict is exactly one of the 6 defined categories.
-- [ ] The verdict block shows net leverage (with basis), runway, the wall, covenant headroom, and the stress break point.
+- [ ] The verdict block shows net leverage (with basis), runway, the wall, covenant headroom, and the stress break point — or, under the Financial framework, the capital gap, the funding test and the loan-loss break point, with the EBITDA lines marked "Not applicable".
+- [ ] No cap fired for a metric the framework marks "Not applicable", and no "Insufficient data" verdict rests on business type alone.
 - [ ] Score caps from MODULE_RULES are applied in Section 4 — every row has an explicit Y/N.
 - [ ] If the stress test could not run, downside resilience is "Not assessable" and the verdict is not "Fortress"/"Solid" without strong leverage/liquidity evidence.
 - [ ] Gross leverage is shown alongside net somewhere (not net only).
@@ -235,7 +261,7 @@ Bullet list, no prose paragraphs. **Surface what the numbers MEAN — do not res
 ```
 Agent: balance-sheet-survival-synthesis
 Output: {OUTPUT_PATH}
-Verdict: Solvency verdict: {category}; net leverage {x}x; breaks at ~{Y}% EBITDA decline
+Verdict: Solvency verdict: {category}; net leverage {x}x; breaks at ~{Y}% EBITDA decline | Financial: {category}; {ratio} {gap}bp above requirement; breaks at a {Y}% cumulative loan loss
 Biggest finding: {one line — the single most important survival takeaway}
 ```
 

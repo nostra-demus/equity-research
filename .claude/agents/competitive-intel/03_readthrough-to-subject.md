@@ -32,7 +32,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER` (the SUBJECT), `<DATA_PATH>` (the exact filesystem evidence root injected by the orchestrator; cite it logically as `data/{TICKER}/`), `<GENERATION_ROOT>` (the exact immutable extraction generation), `OUTPUT_PATH = analyses/{TICKER}_{DATE}/competitive-intel/03_readthrough-to-subject.md`, `DATE`
-- `UPSTREAM_INPUTS` (all OPTIONAL — this agent degrades gracefully):
+- `UPSTREAM_INPUTS` — `01_peer-claim-extraction.md`, `02_dimension-matrix.md` (all OPTIONAL — this agent degrades gracefully; module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/competitive-intel/02_dimension-matrix.md` — the aligned peer × dimension matrix, when the full module ran. PREFER it when present.
   - `analyses/{TICKER}_{DATE}/competitive-intel/01_peer-claim-extraction.md` — the per-peer standardised claims, when present.
   - `business-model/08_competitive-map.md` (cross-module) — the named peer set.

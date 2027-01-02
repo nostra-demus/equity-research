@@ -137,6 +137,7 @@ Set these so later agents apply CLAUDE.md §27 and read/cite the local-equivalen
 | 03_segment-map.md | |
 | 06_value-chain.md | |
 | 10_external-dependency.md | |
+| 13_industry-and-growth-runway.md | |
 
 ## 5. Partial-Data Flags
 
@@ -148,6 +149,7 @@ Set these so later agents apply CLAUDE.md §27 and read/cite the local-equivalen
 | No transcript AND no sell-side proxy | | 02, 03, 04 | filings / press-release only; clarity ≤70 |
 | No segment-level P&L | | 02, 03, 99 | |
 | No cash flow statement | | 06, 99 | |
+| Bank, lender or insurer: no loan-loss or claims-reserve movement table | | 01, 06, 99 | earnings quality ≤45 |
 | No current price | | 99 | |
 
 ## 6. Sufficiency Verdict
@@ -167,7 +169,7 @@ Set these so later agents apply CLAUDE.md §27 and read/cite the local-equivalen
 - [ ] Most-recent table identifies actual filenames (no fabrication).
 - [ ] Cross-module availability is checked against actual filesystem.
 - [ ] Earnings usability check table is fully populated (all 10 rows have Y/N).
-- [ ] Partial-data flags table is fully populated (all 6 rows have Y/N).
+- [ ] Partial-data flags table is fully populated (every row has Y/N).
 - [ ] Verdict matches the sufficiency rule exactly.
 - [ ] If Insufficient, report explicitly says "Verdict: Insufficient data" for orchestrator fail-fast.
 - [ ] Every `external/` document is listed with provider · source_type · §4 tier · as-of, and none of them moved the sufficiency verdict.

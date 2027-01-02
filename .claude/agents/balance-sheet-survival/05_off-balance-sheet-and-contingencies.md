@@ -35,7 +35,14 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/05_off-balance-sheet-and-contingencies.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_capital-structure-and-leverage.md` (to avoid double-counting items already in the debt stack). Optionally cross-module: `business-model/11_capital-allocation-governance.md` (related-party guarantees, litigation history), `business-model/10_external-dependency.md` (policy/tax exposure by geography).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line), `01_capital-structure-and-leverage.md` (to avoid double-counting items already in the debt stack). Optionally cross-module: `business-model/11_capital-allocation-governance.md` (related-party guarantees, litigation history), `business-model/10_external-dependency.md` (policy/tax exposure by geography).
+
+# FRAMEWORK CHECK (do this first)
+
+Read the `Solvency framework:` line in `00_solvency-data-triage.md`. Under **Standard**, ignore this section. Under **Mixed**, do everything below in this file for the industrial business only and leave the finance arm to `07_financial-institution-solvency`. Under **Financial** (bank, insurer, lender) apply `MODULE_RULES.md` → Financial-Institution Framework:
+
+- Everything in this file still applies. Add rows for undrawn loan and credit-card commitments, financial guarantees and letters of credit written for customers, derivatives (exposure after netting and collateral, not the headline notional), and recourse or retained first-loss pieces on loans sold or securitised. For an insurer add large unsettled claims and reinsurance recoverables by counterparty.
+- State what share of undrawn commitments the institution can cancel without notice. A line it cannot cancel is a funding need in a stress; `07` and `06` use your figure.
 
 # PARTIAL-DATA RULE
 

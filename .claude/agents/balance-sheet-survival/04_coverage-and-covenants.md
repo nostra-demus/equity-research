@@ -35,7 +35,15 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/04_coverage-and-covenants.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_capital-structure-and-leverage.md` (debt, EBITDA base). Optionally cross-module: `earnings/01_historical-financials.md` (EBIT, EBITDA, interest, capex), `earnings/06_earnings-quality.md` (cash quality of EBITDA).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line), `01_capital-structure-and-leverage.md` (debt, EBITDA base). Optionally cross-module: `earnings/01_historical-financials.md` (EBIT, EBITDA, interest, capex), `earnings/06_earnings-quality.md` (cash quality of EBITDA).
+
+# FRAMEWORK CHECK (do this first)
+
+Read the `Solvency framework:` line in `00_solvency-data-triage.md`. Under **Standard**, ignore this section. Under **Mixed**, do everything below in this file for the industrial business only and leave the finance arm to `07_financial-institution-solvency`. Under **Financial** (bank, insurer, lender) apply `MODULE_RULES.md` → Financial-Institution Framework:
+
+- EBITDA, EBIT and fixed-charge coverage are "Not applicable (Financial framework)": interest is a lender's raw material, not a charge on its profit. Do not compute them and do not apply an assumed market covenant.
+- The regulatory minimum is the covenant, and `07_financial-institution-solvency` measures the distance to it. Point there.
+- DO map borrowing covenants where the institution discloses them (common at non-bank lenders: minimum capital ratio, maximum net bad loans, maximum debt ÷ equity, minimum rating), with threshold, actual and direction-aware headroom.
 
 # PARTIAL-DATA RULE
 

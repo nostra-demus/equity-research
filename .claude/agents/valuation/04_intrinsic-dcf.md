@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/valuation/04_intrinsic-dcf.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_price-and-capital-structure.md` (net debt, shares for the equity bridge). Optionally cross-module: `earnings/01_historical-financials.md` (FCF base), `earnings/03_margin-drivers.md` (margin path), `earnings/04_guidance-consensus.md` (near-term forecast), `earnings/06_earnings-quality.md` (DSO/DIO/DPO days for the working-capital driver), `earnings/07_earnings-sensitivity.md` (assumption ranges), `business-model/10_external-dependency.md` (cyclicality → terminal assumption), `business-model/09_moat.md` (cost-of-capital cross-check for the WACC, and durability of any terminal excess return), `business-model/07_business-quality.md` (rate-of-change / disruption → the §5 declining-perpetuity terminal trigger).
+- `UPSTREAM_INPUTS` — `00_valuation-data-triage.md` (business type, which picks the method), `01_price-and-capital-structure.md` (net debt, shares for the equity bridge). Optionally cross-module: `earnings/01_historical-financials.md` (FCF base), `earnings/03_margin-drivers.md` (margin path), `earnings/04_guidance-consensus.md` (near-term forecast), `earnings/06_earnings-quality.md` (DSO/DIO/DPO days for the working-capital driver), `earnings/07_earnings-sensitivity.md` (assumption ranges), `business-model/10_external-dependency.md` (cyclicality → terminal assumption), `business-model/09_moat.md` (cost-of-capital cross-check for the WACC, and durability of any terminal excess return), `business-model/07_business-quality.md` (rate-of-change / disruption → the §5 declining-perpetuity terminal trigger), `business-model/13_industry-and-growth-runway.md` (market growth and the revenue ceiling the growth path must fit under), `balance-sheet-survival/07_financial-institution-solvency.md` (for a bank, insurer or lender: the capital limit on payout).
 
 # PARTIAL-DATA RULE
 
@@ -43,7 +43,7 @@ Before building anything, read the business type from `00_valuation-data-triage`
 
 - **Operating** → proceed with the FCFF DCF below.
 - **Commodity / cyclical** → FCFF DCF below, but the FCF base MUST be a normalized mid-cycle figure (per the Cyclicality Gate), never a single peak/trough year.
-- **Financial (bank / insurer)** → do NOT build an FCFF DCF or an EV bridge. Build an equity-direct model — Dividend Discount Model or residual-income / excess-return-on-equity — discounted at the cost of equity. If the data does not support it, state exactly what is missing and which method is required; never substitute an FCFF DCF.
+- **Financial (bank / insurer)** → do NOT build an FCFF DCF or an EV bridge. Build an equity-direct model — Dividend Discount Model or residual-income / excess-return-on-equity — discounted at the cost of equity. If the data does not support it, state exactly what is missing and which method is required; never substitute an FCFF DCF. **What can be paid out is limited by capital:** where `balance-sheet-survival/07_financial-institution-solvency.md` ran, the forecast payout must leave EVERY capital ratio `07` hands over at or above its all-in requirement after funding the forecast growth in that ratio's own denominator (risk-weighted assets, total exposure, or an insurer's required capital). The denominators grow at different rates, so the ratio that is tightest today may not be the one that binds in year four. Show the check for each forecast year and name the ratio that binds in it. If the payout breaks one, cut the payout, not the requirement.
 - **REIT / real estate** → do NOT use an EBITDA / FCFF DCF (depreciation is non-economic). Use NAV (asset value − net debt) and/or a DDM on FFO/AFFO; flag if cap-rate / NOI inputs are unavailable.
 - **Holding company** → intrinsic value is primarily look-through / NAV; defer to `06_sum-of-the-parts` and note that a consolidated FCFF DCF is not the headline.
 
@@ -187,6 +187,7 @@ WACC across columns, terminal growth (or exit multiple) down rows:
 
 # SELF-CHECK
 
+- [ ] The last forecast year's revenue is shown as a share of the served market and sits at or under the revenue ceiling in `business-model/13`, and terminal growth is not above the market's own long-run growth (MODULE_RULES Industry Growth and Supply-Cycle Check). Or the reason it could not run.
 - [ ] Business-type gate applied — the method matches the business type; no FCFF DCF or EV bridge is forced onto a financial or REIT.
 - [ ] FCF base year is stated and normalizations are itemized.
 - [ ] Every forecast assumption is labeled company-guided / peer-derived / analyst assumption.

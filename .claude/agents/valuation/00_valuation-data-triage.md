@@ -137,11 +137,16 @@ Set these so downstream agents read and cite the local-equivalent document (CLAU
 | business-model/07_business-quality.md | |
 | business-model/09_moat.md | |
 | business-model/10_external-dependency.md | |
+| business-model/13_industry-and-growth-runway.md | |
 | earnings/01_historical-financials.md | |
 | earnings/04_guidance-consensus.md | |
 | earnings/03_margin-drivers.md | |
 | earnings/07_earnings-sensitivity.md | |
 | earnings/06_earnings-quality.md | |
+| balance-sheet-survival/01_capital-structure-and-leverage.md | |
+| balance-sheet-survival/07_financial-institution-solvency.md | |
+| management-governance/04_ownership-and-insider-behavior.md | |
+| management-governance/99_management-governance-synthesis.md | |
 
 ## 5. Partial-Data Flags
 

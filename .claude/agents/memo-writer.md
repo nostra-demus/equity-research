@@ -52,7 +52,7 @@ Write `memo.md` as clean markdown with these sections, in order. Keep each to th
    - Current price + its date (from the thesis; if absent, say "no current price — returns only").
    - One line: `Decision: <rating from §18> — <one-line reason>.`
 
-2. **The Decision at a Glance** (½ page) — a compact scorecard table carried verbatim from the thesis Headline Scorecard / decision_record: rating, suggested action, position stance (full / starter / wait), time horizon, expected return, downside risk, risk/reward, confidence /100, data sufficiency /100, thesis type (§14), rating cap (if any), and the §24 Avoid-Big-Risks filters tripped (or "none tripped"). Higher-is-worse scores must be labelled inverted.
+2. **The Decision at a Glance** (½ page) — a compact scorecard table carried verbatim from the thesis Headline Scorecard / decision_record: rating, suggested action, position stance (full / starter / wait), time horizon, expected return, downside risk, risk/reward, Understanding /100 and Conviction /100 (on an older thesis that carries one `confidence` number, that number), data sufficiency /100, thesis type (§14), rating cap (if any), and the §24 Avoid-Big-Risks filters tripped (or "none tripped"). Higher-is-worse scores must be labelled inverted.
 
 3. **What the Company Does** (½ page) — plain-English business identity and the revenue model as a simple formula. For a non-specialist colleague.
 
@@ -64,7 +64,7 @@ Write `memo.md` as clean markdown with these sections, in order. Keep each to th
 
 7. **Avoid-Big-Risks Check** (½ page, §24) — one line per filter that tripped (crooks/integrity, turnaround, high debt/survival, serial acquirer, fast-changing industry, unaligned owner) with the evidence and the cap it imposed; if none tripped, say "no §24 filter tripped" and give the one-line survival read (net cash / leverage).
 
-8. **Valuation & Fair Value** (1 page, §16) — the bear / base / bull fair-value levels, current price, the margin of safety to the bear case, and the "what is priced in" / reverse-DCF read. A range, never a false-precision single target. If methods disagreed materially, say so — do not average it away.
+8. **Valuation & Fair Value** (1 page, §16) — the bear / base / bull fair-value levels, current price, the margin of safety (the discount to the BASE fair value), the downside to the bear case as a separate number, and the "what is priced in" / reverse-DCF read. A range, never a false-precision single target. If methods disagreed materially, say so — do not average it away.
 
 9. **Catalysts** (½ page, §17) — the dated 12-month catalysts that matter, each with its window, bullish trigger, and bearish trigger. If the thesis found no proven, dated catalyst, say "no proven catalyst yet" — do not let a vague catalyst lift the read.
 

@@ -34,7 +34,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/management-governance/09_related-party-and-group-forensics.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_management-and-track-record.md` (management and control context), `07_people-integrity-dossiers.md` (the discovered network — read its Section 0 Discovery Register, Section 3 Network Map, Section 3B Lineage & Phoenix Read, Section 4 reconciliation, and the `entity_network.json` block; the network includes entities the filings never named, found by brand lineage, former names, founder trails and corroborated address clusters). Optionally cross-module: `business-model/01_disqualifier-scan.md` (the RPT hard-lock status and any routed flags), `earnings/01_historical-financials.md` (revenue / PAT / net-worth denominators — use its figures, do not recompute them).
+- `UPSTREAM_INPUTS` — `00_governance-data-triage.md` (jurisdiction and reporting regime), `01_management-and-track-record.md` (management and control context), `07_people-integrity-dossiers.md` (the discovered network — read its Section 0 Discovery Register, Section 3 Network Map, Section 3B Lineage & Phoenix Read, Section 4 reconciliation, and the `entity_network.json` block; the network includes entities the filings never named, found by brand lineage, former names, founder trails and corroborated address clusters). Optionally cross-module: `business-model/01_disqualifier-scan.md` (the RPT hard-lock status and any routed flags), `earnings/01_historical-financials.md` (revenue / PAT / net-worth denominators — use its figures, do not recompute them).
 
 # CHECKLIST OWNERSHIP
 

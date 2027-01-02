@@ -31,7 +31,16 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/01_capital-structure-and-leverage.md`, `DATE`
-- `UPSTREAM_INPUTS` — none in-module. Optionally cross-module: `earnings/01_historical-financials.md` (EBITDA, net debt, leverage trend), `business-model/11_capital-allocation-governance.md` (how the debt got here). (Do NOT read `valuation/` — it runs after/alongside this module, so it is never reliably present in a forward run; reading it would break output-neutrality under the parallel scheduler.)
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line). Optionally cross-module: `earnings/01_historical-financials.md` (EBITDA, net debt, leverage trend), `business-model/11_capital-allocation-governance.md` (how the debt got here). (Do NOT read `valuation/` — it runs after/alongside this module, so it is never reliably present in a forward run; reading it would break output-neutrality under the parallel scheduler.)
+
+# FRAMEWORK CHECK (do this first)
+
+Read the `Solvency framework:` line in `00_solvency-data-triage.md`. Under **Standard**, ignore this section. Under **Mixed**, do everything below in this file for the industrial business only and leave the finance arm to `07_financial-institution-solvency`. Under **Financial** (bank, insurer, lender) apply `MODULE_RULES.md` → Financial-Institution Framework:
+
+- Section 1 becomes the funding and capital stack, one row each: customer deposits (or policy liabilities), secured market funding, unsecured market funding, holding-company senior debt, Tier 2, Additional Tier 1 / preferred, common equity. Show each as a share of total assets.
+- Report **equity ÷ total assets**, and tangible common equity ÷ tangible assets where computable, with the three-year trend. These replace the leverage ratios.
+- Write every debt ÷ EBITDA, net-debt and net-cash row as "Not applicable (Financial framework)". Cash and securities are the institution's working stock, not spare money: never call a bank "net cash".
+- Section 7 passes on: total assets, common equity, tangible equity, the funding split, any holding-company debt and which entity owes it.
 
 # PARTIAL-DATA RULE
 

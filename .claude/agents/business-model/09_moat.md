@@ -31,7 +31,7 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/business-model/09_moat.md`, `DATE`
-- `UPSTREAM_INPUTS`:
+- `UPSTREAM_INPUTS` — `07_business-quality.md`, `08_competitive-map.md`, `10_external-dependency.md` (module-local basenames on this line so the reuse-freshness planner reads them; paths and purpose below):
   - `analyses/{TICKER}_{DATE}/business-model/08_competitive-map.md` — REQUIRED
   - `analyses/{TICKER}_{DATE}/business-model/07_business-quality.md` — OPTIONAL (cyclicality read, for the through-cycle return)
   - `analyses/{TICKER}_{DATE}/business-model/10_external-dependency.md` — OPTIONAL (cyclical/policy exposure, for the through-cycle return)

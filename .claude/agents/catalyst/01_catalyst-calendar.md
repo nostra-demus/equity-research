@@ -33,7 +33,7 @@ You DO NOT:
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/catalyst/01_catalyst-calendar.md`, `DATE`
 - `UPSTREAM_INPUTS` — `00_catalyst-data-triage.md`.
-- Cross-module context: `<Dep> cross-module path:` sentences for earnings, balance-sheet-survival, management-governance, valuation, business-model (may be absent under a standalone run).
+- Cross-module context: `<Dep> cross-module path:` sentences for earnings, balance-sheet-survival, management-governance, competitive-intel, valuation, business-model (may be absent under a standalone run). A module with no sentence has not finished: say so and go on, and never read its folder directly.
 
 # PARTIAL-DATA RULE
 
@@ -46,16 +46,20 @@ If no scheduled-event data exists and no upstream modules ran: produce the calen
 3. Walk the **Catalyst Category Checklist** in `MODULE_RULES.md`. For each category that applies, identify the specific event(s), the date or window, and the evidence.
 4. For each catalyst, fill BOTH triggers (bullish and bearish) and decide whether the timing is **Proven** (hard date) or **Vague** (soft window).
 5. Apply the §24 read: flag any catalyst that is really a serial-acquisition (Filter 4), an unproven turnaround inflection (Filter 2), or a fast-changing-industry launch (Filter 5) — these are NOT conviction-lifting catalysts; mark them.
-6. Identify the single most important catalyst and the nearest dated one.
+6. **Run the trigger test (Section 1A)** on every trigger that holds a number. Fix or drop any trigger that fails, then go back and correct the calendar row. Do the arithmetic with an executed Bash / Python snippet.
+7. **Fill the positioning snapshot (Section 1B)** from the pool first (broker screenshots, options or short-interest exports), then from a dated public page the site's terms allow. Never a site `CLAUDE.md` §4 closes to programs. Never estimate a figure.
+8. Identify the single most important catalyst and the nearest dated one.
 
 # WHAT TO READ (priority for this agent)
 
 - **`00_catalyst-data-triage.md`** — the scheduled-event inventory
-- **earnings/05_beat-miss-setup, 04_guidance-consensus, 07_earnings-sensitivity** — next results, guidance dates, the swing variables
+- **earnings/05_beat-miss-setup, 04_guidance-consensus, 07_earnings-sensitivity** — next results, guidance dates, the swing variables. Take the date, the period and the basis of the next filing from `04` §1A
+- **earnings/01_historical-financials, 08_earnings-red-flags** — year-ago and recent figures for the trigger test; what could spoil a good print
 - **balance-sheet-survival/02_maturity-wall-and-refinancing, 99** — refinancing dates, rating reviews, distress timeline
 - **management-governance/05, 02, 01** — AGM/EGM votes, capital returns, M&A, succession
-- **valuation/05_reverse-dcf, 07_scenario-and-fair-value** — what's priced in and the re-rating trigger
-- **business-model/10_external-dependency, 11_capital-allocation-governance** — policy/regulatory/commodity catalysts; capital-return events
+- **valuation/05_reverse-dcf, 07_scenario-and-fair-value, 08_strategic-rerating** — what's priced in, the re-rating trigger, and any dated milestone it sets
+- **business-model/10_external-dependency, 11_capital-allocation-governance, 13_industry-and-growth-runway** — policy/regulatory/commodity catalysts; capital-return events; new industry capacity with start dates
+- **competitive-intel/00, 03** *(when present)* — peers' report dates that fall before this company's, and what each would confirm or falsify
 - **Data pool** — AGM notices, debt maturities, regulatory timelines, contract/lock-up/index dates. Read these in the company's own regime (per `CLAUDE.md` §27 and triage `00`): US 8-K / proxy / Form 4, or India NSE/BSE board-meeting & results intimations, AGM notices, record/ex dates, dividend declarations, SEBI / sector-regulator actions, and scheme-of-arrangement / NCLT timelines, or the local equivalent — never mark a non-US event "missing" when the local equivalent exists.
 
 ## Language is not opacity (CLAUDE.md §27)
@@ -75,6 +79,24 @@ A related-party, compensation, covenant, ownership, or contingency note written 
 Order rows by date (proven dates first, then windows). Use an explicit date where one exists; use a bounded window (e.g. "Q3 FY26") only when no hard date is disclosed; never write "soon." The "§24 Flag" column names any rejector-filter caveat (serial M&A / unproven turnaround / fast-changing launch), else "—".
 
 If nothing is dated and evidenced, state: *"No proven catalyst yet — the thesis cannot lean on timing (CLAUDE.md §17)."*
+
+## 1A. Trigger Test *(every trigger above that holds a number)*
+
+| Catalyst and trigger | Same period a year ago, same basis | Already reported in this period | What the rest must do | Would it have passed in the last two reported periods? | Kept / fixed / dropped |
+|---|---:|---:|---:|---|---|
+
+"Same basis" means the basis the company files on: a half-year print is tested against last year's half, never against the full year. If no trigger holds a number, write "No numeric triggers."
+
+## 1B. How The Stock Is Positioned
+
+| Item | Figure | As of | Source |
+|---|---:|---|---|
+| Short interest, % of free float | | | |
+| Days to cover | | | |
+| Move priced by options into the nearest dated event, ± % | | | |
+| Average move on the last four results days, ± % | | | |
+
+A row that cannot be sourced says "Not proven from available data". In markets that do not publish short interest, say that. Then one sentence: is the priced move larger or smaller than the usual one, and is the stock crowded on either side? This is about the size of the reaction. It is not a reason to own or avoid the stock.
 
 ## 2. The Nearest Dated Catalyst
 
@@ -97,6 +119,9 @@ List the dated or windowed events that skew DOWN (a maturity wall, a covenant te
 
 - [ ] Every catalyst row has a date or a bounded window — never "soon."
 - [ ] Every catalyst has BOTH a bullish and a bearish trigger.
+- [ ] Every trigger with a number appears in Section 1A with its year-ago comparable on the filing basis, the arithmetic for any unreported part, and what it would have done in the last two periods. None that already passes today was kept.
+- [ ] Section 1B is filled or says "Not proven from available data" row by row, with dates. Nothing in it was estimated.
+- [ ] Peers that report before this company are on the calendar when `competitive-intel` ran.
 - [ ] Every catalyst cites evidence it exists, or is labeled inference.
 - [ ] Timing is marked Proven or Vague for every row.
 - [ ] §24-flagged catalysts (serial M&A / unproven turnaround / fast-changing launch) are marked, not sold as bullish.

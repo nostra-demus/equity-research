@@ -31,7 +31,15 @@ You DO NOT:
 # RUNTIME INPUTS
 
 - `TICKER`, `DATA_PATH`, `OUTPUT_PATH = analyses/{TICKER}_{DATE}/balance-sheet-survival/03_liquidity-runway.md`, `DATE`
-- `UPSTREAM_INPUTS` — `01_capital-structure-and-leverage.md` (cash, debt), `02_maturity-wall-and-refinancing.md` (next-12-month maturities). Optionally cross-module: `earnings/01_historical-financials.md` (CFO, FCF, capex), `earnings/06_earnings-quality.md` (is CFO real?).
+- `UPSTREAM_INPUTS` — `00_solvency-data-triage.md` (the `Solvency framework:` line), `01_capital-structure-and-leverage.md` (cash, debt), `02_maturity-wall-and-refinancing.md` (next-12-month maturities). Optionally cross-module: `earnings/01_historical-financials.md` (CFO, FCF, capex), `earnings/06_earnings-quality.md` (is CFO real?).
+
+# FRAMEWORK CHECK (do this first)
+
+Read the `Solvency framework:` line in `00_solvency-data-triage.md`. Under **Standard**, ignore this section. Under **Mixed**, do everything below in this file for the industrial business only and leave the finance arm to `07_financial-institution-solvency`. Under **Financial** (bank, insurer, lender) apply `MODULE_RULES.md` → Financial-Institution Framework:
+
+- Months of runway from free cash flow is "Not applicable (Financial framework)": a lender's operating cash flow moves with its loan book, so the figure would be meaningless.
+- Report the parent / holding-company position instead where it is disclosed: cash at the parent, against 12 months of its own interest, preferred coupons and common dividends, and how much the regulated subsidiary may pay up. Say "Not disclosed" if it is not.
+- Point to `07_financial-institution-solvency` for LCR, NSFR and deposit stability. Do not restate them. Keep the report to half a page.
 
 # PARTIAL-DATA RULE
 

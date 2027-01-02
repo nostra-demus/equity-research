@@ -1,5 +1,5 @@
 ---
-description: Run the catalyst module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/catalyst/. Reads business-model, earnings, balance-sheet-survival, management-governance, and valuation outputs as cross-module context to build the §17 catalyst calendar.
+description: Run the catalyst module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/catalyst/. Reads business-model, earnings, balance-sheet-survival, management-governance, competitive-intel, and valuation outputs as cross-module context to build the §17 catalyst calendar.
 argument-hint: TICKER
 allowed-tools: Read, Write, Glob, Bash, Task
 ---
@@ -8,7 +8,7 @@ You are the orchestrator for the catalyst module, invoked standalone (not via `/
 
 This command runs only the catalyst module's pipeline and commits its output. To run all modules end-to-end with the master synthesizer, use `/research:full $ARGUMENTS` instead.
 
-The catalyst module is the bottom-up implementation of `CLAUDE.md` §17 Catalyst Discipline. It depends on ALL other modules (business-model, earnings, balance-sheet-survival, management-governance, valuation) — it aggregates scheduled events from each. It still runs if they are absent — each agent falls back to its own read of the data pool — but the calendar is stronger when the upstream modules have run for this ticker.
+The catalyst module is the bottom-up implementation of `CLAUDE.md` §17 Catalyst Discipline. It depends on ALL other modules (business-model, earnings, balance-sheet-survival, management-governance, competitive-intel, valuation) — it aggregates scheduled events from each. It still runs if they are absent — each agent falls back to its own read of the data pool — but the calendar is stronger when the upstream modules have run for this ticker.
 
 Execute the steps below in order. Do not skip any.
 
@@ -41,18 +41,18 @@ mkdir -p "analyses/${ARGUMENTS}_<DATE>"
 
 Capture `analyses/${ARGUMENTS}_<DATE>` as `<RUN_ROOT>`.
 
-## 4. Resolve cross-module paths (all five upstream modules)
+## 4. Resolve cross-module paths (all six upstream modules)
 
 The catalyst agents optionally read prior module outputs for the same ticker. **When `NOSTRA_CONTINUATION_RUN_ROOT` is set (including every cockpit Full chain), resolve only non-empty syntheses inside this exact `<RUN_ROOT>`; omit fail-fast-aborted dependencies and never fall back to older runs.** A standalone module run may fall back to the latest prior-dated completed dependency:
 
 ```
 if [ -n "${NOSTRA_CONTINUATION_RUN_ROOT:-}" ]; then
-  for m in business-model earnings balance-sheet-survival management-governance valuation; do
+  for m in business-model earnings balance-sheet-survival management-governance competitive-intel valuation; do
     MODULE_PATH="$(test -s "$NOSTRA_CONTINUATION_RUN_ROOT/$m/99_${m}-synthesis.md" && printf '%s' "$NOSTRA_CONTINUATION_RUN_ROOT/$m/")"
     printf '%s=%s\n' "$m" "$MODULE_PATH"
   done
 else
-  for m in business-model earnings balance-sheet-survival management-governance valuation; do
+  for m in business-model earnings balance-sheet-survival management-governance competitive-intel valuation; do
     MODULE_PATH=""
     for d in $(ls -1d analyses/${ARGUMENTS}_*/${m}/ 2>/dev/null | sort -r); do
       [ -s "${d}99_${m}-synthesis.md" ] && { MODULE_PATH="$d"; break; }
@@ -70,6 +70,7 @@ Build the cross-module context string `<CROSS_MODULE_CONTEXT>` by joining one se
 - `Earnings cross-module path: <EARNINGS_PATH>.`
 - `Balance-sheet-survival cross-module path: <BALANCE_SHEET_SURVIVAL_PATH>.`
 - `Management-governance cross-module path: <MANAGEMENT_GOVERNANCE_PATH>.`
+- `Competitive-intel cross-module path: <COMPETITIVE_INTEL_PATH>.`
 - `Valuation cross-module path: <VALUATION_PATH>.`
 
 If none are available, use the literal string `none`. Per `.claude/agents/catalyst/MODULE_RULES.md`, agents parse the labels for the modules they read and ignore the rest.
@@ -114,7 +115,7 @@ Capture the commit SHA from `git rev-parse HEAD`.
 Print a final summary to the user containing:
 
 - Number of agents discovered and per-layer breakdown (count + names per layer)
-- Which cross-module paths were resolved (which of the five modules, and the folders used)
+- Which cross-module paths were resolved (which of the six modules, and the folders used)
 - Names of any agents that failed (or "none")
 - Full path to the synthesizer's output: `analyses/${ARGUMENTS}_<DATE>/catalyst/99_catalyst-synthesis.md`
 - The commit SHA pushed to `origin/main`

@@ -1,5 +1,5 @@
 ---
-description: Run the management-governance module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/management-governance/. Reads business-model and earnings outputs as cross-module context.
+description: Run the management-governance module's layered pipeline on a ticker. Self-discovers agents from .claude/agents/management-governance/. Reads business-model, earnings and balance-sheet-survival outputs as cross-module context.
 argument-hint: TICKER
 allowed-tools: Read, Write, Glob, Bash, Task
 ---
@@ -73,22 +73,31 @@ The governance agents optionally read prior module outputs for the same ticker. 
 ```
 if [ "${NOSTRA_EXACT_MODULE_RESUME:-}" = "1" ]; then
   EXACT_INPUTS=",${NOSTRA_EXACT_MODULE_INPUTS:-},"
-  case "$EXACT_INPUTS" in *,business-model,*) BUSINESS_MODEL_PATH="$(test -d "$RUN_ROOT/business-model" && printf '%s' "$RUN_ROOT/business-model/")" ;; *) BUSINESS_MODEL_PATH="" ;; esac
-  case "$EXACT_INPUTS" in *,earnings,*) EARNINGS_PATH="$(test -d "$RUN_ROOT/earnings" && printf '%s' "$RUN_ROOT/earnings/")" ;; *) EARNINGS_PATH="" ;; esac
-  case "$EXACT_INPUTS" in *,balance-sheet-survival,*) BALANCE_SHEET_SURVIVAL_PATH="$(test -d "$RUN_ROOT/balance-sheet-survival" && printf '%s' "$RUN_ROOT/balance-sheet-survival/")" ;; *) BALANCE_SHEET_SURVIVAL_PATH="" ;; esac
+  case "$EXACT_INPUTS" in *,business-model,*) BUSINESS_MODEL_PATH="$(test -s "$RUN_ROOT/business-model/99_business-model-synthesis.md" && printf '%s' "$RUN_ROOT/business-model/")" ;; *) BUSINESS_MODEL_PATH="" ;; esac
+  case "$EXACT_INPUTS" in *,earnings,*) EARNINGS_PATH="$(test -s "$RUN_ROOT/earnings/99_earnings-synthesis.md" && printf '%s' "$RUN_ROOT/earnings/")" ;; *) EARNINGS_PATH="" ;; esac
+  case "$EXACT_INPUTS" in *,balance-sheet-survival,*) BALANCE_SHEET_SURVIVAL_PATH="$(test -s "$RUN_ROOT/balance-sheet-survival/99_balance-sheet-survival-synthesis.md" && printf '%s' "$RUN_ROOT/balance-sheet-survival/")" ;; *) BALANCE_SHEET_SURVIVAL_PATH="" ;; esac
 elif [ -n "${NOSTRA_CONTINUATION_RUN_ROOT:-}" ]; then
   BUSINESS_MODEL_PATH="$(test -s "$RUN_ROOT/business-model/99_business-model-synthesis.md" && printf '%s' "$RUN_ROOT/business-model/")"
   EARNINGS_PATH="$(test -s "$RUN_ROOT/earnings/99_earnings-synthesis.md" && printf '%s' "$RUN_ROOT/earnings/")"
   BALANCE_SHEET_SURVIVAL_PATH="$(test -s "$RUN_ROOT/balance-sheet-survival/99_balance-sheet-survival-synthesis.md" && printf '%s' "$RUN_ROOT/balance-sheet-survival/")"
 else
-  BUSINESS_MODEL_PATH="$(ls -1d analyses/${ARGUMENTS}_*/business-model/ 2>/dev/null | sort -r | head -n 1)"
-  EARNINGS_PATH="$(ls -1d analyses/${ARGUMENTS}_*/earnings/ 2>/dev/null | sort -r | head -n 1)"
-  BALANCE_SHEET_SURVIVAL_PATH="$(ls -1d analyses/${ARGUMENTS}_*/balance-sheet-survival/ 2>/dev/null | sort -r | head -n 1)"
+  BUSINESS_MODEL_PATH=""
+  EARNINGS_PATH=""
+  BALANCE_SHEET_SURVIVAL_PATH=""
+  for d in $(ls -1d analyses/${ARGUMENTS}_*/business-model/ 2>/dev/null | sort -r); do
+    [ -s "${d}99_business-model-synthesis.md" ] && { BUSINESS_MODEL_PATH="$d"; break; }
+  done
+  for d in $(ls -1d analyses/${ARGUMENTS}_*/earnings/ 2>/dev/null | sort -r); do
+    [ -s "${d}99_earnings-synthesis.md" ] && { EARNINGS_PATH="$d"; break; }
+  done
+  for d in $(ls -1d analyses/${ARGUMENTS}_*/balance-sheet-survival/ 2>/dev/null | sort -r); do
+    [ -s "${d}99_balance-sheet-survival-synthesis.md" ] && { BALANCE_SHEET_SURVIVAL_PATH="$d"; break; }
+  done
 fi
 printf 'business-model=%s\nearnings=%s\nbalance-sheet-survival=%s\n' "$BUSINESS_MODEL_PATH" "$EARNINGS_PATH" "$BALANCE_SHEET_SURVIVAL_PATH"
 ```
 
-Capture the results as `<BUSINESS_MODEL_PATH>`, `<EARNINGS_PATH>`, and `<BALANCE_SHEET_SURVIVAL_PATH>`. The `sort -r | head -n 1` selects the latest folder by directory name (the `YYYY-MM-DD` in the path sorts correctly). If a command returns an empty string, treat that module as `not available`.
+Capture the results as `<BUSINESS_MODEL_PATH>`, `<EARNINGS_PATH>`, and `<BALANCE_SHEET_SURVIVAL_PATH>`. The newest-first loops select the latest folder that holds a finished synthesis (the `YYYY-MM-DD` in the path sorts correctly). A folder without its `99` is a module that is still running or was stopped: it is never passed on. If a value is empty, treat that module as `not available`.
 
 Build the cross-module context string `<CROSS_MODULE_CONTEXT>` from what is available — one sentence per available module, concatenated in this order (dependency name, first letter capitalized):
 

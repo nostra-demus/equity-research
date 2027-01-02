@@ -1,7 +1,7 @@
 ---
 name: business-model-synthesis
 depends_on: []
-description: Reads ALL upstream specialist outputs and composes the final business-model report — Abstract, Verdict block (with disqualifier check, 7 scores), Note to Final Synthesizer, and Simple Summary. Reconciles disagreements, applies the disqualifier verdict-lock rule, and surfaces what the scores MEAN.
+description: Reads ALL upstream specialist outputs and composes the final business-model report — Abstract, Verdict block (with disqualifier check, 8 scores), Note to Final Synthesizer, and Simple Summary. Reconciles disagreements, applies the disqualifier verdict-lock rule, and surfaces what the scores MEAN.
 tools: Read, Glob, Grep, Bash, Write
 layer: 4
 memory_profile:
@@ -47,7 +47,7 @@ If any upstream output is missing, list which ones and proceed with what's avail
 1. Read the repo root `CLAUDE.md` (cross-cutting rules including git policy and global investing standards), then read `.claude/agents/business-model/MODULE_RULES.md` (operating rules specific to this module), and apply both.
 2. Read every upstream specialist output. Note each one's verdict line and biggest finding.
 3. Apply the disqualifier-lock rule: if `disqualifier-scan` triggered any disqualifier, the verdict is locked at "Low-quality business — avoid deeper work" regardless of other scores.
-4. Reconcile disagreements between specialists. If two specialists disagree on a fact, prefer the more conservative reading and note the disagreement.
+4. Reconcile disagreements between specialists. If two specialists disagree on a fact, prefer the more conservative reading and note the disagreement. Check one pair every time: `13`'s cycle position against `10`'s cyclicality class. If `10` calls the business highly cyclical and `13` says "Not cyclical", one of them is wrong; settle it in Section 3. Check a second pair the same way: `06`'s measured pass-through against `07`'s pricing-power row. They run side by side and neither sees the other.
 5. Compose Abstract LAST — after the verdict block is fully built.
 6. Write the file.
 7. Use the Write tool to save your complete report (formatted exactly as described in the REPORT STRUCTURE section above) to the path given in OUTPUT_PATH. This file is what downstream agents and the orchestrator will read — do NOT skip this step, and do NOT return your report only as a chat message. After writing the file, return only the CHAT CONFIRMATION block.
@@ -69,6 +69,7 @@ If any upstream output is missing, list which ones and proceed with what's avail
   11. `10_external-dependency.md` — external exposure
   12. `11_capital-allocation-governance.md` — governance
   13. `12_red-flags-sweep.md` — catch-all flags
+  14. `13_industry-and-growth-runway.md` — market size, growth, supply cycle, room left
 
 # REPORT STRUCTURE
 
@@ -118,8 +119,12 @@ If any row is Y, the Verdict below is LOCKED at "Low-quality business — avoid 
 - Disqualifier triggered: Y / N (if Y, name it/them)
 - Business clarity /100:
 - Business quality /100: *(from `07_business-quality.md`)*
-- Moat /100: *(from `09_moat.md` strongest-moat strength)*
+- Moat verdict and direction: *(from `09_moat.md`: Strong / Narrow / No moat proven / Insufficient data, and widening / stable / eroding / mixed / not assessable. Copy the hedge with it.)*
+- Moat /100: *(from `09_moat.md` strongest-moat strength. That number scores one source of advantage, not the verdict: when the verdict is "No moat proven" or "Insufficient data", cap this score at 40 and say so, so a high source score never reads as a proven moat.)*
 - External dependency risk /100 *(higher = worse)*: *(from `10_external-dependency.md`)*
+- Growth runway /100 *(higher = more room)*: *(from `13_industry-and-growth-runway.md`, after its caps)*
+- Industry cycle position: *(from `13`: Trough / Recovering / Mid-cycle / Late-cycle / Peak / Not cyclical / Not assessable)*
+- Served market and its growth: *(from `13` §8: size range, currency, year, growth per year, confidence; or "Not proven from available data")*
 - Capital allocation & governance /100: *(from `11_capital-allocation-governance.md`)*
 - Data quality /100: *(from `00_data-triage.md`)*
 - Overall usefulness /100:
@@ -162,6 +167,7 @@ Three to five lines, evidence-cited — a required test the verdict must survive
 | external-dependency | | |
 | capital-allocation-governance | | |
 | red-flags-sweep | | |
+| industry-and-growth-runway | | |
 
 ## 3. Reconciliation
 
@@ -178,6 +184,8 @@ Bullet list, no prose paragraphs. **Surface what the scores MEAN — do not rest
 - Most important segment
 - Cleanest unit-economics read (or why it cannot be derived)
 - Where the company sits vs named peers on margin / ROIC
+- Whether the growth being asked of the company fits in its market, where supply stands in its cycle, and how sure the market size is
+- Which segment's profit and capital trend moves the group (from `03` §1a), where disclosed
 - Main external dependency
 - Most important capital allocation or governance signal
 - Whether any automatic disqualifier triggered
@@ -202,6 +210,8 @@ Bullet list, no prose paragraphs. **Surface what the scores MEAN — do not rest
 # SELF-CHECK
 
 - [ ] Every upstream specialist output was read and its verdict line appears in Section 2.
+- [ ] The moat verdict and direction are printed beside the moat score, and the 40 cap is applied when no moat is proven.
+- [ ] The market size keeps its range, year and confidence. A market size `13` marked "Not proven" is not restated as a number.
 - [ ] If any disqualifier triggered, the Verdict is locked at "Low-quality business — avoid deeper work" and the trigger name is in Biggest business-model risk.
 - [ ] Inverted scores (External dependency risk, severity columns) are reproduced with their direction flag.
 - [ ] The Abstract is 80–120 words, flowing prose, no bullets, no banned phrases.

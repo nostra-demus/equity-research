@@ -105,6 +105,7 @@ The pool may carry externally sourced research under `DATA_PATH/external/<provid
 | Operational event (launch / commissioning / contract) | | | |
 | Capital-return event (dividend / buyback) | | | |
 | Market-structure event (index review / lock-up) | | | |
+| Short interest, days to cover, option prices | | | |
 
 ## 2. Upstream Modules Available
 
@@ -115,6 +116,7 @@ The pool may carry externally sourced research under `DATA_PATH/external/<provid
 | management-governance | | AGM / capital return / M&A / succession |
 | valuation | | re-rating trigger / what's priced in |
 | business-model | | policy / regulatory / commodity / capital-return |
+| competitive-intel | | peers' report dates before this company's |
 
 ## 3. Triage Verdict
 
