@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-15T02:11:03Z",
+  "archived_at": "2027-01-02T02:06:31Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-24495f8f7491",
-    "idea_version": "IDEAV-0b91b5ff9e796419",
-    "idea_version_started_at": "2026-12-12T02:51:43Z",
-    "ticker": "SGBX",
-    "company": "Safe & Green Holdings Corp.",
-    "exchange": "NASDAQ",
+    "idea_id": "IDEA-bbe6cce25e6c",
+    "idea_version": "IDEAV-96c9be6128366ac1",
+    "idea_version_started_at": "2026-12-30T02:29:57Z",
+    "ticker": "005380",
+    "company": "Hyundai Motor Company",
+    "exchange": "KRX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "Receiving an official Nasdaq delisting notice severely impairs liquidity, access to equity capital markets, and institutional sponsorship.",
-    "why_now": "Nasdaq issued the formal delisting notice on December 12, 2026.",
+    "reason": "The settlement with 50 states and DC regarding engine fire risks creates a significant financial liability and potential long-term reputational damage, impacting margins.",
+    "why_now": "The settlement was finalized and reported on 2026-12-30, creating immediate pressure on the balance sheet.",
     "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 19,
+      "impact": 18,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -50,30 +50,30 @@
       "evidenceIds": []
     },
     "priced_in": "priced",
-    "thesis_type": "balance_sheet_survival",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-23515639539e"
+      "EVT-82e6524adb17"
     ],
-    "primary_source_event_id": "EVT-23515639539e",
+    "primary_source_event_id": "EVT-82e6524adb17",
     "source_headlines": [
-      "Safe & Green Holdings Corp. Receives Nasdaq Delisting Notice"
+      "Hyundai and Kia settle with 50 states and DC over engine fire risk"
     ],
-    "source_headline": "Safe & Green Holdings Corp. Receives Nasdaq Delisting Notice",
-    "source_url": "https://www.nasdaq.com/articles/safe-green-holdings-corp-receives-nasdaq-delisting-notice",
-    "source_name": "Nasdaq",
-    "materiality_max": 100,
-    "newest_source_at": "2026-12-12T01:58:30Z",
+    "source_headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
+    "source_url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
+    "source_name": "Gulf News",
+    "materiality_max": 90,
+    "newest_source_at": "2026-12-30T01:57:49Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-12T02:51:43Z",
-    "updated_at": "2026-12-12T02:51:43Z",
-    "decay_at": "2026-12-13T13:58:30Z",
+    "surfaced_at": "2026-12-30T02:29:57Z",
+    "updated_at": "2026-12-30T02:29:57Z",
+    "decay_at": "2026-12-31T13:57:49Z",
     "status": "live",
     "promoted_signal_id": null
   }
