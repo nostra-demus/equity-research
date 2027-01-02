@@ -4,7 +4,7 @@
 //   module      → the SAME confirmation and paid launch as the desktop button: who runs it, what it costs, how
 //                 full the plan is, then POST /api/launch. Nothing is spent before the second tap.
 import { useEffect, useRef, useState } from 'react'
-import { PlanUsage, RunChoice, RunEstimate } from '../../components/RunParts'
+import { PlanUsage, RunEstimate, RunWith } from '../../components/RunParts'
 import { api } from '../../lib/api'
 import { freezeProviderLaunch, launchProviderReceiptMatches, previewProviderLaunch, providerLabel, selectedProviderProfile } from '../../lib/provider'
 import { isLaunchHealthBlocked, useStore } from '../../lib/store'
@@ -62,9 +62,6 @@ function RunSheet({ swarm, subject, module, onClose, onStarted }: {
   const provider = useStore((s) => s.runProvider)
   const providers = useStore((s) => s.providers)
   const savedKey = useStore((s) => s.runProfileKeys[provider])
-  const setProvider = useStore((s) => s.setRunProvider)
-  const setProfile = useStore((s) => s.setRunProfile)
-  const readyProvider = useStore((s) => s.readyProvider)
   const profileKey = selectedProviderProfile(providers[provider], savedKey)?.key
   const [price, setPrice] = useState<{ key: string; preflight?: LaunchPreflight } | null>(null)
   const [starting, setStarting] = useState(false)
@@ -108,7 +105,7 @@ function RunSheet({ swarm, subject, module, onClose, onStarted }: {
     <Sheet open onClose={onClose} label={`Run ${name} on ${subject}`}>
       <div className="mrun__body">
         <div className="mrun__title">Run {name} on {subject}</div>
-        <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(next) => { setProvider(next); readyProvider(next) }} onProfile={(key) => setProfile(provider, key)} />
+        <RunWith provider={provider} profileKey={profileKey} disabled={starting} />
         <RunEstimate provider={provider} preflight={price?.preflight} pricing={!!profileKey && price?.key !== profileKey} />
         <PlanUsage provider={provider} profileKey={profileKey} />
       </div>

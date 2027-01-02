@@ -138,7 +138,7 @@ merging.**
 | `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
 | `src/components/screener/{ScreenPanel,ScreenData,CompanySources}.tsx` + `screenpanel.css`, `src/lib/{themeScreen,screenData,useOpenResearch}.ts`, `ui/shared/theme-screen.ts` | the Screening panel (§10b), beside an open theme of any swarm whose `theme_board:` names a `screen:` map | screener |
 | `src/components/answer/*` — `AnswerStage`, `PriceTrack`, `DecisionParts` + `answer.css`, `src/lib/answer.ts` | the answer page: what the engine decided about one company or commodity, and the price line every scenario sits on | every run swarm (research, commodity) |
-| `src/components/RunParts.tsx` + `src/styles/run-parts.css`, `src/lib/runPopup.ts` | what every run popup is made of: provider and model choice, cost and time, plan usage, and their wording | all swarms, desktop and phone |
+| `src/components/RunParts.tsx` + `src/styles/run-parts.css`, `src/lib/runPopup.ts` | what every run popup is made of: what runs it (read-only; the app chooses, `lib/provider.ts` `pickRunProvider`), cost and time, plan usage, and their wording | all swarms, desktop and phone |
 | `src/components/{RunPopup,LaunchConfirm,ResumeConfirm}.tsx` | the popup shell, and the two dialogs that use it: a new run and a continued one | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
@@ -515,7 +515,7 @@ put through the checks, as one row each.
   would refuse. The filled button is on the Late rows only; on a stale row it is quiet. While a check
   runs, whoever started it, the row says "Checking now" and offers no second one.
 - **It asks first, under its own row.** The first press opens one line under the row: the question, who
-  runs it (`ProviderMiniSelector`, as in every place a button starts a run without a popup), Start and
+  runs it (`RunWithMini`, a read-only line, as in every place a button starts a run without a popup), Start and
   Cancel. Focus goes to the question, not to Start, so a doubled Enter starts nothing. Escape closes the
   question and only the question. A question whose offer the engine withdraws closes for good: it never
   opens again by itself. A started check opens Activity at once and the list stays open; its end

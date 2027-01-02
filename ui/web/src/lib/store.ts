@@ -28,7 +28,7 @@ import { emptyBookFilters } from '../components/screener/BookFilters'
 import { emptyDlFilters, type DlFilterState } from '../components/datalibrary/DataLibraryFilters'
 import type { PipelinesRead } from './types'
 import { emptyReviewFilters, matchesReviewFilters, type ReviewFilterState } from '../components/screener/ReviewFilters'
-import { automaticResumeMatches, currentProviderProfile, emptyProviders, freezeProviderLaunch, isRunProvider, launchProviderReceiptMatches, optionalNestedLaunchResponseMatches, previewProviderLaunch, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerLabel, providerNeedsCheck, readRunProfileKey, readRunProvider, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches, type FrozenProviderLaunch, type ProvidersRead, type RecordedRunExecution, type RunProvider } from './provider'
+import { automaticResumeMatches, currentProviderProfile, emptyProviders, freezeProviderLaunch, isRunProvider, launchProviderReceiptMatches, optionalNestedLaunchResponseMatches, previewProviderLaunch, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerLabel, providerNeedsCheck, providerSaidNo, pickRunProvider, planUsedUp, DEFAULT_RUN_PROFILE_KEYS, RUN_PROVIDER_ORDER, selectedProviderProfile, trackedLaunchResponseMatches, type FrozenProviderLaunch, type ProvidersRead, type RecordedRunExecution, type RunProvider } from './provider'
 import { normalizeRunSnapshotIdentity, reconcileRunIdentity, sseFrameForRun } from './runIdentity'
 import { projectRunManifest } from './runManifestProjection'
 import { readChatModel, saveChatModel } from './chatModels'
@@ -752,8 +752,6 @@ interface State {
   runProfileKeys: Record<RunProvider, string>
   providers: ProvidersRead
   providersChecking: boolean
-  setRunProvider: (provider: RunProvider) => void
-  setRunProfile: (provider: RunProvider, profileKey: string) => void
   refreshProviders: (provider?: RunProvider) => Promise<void>
   nodeRuntime: Record<string, NodeRuntime>
   now: number // shared 1s clock for every live timer (orb/module/panel/tooltip); ticked only while orbs run
@@ -974,8 +972,6 @@ interface State {
   refreshResumable: () => Promise<void>
   resumeRun: (info: ResumableRunInfo) => Promise<void>
   confirmResume: () => Promise<void>
-  changeResumeProvider: (provider: RunProvider) => Promise<void>
-  changeResumeProfile: (profileKey: string) => Promise<void>
   cancelResume: () => void
   checkCredit: () => Promise<void>
   selectNode: (key: string | null) => void
@@ -998,8 +994,6 @@ interface State {
   confirmFull: () => Promise<void>
   launchRerun: (node: { module: string; name: string; key: string }, planOrigin?: LaunchSelectionBinding['planOrigin']) => Promise<void>
   confirmRerun: () => Promise<void>
-  changeLaunchProvider: (provider: RunProvider) => Promise<void>
-  changeLaunchProfile: (profileKey: string) => Promise<void>
   /** Prove the provider and read its plan while a person is still looking at a run popup. */
   readyProvider: (provider: RunProvider, again?: boolean) => void
   readPlanUsage: (provider: RunProvider) => Promise<void>
@@ -1607,7 +1601,8 @@ function previewLaunch(state: State, provider: RunProvider = state.runProvider):
  * and returns the message to show when nothing may open. */
 function popupProviderProblem(get: () => State): Promise<Toast | null> | null {
   if (previewLaunch(get())) return null
-  const clickedOn = () => [get().selectToken, get().activeSwarm, get().selectedTicker, get().runProvider]
+  // The provider is not part of what was clicked on: the app chooses it, and may move it as the list arrives.
+  const clickedOn = () => [get().selectToken, get().activeSwarm, get().selectedTicker]
   const before = clickedOn()
   return get().refreshProviders().then(() => {
     const { catalogState, [get().runProvider]: status } = get().providers
@@ -1637,8 +1632,8 @@ async function priceModule(
   set({ launchConfirm: { ...confirmation, preflight, pricing: false } })
 }
 
-/** Swap the model in an open popup. It stays open, keeps what it is about, and cannot start until the new
- * choice has its own plan. */
+/** Move an open popup to another provider or model. It stays open, keeps what it is about, and cannot start
+ * until the new one has its own plan. */
 async function repriceLaunch(set: (partial: Partial<State>) => void, get: () => State, execution: FrozenProviderLaunch): Promise<void> {
   const lc = get().launchConfirm
   if (!lc) return
@@ -1664,11 +1659,11 @@ async function repriceLaunch(set: (partial: Partial<State>) => void, get: () => 
   } catch (e: any) {
     if (seq !== launchPriceSeq || !get().launchConfirm) return
     set({ launchConfirm: lc.pricing ? null : lc })
-    get().setToast({ msg: `Couldn't switch to that model: ${e?.message || 'the plan could not be read'}`, tone: 'bad' })
+    get().setToast({ msg: `Couldn't move this run to ${providerLabel(execution.provider)}: ${e?.message || 'the plan could not be read'}`, tone: 'bad' })
   }
 }
 
-/** Swap who finishes a saved run. The popup stays open and cannot start until the new plan has been read. */
+/** Move who finishes a saved run. The popup stays open and cannot start until the new plan has been read. */
 async function replanResume(set: (partial: Partial<State>) => void, get: () => State, execution: FrozenProviderLaunch): Promise<void> {
   const rc = get().resumeConfirm
   if (!rc) return
@@ -1689,49 +1684,87 @@ async function replanResume(set: (partial: Partial<State>) => void, get: () => S
   }
 }
 
-// A Resume click must reach the chooser whatever the command-bar provider is doing. It opens on the first
-// provider that has not said no (current preference first, original provider second, the other provider last);
-// one still being checked keeps being checked while the popup is open. This only prepares a choice; it never
-// launches and does not silently rewrite the user's saved provider preference.
-async function captureResumeLaunch(
-  get: () => State,
-  recordedProviders: readonly RunProvider[] = [],
-): Promise<FrozenProviderLaunch | null> {
-  if (get().providers.catalogState !== 'valid') await get().refreshProviders()
-  const candidates = [get().runProvider, ...recordedProviders, 'claude', 'codex'] as RunProvider[]
-  const open = candidates.find((provider) => !providerIsBlocked(get().providers[provider]) && previewLaunch(get(), provider))
-  return previewLaunch(get(), open)
+/** What a provider's plan says, from the freshest reading the app holds. */
+const planUsageOf = (state: State) => (provider: RunProvider): Usage | null | undefined =>
+  state.providers[provider].usage ?? (provider === 'claude' ? state.credit : null)
+
+/** A run should move on from this provider: it said no, or its plan is used up. */
+function mustLeaveProvider(state: State, provider: RunProvider): boolean {
+  return providerSaidNo(state.providers[provider]) || planUsedUp(planUsageOf(state)(provider))
 }
 
-let launchRecheck: RunProvider | null = null
+// A saved run is finished by what started it, whenever that can run: the same provider, on the same model
+// while the server still offers it (the newest of the same kind when it does not), so the report stays the
+// work of one model. When that provider cannot run, the app takes the next one that can, on its newest model,
+// and the popup says that the report will be marked as made by more than one.
+
+/** The plan for finishing a saved run on this provider. */
+function previewResume(state: State, provider: RunProvider | undefined, records: readonly RecordedRunExecution[]): FrozenProviderLaunch | null {
+  if (!provider) return null
+  const status = state.providers[provider]
+  const started = records.find((record) => record.provider === provider && record.executionProfile?.key)?.executionProfile?.key
+  return previewProviderLaunch(status, state.providers.catalogState, currentProviderProfile(status, started)?.key)
+}
+
+// One still being checked keeps being checked while the popup is open. This only prepares the popup; it never
+// launches.
+async function captureResumeLaunch(
+  get: () => State,
+  records: readonly RecordedRunExecution[] = [],
+): Promise<FrozenProviderLaunch | null> {
+  if (get().providers.catalogState !== 'valid') await get().refreshProviders()
+  const recorded = records.map((record) => record.provider).filter(isRunProvider)
+  const choice = pickRunProvider(get().providers, { prefer: recorded, usage: planUsageOf(get()) })
+  const candidates = [choice, ...recorded, ...RUN_PROVIDER_ORDER]
+  const open = candidates.find((provider) => !providerIsBlocked(get().providers[provider]) && previewResume(get(), provider, records))
+  return previewResume(get(), open, records)
+}
+
+/** The app's chosen provider cannot start a run as things stand, so the click has to ask again first. Kept
+ * apart from readyLaunchProvider so that a click on a provider that is ready goes ahead in the same tick: what
+ * was clicked on is captured before anything else can change it. */
+const launchProviderClosed = (get: () => State): boolean =>
+  !!providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
+
+let launchRecheck = false
+const popupMoveTried = new WeakSet<object>()
 
 /**
- * The refusal behind a Run click may be minutes old, and one failed check must never lock the cockpit until a
- * page reload. So a click on a blocked provider checks it again, once, and goes ahead if the answer is yes.
- * Returns the message to show when nothing may start: the provider still says no, a check from an earlier
- * click is still running (two clicks must never become two paid runs), or what the user clicked on changed.
+ * Make sure a run can start on this click. The provider is the app's own choice, and the answer behind it may
+ * be minutes old, so a click that finds it closed asks again: the chosen provider first, then the next one.
+ * Each answer goes through followAutomaticChoice, which moves the app to the first provider that can run, so
+ * the caller reads `get().runProvider` AFTER this returns. Nobody is asked to choose.
+ * Returns the message to show when nothing may start: no provider can run, a check from an earlier click is
+ * still going (two clicks must never become two paid runs), the run had to move to another provider on this
+ * click (the person sees which before anything is spent), or what the person clicked on changed meanwhile.
  */
-export async function recheckLaunchProvider(get: () => State, provider: RunProvider): Promise<Toast | null> {
-  const label = providerLabel(provider)
-  if (launchRecheck) return { msg: `Still checking ${providerLabel(launchRecheck)}. Nothing else was started.`, tone: 'info' }
-  const blocked = () => providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
+export async function readyLaunchProvider(get: () => State): Promise<Toast | null> {
+  const blocked = (provider: RunProvider = get().runProvider) =>
+    providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
+  if (!blocked()) return null
+  if (launchRecheck) return { msg: 'Still checking that a run can start. Nothing else was started.', tone: 'info' }
+  const first = get().runProvider
   const clickedOn = () => {
     const s = get()
-    return [s.selectToken, s.activeSwarm, s.selectedTicker, s.thesisPlan, s.launchPending, s.runProvider,
-      s.runProfileKeys[provider], isLaunchHealthBlocked(s.health)]
+    return [s.selectToken, s.activeSwarm, s.selectedTicker, s.thesisPlan, s.launchPending, isLaunchHealthBlocked(s.health)]
   }
   const before = clickedOn()
   // Set directly, not through setToast, so it stays up for as long as the check takes.
-  const checking: Toast = { msg: `Checking ${label}…`, tone: 'info' }
-  launchRecheck = provider
+  const checking: Toast = { msg: `Checking ${providerLabel(first)}…`, tone: 'info' }
+  launchRecheck = true
   useStore.setState({ toast: checking })
   try {
     if (get().providers.catalogState !== 'valid') await get().refreshProviders()
-    if (blocked() && get().providers.catalogState === 'valid') await get().refreshProviders(provider)
+    for (const provider of [first, ...RUN_PROVIDER_ORDER.filter((other) => other !== first)]) {
+      if (!blocked() || get().providers.catalogState !== 'valid') break
+      if (get().providers[provider].enabled && blocked(provider)) await get().refreshProviders(provider)
+    }
   } finally {
-    launchRecheck = null
+    launchRecheck = false
     if (get().toast === checking) get().setToast(null)
   }
+  const provider = get().runProvider
+  const label = providerLabel(provider)
   const problem = blocked()
   if (problem) {
     const { catalogState, [provider]: status } = get().providers
@@ -1739,11 +1772,69 @@ export async function recheckLaunchProvider(get: () => State, provider: RunProvi
     if (catalogState !== 'valid' || providerNeedsCheck(status)) {
       return { msg: `${label} could not be checked just now, so nothing was started. Try again in a moment.`, tone: 'bad' }
     }
-    return { msg: `${problem.replace(/\.+$/, '')}. Choose another run provider.`, tone: 'bad' }
+    const reason = problem.replace(/\.+$/, '')
+    const others = RUN_PROVIDER_ORDER.filter((other) => other !== provider && get().providers[other].enabled)
+    return others.length
+      ? { msg: `Neither ${label} nor ${others.map(providerLabel).join(' nor ')} can run right now, so nothing was started. ${label}: ${reason}.`, tone: 'bad' }
+      : { msg: `${reason}. Nothing was started.`, tone: 'bad' }
+  }
+  // The run moved to another provider on this very click. Nothing is started on a provider the person has
+  // not been shown: the page now names the new one (and a plan on screen has been read again for it), and
+  // the next click starts it.
+  if (provider !== first) {
+    return { msg: `${providerLabel(first)} can’t run right now, so this now uses ${label}. Check it, then start it.`, tone: 'info' }
   }
   const after = clickedOn()
   return before.every((value, i) => value === after[i]) ? null
     : { msg: `The selection changed while ${label} was being checked, so nothing was started.`, tone: 'info' }
+}
+
+/**
+ * Nobody picks the provider or the model. After every answer about a provider or about a plan, the app takes
+ * the first provider that can run (pickRunProvider says how) and the newest model that provider offers.
+ * Anything already on screen is kept steady: a popup or plan that a person is reading moves only when its
+ * own provider can no longer serve it, and then it is priced again before it can start.
+ */
+function followAutomaticChoice(set: (partial: Partial<State>) => void, get: () => State): void {
+  if (get().staticMode) return
+  // A request that is already on its way keeps the popup or plan it was sent from.
+  const sending = !!get().launchPending
+  const current = get().runProvider
+  const choice = pickRunProvider(get().providers, { current, usage: planUsageOf(get()) })
+  if (choice !== current) {
+    if (!get().thesisPlanOpen) set({ runProvider: choice })
+    // A plan being read is not re-read just because an earlier choice came back. It is re-read when its own
+    // provider can no longer run it, and only for a provider whose models are known.
+    else if (!sending && mustLeaveProvider(get(), current) && previewLaunch(get(), choice)) {
+      set({ runProvider: choice })
+      void get().openThesisPlan()
+    }
+  }
+  if (sending) return
+  const lc = get().launchConfirm
+  // A popup moves only to a provider that is better placed than its own: one that has not said no.
+  if (lc && !popupMoveTried.has(lc.selection) && mustLeaveProvider(get(), lc.selection.provider)
+      && get().runProvider !== lc.selection.provider && !mustLeaveProvider(get(), get().runProvider)) {
+    const execution = previewLaunch(get(), get().runProvider)
+    if (execution) {
+      // One try for each popup state: a move that cannot be priced leaves the popup as it was, closed to
+      // starting, and is not tried again each time the providers are asked.
+      popupMoveTried.add(lc.selection)
+      get().readyProvider(execution.provider)
+      void repriceLaunch(set, get, execution)
+    }
+  }
+  const rc = get().resumeConfirm
+  if (rc && !popupMoveTried.has(rc.selection) && mustLeaveProvider(get(), rc.selection.provider)) {
+    const recorded = rc.records.map((record) => record.provider).filter(isRunProvider)
+    const next = pickRunProvider(get().providers, { current: rc.selection.provider, prefer: recorded, usage: planUsageOf(get()) })
+    const execution = next !== rc.selection.provider && !mustLeaveProvider(get(), next) ? previewResume(get(), next, rc.records) : null
+    if (execution) {
+      popupMoveTried.add(rc.selection)
+      get().readyProvider(execution.provider)
+      void replanResume(set, get, execution)
+    }
+  }
 }
 
 /** A check can bring a newer model list while a popup is open. The popup moves to the same choice in it. */
@@ -1759,14 +1850,15 @@ function followModelList(set: (partial: Partial<State>) => void, get: () => Stat
   if (execution) void (get().launchConfirm ? repriceLaunch : replanResume)(set, get, execution)
 }
 
+/** Each provider runs the newest model the server offers: its default profile. Nothing is remembered from an
+ * earlier visit, because a model written down becomes last month's model. */
 function reconcileRunProfileKeys(
   current: Record<RunProvider, string>,
   providers: ProvidersRead,
 ): Record<RunProvider, string> {
   const next = { ...current }
-  for (const provider of ['claude', 'codex'] as RunProvider[]) {
-    // Only what a person picks is saved. A default written down here would become last month's model.
-    const key = currentProviderProfile(providers[provider], next[provider])?.key
+  for (const provider of RUN_PROVIDER_ORDER) {
+    const key = selectedProviderProfile(providers[provider])?.key
     if (key) next[provider] = key
   }
   return next
@@ -1854,8 +1946,8 @@ function requireLaunchProviderReceipt(
   if (launchProviderReceiptMatches(value, selection, catalogState)) return
   throw Object.assign(new Error(
     launched
-      ? `The engine did not confirm that this run started with the selected ${providerLabel(selection.provider)} profile. Check Activity before retrying.`
-      : `The engine did not confirm the selected ${providerLabel(selection.provider)} execution profile.`,
+      ? `The engine did not confirm that this run started on the ${providerLabel(selection.provider)} model shown. Check Activity before retrying.`
+      : `The engine did not confirm the ${providerLabel(selection.provider)} model shown.`,
   ), { body: { code: 'provider_receipt_mismatch' } })
 }
 
@@ -2017,8 +2109,8 @@ export const useStore = create<State>((set, get) => ({
   dataScan: null,
   credit: null,
   creditChecking: false,
-  runProvider: readRunProvider(),
-  runProfileKeys: { claude: readRunProfileKey('claude'), codex: readRunProfileKey('codex') },
+  runProvider: RUN_PROVIDER_ORDER[0],
+  runProfileKeys: { ...DEFAULT_RUN_PROFILE_KEYS },
   providers: emptyProviders(),
   providersChecking: false,
   nodeRuntime: {},
@@ -2574,22 +2666,22 @@ export const useStore = create<State>((set, get) => ({
   },
 
   // Open the universal manual-continuation boundary. No resume request leaves the browser until the user
-  // has seen and chosen the exact provider + reviewed model profile that will finish the saved work.
+  // has seen the exact provider + reviewed model profile that will finish the saved work. The app chooses
+  // them (captureResumeLaunch); the person confirms.
   resumeRun: async (info) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' })
     const mayQueueThroughUpdate = get().health === 'updating' && (info.swarm || 'research') === 'research' && info.kind === 'full'
     if (isLaunchHealthBlocked(get().health) && !mayQueueThroughUpdate) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
     // Screener signals resume through their own path — it keeps the finished orbs and re-queues the rest.
-    // That path compares both the board and disk receipts; do not seed its chooser from only this row.
+    // That path compares both the board and disk receipts; do not seed its popup from only this row.
     if (info.kind === 'signal') { await get().continueSignal(info.subject); return }
     const records: RecordedRunExecution[] = [{
       provider: isRunProvider(info.provider) ? info.provider : undefined,
       executionProfile: info.executionProfile,
       source: 'disk',
     }]
-    const recorded = records.map((record) => record.provider).filter(isRunProvider)
-    const execution = await captureResumeLaunch(get, recorded)
-    if (!execution) return get().setToast({ msg: 'No verified provider/model is available to resume this run. Check Claude or Codex and try again.', tone: 'bad' })
+    const execution = await captureResumeLaunch(get, records)
+    if (!execution) return get().setToast({ msg: 'The list of models could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     let reviewedPlan: ThesisPlan | undefined
     try { reviewedPlan = await exactResumePlan(info, execution) }
     catch (e: any) { return get().setToast({ msg: e?.message || 'The saved run could not be planned safely.', tone: 'bad' }) }
@@ -2604,22 +2696,6 @@ export const useStore = create<State>((set, get) => ({
       },
     })
     get().readyProvider(execution.provider)
-  },
-
-  changeResumeProvider: async (provider) => {
-    const rc = get().resumeConfirm
-    if (!rc || get().launchPending || provider === rc.selection.provider) return
-    const execution = previewLaunch(get(), provider)
-    if (!execution) return
-    get().readyProvider(provider)
-    await replanResume(set, get, execution)
-  },
-
-  changeResumeProfile: async (profileKey) => {
-    const rc = get().resumeConfirm
-    if (!rc || get().launchPending || profileKey === rc.selection.expectedProfileKey) return
-    const execution = previewProviderLaunch(get().providers[rc.selection.provider], get().providers.catalogState, profileKey)
-    if (execution) await replanResume(set, get, execution)
   },
 
   cancelResume: () => {
@@ -2643,12 +2719,10 @@ export const useStore = create<State>((set, get) => ({
     )
     if (providerProblem || !current || JSON.stringify(current) !== JSON.stringify(rc.selection)) {
       set({ resumeConfirm: null })
-      return get().setToast({ msg: providerProblem || 'The selected provider/model changed before resume. Open Resume and choose again.', tone: 'bad' })
+      return get().setToast({ msg: providerProblem || 'The model list changed before this could start. Open it again.', tone: 'bad' })
     }
-    // Persist the explicit choice only at this final boundary. The request below always uses `selection`,
-    // the immutable snapshot shown in the dialog, rather than re-reading command-bar state after an await.
-    get().setRunProvider(rc.selection.provider)
-    if (rc.selection.expectedProfileKey) get().setRunProfile(rc.selection.provider, rc.selection.expectedProfileKey)
+    // The request below always uses `selection`, the immutable snapshot shown in the dialog. It never re-reads
+    // the app's current choice after an await.
     const execution = rc.selection
 
     if (rc.kind === 'signal') {
@@ -2817,20 +2891,6 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
-  setRunProvider: (provider) => {
-    // One that cannot run right now may still be chosen: that is how its reason is read and checked again.
-    if (get().providers[provider].checked && !get().providers[provider].enabled) return
-    saveRunProvider(provider)
-    set({ runProvider: provider })
-  },
-
-  setRunProfile: (provider, profileKey) => {
-    const option = selectedProviderProfile(get().providers[provider], profileKey)
-    if (!option) return
-    saveRunProfileKey(provider, option.key)
-    set({ runProfileKeys: { ...get().runProfileKeys, [provider]: option.key } })
-  },
-
   refreshProviders: async (provider) => {
     if (get().staticMode) return
     providerChecksInFlight++
@@ -2859,11 +2919,12 @@ export const useStore = create<State>((set, get) => ({
         const providers = { ...get().providers, [provider]: { ...status, provider, checked: true, checking: false } }
         set({ providers, runProfileKeys: reconcileRunProfileKeys(get().runProfileKeys, providers) })
         followModelList(set, get)
+        followAutomaticChoice(set, get)
       } else {
         const providers = await api.providers()
         if (!catalogIsCurrent()) return
-        if (providers.catalogState === 'fallback' && get().runProvider === 'codex') {
-          saveRunProvider('claude')
+        if (providers.catalogState === 'fallback') {
+          // An older server runs Claude only, and cannot receive a Codex launch.
           set({ providers, runProvider: 'claude', runProfileKeys: reconcileRunProfileKeys(get().runProfileKeys, providers) })
         } else {
           // A targeted check that began after this catalogue read owns its provider row. Keep that newer
@@ -2876,12 +2937,14 @@ export const useStore = create<State>((set, get) => ({
           }
           set({ providers: reconciledProviders, runProfileKeys: reconcileRunProfileKeys(get().runProfileKeys, reconciledProviders) })
           followModelList(set, get)
+          followAutomaticChoice(set, get)
         }
       }
     } catch {
       if (provider) {
         if (!targetedIsCurrent()) return
         set({ providers: { ...get().providers, [provider]: { ...get().providers[provider], checked: true, checking: false, status: 'unknown', available: false, reason: 'Availability check failed' } } })
+        followAutomaticChoice(set, get)
       } else {
         if (!catalogIsCurrent()) return
         // Only api.providers() can mint the exact-404 legacy fallback. An exception here is transient or
@@ -3119,8 +3182,7 @@ export const useStore = create<State>((set, get) => ({
   launchAgent: async (node, force) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
-    const refusal = providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, get().runProvider)
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     if (refusal) return get().setToast(refusal)
     const selection = captureLaunchSelection(get())
     const t = selection?.subject
@@ -3174,8 +3236,7 @@ export const useStore = create<State>((set, get) => ({
       && !(get().selectedTicker && get().targetInFlight(get().selectedTicker!, planned))
     const listing = opensPopup
       ? popupProviderProblem(get)
-      : providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
-        ? recheckLaunchProvider(get, get().runProvider) : null
+      : launchProviderClosed(get) ? readyLaunchProvider(get) : null
     const refusal = listing && await listing
     if (refusal) return get().setToast(refusal)
     const selection = captureLaunchSelection(get(), opensPopup ? previewLaunch(get()) : captureProviderLaunch(get()))
@@ -3488,27 +3549,6 @@ export const useStore = create<State>((set, get) => ({
   },
 
   cancelLaunch: () => { launchPriceSeq++; set({ launchConfirm: null }) },
-  changeLaunchProvider: async (provider) => {
-    const lc = get().launchConfirm
-    if (!lc || get().launchPending || lc.selection.provider === provider) return
-    const execution = previewLaunch(get(), provider)
-    if (!execution) return
-    get().setRunProvider(provider)
-    get().readyProvider(provider)
-    await repriceLaunch(set, get, execution)
-  },
-
-  changeLaunchProfile: async (profileKey) => {
-    const lc = get().launchConfirm
-    if (!lc || get().launchPending || profileKey === lc.selection.expectedProfileKey) return
-    const provider = lc.selection.provider
-    const execution = previewProviderLaunch(get().providers[provider], get().providers.catalogState, profileKey)
-    if (!execution) return
-    get().setRunProvider(provider)
-    get().setRunProfile(provider, profileKey)
-    await repriceLaunch(set, get, execution)
-  },
-
   readyProvider: (provider, again) => {
     if (get().staticMode) return
     void get().readPlanUsage(provider)
@@ -3522,7 +3562,10 @@ export const useStore = create<State>((set, get) => ({
     set({ usageReading: { ...get().usageReading, [provider]: true } })
     try {
       const usage = await api.providerUsage(provider)
-      if (usage) set({ providers: { ...get().providers, [provider]: { ...get().providers[provider], usage } } })
+      if (usage) {
+        set({ providers: { ...get().providers, [provider]: { ...get().providers[provider], usage } } })
+        followAutomaticChoice(set, get) // a plan that turned out to be used up moves the run to the other provider
+      }
     } catch { /* the last reading, or its plain "not available", stays */ }
     finally { set({ usageReading: { ...get().usageReading, [provider]: false } }) }
   },
@@ -3784,7 +3827,10 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
-  closeThesisPlan: () => set({ thesisPlanOpen: false, thesisPlanExecution: null, thesisPlanPricing: false, thesisPlanError: null, thesisPlanIntake: null }),
+  closeThesisPlan: () => {
+    set({ thesisPlanOpen: false, thesisPlanExecution: null, thesisPlanPricing: false, thesisPlanError: null, thesisPlanIntake: null })
+    followAutomaticChoice(set, get) // a return to the first provider was held back while the plan was being read
+  },
 
   // Fetch the scoped rerun plan for the selected ticker (advisory; the server validates + re-expands it).
   // Fails to null — the cockpit then shows the honest staleness floor, never a fabricated plan.
@@ -3910,13 +3956,12 @@ export const useStore = create<State>((set, get) => ({
     const sw = get().activeSwarm
     if (!t || get().staticMode || sw === 'screener' || get().intakeAnalyzing) return
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — analysis is paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const runRoot = get().runRoot ?? undefined
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ intakeAnalyzing: true })
     get().setToast({ msg: 'Reading the new documents — I’ll light up the orbs to re-run when it’s done (about a minute).', tone: 'info' })
     const token = get().selectToken
@@ -4062,8 +4107,7 @@ export const useStore = create<State>((set, get) => ({
       get().setToast({ msg: 'Engine updating — scoped re-runs resume when it finishes.', tone: 'info' })
       return false
     }
-    const refusal = providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, get().runProvider)
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     if (refusal) {
       get().setToast(refusal)
       return false
@@ -4094,8 +4138,7 @@ export const useStore = create<State>((set, get) => ({
     if (get().scopedRerunPending) return
     if (get().staticMode) { get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' }); return }
     if (isLaunchHealthBlocked(get().health)) { get().setToast({ msg: 'Engine updating — the scoped re-run was not started.', tone: 'info' }); return }
-    const refusal = providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, get().runProvider)
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     if (refusal) { get().setToast(refusal); return }
     const selection = captureLaunchSelection(get())
     if (!selection) return
@@ -4190,12 +4233,13 @@ export const useStore = create<State>((set, get) => ({
     // Research-only, matched positively (a missing/unknown swarm must never read as permitted).
     if (plan.swarm !== 'research') return get().setToast({ msg: `Completing a ${plan.swarm} dossier from here isn’t supported yet.`, tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = get().thesisPlanExecution
-    if (!execution || execution.provider !== provider) return get().setToast({ msg: 'This plan was priced for a different execution profile. Reopen it before launching.', tone: 'bad' })
+    if (!execution || execution.provider !== provider || get().thesisPlan !== plan) {
+      return get().setToast({ msg: 'This plan was read again for the model that can run now. Check it, then start it.', tone: 'info' })
+    }
 
     if (plan.continuationReceipt?.action === 'complete'
         && plan.continuationReceipt.sourceRunRoots.length > 0) {
@@ -4298,19 +4342,20 @@ export const useStore = create<State>((set, get) => ({
     if (!plan || !t) return
     if (plan.swarm !== 'research') return get().setToast({ msg: `Running a single module of a ${plan.swarm} dossier from here isn’t supported yet.`, tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = get().thesisPlanExecution
-    if (!execution || execution.provider !== provider) return get().setToast({ msg: 'This plan was priced for a different execution profile. Reopen it before launching.', tone: 'bad' })
+    if (!execution || execution.provider !== provider || get().thesisPlan !== plan) {
+      return get().setToast({ msg: 'This plan was read again for the model that can run now. Check it, then start it.', tone: 'info' })
+    }
     const selection = captureLaunchSelection(get())
     if (!selection || selection.provider !== execution.provider
         || selection.expectedProfileKey !== execution.expectedProfileKey
         || selection.model !== execution.model
         || selection.reasoningLevel !== execution.reasoningLevel
         || JSON.stringify(selection.executionProfile) !== JSON.stringify(execution.executionProfile)) {
-      return get().setToast({ msg: 'This plan was priced for a different execution profile. Reopen it before launching.', tone: 'bad' })
+      return get().setToast({ msg: 'This plan was read for a different model. Open it again before starting.', tone: 'bad' })
     }
     await runPlannedResearchModule(set, get, module, plan, `complete-module:${module}`, true, selection)
   },
@@ -4803,12 +4848,11 @@ export const useStore = create<State>((set, get) => ({
   updateCall: async (ticker) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — updates run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live updates are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: `review:${ticker}`, label: `Filing the review for ${ticker}…`, ticker } })
     try {
       const out = await api.launch({ selection: execution, kind: 'review', ticker, window: 'ad-hoc' })
@@ -4825,12 +4869,11 @@ export const useStore = create<State>((set, get) => ({
   fileDueReview: async (ticker, window) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — updates run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live updates are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: `review:${ticker}:${window}`, label: `Filing the ${window} review…`, ticker } })
     try {
       const out = await api.launch({ selection: execution, kind: 'review', ticker, window })
@@ -4850,12 +4893,11 @@ export const useStore = create<State>((set, get) => ({
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — paused until it reconnects.', tone: 'info' })
     const t = get().selectedTicker || get().tickers[0]?.ticker
     if (!t) return get().setToast({ msg: 'No company loaded to run the dashboard from', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     try {
       const out = await api.launch({ selection: execution, kind: 'track', ticker: t })
       requireLaunchProviderReceipt(out, execution, get().providers.catalogState)
@@ -6159,12 +6201,11 @@ export const useStore = create<State>((set, get) => ({
         ? 'Engine update in progress — the idea was not promoted.'
         : 'Engine offline — the idea was not promoted.')
     }
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) throw new Error(refusal.msg)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) throw new Error('The selected execution profile could not be frozen. Check the provider again.')
+    if (!execution) throw new Error('The model for this run could not be read just now, so nothing was started. Try again in a moment.')
     const out = await api.promoteIdea(idea.idea_id, execution)
     if (!trackedLaunchResponseMatches(out, execution, get().providers.catalogState, out.alreadyPromoted === true)) {
       throw Object.assign(new Error('The engine did not return an exact provider receipt for the promoted run.'), { body: { code: 'provider_receipt_mismatch' } })
@@ -6279,7 +6320,10 @@ export const useStore = create<State>((set, get) => ({
         }
         const providerProblem = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
         if (providerProblem) { hold(); continue }
-        const execution = captureProviderLaunch(get(), provider)
+        // The run continues on the exact model that started it, and only while the server still offers that
+        // one. Anything else (a newer model, no record) is a change a person has to see first.
+        const started = selectedProviderProfile(get().providers[provider], recorded.executionProfile?.key)?.key
+        const execution = freezeProviderLaunch(get().providers[provider], get().providers.catalogState, started ?? get().runProfileKeys[provider])
         if (!execution || !automaticResumeMatches(records, execution)) { hold(); continue }
         const out = await api.launchSignal(execution, { sigId: r.sigId })
         requireLaunchProviderReceipt(out, execution, get().providers.catalogState)
@@ -6554,12 +6598,11 @@ export const useStore = create<State>((set, get) => ({
   submitSignal: async (intake, until) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — signals run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: 'signal:intake', label: 'Starting the checks…', ticker: '' } })
     try {
       const out = await api.launchSignal(execution, { intake, until })
@@ -6581,12 +6624,11 @@ export const useStore = create<State>((set, get) => ({
   relaunchSignal: async (sigId) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — signals run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: `signal:${sigId}`, label: `Starting the checks for ${sigId}…`, ticker: sigId } })
     try {
       const out = await api.launchSignal(execution, { sigId })
@@ -6615,9 +6657,8 @@ export const useStore = create<State>((set, get) => ({
       ...(board ? [{ provider: isRunProvider(board.provider) ? board.provider : undefined, executionProfile: board.executionProfile, source: 'board' }] : []),
       ...(disk ? [{ provider: isRunProvider(disk.provider) ? disk.provider : undefined, executionProfile: disk.executionProfile, source: 'disk' }] : []),
     ]
-    const recorded = records.map((record) => record.provider).filter(isRunProvider)
-    const execution = await captureResumeLaunch(get, recorded)
-    if (!execution) return get().setToast({ msg: 'No verified provider/model is available to resume these checks. Check Claude or Codex and try again.', tone: 'bad' })
+    const execution = await captureResumeLaunch(get, records)
+    if (!execution) return get().setToast({ msg: 'The list of models could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     const progress = disk || board
     set({
       resumeConfirm: {
@@ -6687,12 +6728,11 @@ export const useStore = create<State>((set, get) => ({
   runSweep: async () => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — sweeps run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: 'sweep', label: 'Starting the news scan…', ticker: 'sweep' } })
     try {
       const out = await api.launchSweep(execution)
@@ -6770,12 +6810,11 @@ export const useStore = create<State>((set, get) => ({
   sendToResearch: async (thesisId, ticker, poolPresent) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — handoffs run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: `handoff:${thesisId}:${ticker}`, label: `Sending ${ticker} to research…`, ticker } })
     try {
       const res = await api.handoff(thesisId, ticker, execution)
@@ -6814,12 +6853,11 @@ export const useStore = create<State>((set, get) => ({
   checkIdeaNow: async (thesisId, checkpointId) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — checks run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     set({ launchPending: { key: `check:${thesisId}`, label: 'Starting the check…', ticker: thesisId } })
     try {
       const res = await api.checkIdeaNow(thesisId, checkpointId, execution)
@@ -6846,12 +6884,11 @@ export const useStore = create<State>((set, get) => ({
   sendEventToResearch: async (it, ticker) => {
     if (get().staticMode) { get().setToast({ msg: 'Read-only showcase — sending to research runs on your machine via npm run dev', tone: 'info' }); return false }
     if (isLaunchHealthBlocked(get().health)) { get().setToast({ msg: 'Engine offline — try again when it reconnects.', tone: 'info' }); return false }
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) { get().setToast(refusal); return false }
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) { get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' }); return false }
+    if (!execution) { get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' }); return false }
     try {
       const res = await api.sendEventToResearch(it.event_id, ticker, execution)
       if (!optionalNestedLaunchResponseMatches(res, execution, get().providers.catalogState, res.analyzing === true)) {
@@ -7230,12 +7267,11 @@ export const useStore = create<State>((set, get) => ({
   checkInboxItem: async (row) => {
     if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — checks run on your machine via npm run dev', tone: 'info' })
     if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const refusal = launchProviderClosed(get) && await readyLaunchProvider(get)
     const provider = get().runProvider
-    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
-      && await recheckLaunchProvider(get, provider)
     if (refusal) return get().setToast(refusal)
     const execution = captureProviderLaunch(get(), provider)
-    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    if (!execution) return get().setToast({ msg: 'The model for this run could not be read just now, so nothing was started. Try again in a moment.', tone: 'bad' })
     try {
       const out = await api.launchSignal(execution, {
         intake: { headline: row.headline, source_url: row.url, source_name: row.source_name, input_nature: (row.input_nature as any) || 'news_headline' },

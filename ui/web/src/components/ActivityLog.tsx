@@ -6,6 +6,7 @@ import { fmtAbsolute, fmtAgo, fmtCost, fmtDuration, moduleLabel } from '../lib/f
 import type { ActivityResult, ActivityRow, ResumableRunInfo, RunKind, Whoami } from '../lib/types'
 import { ActivityReportMenu, type ReportMenuAnchor } from './ActivityReportMenu'
 import { providerLabel, runModelText } from '../lib/provider'
+import { runFailureWords } from '../lib/launchExperience'
 import { buildActivityUnits, exactResumableForActivity, type ActivityRunGroup as RunGroup } from '../lib/activityGroups'
 
 type RangeKey = 'all' | '24h' | '7d' | '30d' | 'custom'
@@ -124,6 +125,8 @@ function groupProxyRow(g: RunGroup): ActivityRow {
     profileKey: g.profileKey !== 'mixed' && g.profileKey !== 'unknown' ? g.profileKey : undefined,
   }
 }
+
+const failed = (status: string) => status === 'error' || status === 'incomplete'
 
 // The status pill (dot + label), shared by the plain rows and the group parent so the two never drift.
 // `extra` is the plain row's trailing note glyph.
@@ -309,7 +312,10 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
           {!inGroup && <span title={companyTitle(r)} className={r.kind === 'sweep' ? 'atable__company--none' : undefined}>{companyOf(r)}</span>}
         </td>
         <td style={{ color: 'var(--text-muted)' }}>{inGroup ? stepLabel(r) : targetOf(r)}</td>
-        <td title={r.note || undefined}>{statusPill(r.status, r.note ? ' ⚠' : undefined)}</td>
+        <td title={r.note || undefined}>
+          {statusPill(r.status, r.note ? ' ⚠' : undefined)}
+          {failed(r.status) && runFailureWords(r.note) && <small className="apill__why">{runFailureWords(r.note)}</small>}
+        </td>
         <td>{runModelText(r)}</td>
         <td className="atable__num">{r.provider === 'codex' ? 'Plan' : fmtCost(r.costUsd)}</td>
         <td className="atable__num">{fmtDuration(r.durationMs)}</td>
@@ -329,6 +335,9 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
     // hasn't run yet) — show it as 'incomplete' so the pill never contradicts the Resume button beside it.
     const displayStatus = resumable && g.status === 'done' ? 'incomplete' : g.status
     const who = g.users.length > 1 ? `${g.users[0]} +${g.users.length - 1}` : g.users[0]
+    // A failed run says why on its own row: the reason of the last step that failed, without opening it.
+    const groupWhy = !g.running && failed(displayStatus)
+      ? [...g.children].reverse().find((c) => failed(c.status) && runFailureWords(c.note)) : undefined
     const toggle = () => toggleGroup(g)
     return (
       <tbody key={g.key} className={`agroup-body${open ? ' agroup-body--open' : ''}`}>
@@ -354,7 +363,10 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
               <span className="aprog__count">{g.doneCount}/{g.totalCount}</span>
             </div>
           </td>
-          <td title={g.running ? 'a step is still running' : displayStatus}>{statusPill(displayStatus)}</td>
+          <td title={g.running ? 'a step is still running' : groupWhy?.note || displayStatus}>
+            {statusPill(displayStatus)}
+            {groupWhy && <small className="apill__why">{runFailureWords(groupWhy.note)}</small>}
+          </td>
           <td>{[...new Set(g.children.map(runModelText))].join(', ')}</td>
           <td className="atable__num">{g.provider === 'mixed' ? 'Mixed' : g.provider === 'codex' ? 'Plan' : fmtCost(g.costUsd)}</td>
           <td className="atable__num" title="wall-clock: first launch → last finish">{fmtDuration(g.durationMs)}</td>

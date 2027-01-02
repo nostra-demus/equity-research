@@ -511,31 +511,24 @@ try {
     assert.equal(useStore.getState().workspaceView, 'activity', `${row.provider} admission reveals an already-open Activity pane`)
   }
 
-  // Changing the model inside a confirmation is a new spend decision: discard the old capability,
-  // re-price the exact selected profile, and never let the original balanced receipt survive.
-  const codexProfiles = [
-    { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE },
-    { key: CODEX_SOL_ONLY_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_PROFILE },
-  ]
-  const solOnlySelection = {
-    provider: 'codex' as const,
-    expectedProfileKey: CODEX_SOL_ONLY_PROFILE.key,
-    model: CODEX_SOL_ONLY_PROFILE.parentModel,
-    reasoningLevel: CODEX_SOL_ONLY_PROFILE.parentReasoning,
-    executionProfile: CODEX_SOL_ONLY_PROFILE,
-  }
-  const solOnlyPreflight = {
-    ...codexPreflight,
-    profileKey: solOnlySelection.expectedProfileKey,
-    model: solOnlySelection.model,
-    reasoningLevel: solOnlySelection.reasoningLevel,
-    executionProfile: solOnlySelection.executionProfile,
+  // When the app moves an open confirmation to the other provider, that is a new spend decision: the old
+  // capability is discarded, the exact new selection is priced, and the first receipt never survives.
+  const claudeOption = { key: claudeProfile.key, label: 'Opus', description: 'Highest quality', model: 'opus', reasoningLevel: 'default', executionProfile: claudeProfile }
+  const codexOption = { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE }
+  const claudePreflight = { ...preflight('full', 'AAA'), provider: 'claude' as const, profileKey: claudeProfile.key, model: claudeProfile.parentModel, reasoningLevel: claudeProfile.parentReasoning, executionProfile: claudeProfile }
+  const codexRow = {
+    provider: 'codex' as const, enabled: true, available: true, checked: true, status: 'available', profile: CODEX_PROFILE,
+    defaultProfileKey: CODEX_PROFILE.key, profiles: [codexOption],
   }
   let repricedSelection: any = null
   api.estimate = async (_kind, _ticker, selection) => {
     repricedSelection = selection
-    return solOnlyPreflight
+    return claudePreflight
   }
+  const priorProviderCheck = api.providerCheck
+  const priorProviderUsage = api.providerUsage
+  api.providerUsage = async () => null
+  api.providerCheck = (async () => ({ ...codexRow, available: false, status: 'unavailable', reason: 'ChatGPT login required.' })) as typeof api.providerCheck
   useStore.setState({
     staticMode: false, health: 'online', activeSwarm: 'research', constellationSwarm: 'research',
     selectedTicker: 'AAA', selectToken: 1063, warp: null, graph, nodesByKey: new Map([[orb.key, orb]]),
@@ -544,13 +537,9 @@ try {
     providers: {
       claude: {
         provider: 'claude', enabled: true, available: true, checked: true, status: 'available', profile: claudeProfile,
-        defaultProfileKey: claudeProfile.key,
-        profiles: [{ key: claudeProfile.key, label: 'Opus', description: 'Highest quality', model: 'opus', reasoningLevel: 'default', executionProfile: claudeProfile }],
+        defaultProfileKey: claudeProfile.key, profiles: [claudeOption],
       },
-      codex: {
-        provider: 'codex', enabled: true, available: true, checked: true, status: 'available', profile: CODEX_PROFILE,
-        defaultProfileKey: CODEX_PROFILE.key, profiles: codexProfiles,
-      },
+      codex: codexRow,
       catalogState: 'valid',
     },
     launchConfirm: {
@@ -559,14 +548,19 @@ try {
     },
     launchPending: null,
   })
-  await useStore.getState().changeLaunchProfile(CODEX_SOL_ONLY_PROFILE.key)
+  await useStore.getState().refreshProviders('codex') // Codex stops running while its confirmation is open
+  for (let i = 0; i < 20; i++) await Promise.resolve()
   assert.deepEqual(repricedSelection, {
-    subject: 'AAA', swarm: 'research', selectToken: 1063, ...solOnlySelection,
-  }, 'the fresh estimate receives only the newly selected immutable profile')
-  assert.equal(useStore.getState().runProfileKeys.codex, CODEX_SOL_ONLY_PROFILE.key, 'the browser remembers the new Codex model profile')
+    subject: 'AAA', swarm: 'research', selectToken: 1063, ...CLAUDE_SELECTION,
+  }, 'the fresh estimate receives only the new immutable selection')
+  assert.equal(useStore.getState().runProvider, 'claude', 'new runs use the provider that can run')
   const repricedConfirmation = useStore.getState().launchConfirm
-  assert.equal(repricedConfirmation?.selection.expectedProfileKey, CODEX_SOL_ONLY_PROFILE.key)
-  assert.equal(repricedConfirmation?.kind === 'full' ? repricedConfirmation.preflight.profileKey : undefined, CODEX_SOL_ONLY_PROFILE.key)
+  assert.equal(repricedConfirmation?.selection.provider, 'claude')
+  assert.equal(repricedConfirmation?.selection.expectedProfileKey, claudeProfile.key)
+  assert.equal(repricedConfirmation?.kind === 'full' ? repricedConfirmation.preflight.provider : undefined, 'claude')
+  api.providerCheck = priorProviderCheck
+  api.providerUsage = priorProviderUsage
+  useStore.setState({ providers: { ...useStore.getState().providers, codex: codexRow } })
 
   // A malformed or provider-specific estimate cannot silently remove the full-run confirmation step.
   api.estimate = async () => ({ ...codexPreflight, requiresTypedConfirm: false })

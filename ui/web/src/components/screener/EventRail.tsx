@@ -36,7 +36,7 @@ import { summarizeIdeasSurface } from '../../lib/ideasView'
 import { useWireConfig } from '../wire/WireContext'
 import { SubjectChips } from '../wire/SubjectChips'
 import { CompanyFilter } from './CompanyFilter'
-import { ProviderMiniSelector } from '../ProviderMiniSelector'
+import { RunWithMini } from '../RunWithMini'
 import { useRunPrice } from '../RunParts'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
@@ -596,7 +596,7 @@ export function EventRail() {
           </button>
         </div>
         <div className="evrail__status" title={today && status?.enabled && todayCopy ? `Today: ${todayCopy}` : undefined}>{statusLine}</div>
-        {!staticMode && ownsScreenerActions && <ProviderMiniSelector />}
+        {!staticMode && ownsScreenerActions && <RunWithMini />}
         {status?.enabled && (
           <div className="evrail__scan">
             <button type="button" className="evrail__scanbtn" onClick={() => void openNewsFeed()} title="The live wire — everything the scanner read today, kept and dropped, with the reason for each">

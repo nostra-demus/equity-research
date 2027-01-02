@@ -1,46 +1,20 @@
 export type RunProvider = 'claude' | 'codex'
 
-export const RUN_PROVIDER_STORAGE_KEY = 'nsw.runProvider'
-export const RUN_PROFILE_STORAGE_PREFIX = 'nsw.runProfile.'
-
 export function isRunProvider(value: unknown): value is RunProvider {
   return value === 'claude' || value === 'codex'
 }
 
-export function readRunProvider(storage: Pick<Storage, 'getItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): RunProvider {
-  try {
-    const value = storage?.getItem(RUN_PROVIDER_STORAGE_KEY)
-    return isRunProvider(value) ? value : 'claude'
-  } catch {
-    return 'claude'
-  }
-}
-
-export function saveRunProvider(provider: RunProvider, storage: Pick<Storage, 'setItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): void {
-  try { storage?.setItem(RUN_PROVIDER_STORAGE_KEY, provider) } catch { /* private mode */ }
-}
+// Nobody picks the provider or the model of a run. The app tries providers in this order and takes the first
+// that can run; each provider's model is the newest one the server offers (its default profile). Claude is
+// first because every research prompt was written and measured on it; Codex is the way on when Claude cannot
+// run or its plan is used up.
+export const RUN_PROVIDER_ORDER: readonly RunProvider[] = ['claude', 'codex']
 
 // Empty means "the server's own default". Codex keys carry a version, so naming one here would go stale the
 // day a new model comes out.
 export const DEFAULT_RUN_PROFILE_KEYS: Record<RunProvider, string> = {
   claude: 'claude:opus:default',
   codex: '',
-}
-
-export function readRunProfileKey(
-  provider: RunProvider,
-  storage: Pick<Storage, 'getItem'> | null = typeof localStorage === 'undefined' ? null : localStorage,
-): string {
-  try { return storage?.getItem(`${RUN_PROFILE_STORAGE_PREFIX}${provider}`)?.trim() || DEFAULT_RUN_PROFILE_KEYS[provider] }
-  catch { return DEFAULT_RUN_PROFILE_KEYS[provider] }
-}
-
-export function saveRunProfileKey(
-  provider: RunProvider,
-  profileKey: string,
-  storage: Pick<Storage, 'setItem'> | null = typeof localStorage === 'undefined' ? null : localStorage,
-): void {
-  try { storage?.setItem(`${RUN_PROFILE_STORAGE_PREFIX}${provider}`, profileKey) } catch { /* private mode */ }
 }
 
 export interface ProviderExecutionProfile {
@@ -248,8 +222,8 @@ export function providerBlockedReason(status: ProviderStatus | undefined): strin
 }
 
 /** Codex is a new wire contract, so unlike legacy Claude it may not launch until GET /api/providers has
- * proved the complete current catalogue. This closes the startup race for a persisted Codex preference:
- * an old server cannot receive that launch before its missing endpoint resets the choice to Claude. */
+ * proved the complete current catalogue. This closes the startup race for Codex: an old server cannot
+ * receive that launch before its missing endpoint sets the choice to Claude. */
 export function providerLaunchBlockedReason(status: ProviderStatus | undefined, catalogState?: ProvidersRead['catalogState']): string | null {
   if (catalogState === 'fallback') {
     return 'This server cannot verify model selection yet — wait for the engine update to finish'
@@ -266,14 +240,71 @@ export function providerLaunchBlockedReason(status: ProviderStatus | undefined, 
   return providerBlockedReason(status)
 }
 
+/** Switched off, or a finished check that did not say yes (cannot run, or could not be checked). */
+export function providerSaidNo(status: ProviderStatus | undefined): boolean {
+  if (!status || !status.enabled) return true
+  return status.checked && !status.checking && (!status.available || status.status === 'unknown')
+}
+
+/** Last known to run. It may be being checked again right now; that is not a reason to leave it. */
+export function providerRuns(status: ProviderStatus | undefined): boolean {
+  return !!status && status.enabled && status.checked && status.available && status.status !== 'unknown'
+}
+
+/** Asked, not answered yet, and never refused: the app just opened or the engine just restarted. */
+function providerPending(status: ProviderStatus | undefined): boolean {
+  return !!status && status.enabled && !status.available
+    && (!status.checked || (status.checking === true && status.status !== 'unavailable'))
+}
+
+/** The plan has said outright that its limit is reached. An unread plan is not a used-up plan. */
+export function planUsedUp(usage: import('./types').Usage | null | undefined): boolean {
+  return !!usage?.checked && usage.ok === false
+}
+
+/**
+ * The provider a run uses, chosen by the app; nobody picks it.
+ *
+ *   1. The first provider, in order, that runs and whose plan has room.
+ *   2. Else the first that runs (a full plan still runs: the run waits for the limit to open).
+ *   3. Else one that has not answered yet, else the first that is switched on, so its reason can be shown.
+ *
+ * Two things keep the choice from jumping about. A `current` provider that has not answered its first check
+ * is waited for, so a page opened right after a restart does not start on the second choice and move back.
+ * And a provider that said no is only returned to once it is known to run again, so the choice does not
+ * flip each time it is asked again. `prefer` puts the provider that started a saved run ahead of the usual
+ * order, so a run is finished by what began it whenever that is possible.
+ */
+export function pickRunProvider(
+  providers: ProvidersRead,
+  options: {
+    current?: RunProvider
+    prefer?: readonly RunProvider[]
+    usage?: (provider: RunProvider) => import('./types').Usage | null | undefined
+  } = {},
+): RunProvider {
+  const order = [...new Set([...(options.prefer ?? []), ...RUN_PROVIDER_ORDER])]
+  const usage = options.usage ?? ((provider: RunProvider) => providers[provider].usage)
+  const roomy = (provider: RunProvider) => !planUsedUp(usage(provider))
+  const current = options.current ?? order[0]
+  const best = order.find((provider) => providerRuns(providers[provider]) && roomy(provider))
+  if (providerPending(providers[current]) && roomy(current)
+      && (!best || order.indexOf(current) < order.indexOf(best))) return current
+  return best
+    ?? order.find((provider) => providerRuns(providers[provider]))
+    ?? order.find((provider) => providerPending(providers[provider]))
+    ?? order.find((provider) => providers[provider].enabled)
+    ?? order[0]
+}
+
 export function selectedProviderProfile(
   status: ProviderStatus | undefined,
   selectedProfileKey?: string,
 ): ProviderProfileOption | null {
   if (!status?.profiles?.length) return null
-  // An explicit choice is a compare-and-swap input, not a hint. Falling back to the default here would
-  // silently run a different model when local storage is stale or a rolling deploy removes a profile.
-  // Reconciliation may deliberately repair saved preferences before launch; freezing never substitutes.
+  // A named profile is a compare-and-swap input, not a hint. Falling back to the default here would
+  // silently run a different model when the key is old or a rolling deploy removes a profile.
+  // Callers that want "the same kind, today" use currentProviderProfile; freezing never substitutes.
   if (selectedProfileKey) {
     return status.profiles.find((profile) => profile.key === selectedProfileKey) || null
   }

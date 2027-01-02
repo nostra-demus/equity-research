@@ -1,0 +1,75 @@
+{
+  "idea_id": "IDEA-a24d6973e6ca",
+  "idea_version": "IDEAV-1dc06218396d254e",
+  "idea_version_started_at": "2027-01-02T04:33:34Z",
+  "ticker": "INDIGO.NS",
+  "company": "InterGlobe Aviation Ltd.",
+  "exchange": "NSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Air India and IndiGo are issuing flight disruption alerts and travel advisories due to strikes in the Middle East, which will negatively impact their operations and revenue.",
+  "why_now": "Flight disruptions and advisories were reported on January 2, 2027, due to ongoing geopolitical events.",
+  "conviction": 50,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 74,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 18,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 10,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "sector_cycle",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-8df0cbb0596e",
+    "EVT-312c367ddb30",
+    "EVT-f907fe75466d"
+  ],
+  "primary_source_event_id": "EVT-8df0cbb0596e",
+  "source_headlines": [
+    "EquipmentShare's Q3 Revenue Jumps 55%",
+    "US-Israel strikes on Iran: Emirates halts Dubai check-in; Air India, IndiGo issue flight disruption alerts",
+    "Middle East Flights Impacted: Air India, IndiGo, Air India Express Issue Travel Advisory On Cancelled Flights"
+  ],
+  "source_headline": "EquipmentShare's Q3 Revenue Jumps 55%",
+  "source_url": "https://www.nasdaq.com/articles/equipmentshares-q3-revenue-jumps-55",
+  "source_name": "Nasdaq",
+  "materiality_max": 87,
+  "newest_source_at": "2027-01-02T04:11:44Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2027-01-02T04:33:34Z",
+  "updated_at": "2027-01-02T04:33:34Z",
+  "decay_at": "2027-01-03T16:11:44Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
