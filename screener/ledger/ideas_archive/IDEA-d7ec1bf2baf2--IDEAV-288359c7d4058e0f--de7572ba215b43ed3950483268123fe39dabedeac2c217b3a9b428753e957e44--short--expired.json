@@ -1,0 +1,81 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2027-01-02T11:38:02Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-d7ec1bf2baf2",
+    "idea_version": "IDEAV-288359c7d4058e0f",
+    "idea_version_started_at": "2026-12-30T11:37:53Z",
+    "ticker": "06888",
+    "company": "Freetech",
+    "exchange": "HKEX",
+    "ticker_verified": false,
+    "listing_verified": false,
+    "liquidity_verified": false,
+    "listing_verification_source": null,
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
+    "why_now": "The profit warning was issued on December 30, 2026.",
+    "conviction": 60,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 45,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 25,
+      "impact": 20,
+      "specificity": 7,
+      "timing": 10,
+      "expression": 0,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "watch_only",
+    "missing_checks": [
+      "verified listed ticker",
+      "verified listing",
+      "live liquidity",
+      "dated catalyst",
+      "price and market expectations",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "unknown",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-7dd6015060a0",
+      "EVT-b9b2675360cc"
+    ],
+    "primary_source_event_id": "EVT-7dd6015060a0",
+    "source_headlines": [
+      "FREETECH (06888): PROFIT WARNING",
+      "WLS HOLDINGS (08021): PROFIT WARNING"
+    ],
+    "source_headline": "FREETECH (06888): PROFIT WARNING",
+    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001165.pdf",
+    "source_name": "HKEXnews (HK Exchange Filing)",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-30T11:05:00Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-30T11:37:53Z",
+    "updated_at": "2026-12-30T11:37:53Z",
+    "decay_at": "2026-12-31T23:05:00Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
