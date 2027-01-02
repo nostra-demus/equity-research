@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:22:32Z",
+  "generated_at": "2027-01-02T04:32:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-157",
@@ -911,6 +911,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-158",
+      "headline": "Mahanagar Telephone Nigam Limited: DISCLOSURE UNDER REGULATIONS 30 & 51 OF SEBI (LODR) REGULATIONS, 2015 - LETTER TO TRAI REGARDING SURRENDER OF 3G SPECTRUM & CLOSURE OF MTNL 3G MOBILE SERVICES IN DELHI AND MUMBAI LICENSED SERVICE AREAS (LSAS), W.E.F. 31.03.2027",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/MTNL_02012027095015_LETTER_SE_02012027.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T04:20:53Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "MTNL is surrendering 3G spectrum and closing 3G services in Delhi and Mumbai by 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "MTNL is surrendering 3G spectrum and closing 3G services in Delhi and Mumbai by 2027.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mahanagar Telephone Nigam Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-077",
       "headline": "Energy Vault Sees 2027 Revenue of $600M-$700M",
       "headline_en": null,
@@ -1260,31 +1309,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270102-147",
+      "inbox_id": "INB-20270102-161",
       "headline": "EquipmentShare's Q3 Revenue Jumps 55%",
       "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/equipmentshare-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/equipmentshares-q3-revenue-jumps-55",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:51:44Z",
+      "found_at": "2027-01-02T04:11:44Z",
       "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "EquipmentShare reported a 55% revenue increase in Q3, indicating strong growth.",
+      "prelim_note": "EquipmentShare reported a 55% jump in Q3 revenue.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "EquipmentShare reported a 55% revenue increase in Q3, indicating strong growth.",
+      "triage_reason": "EquipmentShare reported a 55% jump in Q3 revenue.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 70,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 70,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
         "event": 5,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1701,6 +1750,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-164",
+      "headline": "Middle East Flights Impacted: Air India, IndiGo, Air India Express Issue Travel Advisory On Cancelled Flights",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/middle-east-flights-impacted-air-india-indigo-air-india-express-issue-travel-advisory-on-delayed-or-cancelled-flights-12540626#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T04:03:19Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Airlines are cancelling flights due to Middle East conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Airlines are cancelling flights due to Middle East conflict.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-156",
       "headline": "US-Israel strikes on Iran: Emirates halts Dubai check-in; Air India, IndiGo issue flight disruption alerts",
       "headline_en": null,
@@ -1800,98 +1903,6 @@
         {
           "name": "JetBlue",
           "ticker": "JBLU",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-125",
-      "headline": "At least 31 killed in Colombia airstrike targeting paramilitaries",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/rest-of-world/at-least-31-killed-in-colombia-airstrike-targeting-paramilitaries-3-4275075",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:00:38Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Military airstrike in Colombia indicates localized instability and potential operational risk for regional assets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Military airstrike in Colombia indicates localized instability and potential operational risk for regional assets.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-030",
-      "headline": "JetBlue plane slides partially off Florida runway after nose gear failure",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:17:54Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "A JetBlue aircraft experienced a nose gear failure and runway excursion, posing operational and safety risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A JetBlue aircraft experienced a nose gear failure and runway excursion, posing operational and safety risks.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JetBlue",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -379793,9 +379804,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 560,
-    "news_picked_today": 220,
-    "news_dropped_today": 340
+    "news_seen_today": 586,
+    "news_picked_today": 233,
+    "news_dropped_today": 353
   },
   "book_momentum": {
     "live_count": 8,
