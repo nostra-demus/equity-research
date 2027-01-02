@@ -2109,7 +2109,7 @@ try {
   })
   reviewRun.publicationToken = 'review-supervisor-capability'
   beginExecutionAttempt(reviewRun)
-  // The shared gate also judges new outcome reviews (checks BT and BV). This run's record has no forecasts or
+  // The shared gate also judges new outcome reviews (checks BT, BV and BZ). This run's record has no forecasts or
   // kill criteria, so a complete review is its own identity, its status, and why no market comparison exists.
   const reviewFixture = (date: string, fields: Record<string, unknown> = {}): string => JSON.stringify({
     review_date: date, review_window: '90d', thesis_status: 'on-track', forecast_results: [],
@@ -2166,7 +2166,7 @@ try {
   try {
     await assert.rejects(supervisePublication(unsettledRun.runId, unsettledRun.publicationToken, {
       phase: 'commit', message: 'unsettled review', pathspecs: [unsettledRelative],
-    }), /refused before its frozen snapshot was sealed[\s\S]*check BT\/BV rejected outcome review[\s\S]*forecast_index/)
+    }), /refused before its frozen snapshot was sealed[\s\S]*check BT\/BV\/BZ rejected outcome review[\s\S]*forecast_index/)
     assert.equal(unsettledCommits, 0, 'a review the gate refuses never reaches the committer')
     assert.notEqual(unsettledRun.publicationCompleted, true)
   } finally {

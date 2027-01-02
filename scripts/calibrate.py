@@ -91,6 +91,7 @@ from market_prices import load_feed  # noqa: E402 — optional price feed (EXTER
 from provider_calibration import execution_identity as shared_execution_identity  # noqa: E402
 from overdue_checks import forecast_sentence_key, unique_forecast_sentence_targets  # noqa: E402
 from overdue_checks import _br_acknowledged as owns_verdict_change  # noqa: E402 — check BR's ownership rule
+from overdue_checks import MISS_ERRORS, MISS_NO_ERROR, miss_cause  # noqa: E402 — check BZ's closed list
 from overdue_checks import _as_due_date as forecast_due_date, review_forecast_links  # noqa: E402 — the SAME
 #   due-date reader and review linkage check AS uses, so "matured" and "still unresolved" mean one thing
 
@@ -791,6 +792,27 @@ def disputed_verdicts(record, reviews, pairs):
     return {"disputed": disputed, "unlinked": unlinked}
 
 
+def forecast_misses(record, reviews):
+    """Per-record. Pure. One row per ledger forecast whose last settled read is a miss, with the latest cause
+    (check BZ) a review gave for it, or None. A miss carried forward through later reviews stays ONE miss."""
+    ledger = record.get("forecast_ledger", []) or []
+    ledger = ledger if isinstance(ledger, list) else []
+    match, missed = _ledger_matcher(ledger), {}
+    for rev in standing_reviews([r for r in reviews or [] if isinstance(r, dict)]):
+        rows = rev.get("forecast_results")
+        for row in rows if isinstance(rows, list) else []:
+            i = match(row) if isinstance(row, dict) else None
+            if i is None:
+                continue
+            y = _realized(row.get("status"))
+            if y == 0:
+                missed[i] = miss_cause(row) or missed.get(i)
+            elif y == 1 or owns_verdict_change(row):
+                missed.pop(i, None)  # overturned, or openly withdrawn
+    return [{"ledger_index": i, "category": c, "prob": _scorable_prob(ledger[i]),
+             "prediction": str(ledger[i].get("prediction") or "")[:140]} for i, c in sorted(missed.items())]
+
+
 def disputed_verdict_summary(per_record, scored_pairs):
     """Aggregate `disputed_verdicts` over the SAME population as the gated Brier (list of (ticker, run,
     read)), plus the Brier with every disputed forecast scored on its earlier verdict instead. Pure."""
@@ -1213,6 +1235,7 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
     pipeline_returns = []        # LEGACY provider/profile + checkpoint-label proxies only
     reported_returns = []        # structured reported points; grouped separately by actual reported interval
     measurement_counts = {state: 0 for state in ("legacy_label_only", "reported_consistent", "not_assessable", "reported_inconsistent")}
+    miss_rows = []               # every missed forecast with its stated cause (check BZ), one row per forecast
     provider_error_tax = {}      # whole-pipeline provider cohort -> §20 counts (counts are honest at any N)
     profile_error_tax = {}       # whole-pipeline execution profile -> §20 counts
 
@@ -1325,15 +1348,17 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
         # `standing_reviews` keeps one review per (date, window) — the highest correction version — so a
         # `_v2` correction is not double-counted alongside its stale `_v1`. (Forecast RESOLUTION still uses
         # the single latest review, correctly — a later status supersedes an earlier read.)
+        def _tally_error(t):
+            for counts in (error_tax, provider_error_tax.setdefault(execution["pipeline_provider"], {}),
+                           profile_error_tax.setdefault(execution["pipeline_profile"], {})):
+                counts[t] = counts.get(t, 0) + 1
+        call_tags = set()
         for a_rev in standing_reviews(reviews):
             for tag in (a_rev.get("error_taxonomy") or []):
                 t = tag if isinstance(tag, str) else (tag.get("tag") if isinstance(tag, dict) else None)
                 if isinstance(t, str) and t.strip():  # only a real string tag is a hashable key — a malformed
-                    error_tax[t] = error_tax.get(t, 0) + 1  # {"tag": [...]} shape is skipped, never crashes _slice
-                    provider_counts = provider_error_tax.setdefault(execution["pipeline_provider"], {})
-                    provider_counts[t] = provider_counts.get(t, 0) + 1
-                    profile_counts = profile_error_tax.setdefault(execution["pipeline_profile"], {})
-                    profile_counts[t] = profile_counts.get(t, 0) + 1
+                    _tally_error(t)                   # {"tag": [...]} shape is skipped, never crashes _slice
+                    call_tags.add(_norm(t))
             pmc = a_rev.get("pre_mortem_check") or {}
             ov = _norm(pmc.get("outcome_vs_verdict"))
             key = {"not_applicable": "not_applicable", "too_early": "too_early", "vindicated": "vindicated",
@@ -1361,6 +1386,14 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
                         if sub == "false_comfort":
                             premortem_contra_cases.append(
                                 {"ticker": tkr, "run": _run_date(run_root), "window": a_rev.get("review_window")})
+
+        # A missed forecast's own cause joins the same §20 tally, once per miss however many reviews carry it
+        # forward. A category the run's reviews already tagged on the whole call is the same lesson: not added.
+        misses = forecast_misses(rec, reviews)
+        miss_rows += [dict(m, ticker=tkr, run=_run_date(run_root)) for m in misses]
+        for m in misses:
+            if m["category"] in MISS_ERRORS and m["category"] not in call_tags:
+                _tally_error(m["category"])
 
         inventory.append({
             "ticker": tkr, "run": _run_date(run_root), "run_root": run_root,
@@ -1464,6 +1497,13 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
             "avg_data_sufficiency_score": round(statistics.mean(ds_scores), 2) if ds_scores else None,
         },
         "error_taxonomy_distribution": error_tax,           # §20 — flat count, honest at any N
+        "forecast_misses": {                                 # §20 / check BZ — why each missed forecast missed
+            "n": len(miss_rows),
+            "n_error_named": sum(m["category"] in MISS_ERRORS for m in miss_rows),
+            "n_no_process_error_shown": sum(m["category"] == MISS_NO_ERROR for m in miss_rows),
+            "n_cause_not_recorded": sum(m["category"] is None for m in miss_rows),
+            "rows": miss_rows,
+        },
         "pre_mortem_calibration": {                          # §5 audit-of-the-auditor — flat count
             "outcome_distribution": premortem_outcomes,
             "contradicted_breakdown": premortem_contra,
@@ -2198,6 +2238,13 @@ def render_markdown(out):
     L.append("")
     L.append("## Always-honest tallies (no floor — a count, not a rate)")
     L.append(f"- Error taxonomy (§20): {out['error_taxonomy_distribution'] or '{} (no reviewed call has gone wrong yet)'}")
+    fm = out["forecast_misses"]
+    if fm["n"]:
+        L.append(f"- Missed forecasts (§20): {fm['n']} — {fm['n_error_named']} with a named error, "
+                 f"{fm['n_no_process_error_shown']} with no process error shown, {fm['n_cause_not_recorded']} with no cause recorded.")
+        for m in fm["rows"]:
+            stated = f"{m['prob'] * 100:.0f}%" if m["prob"] is not None else "no usable probability"
+            L.append(f"  - {m['ticker']} {m['run']} #{m['ledger_index'] + 1} ({stated}): {m['category'] or 'cause not recorded'}")
     L.append(f"- Pre-mortem outcomes (§5): {out['pre_mortem_calibration']['outcome_distribution']}")
     # Name every false-comfort case by ticker — the costliest audit miss (a red-team that gave comfort on a
     # thesis that then broke). The reader must not have to open the JSON or grep the repo to find it (§9).
