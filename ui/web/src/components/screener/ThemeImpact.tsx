@@ -28,6 +28,7 @@ export function ImpactHead({ impact, companies }: { impact: ScreenImpact; compan
 }
 
 function Worked({ impact: { driver, companies: found }, companies }: { impact: Extract<ScreenImpact, { state: 'ok' }>; companies: readonly ScreenCompany[] }) {
+  const counted = companies.filter((c) => found[c.ticker])
   const list = (calls: typeof driver.agree) => callsOf(calls, driver.unit).map((c) => <div key={c.name}>{c.price} {c.url ? <Page url={c.url} label={c.name} /> : c.name} <span title={c.via && `Read at ${c.via}`}>{c.note}</span></div>)
   return (
     <div className="timpact__worked">
@@ -37,15 +38,16 @@ function Worked({ impact: { driver, companies: found }, companies }: { impact: E
         <div><dt>Latest price</dt><dd>{price(driver.now.value, driver.unit)}, {priceDay(driver)} <Page url={driver.now.url} label={driver.now.name} /></dd></div>
         <div><dt>Past year</dt><dd>{price(driver.past.value, driver.unit)} on average {pastPages(driver).map((p) => <div key={p.url}><Page url={p.url} label={p.label} /> <span>{p.note}</span></div>)}</dd></div>
       </dl>
+      {counted.length > 0 && <h4>Companies with a number <span>a sum, not a forecast</span></h4>}
       <ul className="timpact__list" aria-label="Companies with a number">
-        {companies.flatMap((c) => {
+        {counted.map((c) => {
           const mine = found[c.ticker]
-          return mine ? [
+          return (
             <li key={c.ticker}>
-              <span><b>{c.name}</b> <span>{metricOf(mine)}, a year</span> <Page url={mine.page.url} label={`Rule, ${pageDay(mine.page)}`} /></span>
+              <span><b>{c.name}</b> <span>{metricOf(mine)}, a year, all else held still</span> <Page url={mine.page.url} label={`Rule, ${pageDay(mine.page)}`} /></span>
               {impactLines(mine, driver).map((l) => <span key={l.from}><b>{l.change}</b> <span>{l.from.toLowerCase()}</span></span>)}
               <span className="timpact__tags">{impactFlags(mine, driver).map((f) => <span key={f.tag} title={f.why}>{f.tag}</span>)}</span>
-            </li>] : []
+            </li>)
         })}
       </ul>
     </div>

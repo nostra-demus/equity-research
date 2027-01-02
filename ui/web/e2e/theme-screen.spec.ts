@@ -820,7 +820,8 @@ test('what a theme would do to a company’s numbers is a range with its base, i
   await expect(head).toHaveText('If it plays outBrent crude oil at $77 to $85 a barrel1 company')
   await head.click()
   await expect(panel(page).locator('.timpact__worked .screen__facts')).toHaveText(/^2027 average\$77 ING ↗ 11 Dec 2026, via Bloomberg Línea\$85 EIA 7 Dec 2026Disagrees\$102 IATA \(airline budget\) no dateLatest price\$90.8 a barrel, 24 Dec Wire ↗Past year\$86.3 a barrel on average\s+Q4 2025 ↗ BEST, price rules, p.3, 7 May 2026$/)
-  await expect(panel(page).getByRole('list', { name: 'Companies with a number' }).getByRole('listitem')).toHaveText(['BEST Works Earnings, after tax, a year Rule, 7 May 2026 ↗−$5.6bn to −$780m against the past year−$8.3bn to −$3.5bn against the latest priceStand-inStretchedOld rule'])
+  await expect(panel(page).getByRole('list', { name: 'Companies with a number' }).getByRole('listitem')).toHaveText(['BEST Works Earnings, after tax, a year, all else held still Rule, 7 May 2026 ↗−$5.6bn to −$780m against the past year−$8.3bn to −$3.5bn against the latest priceStand-inStretchedOld rule'])
+  await expect(panel(page).locator('.timpact__worked h4')).toHaveText('Companies with a number a sum, not a forecast')
   await head.click()
   const card = async (name: string) => { await panel(page).locator('.screen__cobtn', { hasText: `${name} Works` }).click(); return panel(page).getByRole('region', { name: 'If the theme plays out' }) }
   let shown = await card('BEST')
