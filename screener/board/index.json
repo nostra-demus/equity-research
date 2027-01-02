@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T06:50:29Z",
+  "generated_at": "2027-01-02T07:02:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-229",
+      "headline": "Baazar Style Retail Limited: Baazar Style Retail Limited has informed the Exchange about acquisition of 100% of the share capital of High Spirit Commercial Ventures Private Limited.",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/BSRL2024_02012027121017_OutcomeofBM01012027.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T06:55:01Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Baazar Style Retail is acquiring 100% of High Spirit Commercial Ventures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Baazar Style Retail is acquiring 100% of High Spirit Commercial Ventures.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Style Retail Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-195",
       "headline": "LCC Projects Ltd (544918): We are pleased to inform you that the company has received Letter of Acceptance from Gujarat Rail Metro (GMRC) Limited for a contract value of INR. 311.76 Crore (excluding GST).",
@@ -844,6 +893,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-239",
+      "headline": "33 dead in Colombia as military air strike hits traffickers, rebels bomb base",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/world/americas/article/3380115/33-dead-colombia-military-air-strike-hits-traffickers-rebels-bomb-base",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T06:45:36Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Military air strikes and rebel bombings in Colombia represent a significant regional security escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military air strikes and rebel bombings in Colombia represent a significant regional security escalation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1765,104 +1857,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-166",
-      "headline": "Bhageria Industries Limited: Bhageria Industries Limited has informed the Exchange about Solar Power Project at Arangaon Dumala , Taluka Shrigonda, District Ahilyanagar, Maharashtra Commissioning under the MSKVY 2.0",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/BHAGERIA_02012027095818_Sign-Reg_30_Solar-010127.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T04:28:30Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Bhageria Industries has commissioned a new solar power project, indicating capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Bhageria Industries has commissioned a new solar power project, indicating capacity expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bhageria Industries Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-189",
-      "headline": "Qatar-backed £20bn plan to turn Britain’s Drax power station into AI data centre hub",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/qatar-backed-20bn-plan-to-turn-britains-drax-power-station-into-ai-data-centre-hub",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T05:12:59Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Major £20bn infrastructure investment announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Major £20bn infrastructure investment announcement.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Drax Group",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
