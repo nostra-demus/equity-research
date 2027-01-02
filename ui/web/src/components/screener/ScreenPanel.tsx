@@ -9,8 +9,8 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSPr
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  LINK_LABEL, NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, hasLinks, inMarket, keepUnknown, levelWords, linkIn, linkNow, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, reasonFor, removeStep, runFunnel, oldPrices, scorecard, setStep, sharePrice, signOf,
-  sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
+  LINK_LABEL, NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clock, flipStep, freshPicks, freshSettings, googleFinance, hasLinks, inMarket, keepUnknown, levelWords, linkIn, linkNow, marketsIn, missingMarket, money, newsGap, notKnown, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, reasonFor, removeStep, runFunnel, oldPrices, scorecard, setStep, sharePrice, signOf,
+  sortCompanies, sourcesOf, spanWords, splitKnown, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Reason, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
 import { fullDay, keptElsewhere, removedBy } from '../../lib/themeScreen'
@@ -67,6 +67,11 @@ const dayMonth = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLo
 /** Two exchanges can use one ticker for two companies (RIL in Mumbai and in New York), so a row is both. */
 const rowOf = (c: ScreenCompany) => `${c.ticker} ${c.name}`
 const count = (n: number) => n.toLocaleString('en-US')
+/** The two parts of a list. A company with no answer at a filter stays in the list, and never among those that passed. */
+const PASSED = 'Passed every filter that is on'
+/** With a step open the list is of those left there, and the filters after it have not been asked yet. */
+const PASSED_SO_FAR = 'Passed the filters so far'
+const KEPT = 'Kept, something not known'
 type Sources = readonly Pick<ThemeSource, 'source_id' | 'name'>[]
 
 export function ScreenPanel({ swarmId, theme, sources }: { swarmId: string; theme: InvestorTheme; sources: Sources }) {
@@ -142,10 +147,10 @@ export function ScreenPanel({ swarmId, theme, sources }: { swarmId: string; them
   )
 }
 
-function Tab({ label, left, onOpen }: { label: string; left?: number; onOpen: () => void }) {
+function Tab({ label, passed, gaps, onOpen }: { label: string; passed?: number; gaps?: number; onOpen: () => void }) {
   return (
-    <button type="button" className="screentab" onClick={onOpen} aria-label={left === undefined ? `Open ${label}` : `Open ${label}, ${left} left`}>
-      <span>{label}</span>{left !== undefined && <b>{count(left)}</b>}
+    <button type="button" className="screentab" onClick={onOpen} aria-label={passed === undefined ? `Open ${label}` : `Open ${label}, ${passed} pass${gaps ? `, ${gaps} not known` : ''}`}>
+      <span>{label}</span>{passed !== undefined && <b title={PASSED}>{count(passed)}</b>}{!!gaps && <b className="screentab__gap" title={KEPT}>{count(gaps)}</b>}
     </button>
   )
 }
@@ -219,7 +224,10 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const wanted = looking === 'dropped' ? dropped : stage.left
   const sorted = useMemo(() => sortCompanies(wanted, settings, sort.key, sort.down, hasLinks(data.companies) ? (c) => linkNow(c, data.groups, picks).kind : undefined), [wanted, settings, sort, data, picks])
   const needle = full ? query.trim().toLowerCase() : ''
-  const rows = needle ? sorted.filter((c) => `${c.name} ${c.ticker} ${c.industry ?? ''}`.toLowerCase().includes(needle)) : sorted
+  const found = needle ? sorted.filter((c) => `${c.name} ${c.ticker} ${c.industry ?? ''}`.toLowerCase().includes(needle)) : sorted
+  // Those that passed come first in every order: a company with no answer at a filter has not passed it.
+  const known = looking === 'left' ? splitKnown(found, settings, at) : { passed: [], gaps: [] }
+  const rows = looking === 'left' ? [...known.passed, ...known.gaps] : found
 
   useEffect(() => { setShown(PAGE) }, [at, side, picks, settings, needle])
   useEffect(() => {
@@ -230,7 +238,8 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
     return () => document.removeEventListener('keydown', onKey)
   }, [full, setFull])
 
-  if (!open) return <Tab label="Screening" left={last.left.length} onOpen={() => setOpen(true)} />
+  const end = splitKnown(last.left, settings)
+  if (!open) return <Tab label="Screening" passed={end.passed.length} gaps={end.gaps.length} onOpen={() => setOpen(true)} />
 
   const step = (id: StepId) => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenRow(null) }
   const touched = JSON.stringify(settings) !== JSON.stringify(freshSettings()) || JSON.stringify(picks) !== JSON.stringify(freshPicks(data.groups))
@@ -286,12 +295,10 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
       )}
     </>
   )
-  const passing = clean(last.left, settings)
-  const tests = stages.filter((s) => s.setting !== null && !whom(s)).length
   const listHead = (
     <div className="screen__listhead">
       <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? (stage.id === 'market' ? 'in the other markets' : `removed by ${stage.label}`) : stage.id === 'market' ? (market === null ? 'in this theme' : inMarket(market)) : `left after ${stage.label}`}</span>}</h3>
-      {!at && !needle && rows.length > 0 && passing < rows.length && <p>{count(passing)} pass {tests === 1 ? 'the filter that is on' : `all ${tests} filters that are on`}, {count(rows.length - passing)} {rows.length - passing === 1 ? 'has' : 'have'} something not known</p>}
+      {!at && !needle && end.gaps.length > 0 && <p>{count(end.passed.length)} passed, {count(end.gaps.length)} not known</p>}
       {at && dropped.length > 0 && (
         <span className="screen__seg">
           <button type="button" aria-pressed={looking === 'left'} onClick={() => setSide('left')}>Left</button>
@@ -307,6 +314,12 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   // The narrow panel has room for what holds in every market. The open Market step names the markets.
   const scope = `Over $2bn${full ? `, ${['US-listed', ...markets].join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}`
   const visible = rows.slice(0, shown)
+  // What is not known of any of them (news that was not read) is said once over the list, not on every row.
+  const each = new Map(known.gaps.map((c) => [c, notKnown(c, settings, at)]))
+  const common = known.gaps.length > 1 ? [...each.values()].reduce((a, b) => a.filter(({ step: s }) => b.some((x) => x.step === s))) : []
+  const gapsOf = (c: ScreenCompany) => (each.get(c) ?? []).filter(({ step: s }) => !common.some((x) => x.step === s))
+  const keptName = common.length ? `${KEPT} for all: ${common.map(({ step: s }) => s.label).join(', ')}` : KEPT
+  const parts = known.gaps.length ? [{ name: at ? PASSED_SO_FAR : PASSED, rows: visible.slice(0, known.passed.length) }, { name: keptName, rows: visible.slice(known.passed.length) }].filter((p) => p.rows.length) : [{ name: null, rows: visible }]
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
   /** Its link to the theme in what is ticked now. None from an older engine, and then the page has no such tag. */
@@ -338,8 +351,11 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
         <div className="screen__right">
           {listHead}
           {!rows.length ? none : full
-            ? <Table rows={visible} data={data} sources={sources} tie={linked ? tie : undefined} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
-            : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} sources={sources} link={tie(c)} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
+            ? <Table parts={parts} data={data} sources={sources} tie={linked ? tie : undefined} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
+            : parts.map((p) => <Fragment key={p.name}>
+              {p.name && <h4 className="screen__known">{p.name}</h4>}
+              <ul className="screen__list" aria-label={p.name ?? undefined}>{p.rows.map((c) => <Row key={rowOf(c)} c={c} data={data} sources={sources} link={tie(c)} settings={settings} gaps={gapsOf(c)} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>
+            </Fragment>)}
           {more}
           {needle && !at && !rows.length && !gone.length && <p className="screen__none">It is not in this theme.</p>}
           {gone.length > 0 && (
@@ -687,7 +703,12 @@ const Score = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
 
 const LinkTag = ({ kind }: { kind: LinkKind }) => <span className={`screen__link screen__link--${kind}`}>{LINK_LABEL[kind]}</span>
 
-function Row({ c, data, sources, link, settings, open, toggle }: { c: ScreenCompany; data: Loaded; sources: Sources; link: ScreenLink | null; settings: Settings; open: boolean; toggle: (row: string) => void }) {
+/** Which filters a company stays in without having passed them. The hatch means here what it means on a bar of the funnel. */
+const Gaps = ({ gaps }: { gaps: ReturnType<typeof notKnown> }) => (
+  <span className="screen__gaps" title={`Kept, not passed: ${gaps.map(({ step, apart }) => `${step.label} (${apart ? 'two sources disagree' : step.kinds ? 'no news to go by' : 'no number'})`).join(', ')}`}>Not known: {gaps.map(({ step }) => step.label).join(', ')}</span>
+)
+
+function Row({ c, data, sources, link, settings, gaps, open, toggle }: { c: ScreenCompany; data: Loaded; sources: Sources; link: ScreenLink | null; settings: Settings; gaps: ReturnType<typeof notKnown>; open: boolean; toggle: (row: string) => void }) {
   return (
     <li className={`screen__co${open ? ' screen__co--open' : ''}`}>
       <button type="button" className="screen__cobtn" aria-expanded={open} onClick={() => toggle(rowOf(c))}>
@@ -695,6 +716,7 @@ function Row({ c, data, sources, link, settings, open, toggle }: { c: ScreenComp
         <Score c={c} settings={settings} />
         <span className="screen__cometa">{c.ticker}{c.market_cap_musd !== null && ` · ${money(c.market_cap_musd)}`}{c.industry && ` · ${c.industry}`}{!c.covered && ' · outside our numbers'}</span>
         <Marks c={c} settings={settings} />
+        {gaps.length > 0 && <Gaps gaps={gaps} />}
       </button>
       {open && <Detail c={c} data={data} sources={sources} settings={settings} />}
     </li>
@@ -760,11 +782,12 @@ function Detail({ c, data, sources, settings }: { c: ScreenCompany; data: Loaded
 /** The way a column is usually read: best first. */
 const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'legal', 'discovered', 'debt', 'short', 'funds'])
 
-function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, toggle }: {
-  rows: ScreenCompany[]; data: Loaded; sources: Sources; tie?: (c: ScreenCompany) => ScreenLink | null; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
+function Table({ parts, data, sources, tie, settings, sort, setSort, openRow, toggle }: {
+  parts: { name: string | null; rows: ScreenCompany[] }[]; data: Loaded; sources: Sources; tie?: (c: ScreenCompany) => ScreenLink | null; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
 }) {
   // The market value has a column of its own, also where it is a filter.
   const shown = stepsOf(settings).filter((s) => s.id !== 'size')
+  const columns = shown.length + (tie ? 4 : 3)
   const head = (key: SortKey, label: string, note?: string) => (
     <th key={key} scope="col" className={key === 'link' ? 'screen__linkhead' : undefined} aria-sort={sort.key === key ? (sort.down ? 'descending' : 'ascending') : undefined} title={note}>
       <button type="button" onClick={() => setSort({ key, down: sort.key === key ? !sort.down : !LOW_FIRST.has(key) })}>{label}<span aria-hidden>{sort.key === key ? (sort.down ? ' ↓' : ' ↑') : ''}</span></button>
@@ -777,8 +800,9 @@ function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, tog
           <th scope="col">Company</th>{tie && head('link', 'Link to the theme')}{head('fits', 'Fits')}{head('size', 'Market value')}
           {shown.map((s) => head(s.id, s.label, `${noteOf(s, settings)}: ${levelWords(s, settings.levels[s.id], s.level && signOf(s, settings))}`))}
         </tr></thead>
-        <tbody>
-          {rows.map((c) => {
+        {parts.map((p) => <tbody key={p.name}>
+          {p.name && <tr className="screen__tknown"><th scope="rowgroup" colSpan={columns}><span>{p.name}</span></th></tr>}
+          {p.rows.map((c) => {
             const open = openRow === rowOf(c)
             return [
               <tr key={rowOf(c)} className={open ? 'screen__tr--open' : undefined} onClick={() => toggle(rowOf(c))}>
@@ -788,10 +812,10 @@ function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, tog
                 <td>{c.market_cap_musd === null ? '–' : money(c.market_cap_musd)}</td>
                 {scorecard(c, settings).marks.filter(({ step }) => step.id !== 'size').map(({ step, verdict }) => <td key={step.id}><span className={`screen__cell screen__cell--${verdict}`}>{step.show(c) ?? '–'}<span className="smap__sr"> {MARK[verdict].word}</span></span></td>)}
               </tr>,
-              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={shown.length + (tie ? 4 : 3)}><Detail c={c} data={data} sources={sources} settings={settings} /></td></tr>,
+              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={columns}><Detail c={c} data={data} sources={sources} settings={settings} /></td></tr>,
             ]
           })}
-        </tbody>
+        </tbody>)}
       </table>
     </div>
   )

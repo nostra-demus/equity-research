@@ -18,7 +18,7 @@
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import { isThemeScreenRead, readLink, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNewsRead, ScreenSource } from '../../../shared/theme-screen'
-import { LINK_LABEL, STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, oldPrices, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, sharePrice, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
+import { LINK_LABEL, STEPS, addStep, answersFor, barWords, flipStep, keepUnknown, notKnown, noteOf, oldPrices, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, splitKnown, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, sharePrice, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 import { keptElsewhere, removedBy } from './themeScreen'
 import type { LinkKind } from '../../../shared/theme-screen'
@@ -339,7 +339,23 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
 }
 
 // At the end: who passes everything, and who is only there because something is not known.
-assert.equal(clean([co('ALL', { return_pct: 30 }), co('GAP')], setStep(off(), 'moat', true, 15)), 1)
+{
+  const on = setStep(setStep(off(), 'moat', true, 15), 'scale', true, 10)
+  const both = co('BOTH', { return_pct: 30, sales_growth_pct: 12 }); const late = co('LATE', { return_pct: 30 }); const gap = co('GAP', { sales_growth_pct: 12 })
+  const names = (list: ScreenCompany[]) => list.map((c) => c.ticker); const labels = (c: ScreenCompany, upTo?: StepId) => notKnown(c, on, upTo).map(({ step }) => step.id)
+  const end = splitKnown([gap, both, late], on)
+  assert.deepEqual([names(end.passed), names(end.gaps)], [['BOTH'], ['GAP', 'LATE']]) // each part keeps the order of the list
+  assert.deepEqual([labels(both), labels(late), labels(gap)], [[], ['scale'], ['moat']])
+  // At an open step only the filters up to it have been asked. Who is looked at (the market) asks for no number.
+  assert.deepEqual([labels(late, 'moat'), labels(gap, 'moat'), labels(gap, 'market')], [[], ['moat'], []])
+  assert.deepEqual(names(splitKnown([gap, both, late], on, 'moat').gaps), ['GAP'])
+  // Two sources on different sides of the level are no pass either, and that is said apart from a number that is missing.
+  const torn = co('TORN', { return_pct: 20, sales_growth_pct: 12, sources: { return: { from: 'filing', at: '2026-09-30', agrees: false, other: 9 } } })
+  assert.deepEqual(notKnown(torn, on).map(({ step, apart }) => [step.id, apart]), [['moat', true]]); assert.equal(notKnown(gap, on)[0].apart, false)
+  // The saved file says it too, so the list cannot lose it on the way out.
+  const column = (list: ScreenCompany[]) => { const [head, ...rows] = toCsv(list, groups, on).split('\r\n').map((l) => l.split(',')); return rows.map((r) => r[head.indexOf('Filters that are on')]) }
+  assert.deepEqual(column([both, late, gap, co('LOW', { return_pct: 2 })]), ['Passes all', 'Not known: Sales growth', 'Not known: Return on capital', 'Fails: Return on capital. Not known: Sales growth'])
+}
 assert.deepEqual(sourcesOf(stepOf('moat'), [co('A', { return_pct: 1, sources: { return: { from: 'finviz', at: '2026-12-30' } } }), ...['B', 'C'].map((t) => co(t, { return_pct: 1, sources: { return: { from: 'filing', at: '2026-09-30' } } }))]), [{ from: 'filing', n: 2, first: '2026-09-30', last: '2026-09-30' }, { from: 'finviz', n: 1, first: '2026-12-30', last: '2026-12-30' }])
 
 // A typed level.

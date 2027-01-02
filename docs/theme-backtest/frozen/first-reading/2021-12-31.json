@@ -1,0 +1,906 @@
+{
+ "cutoff": "2021-12-31",
+ "evidence_sha256": "a77aa56ff5f5d51abf3d11cb3f18eaff979a29528e076877b0992fffe2fd314e",
+ "voices": [
+  {
+   "voice": "Oppenheimer",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "information technology",
+     "document": "d15",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "cyclicals",
+     "document": "d15",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "defensive sectors",
+     "document": "d15",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Util"
+     ]
+    }
+   ],
+   "mixed": [
+    {
+     "words": "value and growth",
+     "document": "d15",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Credit Suisse",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "energy, materials, industrials, consumer discretionary",
+     "document": "d1",
+     "industries": [
+      "Oil",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "financials, health care",
+     "document": "d1",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "JPMorgan",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "cyclical market segments",
+     "document": "d1",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "international equities, emerging markets",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "DWS",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "health care, financials",
+     "document": "d1",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "digital businesses",
+     "document": "d1",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Bank of America",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "financials (US)",
+     "document": "d14",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "financials, insurance (Europe)",
+     "document": "d2",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "defensives, utilities (Europe)",
+     "document": "d2",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "MedEq",
+      "Hlth",
+      "Util"
+     ]
+    },
+    {
+     "words": "real estate",
+     "document": "d1",
+     "industries": []
+    },
+    {
+     "words": "energy, materials, industrials (infrastructure-related), financials (US)",
+     "document": "d24",
+     "industries": [
+      "Oil",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "mega-cap technology (US)",
+     "document": "d24",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "cyclicals, value, small companies (US)",
+     "document": "d24",
+     "industries": []
+    },
+    {
+     "words": "US shares",
+     "document": "d24",
+     "industries": []
+    },
+    {
+     "words": "equities against bonds and cash",
+     "document": "d24",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "mining (Europe)",
+     "document": "d2",
+     "industries": [
+      "Mines"
+     ]
+    },
+    {
+     "words": "pharmaceuticals (Europe)",
+     "document": "d2",
+     "industries": [
+      "Drugs"
+     ]
+    },
+    {
+     "words": "high-growth shares without profits",
+     "document": "d24",
+     "industries": []
+    },
+    {
+     "words": "shares",
+     "document": "d25",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "energy (US: favoured)",
+     "document": "d1",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "energy (Europe: avoided)",
+     "document": "d2",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "foreign shares",
+     "document": "d24",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Morgan Stanley",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care, financials",
+     "document": "d3",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "banks",
+     "document": "d9",
+     "industries": [
+      "Banks"
+     ]
+    },
+    {
+     "words": "autos, energy, financials (Europe)",
+     "document": "d3",
+     "industries": [
+      "Autos",
+      "Oil",
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "value",
+     "document": "d1",
+     "industries": []
+    },
+    {
+     "words": "oil itself",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "shares of Europe and Japan",
+     "document": "d26",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "consumer goods",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "US Treasuries",
+     "document": "d3",
+     "industries": []
+    },
+    {
+     "words": "US shares and bonds",
+     "document": "d26",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "secular technology: favoured",
+     "document": "d3",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "cyclical technology: could lag",
+     "document": "d3",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "emerging markets",
+     "document": "d26",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "PIMCO",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "cyclical growth sectors",
+     "document": "d8",
+     "industries": []
+    },
+    {
+     "words": "hardware technology and equipment (emerging markets)",
+     "document": "d8",
+     "industries": [
+      "Hardw"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "CI Global Asset Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "cyclical sectors (first half of 2022)",
+     "document": "d7",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "technology, health care (later)",
+     "document": "d7",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "bonds",
+     "document": "d7",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "U.S. Bank Wealth Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "cyclicals (first half of 2022)",
+     "document": "d9",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "technology, health care (second half of 2022)",
+     "document": "d9",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Rothschild & Co",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "consumer discretionary, technology, communication services (US)",
+     "document": "d22",
+     "industries": [
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun",
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Telcm"
+     ]
+    },
+    {
+     "words": "industrials, materials, financials (US)",
+     "document": "d22",
+     "industries": [
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper",
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "consumer staples, utilities, real estate",
+     "document": "d22",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Util"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "D.A. Davidson",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "financials, industrials",
+     "document": "d17",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "New Vines Capital",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "technology",
+     "document": "d17",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Bank of America fund manager survey",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care, banks, technology",
+     "document": "d19",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Banks",
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "defensives",
+     "document": "d19",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld",
+      "Util"
+     ]
+    },
+    {
+     "words": "bonds, emerging markets",
+     "document": "d19",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Bloomberg News survey of 106 fund managers and strategists",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "value shares",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Goldman Sachs",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "growth shares with high margins",
+     "document": "d1",
+     "industries": []
+    },
+    {
+     "words": "US small companies",
+     "document": "d5",
+     "industries": []
+    },
+    {
+     "words": "equities",
+     "document": "d23",
+     "industries": []
+    },
+    {
+     "words": "economies of India and the ASEAN countries",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "bonds",
+     "document": "d23",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "China's economy",
+     "document": "d23",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "UBS",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Wells Fargo",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BNP Paribas",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BMO Capital Markets",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Jefferies",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Yardeni Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "RBC Capital Markets",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Barclays",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "LPL Financial",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "State Street Global Advisors",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Baird",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "small companies",
+     "document": "d9",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BlackRock",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Amundi",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "equities",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Pictet Wealth Management",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "companies with pricing power, across sectors",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "HSBC Asset Management",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Carmignac",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "emerging markets, Chinese shares",
+     "document": "d5",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Santander Asset Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Scottish Investment Trust",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Generali Investments Partners",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Mazars Wealth Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "sustainable investing",
+     "document": "d6",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Northern Trust Wealth Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "CFRA",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "ING",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "metals themselves",
+     "document": "d21",
+     "industries": []
+    },
+    {
+     "words": "farm commodities themselves",
+     "document": "d21",
+     "industries": []
+    },
+    {
+     "words": "gold itself",
+     "document": "d21",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "oil itself",
+     "document": "d21",
+     "industries": []
+    },
+    {
+     "words": "commodities in general",
+     "document": "d21",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "S&P Global Market Intelligence",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "DataTrek Research",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  }
+ ]
+}
