@@ -115,6 +115,9 @@ const RESULTS: Span = { from: 40, until: 115 }
 /** The fund reports of a quarter are out 45 days after it, and stand until the next ones are. */
 const FUNDS: Span = { from: 45, until: 170 }
 const ANY_DAY: Span = { from: -Infinity, until: Infinity }
+/** A company that files every quarter has a newer report within 200 days of a quarter's end, and one that files once a year
+ *  within 490 days of the year's. Accounts older than that say nothing about now: the next ones are missing. */
+const OLD_ACCOUNTS = { quarterly: 200 * 86_400_000, yearly: 490 * 86_400_000 }
 /** How far a share stands below its high changes with every price. */
 const FRESH_PRICE_MS = 48 * 60 * 60_000
 /** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
@@ -182,7 +185,14 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const cap = n('marketCap'); const ps = n('PS')
     // The company's own accounts, filed under whichever of its tickers the SEC lists.
     const filed = [row, ...group].map((x) => filings?.companies[x.ticker]).find((x) => x?.accounts || x?.order_book || x?.plant)
-    const book = filed?.accounts
+    const reported = filed?.accounts
+    // A foreign company need not give quarters. Where its newest figures are a quarter's, it does, and its twelve months are no full year.
+    const yearly = !who.files_10k && !reported?.quarterly
+    const aged = reported && now - Date.parse(reported.end) > OLD_ACCOUNTS[yearly ? 'yearly' : 'quarterly'] ? { end: reported.end, url: reported.url } : undefined
+    // What a bank earns under contracts is its fees, without the interest, and a landlord's is without the rent. Neither is its
+    // sales. A property trust whose contracts are all of it (hotels, data centres) makes less than it sells.
+    const partly = !!reported?.contracts_only && (/^Banks/.test(industry ?? '') || /^REIT/.test(industry ?? '') && (reported.net_income ?? 0) > (reported.sales ?? 0))
+    const book = aged ? undefined : partly ? { ...reported!, sales: undefined, quarter_sales: undefined, year: reported!.year && { ...reported!.year, sales: undefined } } : reported
     const own = (value: number | null | undefined): Read | null => (book && value !== null && value !== undefined && Number.isFinite(value) ? { value, at: book.end } : null)
     const of = (part: number | undefined, whole: number | undefined) => (part !== undefined && whole !== undefined && whole > 0 ? part / whole * 100 : null)
     // A year's income on equity, or on equity and long-term debt together, both on the year's last day. Income and equity are
@@ -216,6 +226,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const size = take('size', whole ? priced((price) => price * book!.shares! / 1e6) : null, r('marketCap'), 'finviz', ANY_DAY)
     // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
+    // Without its long-term debt the return is not known, but debt can only make it smaller: it is at most the income on equity
+    // alone, and never above zero after a loss.
+    const most = back === null && !financial && book?.net_income !== undefined && book.equity !== undefined && book.equity > 0 && book.long_term_debt === undefined ? round(Math.max(0, book.net_income / book.equity * 100)) : undefined
     // A year before today's price, or else before the SEC's newest close.
     const since = today && live ? yearChange(line, today, null) : null
     const from = since && today!.value / (1 + since.value / 100)
@@ -306,7 +319,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       ticker: row.ticker, name: row.company, industry, country: who.country, ...(who.american ? { american: true as const } : {}),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
       exchange: who.exchange ?? filed?.exchange ?? null, covered: true, sources,
-      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, share_price, market_cap_musd: size === null ? null : round(size, 1), sales_musd: sales === null ? null : round(sales, 0),
+      ...(aged ? { old_filing: aged } : {}), ...(most === undefined ? {} : { return_most: most }),
+      filing: book ? { end: book.end, url: book.url, ...(yearly ? { yearly: true as const } : {}), ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, share_price, market_cap_musd: size === null ? null : round(size, 1), sales_musd: sales === null ? null : round(sales, 0),
       return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
@@ -323,7 +337,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && (book.debt ?? book.long_term_debt) !== undefined ? round((book.debt ?? book.long_term_debt)! / book.equity, 2) : null), ...(n('debtEq') === null && book?.debt === undefined ? { long_debt_only: true as const } : {}), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps ?? (size !== null && book?.sales ? round(size * 1e6 / book.sales, 2) : null),
     }
     // Two banks can file two different lines as their sales, so their own filings give no place in the industry.
-    return { tickers: group.map((r) => r.ticker), industry, sales: financial && sources.sales?.from === 'filing' ? null : sales, facts }
+    const unranked = financial && sources.sales?.from !== 'finviz'
+    return { tickers: group.map((r) => r.ticker), industry, sales: unranked ? null : sales, unranked, facts }
   })
   // A company in both lists is there once, as its US line, and its home ticker finds that one. Many of them file no accounts
   // the SEC counts together. Theirs then come from home, with their source. What turns on a share price does not: the share
@@ -340,17 +355,25 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     for (const [key, source] of HOME_FILLS) if (f[key] === null && c[key] !== null) { f[key] = c[key]; if (source && c.sources[source]) f.sources[source] = c.sources[source] }
     b.sales ??= f.sales_musd
     f.net_margin_pct ??= c.net_margin_pct; f.filing = c.filing ?? null
+    if (f.filing) delete f.old_filing
+    if (f.return_pct !== null) delete f.return_most
   }
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
     ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, covered: true, home: true as const, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
-  const usLines = new Set<unknown>(listed)
+  const usLines = new Map<unknown, typeof listed[number]>(listed.map((b) => [b, b]))
   for (const members of industries.values()) {
-    // Where a company of the US list has no sales figure, nobody's place in the industry is certain, so nobody has one.
-    const sold = members.some((m) => m.sales === null && usLines.has(m)) ? [] : members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
+    // Every company of the US list without a sales figure can stand in front of everybody who has one. So a place is then a
+    // first and a last one. Where the line filed as sales is not the same for all of them (banks), there is no place at all.
+    const open = members.filter((m) => m.sales === null && usLines.has(m))
+    const sold = open.some((m) => usLines.get(m)!.unranked) ? [] : members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
     const total = sold.reduce((sum, m) => sum + m.sales!, 0)
-    sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
+    sold.forEach((m, i) => {
+      m.facts.industry_size = sold.length + open.length
+      if (open.length) { m.facts.sales_place = [i + 1, i + 1 + open.length]; return }
+      m.facts.sales_rank = i + 1; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null
+    })
     // One measure for all of them: next year's earnings where anyone has a forecast, or else the last year's.
     const basis = members.some((x) => x.facts.forward_pe !== null) ? 'forward_pe' as const : 'trailing_pe' as const
     const known = members.flatMap((m) => { const pe = m.facts[basis]; return pe === null ? [] : [{ m, pe }] })
@@ -555,8 +578,9 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const [universe, filings, market, insiders, prices, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null, deps.insiders?.() ?? null, deps.prices?.() ?? {},
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, source]) => { const companies = (await source.read())?.companies; return { name, companies: companies?.length ? companies : null, status: source.status?.() } }))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
-    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? []), insiders && insiderTrades(insiders, Date.now()), prices),
-      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null, ...(m.status && m.status.state !== 'read' && !(m.status.state === 'reading' && m.status.whole) ? { reading: { step: m.status.step, failed: !!m.status.error && m.status.state !== 'reading', retry_at: m.status.retry_at } } : {}) })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}), ...(universe.listed ? { listed: universe.listed } : {}) },
+    const facts = companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? []), insiders && insiderTrades(insiders, Date.now()), prices)
+    kept = { at: Date.now(), facts,
+      scope: { total: usList(facts).of, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null, ...(m.status && m.status.state !== 'read' && !(m.status.state === 'reading' && m.status.whole) ? { reading: { step: m.status.step, failed: !!m.status.error && m.status.state !== 'reading', retry_at: m.status.retry_at } } : {}) })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}), ...(universe.listed ? { listed: universe.listed } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false
     if (kept.at - began > SLOW_MS) console.warn(`[theme-screen] the companies took ${Math.round((kept.at - began) / 100) / 10} seconds to put together`)
