@@ -1,0 +1,830 @@
+{
+ "cutoff": "2007-12-31",
+ "evidence_sha256": "d0b3466559895df74cc895e849941684f08f02558dab67c9f137db721b0f2b34",
+ "voices": [
+  {
+   "voice": "LPL Financial",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "growth sectors: technology, health care, industrial firms that sell in global markets",
+     "document": "csm1224",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "InvesTech Research",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "consumer staples",
+     "document": "gmi1229",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    },
+    {
+     "words": "cash (55%)",
+     "document": "csm1224",
+     "industries": []
+    },
+    {
+     "words": "Japan",
+     "document": "csm1224",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "financials",
+     "document": "gmi1229",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "real estate-related sectors",
+     "document": "gmi1229",
+     "industries": []
+    },
+    {
+     "words": "technology",
+     "document": "gmi1229",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "A. Gary Shilling",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "Treasury bonds",
+     "document": "csm1224",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Yardeni Research",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "industrials, technology, energy, materials",
+     "document": "csm1224",
+     "industries": [
+      "Mach",
+      "ElcEq",
+      "Aero",
+      "Trans",
+      "Hardw",
+      "Softw",
+      "Chips",
+      "Oil",
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Bank of America",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "growth stocks, large companies",
+     "document": "csm1224",
+     "industries": []
+    },
+    {
+     "words": "technology companies with large international exposure",
+     "document": "kip1210",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "European stocks",
+     "document": "csm1224",
+     "industries": []
+    },
+    {
+     "words": "Singapore",
+     "document": "csm1224",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Alan B. Lancz & Associates",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "a little cash",
+     "document": "csm1224",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Merrill Lynch",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "government bonds",
+     "document": "domb1224",
+     "industries": []
+    },
+    {
+     "words": "precious metals",
+     "document": "ie1204",
+     "industries": []
+    },
+    {
+     "words": "Brazil",
+     "document": "csm1224",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "the US dollar",
+     "document": "ie1204",
+     "industries": []
+    },
+    {
+     "words": "oil price",
+     "document": "ie1204",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "equities",
+     "document": "ie1204",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "Fund managers (Merrill Lynch survey)",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "telecoms, personal & household goods, utilities",
+     "document": "ie1219",
+     "industries": [
+      "Telcm",
+      "Hshld",
+      "Util"
+     ]
+    },
+    {
+     "words": "emerging markets",
+     "document": "ie1219",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "financial services",
+     "document": "ie1219",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "UK equities",
+     "document": "ie1219",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "CIBC World Markets",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "consumer staples",
+     "document": "cibc1211",
+     "industries": [
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Hshld"
+     ]
+    },
+    {
+     "words": "energy",
+     "document": "cibc1211",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "materials",
+     "document": "cibc1211",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    },
+    {
+     "words": "gold",
+     "document": "cibc1211",
+     "industries": []
+    },
+    {
+     "words": "equities over 12 months",
+     "document": "cibc1211",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "financials",
+     "document": "cibc1211",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    },
+    {
+     "words": "telecom",
+     "document": "cibc1211",
+     "industries": [
+      "Telcm"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "CGM Focus fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "demand from developing countries",
+     "document": "kip1210",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "BB&T Asset Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [
+    {
+     "words": "housing and discretionary consumer spending",
+     "document": "kip1210",
+     "industries": [
+      "Cnstr",
+      "Autos",
+      "Rtail",
+      "Meals",
+      "Clths",
+      "Fun"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Alpine Dynamic Dividend fund",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "infrastructure builders",
+     "document": "kip1210",
+     "industries": [
+      "Cnstr"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Research Affiliates",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Turner Investment Partners",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "technology",
+     "document": "kip1210",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "asset managers and financial exchanges",
+     "document": "kip1210",
+     "industries": [
+      "Fin"
+     ]
+    },
+    {
+     "words": "growth over value",
+     "document": "kip1210",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Driehaus Small Cap Growth",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "small firms serving aerospace, oil services and agriculture",
+     "document": "kip1210",
+     "industries": [
+      "Aero",
+      "Oil",
+      "Agric"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "A.G. Edwards",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "growth over value; defensive growers",
+     "document": "kip1210",
+     "industries": []
+    },
+    {
+     "words": "stocks over bonds",
+     "document": "kip1210",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Eaton Vance",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "stocks over bonds",
+     "document": "kip1210",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Legg Mason",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Russell Investment Group",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "large-cap growth stocks",
+     "document": "cnninv1101",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "UMB Financial",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "food and drugs",
+     "document": "bw1219",
+     "industries": [
+      "Food",
+      "Drugs"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Deutsche Bank",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "health care and banks",
+     "document": "ibt1228",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth",
+      "Banks"
+     ]
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Oberweis",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "technology",
+     "document": "gmi1229",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    },
+    {
+     "words": "financials",
+     "document": "gmi1229",
+     "industries": [
+      "Banks",
+      "Insur",
+      "Fin"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "materials",
+     "document": "gmi1229",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "health care",
+     "document": "gmi1229",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    }
+   ]
+  },
+  {
+   "voice": "Jefferies",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "energy",
+     "document": "gmi1229",
+     "industries": [
+      "Oil"
+     ]
+    },
+    {
+     "words": "health care",
+     "document": "gmi1229",
+     "industries": [
+      "Drugs",
+      "MedEq",
+      "Hlth"
+     ]
+    },
+    {
+     "words": "luxury goods",
+     "document": "gmi1229",
+     "industries": [
+      "Clths"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "materials",
+     "document": "gmi1229",
+     "industries": [
+      "Chems",
+      "Steel",
+      "Mines",
+      "Paper"
+     ]
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "Standard & Poor's",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "technology",
+     "document": "gmi1229",
+     "industries": [
+      "Hardw",
+      "Softw",
+      "Chips"
+     ]
+    }
+   ],
+   "avoids": [
+    {
+     "words": "oil price",
+     "document": "csm1228",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "The EconoClast",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Goldman Sachs",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "US stocks",
+     "document": "csm1231",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "ING Investment Management",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Cantor Fitzgerald",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Zacks",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Cambridge Associates",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "high-quality and mega-cap stocks",
+     "document": "ca12",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "housing",
+     "document": "ca12",
+     "industries": [
+      "Cnstr"
+     ]
+    },
+    {
+     "words": "analysts' earnings estimates, above all for financials",
+     "document": "ca12",
+     "industries": []
+    }
+   ],
+   "mixed": [
+    {
+     "words": "US equities",
+     "document": "ca12",
+     "industries": []
+    }
+   ]
+  },
+  {
+   "voice": "J.P. Morgan",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "UK government bonds",
+     "document": "arab1231",
+     "industries": []
+    },
+    {
+     "words": "60% in stocks",
+     "document": "mfb1231",
+     "industries": []
+    },
+    {
+     "words": "Asian growth shares outside Japan",
+     "document": "ibt1115",
+     "industries": []
+    },
+    {
+     "words": "Chinese and Indian carmakers",
+     "document": "ibt1115",
+     "industries": []
+    }
+   ],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Wells Fargo",
+   "on_todays_list": true,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "PNC Financial Services Group",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "W.P. Carey School of Business, Arizona State University",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Manufacturers Alliance/MAPI",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Moody's Economy.com",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "National Association for Business Economics",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "ifo Institute",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "The Conference Board",
+   "on_todays_list": false,
+   "favours": [],
+   "avoids": [],
+   "mixed": []
+  },
+  {
+   "voice": "Investec Asset Management",
+   "on_todays_list": false,
+   "favours": [
+    {
+     "words": "equities over fixed income",
+     "document": "mg1127",
+     "industries": []
+    },
+    {
+     "words": "commodity economies and currencies",
+     "document": "mg1127",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "the US dollar",
+     "document": "mg1127",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  },
+  {
+   "voice": "UBS",
+   "on_todays_list": true,
+   "favours": [
+    {
+     "words": "global equities",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "larger companies",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "corporate bonds, short maturities",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "commodities",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "Japanese yen, Swiss franc, Asian currencies",
+     "document": "fm1220",
+     "industries": []
+    }
+   ],
+   "avoids": [
+    {
+     "words": "government bonds",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "emerging markets equities",
+     "document": "fm1220",
+     "industries": []
+    },
+    {
+     "words": "real estate",
+     "document": "fm1220",
+     "industries": []
+    }
+   ],
+   "mixed": []
+  }
+ ]
+}

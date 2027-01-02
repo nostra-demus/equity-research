@@ -1,0 +1,399 @@
+{
+ "what": "The company part run again from start to end on 2026-12-31 at 15:34 UTC, with names-check.js, on what the browser had kept, with the network closed (0 requests). No rule was changed.",
+ "programs_sha256": {
+  "names.js": "c1b37f5d8547fc3088f654395458dd0d498f78992c22a4614c259075bb5b9a07",
+  "names-run.js": "927b40570e55c065d2f435b34f17ddbe7a57238edee107f5f7ac1912d0567b67",
+  "names-check.js": "90e948bf8604b5e90295a2ee41f05542908f29757d9bd346a9c7015ec63ddfaa",
+  "sic-49.txt": "837e19b916d7ec6a1fddf68e9020aae430038c9c47b75e3674c07f3c5b8b4e39"
+ },
+ "inputs": {
+  "files_kept": 151,
+  "characters": 614667012,
+  "sha256_of_all": "c410be8c54369b02d02a42ca39c71feecb6f574092f6b639e7fd1fb802d3b85a",
+  "accounts": [
+   17,
+   "89fe6f6860bfc7beb6ef071657c20da34d9a19e3a2cbba0f8a7e28bb09525ea9"
+  ],
+  "share_counts": [
+   5,
+   "1a7ff0f3348d082c51a6107c024f9aa93a4900c9c233590aeff1545a86069d02"
+  ],
+  "price_lists": [
+   129,
+   "b4967b383bc177e286ad3c4b5db66bd7e1775577c82170c49067b340be2e339f"
+  ],
+  "how": "SHA-256 of JSON.stringify(await NTINPUTS()), in names-check.js; for a group, of the same object with only that group's keys.",
+  "where": "The store 'theme-test' of the browser in the Claude app on the owner's computer, under www.sec.gov. It is not in this repository: 615 million characters. Clearing that browser's data removes it, and then the files have to be read from the SEC again."
+ },
+ "result": {
+  "names_and_results_the_same": "all 542 names that could be followed, to the last digit shown",
+  "verdict_the_same": "0 of 5 dates",
+  "one_difference": "names.js takes out TM (Toyota's own share, found by name for its US credit company Toyota Motor Credit). The frozen lists of 2015, 2019, March 2020 and 2021 still hold it, that of 2012 does not. With TM kept, all four lists have the frozen SHA-256 and every figure is the one in names-results.json. So the published figures of those four dates count one line that is not a company of its own. It passes the filters at none of the four, so no name changes. In the wider groups it moves an average by 0.1 and a middle value by at most 0.2 points.",
+  "why": "Not recorded when it happened. What the files show: the line that takes TM out was already in names.js when the lists were committed (15:05 UTC), and only the list of 2012 was made with it. The published lists and figures stay as frozen."
+ },
+ "dates": {
+  "2012-12-31": {
+   "list": {
+    "frozen": 1009,
+    "this_run": 1009
+   },
+   "same_list_as_frozen": true,
+   "sha256_this_run": "6194ed994917806e4bce7a6740fbd09229147e60674c5ba88523f697c71333d1",
+   "pass": 239,
+   "names": 116,
+   "names_with_all_three_numbers": 14,
+   "names_followed": 116,
+   "names_and_their_results_the_same": true,
+   "whole_list": {
+    "report": {
+     "companies": 1000,
+     "average_12_months": 35.9,
+     "middle_12_months": 32.7,
+     "average_6_months": 16.5,
+     "middle_6_months": 15.1,
+     "stopped_trading_held_at_last_price": 31
+    },
+    "this_run": {
+     "companies": 1000,
+     "average_12_months": 35.9,
+     "middle_12_months": 32.7,
+     "average_6_months": 16.5,
+     "middle_6_months": 15.1,
+     "stopped": 31
+    }
+   },
+   "winner_industries_without_the_filters": {
+    "report": {
+     "companies": 433,
+     "average_12_months": 33.2,
+     "middle_12_months": 32.1,
+     "average_6_months": 14.9,
+     "middle_6_months": 14.4,
+     "stopped_trading_held_at_last_price": 15
+    },
+    "this_run": {
+     "companies": 433,
+     "average_12_months": 33.2,
+     "middle_12_months": 32.1,
+     "average_6_months": 14.9,
+     "middle_6_months": 14.4,
+     "stopped": 15
+    }
+   }
+  },
+  "2015-12-31": {
+   "list": {
+    "frozen": 1236,
+    "this_run": 1235
+   },
+   "same_list_as_frozen": false,
+   "sha256_this_run": "546b6d72c636ee1688ed908958194e19a7c22faf4bd3201f9254ef61681a11e7",
+   "sha256_with_toyota_motor_credit_kept": "39d32665fb66af9546d57c80e65942306fbda1f279e0141cd30fb0964ad30267",
+   "which_is_the_frozen_one": true,
+   "pass": 227,
+   "names": 57,
+   "names_with_all_three_numbers": 6,
+   "names_followed": 56,
+   "names_and_their_results_the_same": true,
+   "whole_list": {
+    "report": {
+     "companies": 1222,
+     "average_12_months": 10.9,
+     "middle_12_months": 10.1,
+     "average_6_months": 0.0,
+     "middle_6_months": 0.8,
+     "stopped_trading_held_at_last_price": 61
+    },
+    "this_run": {
+     "companies": 1221,
+     "average_12_months": 10.9,
+     "middle_12_months": 10.1,
+     "average_6_months": 0.0,
+     "middle_6_months": 0.8,
+     "stopped": 61
+    }
+   },
+   "winner_industries_without_the_filters": {
+    "report": {
+     "companies": 328,
+     "average_12_months": 7.5,
+     "middle_12_months": 9.5,
+     "average_6_months": -8.3,
+     "middle_6_months": -7.7,
+     "stopped_trading_held_at_last_price": 19
+    },
+    "this_run": {
+     "companies": 327,
+     "average_12_months": 7.6,
+     "middle_12_months": 9.5,
+     "average_6_months": -8.3,
+     "middle_6_months": -7.7,
+     "stopped": 19
+    }
+   }
+  },
+  "2019-12-31": {
+   "list": {
+    "frozen": 1350,
+    "this_run": 1349
+   },
+   "same_list_as_frozen": false,
+   "sha256_this_run": "dfb0be2a587a4915c9d0f8353e5485e5ce6c73fad47339bdc81679e6e98cecda",
+   "sha256_with_toyota_motor_credit_kept": "50d5f5f6932b77f2559eaac945491fffc5b4f1e7da3dc981bb89575031b38ff4",
+   "which_is_the_frozen_one": true,
+   "pass": 172,
+   "names": 84,
+   "names_with_all_three_numbers": 15,
+   "names_followed": 82,
+   "names_and_their_results_the_same": true,
+   "whole_list": {
+    "report": {
+     "companies": 1336,
+     "average_12_months": 16.1,
+     "middle_12_months": 5.4,
+     "average_6_months": -11.6,
+     "middle_6_months": -14.9,
+     "stopped_trading_held_at_last_price": 46
+    },
+    "this_run": {
+     "companies": 1335,
+     "average_12_months": 16.1,
+     "middle_12_months": 5.2,
+     "average_6_months": -11.6,
+     "middle_6_months": -14.9,
+     "stopped": 46
+    }
+   },
+   "winner_industries_without_the_filters": {
+    "report": {
+     "companies": 584,
+     "average_12_months": 3.8,
+     "middle_12_months": -1.7,
+     "average_6_months": -21.8,
+     "middle_6_months": -24.3,
+     "stopped_trading_held_at_last_price": 12
+    },
+    "this_run": {
+     "companies": 583,
+     "average_12_months": 3.8,
+     "middle_12_months": -1.7,
+     "average_6_months": -21.8,
+     "middle_6_months": -24.3,
+     "stopped": 12
+    }
+   }
+  },
+  "2020-03-31": {
+   "list": {
+    "frozen": 1063,
+    "this_run": 1062
+   },
+   "same_list_as_frozen": false,
+   "sha256_this_run": "f00e54f18066d676ceaf7c54b20a0cdf9c85ea12b5d5aabcd4f2df7f7e497cb3",
+   "sha256_with_toyota_motor_credit_kept": "187cda9ae8174eca7dfa97f9d4b9eaa9623b097084f1c86f16d9dead222c0a47",
+   "which_is_the_frozen_one": true,
+   "pass": 139,
+   "names": 0,
+   "names_with_all_three_numbers": 0,
+   "names_followed": 0,
+   "names_and_their_results_the_same": true,
+   "whole_list": {
+    "report": {
+     "companies": 1053,
+     "average_12_months": 73.8,
+     "middle_12_months": 60.4,
+     "average_6_months": 31.9,
+     "middle_6_months": 24.3,
+     "stopped_trading_held_at_last_price": 43
+    },
+    "this_run": {
+     "companies": 1052,
+     "average_12_months": 73.9,
+     "middle_12_months": 60.4,
+     "average_6_months": 31.9,
+     "middle_6_months": 24.4,
+     "stopped": 43
+    }
+   },
+   "winner_industries_without_the_filters": {
+    "report": null,
+    "this_run": null
+   }
+  },
+  "2021-12-31": {
+   "list": {
+    "frozen": 1641,
+    "this_run": 1640
+   },
+   "same_list_as_frozen": false,
+   "sha256_this_run": "e057705384f3291ecc6897b1881f8d4edf117798cc23fb95a002c9686088a34d",
+   "sha256_with_toyota_motor_credit_kept": "3d6258188cf9d9f50bd024416d6429d615af32552449c97fad062141cef82ecd",
+   "which_is_the_frozen_one": true,
+   "pass": 453,
+   "names": 288,
+   "names_with_all_three_numbers": 74,
+   "names_followed": 288,
+   "names_and_their_results_the_same": true,
+   "whole_list": {
+    "report": {
+     "companies": 1627,
+     "average_12_months": -19.6,
+     "middle_12_months": -20.0,
+     "average_6_months": -21.6,
+     "middle_6_months": -22.4,
+     "stopped_trading_held_at_last_price": 57
+    },
+    "this_run": {
+     "companies": 1626,
+     "average_12_months": -19.6,
+     "middle_12_months": -20.0,
+     "average_6_months": -21.6,
+     "middle_6_months": -22.4,
+     "stopped": 57
+    }
+   },
+   "winner_industries_without_the_filters": {
+    "report": {
+     "companies": 932,
+     "average_12_months": -21.8,
+     "middle_12_months": -20.8,
+     "average_6_months": -23.5,
+     "middle_6_months": -23.2,
+     "stopped_trading_held_at_last_price": 37
+    },
+    "this_run": {
+     "companies": 931,
+     "average_12_months": -21.8,
+     "middle_12_months": -20.8,
+     "average_6_months": -23.5,
+     "middle_6_months": -23.3,
+     "stopped": 37
+    }
+   }
+  }
+ },
+ "the_program_before_any_result": {
+  "what": "The lists made by names.js of commit ccd0451 (14:43 UTC, before the industry results were opened at 14:59), followed by the same later steps. Made on 2026-12-31 at 15:37 UTC, after all results, only to see whether the changes of 15:05 decided anything. It is not the test's result: its sizes are wrong for hundreds of companies (CHANGES.md, entry 9), and the splits of companies that are only in these lists were not checked, which is why the average of its whole list in 2012 stands so far above the middle one.",
+  "names_js_sha256": "c49f445901520611a2f564086255c39d8f19833cd5aa778da0e06be7377574ce",
+  "names_beat_the_whole_list_at": "0 of 5 dates",
+  "dates": {
+   "2012-12-31": {
+    "list": 759,
+    "pass": 188,
+    "names": 95,
+    "names_with_all_three_numbers": 12,
+    "names_also_in_the_report": 92,
+    "sha256": "9133c65b653ca4fa18e8d527268171ca9fd8eb7a8ead075b8882823819812462",
+    "whole_list": {
+     "companies": 753,
+     "average_12_months": 46.7,
+     "middle_12_months": 31.8
+    },
+    "names_result": {
+     "companies": 95,
+     "average_12_months": 24.6,
+     "middle_12_months": 24.9
+    },
+    "names_with_all_three_numbers_result": {
+     "companies": 12,
+     "average_12_months": 39.4,
+     "middle_12_months": 32.1
+    },
+    "names_beat_the_whole_list": false
+   },
+   "2015-12-31": {
+    "list": 896,
+    "pass": 170,
+    "names": 44,
+    "names_with_all_three_numbers": 6,
+    "names_also_in_the_report": 44,
+    "sha256": "2c1dbf5d0c7e87f59cdce72ed70ef32c0298db26a87d4f062b8336b7c4be5e49",
+    "whole_list": {
+     "companies": 889,
+     "average_12_months": 11.4,
+     "middle_12_months": 10.2
+    },
+    "names_result": {
+     "companies": 44,
+     "average_12_months": 0.6,
+     "middle_12_months": 2.6
+    },
+    "names_with_all_three_numbers_result": {
+     "companies": 6,
+     "average_12_months": -3.6,
+     "middle_12_months": 2.6
+    },
+    "names_beat_the_whole_list": false
+   },
+   "2019-12-31": {
+    "list": 935,
+    "pass": 112,
+    "names": 59,
+    "names_with_all_three_numbers": 11,
+    "names_also_in_the_report": 58,
+    "sha256": "2d90c38dd2e1e9379de08238b03577ac87d0d37ad0bb0f4d092a3292870992f8",
+    "whole_list": {
+     "companies": 926,
+     "average_12_months": 14.2,
+     "middle_12_months": 5.9
+    },
+    "names_result": {
+     "companies": 58,
+     "average_12_months": -4.8,
+     "middle_12_months": -11.5
+    },
+    "names_with_all_three_numbers_result": {
+     "companies": 11,
+     "average_12_months": -7.0,
+     "middle_12_months": -17.5
+    },
+    "names_beat_the_whole_list": false
+   },
+   "2020-03-31": {
+    "list": 726,
+    "pass": 106,
+    "names": 0,
+    "names_with_all_three_numbers": 0,
+    "names_also_in_the_report": 0,
+    "sha256": "0bef4ab9f9fd1ee59e6f75daa76e3bde581eb863d724015ea7b1c6b0e7304d11",
+    "whole_list": {
+     "companies": 719,
+     "average_12_months": 70.1,
+     "middle_12_months": 58.0
+    },
+    "names_result": null,
+    "names_with_all_three_numbers_result": null,
+    "names_beat_the_whole_list": false
+   },
+   "2021-12-31": {
+    "list": 1227,
+    "pass": 350,
+    "names": 215,
+    "names_with_all_three_numbers": 64,
+    "names_also_in_the_report": 213,
+    "sha256": "f25b54c2dbdb96d54f1eb8842147baca0e6147d8cba0ea7aa13c39df6538f714",
+    "whole_list": {
+     "companies": 1216,
+     "average_12_months": -20.7,
+     "middle_12_months": -21.5
+    },
+    "names_result": {
+     "companies": 215,
+     "average_12_months": -26.0,
+     "middle_12_months": -26.3
+    },
+    "names_with_all_three_numbers_result": {
+     "companies": 64,
+     "average_12_months": -16.8,
+     "middle_12_months": -13.8
+    },
+    "names_beat_the_whole_list": false
+   }
+  }
+ },
+ "what_this_does_not_show": [
+  "That the SEC's files were taken apart correctly: the run starts from the extracts the browser kept, made by the same names.js, not from the SEC's zip files.",
+  "That the hand-made lists in names-run.js (splits, split-offs, two symbols) are complete: they are the same in both runs.",
+  "Anything about the choice of rules or dates."
+ ]
+}

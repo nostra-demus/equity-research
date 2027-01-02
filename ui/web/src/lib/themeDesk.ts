@@ -99,6 +99,44 @@ export function foldedCount(members: readonly Pick<SourceViews, 'stance'>[], fol
   return Math.max(fold, members.filter((m) => m.stance === 'challenges' || m.stance === 'mixed').length)
 }
 
+/** What an agreement label is, beside it on the page, and the sentence behind it. A label counts who says so. */
+export const LABEL_KIND = { tag: 'Not a probability', bar: 'Agreement, not probability', note: 'How many of the sources we read say so, not how likely it is to come true.' } as const
+
+/** The views a reader should meet before the label settles the matter. Both keep each source's own words and links. */
+export interface Dissent {
+  /** Sources whose vote is against the claim: as many as the tally counts. */
+  disagree: SourceViews[]
+  /** Against it too, from a kind that has no vote. */
+  notCounted: SourceViews[]
+  /** Something a source calls a risk. It is no forecast and no vote, whichever way it points. */
+  risks: SourceViews[]
+}
+/** Null where no source disagrees and none names a risk. */
+export function dissentOf(theme: Pick<InvestorTheme, 'views'>, sources: readonly ThemeSource[]): Dissent | null {
+  const groups = viewsBySourceKind(theme, sources)
+  const pick = (from: SourceViews[], keep: (v: ThemeView) => boolean) => from.flatMap((e) => { const views = e.views.filter(({ view }) => keep(view)); return views.length ? [{ ...e, views }] : [] })
+  const against = (counted: boolean) => pick(groups.filter((g) => g.counted === counted).flatMap((g) => g.sources), (v) => v.stance === 'challenges')
+  const found = { disagree: against(true), notCounted: against(false), risks: pick(groups.flatMap((g) => g.sources), (v) => v.said_as === 'risk' && v.stance !== 'challenges') }
+  return found.disagree.length || found.notCounted.length || found.risks.length ? found : null
+}
+/** How the votes against a claim stand to those for it. Only fewer of them are a minority. */
+export const dissentWeight = ({ supports, challenges }: Pick<ThemeTally, 'supports' | 'challenges'>): string =>
+  (challenges < supports ? 'Minority view' : challenges === supports ? 'As many as agree' : 'More than agree')
+/** A claim this few sources make is somebody's own warning. With more it is a theme in the making (THEME_BOARD.md §3). */
+const FEW = 2
+/** What only a few say, over the whole board: votes against a claim that more agree with, risks a source names, and
+ *  claims that are not a theme. Empty parts are left out; null when the board records none. */
+export function minorityViews(board: Pick<ThemeBoard, 'themes' | 'sources' | 'watch'>, tallies: ReadonlyMap<string, ThemeTally>): { themes: { theme: InvestorTheme; dissent: Dissent }[]; claims: BoardWatch['claims'] } | null {
+  const themes = board.themes.flatMap((theme) => {
+    const all = dissentOf(theme, board.sources); const tally = tallies.get(theme.theme_id)
+    if (!all || !tally) return []
+    const dissent = tally.challenges < tally.supports ? all : { ...all, disagree: [] }
+    return dissent.disagree.length || dissent.notCounted.length || dissent.risks.length ? [{ theme, dissent }] : []
+  })
+  const claims = (board.watch?.claims ?? []).filter((c) => c.sources.length <= FEW)
+  return themes.length || claims.length ? { themes, claims } : null
+}
+
 /** Group headings: the kind of source, in the plural. Venture capital is always named as such. */
 export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
   official_body: 'Official agencies',
