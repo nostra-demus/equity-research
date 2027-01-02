@@ -1,6 +1,6 @@
 # Provider-Transparent Cockpit Contract
 
-Contract version: `provider-transparent-ux/3`
+Contract version: `provider-transparent-ux/4`
 
 This is the permanent product contract for every tracked cockpit run. Claude and Codex are execution
 adapters behind one research product. Which provider runs changes the execution profile; it does not
@@ -69,7 +69,8 @@ Model choice is part of the same provider-transparent contract, not a second lau
   A model that is no longer offered is a definite no that names the newest ones, never "not known yet".
 - An old CLI cannot start a new model, so the engine service keeps both CLIs current itself
   (`ui/server/src/cli-updates.ts`): every few hours, only while nothing runs, under the deployment lock, and
-  with the same proof a launch needs. An update that breaks a working CLI is put back.
+  with the same proof a launch needs, followed by one real word to the provider. An update that breaks a
+  working CLI, or after which a sign-in that answered now refuses, is put back.
 - **Every place that shows a model names the exact version** ("Opus 5.6", "GPT-6.2 Sol"): the popup before a
   run, and the live panel and Activity after it, from what the CLI reported it started.
 - **Automatic selection (owner decision, 2027-01-02).** Nobody picks the provider or the model, on any
@@ -96,9 +97,18 @@ Model choice is part of the same provider-transparent contract, not a second lau
      return to it; a popup that can still run is left alone.
   7. **The move is never silent.** Every popup names the provider and the exact model that will run before the
      person confirms. A button that starts a run without a popup carries the same line beside it. If the run
-     has to move to another provider on the very click that would have started it, that click starts nothing:
-     the page names the new provider, a plan on screen is read again for it, and the next click starts it.
-     Nothing is ever spent on a provider the person was not shown.
+     has to move to another provider on the very click that would have started it, what happens depends on
+     what the person was reading:
+     - **A plan, a price or a typed confirmation on screen** (a confirmation popup, a resume popup, a
+       completion plan): that click starts nothing. The page names the new provider, the plan is read again
+       and priced for it, a typed confirmation is asked again, and the next click starts it. Nothing is ever
+       spent on a price the person was not shown.
+     - **A button that starts a run at once, with nothing to read again** (owner decision, 2027-01-02: a
+       second click for the same run is one click too many): the run goes ahead on that same click, on the
+       provider that can run, and the page says so in words ("Claude can't run right now, so this run uses
+       Codex."), together with whatever the engine then answers. The provider stays on the page beside the
+       button and in the run's own record. The request the browser sends names the new provider; the server
+       never switches provider by itself and never retries a paid run.
 - The provider, parent model, reasoning level, nested specialist profile, and profile
   key are frozen together. They propagate unchanged through chained work, Activity, SSE, interruption,
   automatic continuation, resume metadata, artifacts, and execution provenance.
@@ -209,12 +219,44 @@ For every admitted tracked launch:
   is made once more, and is then **unknown**, never **unavailable**, "not installed", or "not signed in". A CLI
   option list that could not be read is neither guessed nor remembered. Launch stays closed until a proof succeeds.
 - A Run click while the selected provider is not ready asks again, once each, before refusing: the selected
-  provider first, then the next one in the order. It continues only if a proof succeeds, the run did not have
-  to move to another provider on that click, and what was clicked on has not changed. One failed check never
+  provider first, then the next one in the order. It continues only if a proof succeeds and what was clicked
+  on has not changed; a plan that had to be read again because the run moved to another provider counts as
+  changed (Automatic selection, point 7). One failed check never
   disables Run until a page reload or an engine restart, and two clicks during a check never start two runs.
   So a provider problem is shown next to a Run control but does not disable it; only the final confirmation
   dialogs stay strict. An open page also keeps asking about a refused provider by itself, and moves new runs
   to whichever provider answers that it can run.
+- **The engine proves that a run can start before anybody clicks** (`ui/server/src/start-check.ts`). Four
+  failures in a row sat between the click and the provider starting, and each was found by a person clicking
+  Run. Three standing checks now ask first, and none of them starts, retries or moves a run by itself:
+  1. **A rehearsal after every restart.** The engine runs its own `launch()` for every discovered swarm and
+     every enabled provider, in a throwaway copy of the program with a stand-in provider, so nothing is
+     spent, written or published (`ui/server/src/start-rehearsal.ts`). What it starts in each swarm is read
+     from the swarm's manifest, so a swarm added later is rehearsed with no edit (CLAUDE.md §26). Each start
+     names its swarm, and it counts only when the run's own record shows it started in that swarm: a start
+     that landed in another swarm fails, so one swarm can never be reported as proven by another's run. The verdict
+     is served on `/api/health` (`startCheck`). The update watcher waits for it after the health check, and
+     an update whose rehearsal **failed** where the last verdict before it was a **pass** is undone exactly
+     like one that failed to boot (`scripts/ops/deploy.sh`, `start_check_gate`). Only that explicit verdict
+     undoes an update: a rehearsal that could not be set up or did not finish is "unknown", says nothing
+     about runs, and changes nothing. The same rehearsal runs in CI.
+  2. **The providers, every hour.** The readiness proof a click takes is taken for each enabled provider,
+     free of charge. Every six hours, and right after a CLI update, each sign-in is also asked something
+     real, because the readiness proof only reads the computer: one word to the smallest Claude model where
+     the sign-in cannot be read for free (about four words a day), and a free question to the Codex account. One refusal may be a passing fault and closes nothing; two in a row, minutes apart,
+     make `/api/providers` report that provider as unable to run, with the provider's own words, until it
+     answers again. No answer is never a refusal. A CLI update after which a sign-in that answered now
+     refuses is put back, like one that fails the readiness proof. That decision reads what the sign-in says
+     at that moment, twice: a refusal followed by no answer is not two refusals, and the update stays. Once
+     the old CLI is back its sign-in is asked again, so the provider is not left closed by the refusals of a
+     CLI that is no longer installed. A provider in trouble is looked at every five minutes, whoever found
+     the trouble.
+  3. **A run that never reached its provider is remembered** with its reason until that provider starts a
+     run, for a day at most.
+  What these find is read in the Status menu, in plain words with the real reason, ahead of a stuck update;
+  the run controls already use the provider that can run. The limits are stated, not hidden: the rehearsal
+  proves the engine's own start path, not the provider's reply; nothing here can help when both providers are
+  out, when the computer that serves the app is off, or when a run fails after it has started.
 - **A run that fails keeps its reason, in every swarm.** Whatever path ends a run, the reason is saved with it
   in the activity log, and the Runs list shows it on the row in a few fixed plain words read from the reason
   code alone (`runFailureWords`); the computer's own words stay in the tooltip. A run may not end as a bare
@@ -274,3 +316,12 @@ and the submitted subject/provider/profile remain the frozen values even if cock
 future provider joins the same matrix before it can be enabled. The matrix includes the deployed
 external-data-root projection—not only a simplified checkout—plus undeclared-link and post-bind replacement
 controls.
+
+The start checks are pinned the same way. `ui/server/test/start-check.test.ts` runs the real rehearsal against
+this repository (every discovered swarm, both providers), breaks one swarm's run folder the way the 2026
+failure did and requires the rehearsal to name it with the engine's own reason, and pins when an update is
+undone, when a provider is reported closed, and that "unknown" is never "failed".
+`scripts/ops/test-deploy-start-check.sh` pins the watcher's side: only the engine's explicit verdict undoes an
+update, and the gate sits between the health check and the release record.
+`ui/web/src/lib/startTrouble.test.ts` pins what the Status menu says, and `providerStore.test.ts` the
+one-click move.

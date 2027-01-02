@@ -28,6 +28,9 @@ interface UpdateDeps {
   env: (provider: RunProvider) => NodeJS.ProcessEnv
   /** true: runs can start. false: definitely not. null: could not be told. `fresh` proves it again. */
   works: (provider: RunProvider, fresh: boolean) => Promise<boolean | null>
+  /** The sign-in asked something real (start-check.ts). `ask:false` reads its last answer and sends nothing.
+   * true: it answered. false: the provider refused. null: nothing is known. */
+  signIn: (provider: RunProvider, ask: boolean) => Promise<boolean | null>
   stateDir: string
   log: (message: string) => void
   /** The npm that installs a CLI that came from npm. */
@@ -41,6 +44,7 @@ const defaultDeps: UpdateDeps = {
     const { availability } = await getProviderAdapter(provider).getAvailability({ refresh: fresh })
     return availability === 'unknown' ? null : availability === 'available'
   },
+  signIn: async () => null, // the engine wires the real one in (server.ts); a bare updater never sends a word
   stateDir: STATE_DIR,
   log: (message) => console.log(`[cli-update] ${message}`), // eslint-disable-line no-console
   npm: 'npm',
@@ -95,6 +99,7 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
   const command = deps.command(provider)
   const env = deps.env(provider)
   const worked = await deps.works(provider, false)
+  const answered = await deps.signIn(provider, false)
   const from = await versionOf(command, env)
   const result = await run(command, ['update'], env, UPDATE_TIMEOUT_MS)
   let to = await versionOf(command, env)
@@ -121,9 +126,13 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
     if (failure) deps.log(`${provider} ${from} could not be updated: ${failure}`)
     return { provider, from, to, outcome: failure ? 'failed' : 'current' }
   }
-  // The same proof every launch needs. Only a CLI that worked before and now does not is put back: one that
-  // was too old to work, or that nobody could check, is better off new.
-  if (to && (await deps.works(provider, true) !== false || worked !== true)) {
+  // The same proof every launch needs, and then one real word to the provider: a new CLI can pass every check
+  // on this computer and still be refused by the provider it talks to. Only a CLI that worked before and now
+  // does not is put back: one that was too old to work, or that nobody could check, is better off new.
+  const ready = to ? await deps.works(provider, true) : false
+  const askSignIn = ready === true && answered === true
+  const broke = ready === false ? worked === true : askSignIn && await deps.signIn(provider, true) === false
+  if (to && !broke) {
     deps.log(`${provider} ${from ?? 'unknown'} -> ${to}`)
     return { provider, from, to, outcome: 'updated' }
   }
@@ -131,7 +140,12 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
   if (restore) await run(restore[0], restore[1], env, UPDATE_TIMEOUT_MS)
   const now = await versionOf(command, env)
   const restored = !!now && now === from
-  if (restored) await deps.works(provider, true)
+  if (restored) {
+    await deps.works(provider, true)
+    // The refusals that undid the update were the new CLI's. Ask the old one, so that the provider is not left
+    // reported as unable to run when it is working again.
+    if (askSignIn) await deps.signIn(provider, true)
+  }
   deps.log(`${provider} ${to ?? 'update'} did not work here; ${restored ? `back on ${from}` : 'it could not be put back'}`)
   return { provider, from, to: now, outcome: restored ? 'rolled_back' : 'broken' }
 }
@@ -171,13 +185,13 @@ export function cliUpdatesEnabled(env: NodeJS.ProcessEnv = process.env): boolean
   return env.XPC_SERVICE_NAME === 'com.nostradamus.engine'
 }
 
-export function startCliUpdates(): void {
+export function startCliUpdates(overrides: Partial<UpdateDeps> = {}): void {
   if (!cliUpdatesEnabled()) return
   const next = (delay: number) => { setTimeout(() => { void tick() }, delay).unref() }
   const tick = async () => {
     let delay = CHECK_EVERY_MS
     try {
-      const results = await updateClis()
+      const results = await updateClis(undefined, overrides)
       if (!results) delay = BUSY_RETRY_MS
       else if (results.some((result) => result.outcome === 'rolled_back')) delay = AFTER_ROLLBACK_MS
     } catch (error: any) {

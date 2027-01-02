@@ -1,6 +1,7 @@
 import { fmtDuration } from '../lib/format'
+import { startTroubleNote } from '../lib/startTrouble'
 import { useStore } from '../lib/store'
-import type { DeploymentLag, HealthState, MarketFeedStatus } from '../lib/types'
+import type { DeploymentLag, HealthState, MarketFeedStatus, StartTrouble } from '../lib/types'
 
 // Two presentational pieces, both reading the heartbeat `health` from the store (logic lives there):
 //  - EngineStatusPill: the detailed indicator inside the top-bar status menu, and the only place our own
@@ -24,10 +25,11 @@ export function EngineStatusPill() {
   const health = useStore((s) => s.health)
   const deploymentLag = useStore((s) => s.deploymentLag)
   const marketFeed = useStore((s) => s.marketFeed)
+  const startTrouble = useStore((s) => s.startTrouble)
   const staticMode = useStore((s) => s.staticMode)
   const checkNow = useStore((s) => s.checkHealthNow)
   if (staticMode) return null // read-only showcase has no live engine to be offline
-  const note = upkeepNote({ health, deploymentLag, marketFeed })
+  const note = upkeepNote({ health, deploymentLag, marketFeed, startTrouble })
   const m: PillMeta = note ? { label: note.pill, color: 'var(--accent)' } : PILL[health]
   const pill = (
     <button className="estatus" onClick={() => checkNow()} title={health === 'updating'
@@ -114,9 +116,9 @@ export function marketFeedNote(feed: MarketFeedStatus | null): Note | null {
 }
 
 /** The one thing worth a quiet word while the engine is up, or null. An outage or an update being installed
- *  speaks for itself, and a stuck update outranks one old series. */
-export function upkeepNote(s: { health: HealthState; deploymentLag: DeploymentLag | null; marketFeed: MarketFeedStatus | null }): Note | null {
-  return s.health === 'online' ? stuckUpdateNote(s.deploymentLag) ?? marketFeedNote(s.marketFeed) : null
+ *  speaks for itself. A run that cannot start outranks a stuck update, which outranks one old series. */
+export function upkeepNote(s: { health: HealthState; deploymentLag: DeploymentLag | null; marketFeed: MarketFeedStatus | null; startTrouble?: StartTrouble | null }): Note | null {
+  return s.health === 'online' ? startTroubleNote(s.startTrouble ?? null) ?? stuckUpdateNote(s.deploymentLag) ?? marketFeedNote(s.marketFeed) : null
 }
 
 export function OfflineBanner() {
