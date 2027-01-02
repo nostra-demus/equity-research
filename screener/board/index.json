@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:52:22Z",
+  "generated_at": "2027-01-02T08:57:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-262",
@@ -193,6 +193,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-276",
+      "headline": "Air India cancels 33 flights, including six Dubai services, diverts 19 as Iran war escalates",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/aviation/air-india-cancels-33-flights-including-six-dubai-services-diverts-19-as-iran-war-escalates-1.500803268",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T08:38:27Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Air India is cancelling 33 flights and diverting 19 due to war escalation, representing a significant operational and financial impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Air India is cancelling 33 flights and diverting 19 due to war escalation, representing a significant operational and financial impact.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-274",
+      "headline": "Dubai Airports Face Flight Disruptions, IndiGo Cancels UAE, Kuwait, Bahrain Services Amid West Asia Escalation",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/dubai-airports-face-flight-disruptions-indigo-cancels-uae-kuwait-bahrain-services-amid-west-asia-escalation",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T08:21:17Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "IndiGo is cancelling multiple international services due to regional conflict escalation, impacting operations and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IndiGo is cancelling multiple international services due to regional conflict escalation, impacting operations and revenue.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1740,104 +1838,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-102",
-      "headline": "Aebi's Order Backlog Climbs 16% to $1.3 Billion",
-      "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/aebi-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:23:19Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Aebi reported a 16% increase in order backlog to $1.3 billion, signaling strong future revenue growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Aebi reported a 16% increase in order backlog to $1.3 billion, signaling strong future revenue growth.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aebi",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-263",
-      "headline": "Baazar Style Retail Limited: Baazar Style Retail Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_23456_WebXMLFile_20270102_140011966.xml",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T08:30:12Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Baazar Style Retail Limited has announced an acquisition, which is a material corporate event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Baazar Style Retail Limited has announced an acquisition, which is a material corporate event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Baazar Style Retail Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -380087,9 +380087,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1503,
-    "news_picked_today": 491,
-    "news_dropped_today": 1012
+    "news_seen_today": 1526,
+    "news_picked_today": 498,
+    "news_dropped_today": 1028
   },
   "book_momentum": {
     "live_count": 8,
