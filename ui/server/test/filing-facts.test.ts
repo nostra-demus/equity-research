@@ -108,7 +108,7 @@ const PLANT = 'PropertyPlantAndEquipmentNet'; const ORDERS = 'RevenueRemainingPe
 assert.equal(parseFrame(frame(PLANT, 'CY2026Q3I', [[1, 50], [2, 0]]), PLANT, 'CY2026Q3I').size, 2)
 assert.throws(() => parseFrame(frame(PLANT, 'CY2026Q2I', []), PLANT, 'CY2026Q3I'), /unexpected form/)
 assert.throws(() => parseFrame(frame('NetIncomeLoss', 'CY2026Q3', [], 'EUR'), 'NetIncomeLoss', 'CY2026Q3'), /unexpected form/)
-assert.throws(() => parseTickers({}), /unexpected form/); assert.throws(() => parseTickers({ fields: ['cik', 'name', 'ticker', 'exchange'], data: [] }), /empty/)
+assert.throws(() => parseTickers({}), /unexpected form/); assert.throws(() => parseTickers({ fields: ['cik', 'ticker', 'exchange'], data: [[1, 'AAA', 'NYSE']] }), /unexpected form/, 'without names nobody can tell whose a joint report is'); assert.throws(() => parseTickers({ fields: ['cik', 'name', 'ticker', 'exchange'], data: [] }), /empty/)
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'filing-facts-'))
 try {

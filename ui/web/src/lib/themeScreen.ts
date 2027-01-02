@@ -590,9 +590,9 @@ export function sortCompanies(list: ScreenCompany[], settings: Settings, key: So
     if (step.id === 'governance' || step.id === 'legal') { const bad = step.id === 'legal' ? c.legal : c.red_flags; return bad?.length || (c.in_news ? bad && 0 : null) }
     const n = newsSays(c.guidance); return n && { positive: 2, mixed: 1, negative: 0 }[n]
   }
-  return list.map((c) => ({ c, v: read(c) })).sort((a, b) => {
+  return list.map((c) => ({ c, v: read(c), link: weaker(c) })).sort((a, b) => {
     if (a.v === null || b.v === null) return a.v === b.v ? size(b.c) - size(a.c) : a.v === null ? 1 : -1
-    return (a.v === b.v ? 0 : a.v < b.v === down ? 1 : -1) || (key === 'fits' ? weaker(a.c) - weaker(b.c) : 0) || size(b.c) - size(a.c)
+    return (a.v === b.v ? 0 : a.v < b.v === down ? 1 : -1) || (key === 'fits' ? a.link - b.link : 0) || size(b.c) - size(a.c)
   }).map(({ c }) => c)
 }
 

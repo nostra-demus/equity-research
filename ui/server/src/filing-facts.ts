@@ -123,7 +123,7 @@ export function parseTickers(raw: unknown): Map<number, { ticker: string; exchan
   const f = raw as any
   if (!f || !Array.isArray(f.fields) || !Array.isArray(f.data)) throw new Error('The SEC ticker list has an unexpected form.')
   const [cik, ticker, exchange, name] = ['cik', 'ticker', 'exchange', 'name'].map((field) => f.fields.indexOf(field))
-  if (cik < 0 || ticker < 0 || exchange < 0) throw new Error('The SEC ticker list has an unexpected form.')
+  if (cik < 0 || ticker < 0 || exchange < 0 || name < 0) throw new Error('The SEC ticker list has an unexpected form.')
   const tickers: ReturnType<typeof parseTickers> = new Map()
   for (const row of f.data) {
     if (!Array.isArray(row) || !Number.isInteger(row[cik]) || typeof row[ticker] !== 'string' || !/^[A-Z0-9.-]{1,12}$/.test(row[ticker])) continue
