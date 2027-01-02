@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:21:04Z",
+  "generated_at": "2027-01-02T00:25:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-014",
@@ -176,6 +176,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-023",
+      "headline": "HighPeak's Refinancing Would Cut Debt to $650M",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/highpeak-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:16:59Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "HighPeak Energy is planning a refinancing that would reduce its debt load to $650 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "HighPeak Energy is planning a refinancing that would reduce its debt load to $650 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HighPeak Energy",
+          "ticker": "HPK",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -543,6 +592,92 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-026",
+      "headline": "US and Israel launch new strikes on Iran as Middle East war reignites",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T23:14:46Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The launch of new strikes on Iran marks a major escalation in Middle East conflict, impacting global markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "The launch of new strikes on Iran marks a major escalation in Middle East conflict, impacting global markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 95,
+      "rank_factors": {
+        "materiality": 95,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-024",
+      "headline": "US and Israel carry out 'aggressive strike' in Hamadan, report says",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-and-israel-carry-out-aggressive-strike-hamadan-report-says",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:22:36Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Reports of aggressive military strikes in Iran indicate a significant escalation in geopolitical conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "Reports of aggressive military strikes in Iran indicate a significant escalation in geopolitical conflict.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-017",
       "headline": "Trump announces major US-Israel strikes on Iran; explosions rock Tehran",
       "headline_en": null,
@@ -653,6 +788,49 @@
         "event": 0,
         "size": 0,
         "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-025",
+      "headline": "Trump says US and Israel launch heavy strikes on Iran",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/us/diplomacy/article/3380099/explosions-reported-iran-including-tehran-tensions-us-spike",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T23:20:58Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Reports of heavy military strikes on Iran signal a major escalation in regional conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Reports of heavy military strikes on Iran signal a major escalation in regional conflict.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
@@ -379289,7 +379467,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6789,
+    "inbox_unconsumed": 6793,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -379298,9 +379476,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 52,
-    "news_picked_today": 22,
-    "news_dropped_today": 30
+    "news_seen_today": 61,
+    "news_picked_today": 26,
+    "news_dropped_today": 35
   },
   "book_momentum": {
     "live_count": 8,
