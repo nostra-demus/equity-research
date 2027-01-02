@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:01:12Z",
+  "generated_at": "2027-01-02T03:13:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-105",
@@ -1364,6 +1364,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-118",
+      "headline": "RBI launches 4 initiatives to simplify banking: What changes for banks and customers",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-launches-4-digital-initiatives-to-simplify-banking-what-changes-for-banks-and-customers/articleshow/137237753.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T02:54:59Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The RBI is implementing 4 new initiatives to simplify banking, which will impact operational efficiency for Indian financial institutions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The RBI is implementing 4 new initiatives to simplify banking, which will impact operational efficiency for Indian financial institutions.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-065",
       "headline": "House Democrats to introduce Trump impeachment articles Sunday over Iran strikes",
       "headline_en": null,
@@ -1809,49 +1852,6 @@
       },
       "event_types": [
         "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-056",
-      "headline": "Democrats Say They Will Try to Curb Trump’s Escalation in Iran",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2027-01-02/democrats-says-they-will-try-to-curb-trump-s-escalation-in-iran",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:38:57Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Political opposition to the escalation indicates potential future legislative or regulatory friction regarding US foreign policy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Political opposition to the escalation indicates potential future legislative or regulatory friction regarding US foreign policy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -335887,6 +335887,80 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-be16a3f18c55",
+      "idea_version": "IDEAV-3819f7b0dcc7d8c1",
+      "idea_version_started_at": "2027-01-02T03:12:17Z",
+      "ticker": "XOM",
+      "company": "Exxon Mobil Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Direct military strikes on Iranian territory and critical infrastructure typically trigger an immediate geopolitical risk premium in global crude prices, benefiting large-cap upstream producers.",
+      "why_now": "Fresh strikes reported on January 2, 2027, and threats of 'historic' retaliation create an immediate supply-side shock window.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 23,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e2437dacd267",
+        "EVT-474a04651515"
+      ],
+      "primary_source_event_id": "EVT-e2437dacd267",
+      "source_headlines": [
+        "Iran War Live Updates: Dubai Residents Receive Emergency Alerts After Fresh Strikes, Iran Warns Of 'Historic, Unforgettable Lesson'",
+        "Did The US Just Strike Pickaxe Mountain, Iran's Most Secretive Nuclear Site?"
+      ],
+      "source_headline": "Iran War Live Updates: Dubai Residents Receive Emergency Alerts After Fresh Strikes, Iran Warns Of 'Historic, Unforgettable Lesson'",
+      "source_url": "https://www.ndtvprofit.com/world/iran-war-live-updates-us-strikes-iran-trump-warns-of-retaliation-against-energy-infrastructure-12540313#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-02T02:30:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T02:06:13Z",
+      "updated_at": "2027-01-02T03:12:17Z",
+      "decay_at": "2027-01-03T14:30:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-6e290e9968b8",
       "idea_version": "IDEAV-75a84d10cd7531c5",
       "idea_version_started_at": "2027-01-02T01:46:31Z",
@@ -337046,85 +337120,6 @@
       "surfaced_at": "2027-01-02T02:06:07Z",
       "updated_at": "2027-01-02T02:06:07Z",
       "decay_at": "2027-01-03T13:50:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-be16a3f18c55",
-      "idea_version": "IDEAV-b49a3ed49ee82df8",
-      "idea_version_started_at": "2027-01-02T01:31:09Z",
-      "ticker": "XOM",
-      "company": "Exxon Mobil",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Escalating geopolitical conflict in Iran threatens global oil supply, driving crude prices higher and benefiting integrated oil majors.",
-      "why_now": "The threat to obliterate Iran's energy infrastructure is a live catalyst as of January 2, 2027.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 24,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6a1ecc4edad1",
-        "EVT-268454e7a74f",
-        "EVT-cda79712be42",
-        "EVT-eb3531e1c720",
-        "EVT-311b1061e261",
-        "EVT-b61897a91c6d"
-      ],
-      "primary_source_event_id": "EVT-6a1ecc4edad1",
-      "source_headlines": [
-        "Trump Threatens To 'Obliterate' Iran's Energy Infrastructure After Fresh Strikes",
-        "Trump escalates Iran attacks, sending oil prices higher",
-        "Oil prices climb, bitcoin slides as U.S. and Israel launch new strikes on Iran",
-        "Iran’s Supreme Leader targeted in attack; explosions heard in Dubai"
-      ],
-      "source_headline": "Trump Threatens To 'Obliterate' Iran's Energy Infrastructure After Fresh Strikes",
-      "source_url": "https://www.ndtvprofit.com/world/trump-threatens-to-obliterate-irans-energy-infrastructure-if-regional-supplies-are-hit-12540283#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 99,
-      "newest_source_at": "2027-01-02T00:59:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T02:06:13Z",
-      "updated_at": "2027-01-02T01:31:09Z",
-      "decay_at": "2027-01-03T12:59:57Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -339630,76 +339625,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-2d8c445be76c",
-      "idea_version": "IDEAV-e5c9c83aace155f3",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "035420.KS",
-      "company": "Naver",
-      "exchange": "Korea",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "South Korea's regulatory body has blocked Naver's proposed takeover of a top crypto exchange, which represents a significant setback for its expansion plans in the digital asset space.",
-      "why_now": "The regulatory block was announced today.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9daabb096824"
-      ],
-      "primary_source_event_id": "EVT-9daabb096824",
-      "source_headlines": [
-        "South Korea Blocks Naver’s Takeover of Top Crypto Exchange"
-      ],
-      "source_headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/south-korea-blocks-naver-s-takeover-of-top-crypto-exchange",
-      "source_name": "Bloomberg",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-30T03:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T03:29:28Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-ddcb50900d52",
       "idea_version": "IDEAV-96d62956190bc99f",
       "idea_version_started_at": "2026-12-31T07:05:07Z",
@@ -341855,78 +341780,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c706c3cfe335",
-      "idea_version": "IDEAV-f0265dc8094d3373",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "PWLL",
-      "company": "Physics Wallah",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Physics Wallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore, which should expand its educational offerings and market reach.",
-      "why_now": "The deal was announced today.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ac0d5b2d0db1"
-      ],
-      "primary_source_event_id": "EVT-ac0d5b2d0db1",
-      "source_headlines": [
-        "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal"
-      ],
-      "source_headline": "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal",
-      "source_url": "https://www.thehindubusinessline.com/news/education/physicswallah-to-acquire-6585-stake-in-smartschool-education-in-169-crore-deal/article71870455.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T03:07:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T03:29:28Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:07:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -342643,78 +342496,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-98667b656980",
-      "idea_version": "IDEAV-75ad4736650351f0",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "VINATIORG.NS",
-      "company": "Vinati Organics",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Kotak Equity has downgraded Vinati Organics, indicating potential headwinds for the company's financial performance.",
-      "why_now": "The downgrade was reported today.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-07faf14a0117"
-      ],
-      "primary_source_event_id": "EVT-07faf14a0117",
-      "source_headlines": [
-        "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org"
-      ],
-      "source_headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
-      "source_url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-banks-it-dixon-yes-bank-sagar-defence-lenskart-groww-cupid-waaree-share-price-liveblog-20062414.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-30T03:11:43Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T03:29:28Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:11:43Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-1bddbe8343f3",
       "idea_version": "IDEAV-de608478bf35eaf2",
       "idea_version_started_at": "2026-12-31T02:35:32Z",
@@ -342869,33 +342650,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 279,
-        "shown_count": 250,
-        "hidden_count": 29
-      },
-      "short": {
         "total_count": 278,
         "shown_count": 250,
         "hidden_count": 28
+      },
+      "short": {
+        "total_count": 276,
+        "shown_count": 250,
+        "hidden_count": 26
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3270,
-      "oldest_retained_at": "2026-12-13T14:44:52Z",
+      "evicted_count": 3273,
+      "oldest_retained_at": "2026-12-13T15:08:40Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2027,
-          "oldest_retained_at": "2026-12-18T10:59:41Z"
+          "evicted_count": 2028,
+          "oldest_retained_at": "2026-12-18T11:20:02Z"
         },
         "short": {
-          "evicted_count": 1247,
-          "oldest_retained_at": "2026-12-13T14:44:52Z"
+          "evicted_count": 1249,
+          "oldest_retained_at": "2026-12-13T15:08:40Z"
         }
       }
     },
@@ -346997,8 +346778,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T15:11:43Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T03:12:27Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347072,8 +346853,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T15:07:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T03:12:27Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347145,8 +346926,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T15:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T03:12:27Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -379971,9 +379752,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 364,
-    "news_picked_today": 144,
-    "news_dropped_today": 220
+    "news_seen_today": 389,
+    "news_picked_today": 151,
+    "news_dropped_today": 238
   },
   "book_momentum": {
     "live_count": 8,
