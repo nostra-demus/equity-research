@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:10:40Z",
+  "generated_at": "2027-01-02T00:12:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-005",
@@ -337160,6 +337160,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-3361b94c48e5",
+      "idea_version": "IDEAV-36e0dbe7df308713",
+      "idea_version_started_at": "2027-01-02T00:11:06Z",
+      "ticker": "RLGT",
+      "company": "Radiant Logistics",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported a significant 79% jump in adjusted EBITDA, indicating a sharp improvement in operational efficiency and margin expansion.",
+      "why_now": "The earnings data was released late on January 1, 2027, making the next market open the first opportunity to trade the beat.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-41ade6b1a468"
+      ],
+      "primary_source_event_id": "EVT-41ade6b1a468",
+      "source_headlines": [
+        "Radiant Logistics' Adjusted EBITDA Jumps 79%"
+      ],
+      "source_headline": "Radiant Logistics' Adjusted EBITDA Jumps 79%",
+      "source_url": "https://www.nasdaq.com/articles/radiant-logistics-adjusted-ebitda-jumps-79",
+      "source_name": "Nasdaq",
+      "materiality_max": 85,
+      "newest_source_at": "2027-01-01T23:26:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T00:11:06Z",
+      "updated_at": "2027-01-02T00:11:06Z",
+      "decay_at": "2027-01-03T11:26:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-69be6242b6c3",
       "idea_version": "IDEAV-bd12c2e3a07defd5",
       "idea_version_started_at": "2027-01-01T01:00:44Z",
@@ -337230,77 +337302,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
-    },
-    {
-      "idea_id": "IDEA-079cd08180e4",
-      "idea_version": "IDEAV-acd3ffb816e7eba1",
-      "idea_version_started_at": "2026-12-30T00:29:55Z",
-      "ticker": "LU",
-      "company": "Lufax Holding Ltd",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a critical profit warning and announced a business adjustment, signaling a significant deterioration in earnings and operational outlook.",
-      "why_now": "The profit warning was filed on December 29, 2026, creating an immediate negative catalyst for the stock price.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 85,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-10046e3a849c",
-        "EVT-9110d2eb2bfd"
-      ],
-      "primary_source_event_id": "EVT-10046e3a849c",
-      "source_headlines": [
-        "LUFAX (06623): INSIDE INFORMATION PROFIT WARNING AND BUSINESS ADJUSTMENT",
-        "Lufax Holding Ltd Announces Profit Warning and Business Adjustment"
-      ],
-      "source_headline": "LUFAX (06623): INSIDE INFORMATION PROFIT WARNING AND BUSINESS ADJUSTMENT",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000013.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-29T23:58:25Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T00:29:55Z",
-      "updated_at": "2026-12-30T00:29:55Z",
-      "decay_at": "2026-12-31T11:58:25Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     },
     {
       "idea_id": "IDEA-dcfe9d6c7478",
@@ -340592,78 +340593,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-8a985b6b86ea",
-      "idea_version": "IDEAV-2968aceeb66f7144",
-      "idea_version_started_at": "2026-12-30T00:29:55Z",
-      "ticker": "6186",
-      "company": "China Feihe",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The sudden resignation of the President is a high-materiality executive exit that often signals internal disagreement or impending operational weakness in the infant formula sector.",
-      "why_now": "The resignation was officially filed on December 29, 2026.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-36710a253244"
-      ],
-      "primary_source_event_id": "EVT-36710a253244",
-      "source_headlines": [
-        "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT"
-      ],
-      "source_headline": "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000071.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-29T23:54:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T00:29:55Z",
-      "updated_at": "2026-12-30T00:29:55Z",
-      "decay_at": "2026-12-31T11:54:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b0571f5b9dc2",
       "idea_version": "IDEAV-88b5131227728c5f",
       "idea_version_started_at": "2026-12-30T05:26:03Z",
@@ -341526,77 +341455,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-dc291eb2513a",
-      "idea_version": "IDEAV-15b827ef278076a3",
-      "idea_version_started_at": "2026-12-30T00:29:55Z",
-      "ticker": "NTI",
-      "company": "Neurotech International",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing US patent protection for NTI164 provides a critical legal moat for the company's lead asset in the world's largest pharmaceutical market.",
-      "why_now": "The price-sensitive patent grant was announced to the ASX on December 30, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-15ec4a784383"
-      ],
-      "primary_source_event_id": "EVT-15ec4a784383",
-      "source_headlines": [
-        "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]"
-      ],
-      "source_headline": "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NTI?key=2924-03179318-6A1362408",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-30T00:08:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T00:29:55Z",
-      "updated_at": "2026-12-30T00:29:55Z",
-      "decay_at": "2026-12-31T12:08:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5f19e42d97dc",
       "idea_version": "IDEAV-92b1ae067a4befa7",
       "idea_version_started_at": "2026-12-30T02:13:34Z",
@@ -341896,33 +341754,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 559,
     "shown_count": 498,
-    "hidden_count": 64,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 29
       },
       "short": {
-        "total_count": 285,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 33
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3258,
-      "oldest_retained_at": "2026-12-13T11:59:14Z",
+      "evicted_count": 3261,
+      "oldest_retained_at": "2026-12-13T12:22:33Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2023,
+          "evicted_count": 2024,
           "oldest_retained_at": "2026-12-18T07:28:03Z"
         },
         "short": {
-          "evicted_count": 1239,
-          "oldest_retained_at": "2026-12-13T11:59:14Z"
+          "evicted_count": 1241,
+          "oldest_retained_at": "2026-12-13T12:22:33Z"
         }
       }
     },
@@ -346623,8 +346481,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T12:08:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T00:11:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346697,8 +346555,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T11:58:25Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T00:11:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346772,8 +346630,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T11:54:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T00:11:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -378976,8 +378834,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3879,
-    "live_count": 58,
+    "surfaced_total": 3880,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
