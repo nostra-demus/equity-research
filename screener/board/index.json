@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:07:17Z",
+  "generated_at": "2027-01-02T08:08:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-247",
@@ -334396,6 +334396,76 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-1364ce1c5750",
+      "idea_version": "IDEAV-4c9ccbbf5772349a",
+      "idea_version_started_at": "2027-01-02T08:07:44Z",
+      "ticker": "CRAFTSMAN.NS",
+      "company": "Craftsman Automation Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has disclosed a cybersecurity incident involving a ransomware attack that has impacted its IT systems.",
+      "why_now": "The company announced the incident on January 2, 2027.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d94c78b88189"
+      ],
+      "primary_source_event_id": "EVT-d94c78b88189",
+      "source_headlines": [
+        "Craftsman Automation Limited: Craftsman Automation Limited has informed the Exchange about Pursuant to Regulation 30 of the Securities and Exchange Board of India (Listing Obligations andDisclosure Requirements) Regulations, 2015 (\"SEBI LODR Regulations\"), we wish to inform youthat Craftsman Automation Limited (\"the Company\") and DR Axion India Limited, its wholly owned subsidiary, have experienced a cyber security incident involving a ransomware attack impacting certain information technology s"
+      ],
+      "source_headline": "Craftsman Automation Limited: Craftsman Automation Limited has informed the Exchange about Pursuant to Regulation 30 of the Securities and Exchange Board of India (Listing Obligations andDisclosure Requirements) Regulations, 2015 (\"SEBI LODR Regulations\"), we wish to inform youthat Craftsman Automation Limited (\"the Company\") and DR Axion India Limited, its wholly owned subsidiary, have experienced a cyber security incident involving a ransomware attack impacting certain information technology s",
+      "source_url": "https://nsearchives.nseindia.in/corporate/CRAFTSMAN_02012027131004_Craftsman_Cyber_Security_Disclosure_02012027_signed.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "materiality_max": 99,
+      "newest_source_at": "2027-01-02T07:45:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T08:07:44Z",
+      "updated_at": "2027-01-02T08:07:44Z",
+      "decay_at": "2027-01-03T19:45:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-fbaf750de821",
       "idea_version": "IDEAV-7a4acdef0836c8a6",
       "idea_version_started_at": "2027-01-01T02:00:57Z",
@@ -342479,79 +342549,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-0e86fc174ccf",
-      "idea_version": "IDEAV-88a99f79c7043be0",
-      "idea_version_started_at": "2026-12-30T08:19:33Z",
-      "ticker": "PATANJALI",
-      "company": "Patanjali Foods Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The stock experienced an immediate 23% sell-off following adverse operational triggers impacting revenue and margin expectations.",
-      "why_now": "Live price dislocation following the sharp drop on December 30, 2026, with technical and fundamental pressure extending into near-term sessions.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fb646b7c32a1"
-      ],
-      "primary_source_event_id": "EVT-fb646b7c32a1",
-      "source_headlines": [
-        "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger"
-      ],
-      "source_headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
-      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T08:02:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T08:19:33Z",
-      "updated_at": "2026-12-30T08:19:33Z",
-      "decay_at": "2026-12-31T20:02:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -343065,9 +343062,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 544,
     "shown_count": 497,
-    "hidden_count": 48,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -343075,23 +343072,23 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 274,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 23
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3281,
-      "oldest_retained_at": "2026-12-13T16:18:28Z",
+      "evicted_count": 3282,
+      "oldest_retained_at": "2026-12-13T17:00:37Z",
       "side_counts": {
         "long": {
           "evicted_count": 2032,
           "oldest_retained_at": "2026-12-18T12:42:29Z"
         },
         "short": {
-          "evicted_count": 1253,
-          "oldest_retained_at": "2026-12-13T16:18:28Z"
+          "evicted_count": 1254,
+          "oldest_retained_at": "2026-12-13T17:00:37Z"
         }
       }
     },
@@ -346670,8 +346667,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T20:02:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T08:07:56Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -380071,8 +380068,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3900,
-    "live_count": 73,
+    "surfaced_total": 3901,
+    "live_count": 74,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
