@@ -468,6 +468,20 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     assert.deepEqual(built.companies.map((c) => [c.ticker, c.named, c.covered]), [['2317.TW', true, true]], 'a company the sources name by its home code is the one with numbers')
   }
   assert.deepEqual(buildThemeScreen(named('TSE'), grid, facts)!.companies.map((c) => [c.ticker, c.covered]), [['2317.TW', true], ['2317', false]], 'the same number in Tokyo is another company')
+  // A source writes a listing its own way. Every market that is read at home finds the company with the numbers, once.
+  const at = (country: string, exchange: string, us_ticker?: string) => ({ country, exchange, ...(us_ticker ? { us_ticker } : {}) })
+  const world = companyFacts([company('BA', 'Boeing Co', 'Copper'), company('SKHY', 'SK Hynix ADR', 'Copper', {}, { country: 'South Korea' }), company('HDB', 'HDFC BANK LTD', 'Copper', {}, { country: 'India' }), company('IBN', 'ICICI Bank ADR', 'Copper', {}, { country: 'India' })], null, Date.parse(AT), null, [
+    home('BA.L', 'BAE Systems', at('United Kingdom', 'LSE')), home('BT-A.L', 'BT Group', at('United Kingdom', 'LSE')), home('RR.L', 'Rolls-Royce', { ...at('United Kingdom', 'LSE'), industry: 'Aerospace & Defense' }), home('VOLV-B.ST', 'Volvo', at('Sweden', 'Nasdaq Stockholm')), home('005930.KS', 'Samsung Electronics', at('South Korea', 'KRX')),
+    home('247540.KQ', 'EcoPro BM', at('South Korea', 'KOSDAQ')), home('000660.KS', 'SK Hynix', at('South Korea', 'KRX', 'SKHY'))])
+  const makers = map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electronic Components', 'Copper'] }, { side: 'harmed', sub_sector: 'Power users', none_listed: 'None' }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private' }])
+  const cards = (name: string, ticker: string, exchange: string) => buildThemeScreen(theme({ companies: [{ name, ticker, exchange, side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers', note: 'Named', source_refs: ['a'] }] as unknown as InvestorTheme['companies'] }), makers, world)!.companies
+  for (const [name, ticker, exchange, finds] of [['BAE Systems', 'BA', 'LSE', 'BA.L'], ['BAE Systems plc', 'BA.', 'London Stock Exchange', 'BA.L'], ['BT', 'BT.A', 'LSE', 'BT-A.L'], ['Volvo', 'VOLV B', 'Nasdaq Stockholm', 'VOLV-B.ST'], ['Samsung', '005930', 'KRX', '005930.KS'], ['Samsung Electronics', '005930.KS', 'KOSPI', '005930.KS'],
+    ['EcoPro BM', '247540', 'KOSDAQ', '247540.KQ'], ['SK Hynix', '000660', 'KRX', 'SKHY'], ['Boeing', 'BA', 'NYSE', 'BA'], ['HDFC Bank', 'HDFCBANK', 'NSE', 'HDB'], ['ICICI Bank', 'ICICIBANK', 'NSE', 'IBN']]) {
+    const all = cards(name, ticker, exchange)
+    assert.deepEqual([all.length, all.filter((c) => c.named).map((c) => c.ticker), all.filter((c) => c.links![0].kind === 'named').length], [9, [finds], 1], `${name}, ${ticker} on ${exchange}`)
+  }
+  for (const [name, ticker, exchange] of [['Ridge Road', 'RR', 'LSE'], ['HDFC Life Insurance', 'HDFCLIFE', 'NSE'], ['HDFC Bank', 'HDFCBANK', 'Borsa Italiana']])
+    assert.deepEqual(cards(name, ticker, exchange).filter((c) => c.named).map((c) => [c.ticker, c.covered]), [[ticker, false]], `${name} is none of them`)
 }
 
 // 6. The route, on a repository of its own so a refreshed board never changes this test.

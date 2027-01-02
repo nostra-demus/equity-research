@@ -1,6 +1,8 @@
 import type { FastifyInstance } from 'fastify'
+import { countryFromExchange } from '../../shared/listing-market'
 import { REPO_ROOT } from './config'
 import { barsPrograms } from './news/sources/approved-domains'
+import { baseTicker, coreCompanyName, directorySuffixes } from './news/symbology'
 import { swarmById } from './swarms'
 import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
@@ -14,6 +16,7 @@ import { CLAIM_BY, LINK_KINDS, newsSays, officialFor, type MoreId, type ScreenCo
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
 import { newestPrice, type PriceFeed, type SharePrices } from './share-prices'
 import { insiderTrades, type InsiderTrades, type SecInsiders } from './sec-insiders'
+import { COUNTRY } from './sec-companies'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
@@ -452,18 +455,28 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   // listing, a company under $2bn). Leaving it out would hide the very names the sources gave.
   const uncovered: ScreenCompany[] = []
   const named = new Set<string>()
+  /** The company with the numbers behind a listing that a source names, so that it is not there a second time without them. */
+  const behind = (c: InvestorTheme['companies'][number]): Facts | null => {
+    const market = countryFromExchange(c.exchange)
+    if (!c.ticker || !market) return null
+    // Ours carry the market in the ticker: "BA" or "BA." in London is BA.L here, "VOLV B" in Stockholm is VOLV-B.ST.
+    const base = baseTicker(c.ticker.trim().replace(/\.$/, '').replace(/[\s/]+/g, '.')).replace(/\./g, '-')
+    const known = market === 'US' ? facts.get(c.ticker) : directorySuffixes(market).map((suffix) => facts.get(`${base}.${suffix}`)).find(Boolean)
+    // A code of digits, as in Taiwan and South Korea, is one company's for good. A ticker of letters is one company at a time.
+    // Where even the names do not meet (a company that was renamed), its place in this same theme settles it.
+    if (known && (/^\d{4}/.test(base) || sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker))) return known
+    // Nobody reads India's exchanges, but HDFC Bank's US line is in the list: the same name and country, and only one of them.
+    const home = market === 'US' ? undefined : COUNTRY[market]; const words = wholeName(c.name)
+    const same = home && words ? [...new Set(facts.values())].filter((f) => f.country === home && wholeName(f.name) === words) : []
+    return same.length === 1 ? same[0] : null
+  }
   for (const c of theme.companies) {
     if (!c.ticker) continue
     const at = groups.findIndex((g) => g.side !== 'supplier' && c.sub_sector && g.sector === c.sector && g.label === c.sub_sector && (c.side === 'mixed' || g.side === c.side))
     const side = c.side === 'harmed' ? 'harmed' : 'beneficiary'
     const sector = c.sector ?? null
     let place = at >= 0 ? at : groups.findIndex((g) => g.sector === sector && g.side === side)
-    // A Taiwanese code is one company's for good, and ours carry the market in the ticker, so nothing else can share it.
-    const taiwan = facts.get(`${c.ticker.replace(/\.TW$/i, '')}.TW`)
-    const known = facts.get(c.ticker)
-    // One ticker on a US exchange is one company at a time. Where even the names do not meet (a company that was
-    // renamed), its place in this same theme settles it: a second copy without numbers would pass every step.
-    const f = isTaiwan(c.exchange) ? taiwan ?? null : known && isUsListing(c.exchange) && (sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker)) ? known : null
+    const f = behind(c)
     if (f) named.add(f.ticker)
     // A board may list a company nobody named, as one of its industry's largest. That is our own reasoning, not a source.
     const link: ScreenLink = c.source_refs.length ? { kind: 'named', says: c.note, source_refs: c.source_refs } : { kind: 'unchecked' }
@@ -492,8 +505,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   return { groups: groups.map(({ members: _m, ai: _a, ...g }) => g), companies }
 }
 const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
-const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test(exchange ?? '')
-const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
+const wholeName = (name: string) => nameWords(coreCompanyName(name)).join(' ')
 const NOTHING = { sources: {}, filing: null, share_price: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_trades: null,
   institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null }
