@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:02:35Z",
+  "generated_at": "2027-01-02T06:29:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-195",
@@ -1229,6 +1229,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-209",
+      "headline": "Karnataka Bank Ltd (532652): Imposition of monetary penalty by RBI",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e6b18a5-f272-480b-bc46-13c7c050a3af.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T06:14:52Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The Karnataka Bank received a monetary penalty from the RBI.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The Karnataka Bank received a monetary penalty from the RBI.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Karnataka Bank Ltd",
+          "ticker": "532652",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-217",
+      "headline": "Birla Corporation Ltd (500335): Further to our intimation dated 12th August, 2026, this is to inform you that RCCPL Private Limited (RCCPL), wholly owned material subsidiary of the Company has received an order from the Joint Commissioner, Central Goods and Services Tax & Central Excise, Nagpur-I, Commissionerate, vide which the proceedings initiated against RCCPL pursuant to the Show Cause Notice dated 10th August, 2026 have been dropped.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c1cf04ca-67f6-47d7-98d6-4f3a5cf3b2f0.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T06:11:05Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Birla Corporation's subsidiary had tax proceedings dropped by the Joint Commissioner.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Birla Corporation's subsidiary had tax proceedings dropped by the Joint Commissioner.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Birla Corporation Ltd",
+          "ticker": "500335",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-196",
       "headline": "Birla Corporation Ltd (500335): We wish to inform you that RCCPL Private Limited, wholly owned material subsidiary of the Company has received a demand order from the Joint Commissioner, Central Goods and Services Tax & Central Excise, Nagpur-I, pertaining to excess availment of Input Tax Credit on railway siding setup.",
       "headline_en": null,
@@ -1777,104 +1876,6 @@
           "name": "Ambuja Cements",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-146",
-      "headline": "Major Scare At Florida Airport As JetBlue Plane With 141 On Board Skids Off Runway, 5 Passengers Hospitalised | Video",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/major-scare-at-florida-airport-as-jetblue-plane-with-141-on-board-skids-off-runway-5-passengers-hospitalised-video",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:07:05Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "JetBlue flight incident involving runway excursion and passenger injuries poses operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "JetBlue flight incident involving runway excursion and passenger injuries poses operational and reputational risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JetBlue Airways",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-115",
-      "headline": "Emirates temporarily suspends check-ins for flights departing Dubai",
-      "headline_en": null,
-      "url": "https://www.arnnewscentre.ae/news/uae/emirates-temporarily-suspends-flight-check-ins/",
-      "source_name": "ARN News Centre — UAE",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:47:09Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Operational suspension at a major global airline hub impacts travel and logistics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Operational suspension at a major global airline hub impacts travel and logistics.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Emirates",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -337213,78 +337214,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-32c45697a097ef01",
-      "idea_version_started_at": "2026-12-31T18:31:14Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The deferral of quarterly results combined with the appointment of a new statutory auditor signals potential accounting irregularities or significant financial distress.",
-      "why_now": "The company has officially delayed its June quarter results to January 30, 2027, creating immediate uncertainty regarding its financial health.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dfe1e6275e50"
-      ],
-      "primary_source_event_id": "EVT-dfe1e6275e50",
-      "source_headlines": [
-        "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor"
-      ],
-      "source_headline": "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor",
-      "source_url": "https://www.cnbctv18.com/market/stocks/spicejet-defers-june-quarter-results-to-january-30-2027-appoints-new-statutory-auditor-20063781.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T18:17:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T18:31:14Z",
-      "updated_at": "2026-12-31T18:31:14Z",
-      "decay_at": "2027-01-02T06:17:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-18151c95e2f1",
       "idea_version": "IDEAV-2245d41f99d78085",
       "idea_version_started_at": "2027-01-02T02:06:07Z",
@@ -340713,6 +340642,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-32c45697a097ef01",
+      "idea_version_started_at": "2026-12-31T18:31:14Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The deferral of quarterly results combined with the appointment of a new statutory auditor signals potential accounting irregularities or significant financial distress.",
+      "why_now": "The company has officially delayed its June quarter results to January 30, 2027, creating immediate uncertainty regarding its financial health.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dfe1e6275e50"
+      ],
+      "primary_source_event_id": "EVT-dfe1e6275e50",
+      "source_headlines": [
+        "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor"
+      ],
+      "source_headline": "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor",
+      "source_url": "https://www.cnbctv18.com/market/stocks/spicejet-defers-june-quarter-results-to-january-30-2027-appoints-new-statutory-auditor-20063781.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T18:17:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T18:31:14Z",
+      "updated_at": "2026-12-31T18:31:14Z",
+      "decay_at": "2027-01-02T06:17:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3f632aab9ffd",
       "idea_version": "IDEAV-19cac49cb3e341c8",
       "idea_version_started_at": "2026-12-31T14:19:33Z",
@@ -343103,9 +343104,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -343113,9 +343114,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -343134,6 +343135,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-fae9365a14f8",
+        "idea_version": "IDEAV-32c45697a097ef01",
+        "idea_version_started_at": "2026-12-31T18:31:14Z",
+        "ticker": "SPICEJET",
+        "company": "SpiceJet",
+        "exchange": "BSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The deferral of quarterly results combined with the appointment of a new statutory auditor signals potential accounting irregularities or significant financial distress.",
+        "why_now": "The company has officially delayed its June quarter results to January 30, 2027, creating immediate uncertainty regarding its financial health.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dfe1e6275e50"
+        ],
+        "primary_source_event_id": "EVT-dfe1e6275e50",
+        "source_headlines": [
+          "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor"
+        ],
+        "source_headline": "SpiceJet defers June quarter results to January 30, 2027; appoints new statutory auditor",
+        "source_url": "https://www.cnbctv18.com/market/stocks/spicejet-defers-june-quarter-results-to-january-30-2027-appoints-new-statutory-auditor-20063781.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T18:17:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T18:31:14Z",
+        "updated_at": "2026-12-31T18:31:14Z",
+        "decay_at": "2027-01-02T06:17:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-02T06:17:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3f51490c72db",
         "idea_version": "IDEAV-b79eeb1e9126c257",
@@ -380030,86 +380106,12 @@
         "archived_at": "2026-12-17T00:50:28Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ad236d57300e",
-        "idea_version": "IDEAV-8cce3389cf07a99a",
-        "idea_version_started_at": "2026-12-14T00:07:56Z",
-        "ticker": "02431",
-        "company": "MINIEYE Technology",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The immediate dilution and supply overhang from placing new H shares under a general mandate directly pressures near-term equity per-share metrics.",
-        "why_now": "Primary regulatory filing posted on HKEX on December 13, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b9716a19274e"
-        ],
-        "primary_source_event_id": "EVT-b9716a19274e",
-        "source_headlines": [
-          "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE"
-        ],
-        "source_headline": "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400001.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 89,
-        "newest_source_at": "2026-12-13T22:03:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T00:07:56Z",
-        "updated_at": "2026-12-14T00:07:56Z",
-        "decay_at": "2026-12-15T10:03:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T01:20:02Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3896,
-    "live_count": 69,
+    "live_count": 68,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -380128,9 +380130,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 821,
-    "news_picked_today": 312,
-    "news_dropped_today": 509
+    "news_seen_today": 909,
+    "news_picked_today": 344,
+    "news_dropped_today": 565
   },
   "book_momentum": {
     "live_count": 8,
