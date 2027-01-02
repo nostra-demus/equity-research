@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T01:41:15Z",
+  "generated_at": "2027-01-02T01:45:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-075",
+      "headline": "Cupid says FY27 revenue could exceed ₹880 crore guidance, PAT to beat ₹275 crore target",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/cupid-says-fy27-revenue-could-exceed-880-crore-guidance-pat-to-beat-275-crore-target-11798851944549.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T01:37:43Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Cupid raised its FY27 revenue guidance to exceed ₹880 crore and PAT to beat ₹275 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cupid raised its FY27 revenue guidance to exceed ₹880 crore and PAT to beat ₹275 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-067",
       "headline": "Adani bets ₹2.5 lakh cr on nuclear energy, commits $100 bn to AI data centres in 5-pronged expansion: Details here",
@@ -365,6 +414,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-077",
+      "headline": "Energy Vault Sees 2027 Revenue of $600M-$700M",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/energy-vault-sees-2027-revenue-600m-700m",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T01:13:23Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Energy Vault provided a quantified revenue guidance range of $600M-$700M for 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Energy Vault provided a quantified revenue guidance range of $600M-$700M for 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Energy Vault",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-060",
       "headline": "HighPeak's Refinancing Would Cut Debt to $650M",
       "headline_en": null,
@@ -458,55 +556,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-057",
-      "headline": "Energy Vault Sees 2027 Revenue of $600M-$700M",
-      "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/energy-vault-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:53:23Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Company provided specific long-term revenue guidance of $600M-$700M for 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Company provided specific long-term revenue guidance of $600M-$700M for 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Energy Vault",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1076,6 +1125,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-076",
+      "headline": "SK hynix CEO warns against complacency as AI memory race heats up",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10986186",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T01:39:24Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The CEO's comments are routine industry commentary regarding the competitive AI memory landscape.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "The CEO's comments are routine industry commentary regarding the competitive AI memory landscape.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-066",
       "headline": "Lithium Argentina Holds Costs Under $6,000 a Tonne",
       "headline_en": null,
@@ -1294,6 +1392,49 @@
       },
       "event_types": [
         "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-078",
+      "headline": "U.S. drops \"Mother of All Bombs\" on Iran, official says",
+      "headline_en": null,
+      "url": "https://www.axios.com/2027/01/02/us-iran-strikes-moab-c130",
+      "source_name": "Axios",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T01:38:19Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "A military strike on Iran represents a major geopolitical escalation with significant global market impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "A military strike on Iran represents a major geopolitical escalation with significant global market impact.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 95,
+      "rank_factors": {
+        "materiality": 95,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -1671,141 +1812,6 @@
         "event": 0,
         "size": 0,
         "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-029",
-      "headline": "Viant Links Its Ad Platform to ChatGPT and Claude",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/viant-links-its-ad-platform-chatgpt-and-claude",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:01:34Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Viant is integrating its advertising platform with AI models ChatGPT and Claude, potentially enhancing product capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 55,
-      "triage_reason": "Viant is integrating its advertising platform with AI models ChatGPT and Claude, potentially enhancing product capabilities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Viant",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-072",
-      "headline": "Middle East conflict: Iran war resumes as US and Israel launch new strikes",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/news/mena/2027/01/02/live-iran-war-resumes-us-israel-launch-strikes/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:31:40Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "The resumption of war between Iran and the US/Israel is a major geopolitical event likely to cause significant market volatility and supply chain disruption.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "The resumption of war between Iran and the US/Israel is a major geopolitical event likely to cause significant market volatility and supply chain disruption.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-070",
-      "headline": "US-Israel launch strikes targeting Mojtaba Khamenei, key Iranian sites; Islamic Republic vows retaliation",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/usisrael-launch-strikes-targeting-mojtaba-khamenei-key-iranian-sites-islamic-republic-vows-retaliation-11798852602468.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:25:25Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Direct military strikes by the US and Israel against Iranian leadership and sites signal a major escalation of regional conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "Direct military strikes by the US and Israel against Iranian leadership and sites signal a major escalation of regional conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
@@ -380217,9 +380223,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 199,
-    "news_picked_today": 81,
-    "news_dropped_today": 118
+    "news_seen_today": 211,
+    "news_picked_today": 85,
+    "news_dropped_today": 126
   },
   "book_momentum": {
     "live_count": 8,
