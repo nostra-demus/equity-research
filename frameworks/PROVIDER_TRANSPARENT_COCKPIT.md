@@ -1,16 +1,17 @@
 # Provider-Transparent Cockpit Contract
 
-Contract version: `provider-transparent-ux/2`
+Contract version: `provider-transparent-ux/3`
 
 This is the permanent product contract for every tracked cockpit run. Claude and Codex are execution
-adapters behind one research product. Selecting a provider changes the execution profile; it does not
-select a different workflow.
+adapters behind one research product. Which provider runs changes the execution profile; it does not
+select a different workflow. The app chooses the provider and the model itself (see **Automatic selection**);
+no screen asks a person to pick one.
 
 ## One state machine
 
 Every provider follows the same user-visible sequence:
 
-1. Select the work and provider.
+1. Select the work. The app selects the provider and the model by the one rule under **Automatic selection**.
 2. Freeze the subject, swarm, provider, model, reasoning level, catalogue generation, and profile key.
 3. Price/preflight that exact selection.
 4. Show the same confirmation for the same run kind. Every true full run requires the user to type the
@@ -19,7 +20,7 @@ Every provider follows the same user-visible sequence:
 6. On admission, open Activity immediately and show provider/profile on the run.
 7. Stream the same normalized lifecycle: setup, agent progress, synthesis, publication, and terminal state.
 8. Offer the same cancellation, interruption, and resume controls. A provider change on manual resume is
-   explicit and recorded as mixed-provider provenance.
+   shown before the person confirms and recorded as mixed-provider provenance.
 9. Validate and expose the same required artifacts. Filesystem artifacts, not provider prose, are completion
    truth.
 
@@ -71,17 +72,46 @@ Model choice is part of the same provider-transparent contract, not a second lau
   with the same proof a launch needs. An update that breaks a working CLI is put back.
 - **Every place that shows a model names the exact version** ("Opus 5.6", "GPT-6.2 Sol"): the popup before a
   run, and the live panel and Activity after it, from what the CLI reported it started.
-- The user can choose the provider and model profile at every tracked launch boundary. A profile change in
-  a confirmation invalidates the old estimate and typed acknowledgement, then prices the exact new profile.
+- **Automatic selection (owner decision, 2027-01-02).** Nobody picks the provider or the model, on any
+  screen, on the desktop or on the phone. There is no provider switch, no model list, and no saved preference;
+  a choice an older version of the app left in the browser is never read. One rule, in one place
+  (`ui/web/src/lib/provider.ts`, `pickRunProvider`), decides for every way of starting a run:
+  1. The order is Claude, then Codex. Claude is first because every research prompt was written and measured
+     on it.
+  2. A new run uses the first provider in that order that can run and whose plan has room. A plan counts as
+     used up only when the provider itself has said so; a plan that could not be read is not a used-up plan.
+  3. If every provider that can run has a used-up plan, the first one that can run is used, and its plan
+     warning shows. If none can run, nothing starts, and the page says so once, with each provider's own
+     reason under Details and a **Check again** action that asks all of them.
+  4. Each provider runs its default profile, which is its newest model (see the next rule). No other profile
+     can be picked for a new run.
+  5. The choice does not jump about. A provider that has not answered its first check is waited for, so a page
+     opened right after a restart does not start on the second provider and move back. A provider that said
+     no is returned to only when it is known to run again, never merely because it is being asked again.
+  6. Anything a person is reading is kept steady. An open confirmation, resume popup or completion plan moves
+     to another provider only when its own provider can no longer run it (it said no, or its plan is used
+     up), and only to a provider that has not itself said no. The move invalidates the old estimate and the typed acknowledgement, prices the exact new selection,
+     and Launch stays closed until that price is in. A move that cannot be priced leaves the popup as it was,
+     closed to starting, and is tried once, not on every check. When the first provider comes back, new runs
+     return to it; a popup that can still run is left alone.
+  7. **The move is never silent.** Every popup names the provider and the exact model that will run before the
+     person confirms. A button that starts a run without a popup carries the same line beside it. If the run
+     has to move to another provider on the very click that would have started it, that click starts nothing:
+     the page names the new provider, a plan on screen is read again for it, and the next click starts it.
+     Nothing is ever spent on a provider the person was not shown.
 - The provider, parent model, reasoning level, nested specialist profile, and profile
   key are frozen together. They propagate unchanged through chained work, Activity, SSE, interruption,
   automatic continuation, resume metadata, artifacts, and execution provenance.
-- Automatic continuation and ordinary resume use the exact frozen profile. A manual change is an explicit
-  mixed-profile continuation and requires the same warning and provenance treatment as a provider change.
-- Every manual Resume action opens the same provider/model chooser before any request is submitted. It may
-  continue with the original profile or any other currently verified reviewed profile; completed work is
-  retained, only unfinished work runs, and the resulting lineage is labelled exact, mixed-profile, or
-  mixed-provider. A global provider preference or a native yes/no browser prompt may never force the choice.
+- Automatic continuation and ordinary resume use the exact frozen profile. A continuation on any other
+  profile is a mixed-profile continuation and requires the same warning and provenance treatment as a
+  provider change.
+- Every manual Resume action opens the same popup before any request is submitted, and the app fills it in:
+  a saved run is finished by the provider that started it whenever that provider can run, on the same model
+  while the server still offers it and on the newest model of the same kind when it does not. Only when that
+  provider cannot run (or its plan is used up) does the next provider in the order finish it, on its newest
+  model. Completed work is retained, only unfinished work runs, and the resulting lineage is labelled exact,
+  mixed-profile, or mixed-provider; anything other than exact is stated in the popup before the person
+  confirms. A native yes/no browser prompt may never stand in for that popup.
 - **A publication the supervisor refused for a reason no retry can change is never continued automatically.**
   Today that is the data catalogue's FAIL verdict on the proposed tree (it judges the whole index, so one
   uncatalogued path refuses every run until it is fixed). The refusal is signalled by a typed error (raised
@@ -143,7 +173,9 @@ Model choice is part of the same provider-transparent contract, not a second lau
     percentage says that. Nothing there may block a launch.
 - A profile name is a runtime promise. Every unpinned nested agent must use the selected specialist tier;
   canonical role pins may only make the tier stricter. Unsupported, stale, mismatched, or unavailable profiles
-  fail before admission. There is no silent substitution.
+  fail before admission. There is no silent substitution: the server never runs a profile or a provider other
+  than the frozen one it was sent, and the browser's automatic selection always shows what it selected before
+  anything is confirmed or spent.
 - Provider and model choice may change execution quality, speed, and quota use. It must not change launch
   controls, workflow topology, completion truth, publication, Activity, cancellation, resume, or artifacts.
 
@@ -166,7 +198,8 @@ For every admitted tracked launch:
 - A setup/admission failure is visible and actionable. No failure may leave a hidden run, permanent spinner,
   stale reservation, or ambiguous instruction to retry.
 - Quota failure preserves completed artifacts and the frozen provider. Automatic continuation uses that
-  provider; a human can explicitly choose a mixed-provider continuation.
+  provider. A manual Continue moves to the other provider only by the automatic-selection rule, and the popup
+  states the mixed-provider continuation before the person confirms it.
 - Background scanners cannot make provider availability depend on unrelated work. A pending reviewed deploy
   closes new background admission and makes an already-running abortable news cycle yield at its next safe
   boundary; the deployer never waits for the normal multi-minute scanner timeout.
@@ -175,11 +208,23 @@ For every admitted tracked launch:
 - A provider check that is cut off (it ran out of time or was killed) is not an answer, whichever step it was. It
   is made once more, and is then **unknown**, never **unavailable**, "not installed", or "not signed in". A CLI
   option list that could not be read is neither guessed nor remembered. Launch stays closed until a proof succeeds.
-- A Run click on a provider that is not ready checks that provider again, once, before refusing. It continues
-  only if the proof succeeds and the selection has not changed. One failed check never disables Run until a
-  page reload or an engine restart, and two clicks during a check never start two runs. So a provider problem is
-  shown next to a Run control but does not disable it; only the final confirmation dialogs stay strict. An open
-  page also keeps asking about a refused provider by itself.
+- A Run click while the selected provider is not ready asks again, once each, before refusing: the selected
+  provider first, then the next one in the order. It continues only if a proof succeeds, the run did not have
+  to move to another provider on that click, and what was clicked on has not changed. One failed check never
+  disables Run until a page reload or an engine restart, and two clicks during a check never start two runs.
+  So a provider problem is shown next to a Run control but does not disable it; only the final confirmation
+  dialogs stay strict. An open page also keeps asking about a refused provider by itself, and moves new runs
+  to whichever provider answers that it can run.
+- **A run that fails keeps its reason, in every swarm.** Whatever path ends a run, the reason is saved with it
+  in the activity log, and the Runs list shows it on the row in a few fixed plain words read from the reason
+  code alone (`runFailureWords`); the computer's own words stay in the tooltip. A run may not end as a bare
+  "error".
+- **The provider launch boundary names no swarm.** The spawn gate records which run folder a provider process
+  belongs to; it accepts any canonical repo-relative folder that `launch()` has already resolved for its swarm,
+  and rejects only an absolute path, a backslash, or an empty, `.` or `..` segment. A check that spelled out
+  the research swarm's folder pattern there stopped every commodity and screener run before its provider
+  started (2026-08-30 to 2027-01-02). `ui/server/test/swarm-run-start.test.ts` starts a real run in every
+  discovered swarm with a stand-in provider, so a future swarm is covered without an edit.
 - A request that checks a provider or starts a run may take longer than the public gate's 15-second limit, so it
   accepts an event stream, which the gate does not time out. The page keeps a longer limit of its own, so a stalled
   connection cannot hold Run shut. A lost answer is reported as unknown, with Activity as

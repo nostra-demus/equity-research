@@ -1,5 +1,5 @@
 import type { EstimateBasis, LaunchPreflight, Usage } from './types'
-import { providerLabel, providerUsagePercentText, type ProvidersRead, type RunProvider } from './provider'
+import { providerLabel, providerSaidNo, providerUsagePercentText, RUN_PROVIDER_ORDER, type ProvidersRead, type RunProvider } from './provider'
 
 // The words and numbers of every run popup, kept apart from the components so they can be tested. A person
 // reads this right before spending money: a missing number is said to be missing, never filled in.
@@ -112,33 +112,33 @@ export interface RunNotice {
   /** The computer's own words, for whoever looks after it. */
   detail?: string
   again?: boolean
-  other?: boolean
 }
 
-/** Why Launch is still closed, and the way forward. Null when the provider is ready. */
+/** Why a run cannot start yet, and the way forward. Null when it can.
+ * The app has already moved to another provider if one can run, so a refusal shown here means that none can:
+ * the text says so, and the details carry each provider's own reason. */
 export function providerNotice(provider: RunProvider, providers: ProvidersRead, slow = false): RunNotice | null {
   const name = providerLabel(provider)
   const status = providers[provider]
   if (providers.catalogState === 'fallback') return { tone: 'wait', text: 'The app is finishing an update. Try again in a minute.' }
   if (status.checking || (providers.catalogState === 'valid' && !status.checked)) {
-    return slow
-      ? { tone: 'wait', text: `Still checking that ${name} can run. This is taking longer than usual.`, other: true }
-      : { tone: 'wait', text: `Checking that ${name} can run. You can choose a model while you wait.` }
+    return { tone: 'wait', text: slow ? `Still checking that ${name} can run. This is taking longer than usual.` : `Checking that ${name} can run.` }
   }
   if (providers.catalogState !== 'valid') return { tone: 'bad', text: 'The list of models could not be read just now.', again: true }
-  if (!status.enabled) return { tone: 'bad', text: `${name} is switched off on the computer that runs this app.`, other: true }
-  if (status.status === 'unknown') return { tone: 'bad', text: `Couldn’t check ${name} just now.`, detail: status.reason, again: true, other: true }
-  if (status.available) return null
+  if (status.enabled && status.available && status.status !== 'unknown') return null
+  // Only a provider that is switched on and has answered "no" is named beside this one.
+  const alsoOut = RUN_PROVIDER_ORDER.filter((other) => other !== provider && providers[other].enabled && providerSaidNo(providers[other]))
+  const either = alsoOut.map((other) => ` ${providerLabel(other)} can’t run either.`).join('')
+  const detail = [provider, ...alsoOut]
+    .map((each) => [each, providers[each].reason?.trim()] as const)
+    .filter(([, reason]) => reason)
+    .map(([each, reason]) => (alsoOut.length ? `${providerLabel(each)}: ${reason}` : reason))
+    .join(' ') || undefined
+  if (!status.enabled) return { tone: 'bad', text: `${name} is switched off on the computer that runs this app.${either}`, detail: alsoOut.length ? detail : undefined, again: alsoOut.length > 0 }
+  if (status.status === 'unknown') return { tone: 'bad', text: `Couldn’t check ${name} just now.${either}`, detail, again: true }
   // The server names the exact command that signs in, or passes on the CLI's own "Not logged in".
   if (/`(codex login|claude auth login)`|not logged in/i.test(status.reason ?? '')) {
-    return { tone: 'bad', text: `${name} is signed out. It has to be signed in again on the computer that runs this app.`, detail: status.reason, again: true, other: true }
+    return { tone: 'bad', text: `${name} is signed out. It has to be signed in again on the computer that runs this app.${either}`, detail, again: true }
   }
-  return { tone: 'bad', text: `${name} can’t run right now.`, detail: status.reason, again: true, other: true }
-}
-
-export function providerStateText(provider: RunProvider, providers: ProvidersRead): { text: string; tone: 'good' | 'wait' | 'bad' } {
-  const notice = providerNotice(provider, providers)
-  if (!notice) return { text: 'Ready', tone: 'good' }
-  if (notice.tone === 'wait') return { text: 'Checking…', tone: 'wait' }
-  return { text: providers[provider].enabled ? 'Not ready' : 'Switched off', tone: 'bad' }
+  return { tone: 'bad', text: `${name} can’t run right now.${either}`, detail, again: true }
 }

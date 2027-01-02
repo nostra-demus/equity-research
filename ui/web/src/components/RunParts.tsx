@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { fmtAgo } from '../lib/format'
-import { previewProviderLaunch, providerLabel, selectedProviderProfile, type RunProvider } from '../lib/provider'
-import { costTile, planRows, priceLine, planWarning, providerNotice, providerStateText, timeTile, type EstimateTile } from '../lib/runPopup'
+import { previewProviderLaunch, providerLabel, RUN_PROVIDER_ORDER, selectedProviderProfile, type RunProvider } from '../lib/provider'
+import { costTile, planRows, priceLine, planWarning, providerNotice, timeTile, type EstimateTile } from '../lib/runPopup'
 import { api } from '../lib/api'
 import type { LaunchPreflight, Usage } from '../lib/types'
 
@@ -10,21 +10,18 @@ import type { LaunchPreflight, Usage } from '../lib/types'
 // One set for new runs, re-runs, modules and continued runs, on the desktop and on the phone, so no way of
 // starting a run says less. Styled by styles/run-parts.css, which both load.
 
-const PROVIDERS: RunProvider[] = ['claude', 'codex']
 const SLOW_CHECK_MS = 45_000
 
-/** Who runs it. Both choices and their models show at once; the check that they can run goes on beside them. */
-export function RunChoice({ provider, profileKey, disabled = false, onProvider, onProfile }: {
+/** What runs it. Nobody chooses: the app takes the first provider that can run and its newest model
+ * (lib/provider.ts, pickRunProvider). This says what that is, and speaks up only when a run cannot start. */
+export function RunWith({ provider, profileKey, disabled = false }: {
   provider: RunProvider
   profileKey?: string
   disabled?: boolean
-  onProvider: (provider: RunProvider) => void
-  onProfile: (profileKey: string) => void
 }) {
   const providers = useStore((s) => s.providers)
   const readyProvider = useStore((s) => s.readyProvider)
   const [slow, setSlow] = useState(false)
-  const status = providers[provider]
   const waiting = providerNotice(provider, providers)?.tone === 'wait'
   useEffect(() => {
     setSlow(false)
@@ -33,56 +30,21 @@ export function RunChoice({ provider, profileKey, disabled = false, onProvider, 
     return () => clearTimeout(timer)
   }, [provider, waiting])
   const notice = providerNotice(provider, providers, slow)
-  const other = PROVIDERS.find((choice) => choice !== provider)!
-  const selected = selectedProviderProfile(status, profileKey)
+  const model = selectedProviderProfile(providers[provider], profileKey)?.label
   return (
-    <div className="runchoice">
-      <div className="runchoice__who" role="radiogroup" aria-label="Run with">
-        {PROVIDERS.map((choice) => {
-          const state = providerStateText(choice, providers)
-          return (
-            <button
-              key={choice}
-              type="button"
-              role="radio"
-              aria-checked={provider === choice}
-              aria-label={providerLabel(choice)}
-              className="runchoice__provider"
-              disabled={disabled}
-              onClick={() => onProvider(choice)}
-            >
-              <b>{providerLabel(choice)}</b>
-              <small className={`runchoice__state runchoice__state--${state.tone}`}>{state.text}</small>
-            </button>
-          )
-        })}
+    <div className="runwith">
+      <div className="runwith__line">
+        <span className="runpop__k">Runs on</span>
+        <b>{providerLabel(provider)}</b>
+        {model && <span>{model}</span>}
       </div>
-      {status.profiles && (
-        <div className="runchoice__models" role="radiogroup" aria-label="Model">
-          {status.profiles.map((profile) => (
-            <button
-              key={profile.key}
-              type="button"
-              role="radio"
-              aria-checked={selected?.key === profile.key}
-              aria-label={profile.label}
-              className="runchoice__model"
-              disabled={disabled}
-              onClick={() => onProfile(profile.key)}
-            >
-              <span className="runchoice__mark" aria-hidden />
-              <span><b>{profile.label}</b><small>{profile.description}</small></span>
-            </button>
-          ))}
-        </div>
-      )}
       {notice && (
         <div className={`runnotice runnotice--${notice.tone}`} role="status">
           <span>{notice.text}</span>
-          {(notice.again || notice.other) && !disabled && (
+          {notice.again && !disabled && (
             <span className="runnotice__do">
-              {notice.again && <button type="button" onClick={() => readyProvider(provider, true)}>Check again</button>}
-              {notice.other && <button type="button" onClick={() => onProvider(other)}>Use {providerLabel(other)}</button>}
+              {/* Every provider is asked again: the run goes to whichever answers that it can run. */}
+              <button type="button" onClick={() => RUN_PROVIDER_ORDER.forEach((each) => readyProvider(each, true))}>Check again</button>
             </span>
           )}
           {notice.detail && <details><summary>Details</summary>{notice.detail}</details>}
@@ -117,7 +79,7 @@ export function RunEstimate({ provider, preflight, pricing = false }: { provider
   )
 }
 
-/** What past runs of this kind cost and took on the model that is selected now, in a few words. */
+/** What past runs of this kind cost and took on the model that runs now, in a few words. */
 export function useRunPrice(kind: 'signal' | 'sweep', wanted = true): string {
   const provider = useStore((s) => s.runProvider)
   const profileKey = useStore((s) => s.runProfileKeys[provider])

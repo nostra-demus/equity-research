@@ -22,7 +22,7 @@ const previousStorage = (globalThis as any).localStorage
 }
 
 const { api } = await import('./api')
-const { emptyProviders, providerCatalogFallback, RUN_PROVIDER_STORAGE_KEY } = await import('./provider')
+const { emptyProviders, providerCatalogFallback } = await import('./provider')
 const { CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE } = await import('./testProfiles')
 const { providerCatalogNeedsRediscovery, useStore } = await import('./store')
 
@@ -37,7 +37,11 @@ const originalRefreshActiveRuns = useStore.getState().refreshActiveRuns
 const originalScRefreshBoard = useStore.getState().scRefreshBoard
 
 try {
-  values.set(RUN_PROVIDER_STORAGE_KEY, 'codex')
+  // A choice left in the browser by an older version of the app is never read.
+  values.set('nsw.runProvider', 'codex')
+  values.set('nsw.runProfile.claude', 'claude:sonnet:default')
+  assert.equal(useStore.getState().runProvider, 'claude')
+  assert.equal(useStore.getState().runProfileKeys.claude, 'claude:opus:default')
   let estimateCalls = 0
   api.estimate = async () => { estimateCalls++; throw new Error('must not estimate') }
   useStore.setState({
@@ -52,12 +56,11 @@ try {
     launchPending: null,
   })
   await useStore.getState().requestFull()
-  assert.equal(estimateCalls, 0, 'persisted Codex cannot race a launch ahead of provider discovery')
+  assert.equal(estimateCalls, 0, 'Codex cannot race a launch ahead of provider discovery')
 
   api.providers = async () => providerCatalogFallback('old server')
   await useStore.getState().refreshProviders()
-  assert.equal(useStore.getState().runProvider, 'claude', 'old-server fallback resets the live choice')
-  assert.equal(values.get(RUN_PROVIDER_STORAGE_KEY), 'claude', 'old-server fallback resets persisted Codex')
+  assert.equal(useStore.getState().runProvider, 'claude', 'an old server runs Claude only')
   assert.equal(useStore.getState().providers.codex.available, false)
 
   const bothAvailable = {
@@ -99,15 +102,13 @@ try {
   await useStore.getState().cancelSignalRun('SIG-1')
   assert.equal(cancelCalls, 1, 'a reviewed deployment keeps cancellation available while new admission is closed')
 
-  values.set(RUN_PROVIDER_STORAGE_KEY, 'codex')
   useStore.setState({ runProvider: 'codex', providers: bothAvailable })
   api.providers = async () => { throw Object.assign(new Error('gateway'), { status: 503 }) }
   await useStore.getState().refreshProviders()
   assert.equal(useStore.getState().providers.catalogState, 'unknown', 'a transient catalogue failure is not legacy fallback')
   assert.equal(useStore.getState().providers.claude.available, false, 'transient catalogue failure blocks Claude too')
   assert.equal(useStore.getState().providers.codex.available, false)
-  assert.equal(useStore.getState().runProvider, 'codex', 'uncertain current server does not silently relabel the choice')
-  assert.equal(values.get(RUN_PROVIDER_STORAGE_KEY), 'codex')
+  assert.equal(useStore.getState().runProvider, 'codex', 'a list that could not be read says nothing about who can run')
 
   useStore.setState({ runProvider: 'codex', providers: bothAvailable })
   api.providerCheck = async () => { throw new Error('transient') }
@@ -118,7 +119,7 @@ try {
   assert.equal(afterTargetedFailure.providers.codex.status, 'unknown', 'a check that got no answer is not a verdict')
   assert.equal(providerCatalogNeedsRediscovery(afterTargetedFailure.providers), true, 'so the cockpit keeps asking')
   assert.equal(afterTargetedFailure.providers.claude.available, true, 'targeted failure leaves Claude untouched')
-  assert.equal(afterTargetedFailure.runProvider, 'codex', 'targeted failure blocks rather than silently switching provider')
+  assert.equal(afterTargetedFailure.runProvider, 'claude', 'new runs go to the provider that can run, by themselves')
 
   const codexRefused = {
     ...bothAvailable,
@@ -128,40 +129,58 @@ try {
     'a refused provider is asked about again, so Run buttons do not stay grey until a reload')
   assert.equal(providerCatalogNeedsRediscovery({ ...codexRefused, codex: { ...codexRefused.codex, enabled: false } }), false,
     'a provider that is switched off on this server is not polled')
-  useStore.setState({ providers: codexRefused })
-  useStore.getState().setRunProvider('claude')
-  assert.equal(useStore.getState().runProvider, 'claude')
-  useStore.setState({ providers: { ...codexRefused, codex: { ...codexRefused.codex, enabled: false } } })
-  useStore.getState().setRunProvider('codex')
-  assert.equal(useStore.getState().runProvider, 'claude', 'a provider that is switched off cannot be selected')
-  useStore.setState({ providers: codexRefused })
-  useStore.getState().setRunProvider('codex')
-  assert.equal(useStore.getState().runProvider, 'codex', 'one that cannot run right now can, so its reason can be read and checked again')
-
-  // --- a Run click opens the popup at once; the provider is checked behind it ---
+  // --- the app picks the provider; nobody does ---
   const option = (executionProfile: any) => ({
     key: executionProfile.key, label: executionProfile.parentModel, description: 'For the test',
     model: executionProfile.parentModel, reasoningLevel: executionProfile.parentReasoning, executionProfile,
   })
+  const claudeReady = { ...bothAvailable.claude, defaultProfileKey: 'claude:opus:default', profiles: [option(bothAvailable.claude.profile)] }
   const codexReady = {
     ...bothAvailable.codex,
     defaultProfileKey: CODEX_EXECUTION_PROFILE.key,
     profiles: [CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE].map(option),
   }
-  codexRefused.claude = { ...codexRefused.claude, defaultProfileKey: 'claude:opus:default', profiles: [option(bothAvailable.claude.profile)] } as any
-  codexRefused.codex = { ...codexReady, available: false, status: 'unavailable', reason: 'ChatGPT login required.' } as any
-  const bothReady = { ...codexRefused, codex: codexReady }
-  const codexUnchecked = { ...codexRefused, codex: { ...codexReady, available: false, status: 'unknown' } }
+  const claudeOut = { ...claudeReady, available: false, status: 'unavailable', reason: 'Not logged in' }
+  const codexOut = { ...codexReady, available: false, status: 'unavailable', reason: 'ChatGPT login required.' }
+  const bothReady = { claude: claudeReady, codex: codexReady, catalogState: 'valid' as const }
+  // Codex is the app's choice here because Claude is switched off on this server.
+  const onlyCodex = { ...bothReady, claude: { ...claudeOut, enabled: false, reason: undefined } }
+  const quiet = { launchConfirm: null, resumeConfirm: null, thesisPlanOpen: false, launchPending: null, toast: null }
+  const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve() }
+  api.providerUsage = async () => null
+  const follow = async (catalog: any, from: 'claude' | 'codex') => {
+    useStore.setState({ ...quiet, runProvider: from, providers: emptyProviders() })
+    api.providers = async () => catalog
+    await useStore.getState().refreshProviders()
+    return useStore.getState().runProvider
+  }
+  assert.equal(await follow(bothReady, 'codex'), 'claude', 'both can run: Claude')
+  assert.equal(await follow({ ...bothReady, claude: claudeOut }, 'claude'), 'codex', 'Claude cannot run: new runs move to Codex')
+  assert.equal(await follow({ ...bothReady, codex: codexOut }, 'codex'), 'claude')
+  assert.equal(await follow({ ...bothReady, claude: claudeOut, codex: codexOut }, 'codex'), 'claude', 'neither can: Claude, whose reason is shown')
+  assert.equal(await follow({ ...onlyCodex, codex: codexOut }, 'claude'), 'codex', 'a provider that is switched off is never the one shown')
+  assert.equal(useStore.getState().runProfileKeys.codex, CODEX_EXECUTION_PROFILE.key, 'each provider runs the server default, its newest model')
+
+  // A plan that is used up hands new runs over, and takes them back when it opens again.
+  useStore.setState({ ...quiet, runProvider: 'claude', providers: bothReady, credit: null })
+  api.providerUsage = async () => ({ ok: false, checked: true })
+  await useStore.getState().readPlanUsage('claude')
+  assert.equal(useStore.getState().runProvider, 'codex', 'Claude plan used up: Codex')
+  api.providerUsage = async () => ({ ok: true, checked: true, utilization: 0.1 })
+  await useStore.getState().readPlanUsage('claude')
+  assert.equal(useStore.getState().runProvider, 'claude', 'limit open again: back to Claude')
+  api.providerUsage = async () => null
+
+  // --- a Run click opens the popup at once; the provider is checked behind it ---
+  const codexUnchecked = { ...onlyCodex, codex: { ...codexReady, available: false, status: 'unknown' } }
   const clickRun = (state: Record<string, unknown> = {}) => useStore.setState({
-    staticMode: false, health: 'online', runProvider: 'codex',
+    ...quiet, staticMode: false, health: 'online', runProvider: 'codex',
     runProfileKeys: { claude: 'claude:opus:default', codex: CODEX_EXECUTION_PROFILE.key },
     selectedTicker: 'SUGAR', activeSwarm: 'commodity', selectToken: 7, activeRuns: {},
-    providers: codexRefused, launchPending: null, launchConfirm: null, toast: null, ...state,
+    providers: onlyCodex, ...state,
   })
   let checks = 0
   let launches = 0
-  const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve() }
-  api.providerUsage = async () => null
   api.launch = async () => { launches++; throw new Error('test stops here') }
   const quoted: string[] = []
   api.estimate = async (kind, ticker, selection) => {
@@ -174,6 +193,7 @@ try {
       requiresTypedConfirm: true, creditPreflight: { ok: true, checked: true },
     } as any
   }
+  const priced = api.estimate
   const popup = () => {
     const open = useStore.getState().launchConfirm
     assert.ok(open?.kind === 'full', 'the popup is open')
@@ -196,92 +216,160 @@ try {
   await useStore.getState().confirmFull()
   assert.equal(launches, 1, 'and it can start as soon as the check passes, without reopening the popup')
 
-  // A provider that says no still opens, so the reason can be read next to the way out.
+  // The popup's provider turns out not to run and the other one does: the popup moves by itself, with its
+  // own plan, and nobody is asked to choose.
   checks = 0
   launches = 0
-  api.providerCheck = async () => { checks++; return codexRefused.codex }
-  clickRun()
+  api.providerCheck = async (provider) => { checks++; return (provider === 'claude' ? claudeOut : codexReady) as any }
+  clickRun({ runProvider: 'claude', providers: { ...bothReady, claude: { ...claudeReady, available: false, status: 'unknown' } } })
   await useStore.getState().requestFull()
   await settle()
-  assert.equal(checks, 1, 'a provider that still refuses is asked once, not in a loop')
-  assert.equal(useStore.getState().providers.codex.reason, 'ChatGPT login required.')
-  await useStore.getState().confirmFull()
-  assert.equal(launches, 0)
-  await useStore.getState().changeLaunchProvider('claude')
-  assert.equal(popup().selection.model, 'opus', 'switching provider keeps the popup open')
-  assert.equal(popup().preflight.provider, 'claude', 'with its own plan')
+  assert.equal(checks, 1, 'only the provider in doubt is asked')
+  assert.equal(useStore.getState().runProvider, 'codex')
+  assert.equal(popup().selection.provider, 'codex', 'the open popup moves to the provider that can run')
+  assert.equal(popup().preflight.provider, 'codex', 'with its own plan')
+  assert.equal(useStore.getState().toast, null, 'and says nothing about it: the popup shows what runs')
   await useStore.getState().confirmFull()
   assert.equal(launches, 1)
 
-  // While a new choice is being priced, the old plan cannot be launched under it.
+  // Neither can run: the popup stays, closed, with the first provider's reason. It is asked once, not in a loop.
+  checks = 0
   launches = 0
-  api.providerCheck = async () => codexReady
-  clickRun({ providers: bothReady })
+  api.providerCheck = async (provider) => { checks++; return (provider === 'claude' ? claudeOut : codexOut) as any }
+  clickRun({ runProvider: 'claude', providers: { ...bothReady, claude: { ...claudeReady, available: false, status: 'unknown' }, codex: codexOut } })
   await useStore.getState().requestFull()
-  const priced = api.estimate
+  await settle()
+  assert.equal(checks, 1)
+  assert.equal(popup().selection.provider, 'claude')
+  assert.equal(useStore.getState().providers.claude.reason, 'Not logged in')
+  await useStore.getState().confirmFull()
+  assert.equal(launches, 0)
+
+  // The popup is on the second provider because the first said no. When the second stops running too, the
+  // popup is not moved back to a provider that cannot run either: it stays, closed, and is not priced again.
+  launches = 0
+  api.providerCheck = async (provider) => (provider === 'claude' ? claudeOut : codexOut) as any
+  clickRun({ runProvider: 'codex', providers: { ...bothReady, claude: claudeOut } })
+  await useStore.getState().requestFull()
+  await settle()
+  assert.equal(popup().selection.provider, 'codex')
+  const readBefore = popup().preflight
+  await useStore.getState().refreshProviders('codex')
+  await settle()
+  assert.equal(popup().selection.provider, 'codex', 'nothing better to move to')
+  assert.equal(popup().preflight, readBefore, 'and no new plan was read for a provider that cannot run')
+  await useStore.getState().confirmFull()
+  assert.equal(launches, 0)
+
+  // While the move is being priced, the old plan cannot be launched under the new provider.
+  launches = 0
+  api.providerCheck = async (provider) => (provider === 'claude' ? claudeOut : codexReady) as any
+  clickRun({ runProvider: 'claude', providers: bothReady })
+  await useStore.getState().requestFull()
+  assert.equal(popup().selection.provider, 'claude')
   let answerPrice!: () => void
   api.estimate = (...args) => new Promise((resolve) => { answerPrice = () => resolve(priced(...args)) })
-  const switching = useStore.getState().changeLaunchProfile(CODEX_SOL_ONLY_EXECUTION_PROFILE.key)
+  await useStore.getState().refreshProviders('claude') // Claude stops running while the popup is open
   assert.equal(popup().pricing, true)
-  assert.equal(popup().selection.executionProfile?.specialistModel, 'gpt-6.2-sol', 'the choice moves at once')
+  assert.equal(popup().selection.provider, 'codex', 'the popup moves at once')
   await useStore.getState().confirmFull()
   assert.equal(launches, 0, 'Launch waits for the new plan')
   answerPrice()
-  await switching
-  assert.equal(!popup().pricing && popup().preflight.profileKey, CODEX_SOL_ONLY_EXECUTION_PROFILE.key)
-  api.estimate = async () => { throw new Error('offline') }
-  await useStore.getState().changeLaunchProvider('claude')
-  assert.equal(popup().selection.expectedProfileKey, CODEX_SOL_ONLY_EXECUTION_PROFILE.key, 'a switch that fails goes back to the choice that has a plan')
-  assert.match(useStore.getState().toast?.msg || '', /Couldn't switch/)
+  await settle()
+  assert.equal(!popup().pricing && popup().preflight.provider, 'codex')
+  await useStore.getState().confirmFull()
+  assert.equal(launches, 1)
+
+  // A move that cannot be priced leaves the popup as it was, closed, and is not tried again on every check.
+  launches = 0
+  api.estimate = priced
+  clickRun({ runProvider: 'claude', providers: bothReady })
+  await useStore.getState().requestFull()
+  api.estimate = async () => { estimateCalls++; throw new Error('offline') }
+  await useStore.getState().refreshProviders('claude')
+  await settle()
+  assert.equal(popup().selection.provider, 'claude', 'the popup keeps the plan it has')
+  assert.match(useStore.getState().toast?.msg || '', /Couldn't move this run to Codex/)
+  await useStore.getState().confirmFull()
+  assert.equal(launches, 0, 'and cannot start on a provider that does not run')
+  const tried = estimateCalls
+  await useStore.getState().refreshProviders('claude')
+  await settle()
+  assert.equal(estimateCalls, tried, 'one try, not one each time the providers are asked')
   api.estimate = priced
 
-  // A choice saved on an older model follows it to the new one, and so does an open popup when the list changes.
+  // A popup whose provider runs is left alone when the first choice comes back.
+  api.providerCheck = async (provider) => (provider === 'claude' ? claudeReady : codexReady) as any
+  clickRun({ runProvider: 'codex', providers: { ...bothReady, claude: claudeOut } })
+  await useStore.getState().requestFull()
+  await useStore.getState().refreshProviders('claude')
+  await settle()
+  assert.equal(useStore.getState().runProvider, 'claude', 'new runs go back to Claude')
+  assert.equal(popup().selection.provider, 'codex', 'the popup being read keeps its provider and its price')
+
+  // Whatever an earlier visit left behind, a run uses the newest default; an open popup follows a newer list.
   quoted.length = 0
   const older = (key: string) => key.replace(/6\.\d/g, '5.6')
   clickRun({ providers: emptyProviders(), runProfileKeys: { claude: 'claude:opus:default', codex: older(CODEX_SOL_ONLY_EXECUTION_PROFILE.key) } })
-  api.providers = async () => (bothReady)
+  api.providers = async () => (onlyCodex)
   await useStore.getState().requestFull()
-  assert.deepEqual(quoted, [CODEX_SOL_ONLY_EXECUTION_PROFILE.key], '"5.6 Sol only" becomes "6.2 Sol only", not another kind of choice')
+  assert.deepEqual(quoted, [CODEX_EXECUTION_PROFILE.key], 'an old saved model is not used')
   const newer = JSON.parse(JSON.stringify(codexReady).replaceAll('gpt-6.2-sol', 'gpt-7-sol'))
   api.providerCheck = async () => newer
   await useStore.getState().refreshProviders('codex')
   await settle()
   assert.equal(popup().selection.model, 'gpt-7-sol', 'an open popup follows the newest list')
-  assert.equal(popup().preflight.profileKey, 'codex|gpt-7-sol:max|gpt-7-sol:max', 'and is priced again for it')
-  api.providerCheck = async () => codexReady
+  assert.equal(popup().preflight.profileKey, 'codex|gpt-7-sol:max|gpt-6.1-terra:xhigh', 'and is priced again for it')
 
-  // The scoped re-run (Research) used to do nothing at all, silently, while its provider was not ready.
+  // A click that starts a run without a popup: the app asks again and goes ahead on whichever can run.
+  const scoped = { selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null }
   for (const click of [useStore.getState().runScopedRerun, useStore.getState().prepareScopedRerun]) {
     checks = 0
-    api.providerCheck = async () => { checks++; return codexRefused.codex }
-    clickRun({ selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null })
+    api.providerCheck = async (provider) => { checks++; return (provider === 'claude' ? claudeOut : codexOut) as any }
+    clickRun({ ...scoped, runProvider: 'claude', providers: { ...bothReady, claude: claudeOut, codex: codexOut } })
     await click()
-    assert.equal(checks, 1, 'a scoped re-run click checks the provider again')
-    assert.equal(useStore.getState().toast?.msg, 'ChatGPT login required. Choose another run provider.')
-    api.providerCheck = async () => { checks++; return codexReady }
-    clickRun({ selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null })
+    assert.equal(checks, 2, 'a click asks each provider again, once')
+    assert.equal(useStore.getState().toast?.msg, 'Neither Claude nor Codex can run right now, so nothing was started. Claude: Not logged in.')
+
+    checks = 0
+    api.providerCheck = async () => { checks++; return codexOut as any }
+    clickRun({ ...scoped, providers: { ...onlyCodex, codex: codexOut } })
     await click()
+    assert.equal(checks, 1, 'a provider that is switched off is not asked')
+    assert.equal(useStore.getState().toast?.msg, 'ChatGPT login required. Nothing was started.')
+
+    checks = 0
+    api.providerCheck = async (provider) => { checks++; return (provider === 'claude' ? claudeOut : codexReady) as any }
+    clickRun({ ...scoped, runProvider: 'claude', providers: { ...bothReady, claude: claudeOut } })
+    await click()
+    assert.equal(checks, 1)
+    assert.equal(useStore.getState().runProvider, 'codex', 'Claude cannot run, Codex can: the app moves by itself')
+    assert.equal(useStore.getState().toast?.msg, 'Claude can’t run right now, so this now uses Codex. Check it, then start it.',
+      'and nothing is started on a provider the person has not been shown')
+    await click()
+    assert.equal(checks, 1, 'the next click needs no further check')
     assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'and moves on to its own checks')
+
+    api.providerCheck = async () => { checks++; return codexReady as any }
+    clickRun({ ...scoped, providers: { ...onlyCodex, codex: codexOut } })
+    await click()
+    assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'an old refusal does not hold a click back once the provider runs')
   }
 
   let answer!: (value: any) => void
   const slowCheck = () => new Promise<any>((resolve) => { answer = resolve })
-  const scoped = { selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null }
+  const codexOnlyOut = { ...onlyCodex, codex: codexOut }
   api.providerCheck = slowCheck
-  clickRun(scoped)
+  clickRun({ ...scoped, providers: codexOnlyOut })
   const firstClick = useStore.getState().runScopedRerun()
   assert.equal(useStore.getState().toast?.msg, 'Checking Codex…')
   await useStore.getState().runScopedRerun()
-  assert.match(useStore.getState().toast?.msg || '', /Still checking Codex/)
-  useStore.setState({ runProvider: 'claude', providers: { ...codexRefused, claude: { ...bothAvailable.claude, available: false, status: 'unavailable' } } })
-  await useStore.getState().runScopedRerun()
-  assert.match(useStore.getState().toast?.msg || '', /Still checking Codex/, 'the message names the provider being checked, not the one clicked')
-  useStore.setState({ runProvider: 'codex', providers: { ...codexRefused, codex: { ...codexRefused.codex, checking: true } } })
+  assert.match(useStore.getState().toast?.msg || '', /Still checking that a run can start/, 'two clicks never become two runs')
   answer(codexReady)
   await firstClick
   assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'the first click carries on by itself')
 
-  clickRun(scoped)
+  clickRun({ ...scoped, providers: codexOnlyOut })
   const movedOn = useStore.getState().runScopedRerun()
   useStore.setState({ selectedTicker: 'BBB', selectToken: 8 })
   answer(codexReady)
@@ -327,7 +415,7 @@ try {
   await useStore.getState().refreshProviders()
   assert.equal(providerCatalogNeedsRediscovery(useStore.getState().providers), false, 'the background re-check stops once both answer')
 
-  console.log('provider store: fallback reset, targeted isolation, launch block, and status generations passed')
+  console.log('provider store: automatic choice, popup moves, launch block, and status generations passed')
 } finally {
   api.providers = originalProviders
   api.providerCheck = originalProviderCheck

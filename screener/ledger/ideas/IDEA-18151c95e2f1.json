@@ -1,0 +1,81 @@
+{
+  "idea_id": "IDEA-18151c95e2f1",
+  "idea_version": "IDEAV-2245d41f99d78085",
+  "idea_version_started_at": "2027-01-02T02:06:07Z",
+  "ticker": "XLE",
+  "company": "The Energy Select Sector SPDR Fund",
+  "exchange": null,
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "long",
+  "pair_with": null,
+  "reason": "Escalation of conflict in the Middle East, including US-Israeli strikes on Iran and Iranian retaliation, raises concerns about energy supply disruptions and potential price spikes.",
+  "why_now": "Multiple reports on January 2, 2027, detail escalating military actions between the US, Israel, and Iran.",
+  "conviction": 50,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 24,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 10,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "price and market expectations",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "unknown",
+  "thesis_type": "macro_conditional",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-1a810cfb6cd2",
+    "EVT-1c2615ebbede",
+    "EVT-89f3522bca76",
+    "EVT-ba1a492a8b72",
+    "EVT-d38d9d90ede4"
+  ],
+  "primary_source_event_id": "EVT-1c2615ebbede",
+  "source_headlines": [
+    "UAE issues missile alert as US, Israel launch fresh strikes on Iran",
+    "U.S. drops \"Mother of All Bombs\" on Iran, official says",
+    "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
+    "US drops ‘Mother of All Bombs’ on Iran for first time in war"
+  ],
+  "source_headline": "UAE issues missile alert as US, Israel launch fresh strikes on Iran",
+  "source_url": "https://gulfnews.com/uae/uae-issues-missile-alert-as-us-israel-launch-fresh-strikes-on-iran-1.500802948",
+  "source_name": "Gulf News",
+  "materiality_max": 99,
+  "newest_source_at": "2027-01-02T01:50:01Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2027-01-02T02:06:07Z",
+  "updated_at": "2027-01-02T02:06:07Z",
+  "decay_at": "2027-01-03T13:50:01Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

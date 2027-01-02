@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from '../../lib/store'
 import { Spin } from '../Spin'
-import { RunChoice, useRunPrice } from '../RunParts'
+import { RunWith, useRunPrice } from '../RunParts'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // The Phase 0.1 intake doc's input_nature enum — kept verbatim so the agent-side schema validates.
@@ -34,9 +34,7 @@ export function SignalIntake() {
   const starting = useStore((s) => s.launchPending?.key === 'signal:intake')
   const seed = useStore((s) => s.signalIntakeSeed)
   const provider = useStore((s) => s.runProvider)
-  const setProvider = useStore((s) => s.setRunProvider)
   const profileKey = useStore((s) => s.runProfileKeys[provider])
-  const setProfile = useStore((s) => s.setRunProfile)
   const providers = useStore((s) => s.providers)
   const readyProvider = useStore((s) => s.readyProvider)
   const price = useRunPrice('signal', open)
@@ -91,8 +89,7 @@ export function SignalIntake() {
           >
             <div className="newscheck__title">Check a news event</div>
 
-            <label className="newscheck__label">Run with</label>
-            <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(choice) => { setProvider(choice); readyProvider(choice) }} onProfile={(key) => setProfile(provider, key)} />
+            <RunWith provider={provider} profileKey={profileKey} disabled={starting} />
 
             <label className="newscheck__label">What kind of event is this?</label>
             <div className="newscheck__natures">
