@@ -46,6 +46,8 @@ const GROWTH_YEARS = 5
 export interface FilingAccounts {
   end: string
   url: string
+  /** `end` is the end of a quarter, not of a year that the company filed. */
+  quarterly?: true
   quarter_sales?: { now: number; prior: number }
   sales?: number
   /** The sales, of the quarter or the year, are those under contracts with customers: the filing gives no wider line. */
@@ -151,14 +153,12 @@ function filers(tickers: Tickers) {
   return {
     /** Takes down the names that listed filers go by. */
     meet(frame: Map<number, Fact>) { for (const [cik, { by }] of frame) if (by && tickers.has(cik)) under.set(by, (under.get(by) ?? new Set()).add(cik)) },
-    /** Gives each figure to its owner. One that the owner has under its own number stays. */
+    /** Gives each figure to its owner. One that the owner has under its own number stays, and of two others that differ none is
+     *  taken. Where each goes is settled before any is moved, so the order of the rows changes nothing. */
     settle(frame: Map<number, Fact>) {
-      for (const [cik, fact] of [...frame]) {
-        const to = fact.by === undefined ? undefined : owner(fact.by)
-        if (to === undefined || to === cik) continue
-        frame.delete(cik)
-        if (!frame.has(to)) frame.set(to, fact)
-      }
+      const moving = [...frame].flatMap(([cik, fact]) => { const to = fact.by === undefined ? undefined : owner(fact.by); return to === undefined || to === cik ? [] : [{ cik, to, fact }] })
+      for (const { cik } of moving) frame.delete(cik)
+      for (const { to, fact } of moving.filter((m) => !frame.has(m.to) && !moving.some((o) => o.to === m.to && o.fact.val !== m.fact.val))) frame.set(to, fact)
       return frame
     },
   }
@@ -262,7 +262,9 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
     const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - paid } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : per_share !== undefined && per_share >= 0 ? { per_share } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
     if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
   }
-  return Object.keys(accounts).length > 2 ? accounts : null
+  if (Object.keys(accounts).length <= 2) return null
+  if (![...lines.sales, lines.net_income].some((flow) => flow.years.some((f) => near(f.end, end)))) accounts.quarterly = true
+  return accounts
 }
 
 export function isFilingFacts(value: unknown): value is FilingFacts {

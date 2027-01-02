@@ -124,7 +124,7 @@ export interface ScreenCompany {
   sources: Partial<Record<Sourced, ScreenSource>>
   /** The company's newest accounts at the SEC, or its yearly report where Europe asks for one. */
   filing: { end: string; url: string
-    /** It files once a year, so its twelve months are its last full year. */
+    /** A foreign company whose newest figures are a full year's, so its twelve months are its last full year. */
     yearly?: true
     /** The dollars behind `return_pct`, where the filing gives it. No `debt` for banks and insurers. `year`: the yearly
      *  report that the twelve months of income start from, where the newest filing does not state them itself. */

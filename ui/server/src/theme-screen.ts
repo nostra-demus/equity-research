@@ -186,7 +186,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // The company's own accounts, filed under whichever of its tickers the SEC lists.
     const filed = [row, ...group].map((x) => filings?.companies[x.ticker]).find((x) => x?.accounts || x?.order_book || x?.plant)
     const reported = filed?.accounts
-    const aged = reported && now - Date.parse(reported.end) > OLD_ACCOUNTS[who.files_10k ? 'quarterly' : 'yearly'] ? { end: reported.end, url: reported.url } : undefined
+    // A foreign company need not give quarters. Where its newest figures are a quarter's, it does, and its twelve months are no full year.
+    const yearly = !who.files_10k && !reported?.quarterly
+    const aged = reported && now - Date.parse(reported.end) > OLD_ACCOUNTS[yearly ? 'yearly' : 'quarterly'] ? { end: reported.end, url: reported.url } : undefined
     // What a bank earns under contracts is its fees, without the interest, and a landlord's is without the rent. Neither is its
     // sales. A property trust whose contracts are all of it (hotels, data centres) makes less than it sells.
     const partly = !!reported?.contracts_only && (/^Banks/.test(industry ?? '') || /^REIT/.test(industry ?? '') && (reported.net_income ?? 0) > (reported.sales ?? 0))
@@ -318,7 +320,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
       exchange: who.exchange ?? filed?.exchange ?? null, covered: true, sources,
       ...(aged ? { old_filing: aged } : {}), ...(most === undefined ? {} : { return_most: most }),
-      filing: book ? { end: book.end, url: book.url, ...(who.files_10k ? {} : { yearly: true as const }), ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, share_price, market_cap_musd: size === null ? null : round(size, 1), sales_musd: sales === null ? null : round(sales, 0),
+      filing: book ? { end: book.end, url: book.url, ...(yearly ? { yearly: true as const } : {}), ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, share_price, market_cap_musd: size === null ? null : round(size, 1), sales_musd: sales === null ? null : round(sales, 0),
       return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,

@@ -93,6 +93,9 @@ assert.equal(accountsOf(1, empty), null)
   assert.deepEqual(count([['2026-09-30', 100]], [['2026-10-23', 400]]), [undefined, undefined], 'two counts that do not fit'); assert.deepEqual(count([['2026-06-30', 25], ['2026-09-30', 100]]), [100, true], 'four for one since the quarter before')
   assert.deepEqual([count([['2026-09-30', 100]], [], 90, 40), count([['2026-09-30', 100]], [], 90, 60)], [[100, undefined], [undefined, undefined]], 'others own more than a third of the business')
 }
+// Twelve months that end with a quarter are no full year. A yearly report can have its quarters in it, and is one all the same.
+const ends = (day: string) => accountsOf(1, { ...empty, sales: [{ quarters: caterpillar.quarters.filter((q) => q.end <= day), years: caterpillar.years }] })!
+assert.deepEqual(['2026-09-30', '2025-12-31'].map((day) => [ends(day).end, ends(day).quarterly]), [['2026-09-30', true], ['2025-12-31', undefined]])
 // A quarter without any sales, after one that had some, is a fall of all of it and not a missing number.
 const stopped = accountsOf(1, { ...empty, sales: [none, { ...caterpillar, quarters: caterpillar.quarters.map((q) => (q.end === '2026-09-30' ? { ...q, val: 0 } : q)) }] })!
 assert.deepEqual(stopped.quarter_sales, { now: 0, prior: 17638e6 })
@@ -143,7 +146,7 @@ try {
   assert.deepEqual(value.companies['AAA-B'], value.companies.AAA, 'both share classes')
   assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end, value.companies.BBB.exchange], [120, '2026-06-30', 'Nasdaq'], 'an older quarter where the newest has none, with its own date')
   assert.equal(value.companies.AAA.plant!.url, 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm')
-  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5, average: 5 }, 'no full year filed, so no yearly figure')
+  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarterly: true, quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5, average: 5 }, 'no full year filed, so no yearly figure')
   assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
   const first = asked.length
   assert.ok(first <= 170, `a whole market for ${first} requests`)
@@ -200,6 +203,20 @@ try {
   assert.deepEqual([TRU.accounts!.end, TRU.accounts!.equity], ['2026-09-30', 80], 'a name that is not exactly the same is somebody else'); assert.deepEqual([TWN, TWO].map((c) => [c.accounts!.end, c.accounts!.equity]), [['2026-06-30', 20], ['2026-06-30', 30]], 'two filers known by one name: nobody is given the figure on a guess')
   assert.deepEqual([BNK.accounts!.contracts_only, PAR.accounts!.contracts_only], [true, undefined], 'sales under contracts are marked as such')
   await together.close()
+  // Two reports one behind the other: the place a figure goes to still holds another one that has to move. The order of the rows changes nothing.
+  for (const turn of [(rows: Row[]) => rows, (rows: Row[]) => [...rows].reverse()]) {
+    const chain: Record<string, Row[]> = { 'StockholdersEquity CY2026Q2I': [[1, 90, 'Parent Energy, Inc.'], [2, 50, 'Power Co'], [3, 70, 'Trust, Inc.']], 'StockholdersEquity CY2026Q3I': turn([[3, 55, 'Power Co'], [2, 100, 'Parent Energy, Inc.']]),
+      'NetIncomeLoss CY2026Q3': turn([[3, 4, 'Power Co'], [2, 9, 'Parent Energy, Inc.'], [4, 7, 'Trust, Inc.'], [9, 8, 'Trust, Inc.']]) }
+    const moved = createFilingFacts(path.join(dir, `chain-${turn([[1, 1, 'a'], [2, 2, 'b']])[0][0]}.json`), { ...deps, fetchJson: async (url: string) => {
+      if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: listed.map(([cik, name, ticker]) => [cik, name, ticker, 'NYSE']) }
+      const [, tag, unit, ccp] = /(?:us-gaap|dei)\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
+      return chain[`${tag} ${ccp}`] ? frame(tag, ccp, chain[`${tag} ${ccp}`], unit) : null
+    } })
+    await moved.read(); await moved.settled()
+    const c = (await moved.read())!.companies; await moved.close()
+    assert.deepEqual([c.PAR, c.PWR].map((x) => [x?.accounts?.end, x?.accounts?.equity]), [['2026-09-30', 100], ['2026-09-30', 55]], 'each figure reaches its owner')
+    assert.equal(c.TRU?.accounts, undefined, 'two figures under its name that differ, and neither under its number: none is taken')
+  }
   // Closing in the middle of a download ends at once and saves nothing.
   const cut = path.join(dir, 'cut', 'filing-facts.json')
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })

@@ -276,6 +276,9 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual([aged(201).return_pct, aged(201).sales_growth_pct, aged(201).sales_musd, aged(201).loss_making, aged(201).filing, aged(201).sources], [null, null, null, false, null, {}], 'nothing is worked out from accounts that a newer report is overdue for')
   assert.deepEqual(aged(201).old_filing, { end: '2026-09-30', url: URL }, 'but the company says what there is')
   const yearly = { country: 'Israel' }; assert.deepEqual([aged(489, yearly).return_pct, aged(489, yearly).filing!.yearly, aged(491, yearly).return_pct], [20, true, null])
+  // A foreign company that gives its quarters is held to them, whatever form it files.
+  const gives = (days: number) => companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', {}, yearly)], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, quarterly: true } } } }, Date.parse('2026-09-30') + days * 86_400_000).get('AAA')!
+  assert.deepEqual([gives(200).return_pct, gives(200).filing!.yearly, gives(201).return_pct, gives(201).old_filing?.end], [20, undefined, null, '2026-09-30'], 'its twelve months are not its last full year')
 
   // What a bank earns under contracts is its fees, and a landlord's is without the rent: no sales, no growth and no margin on them.
   const fees = (industry: string, net_income: number, contracts_only?: true) => { const f = companyFacts([company('AAA', 'Alpha Inc', industry)], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, net_income, ...(contracts_only ? { contracts_only } : {}), year: { end: '2025-12-31', sales: 300e6, sales_before: 200e6 } } } } }, NOW).get('AAA')!; return [f.sales_musd, f.sales_growth_pct, f.net_margin_pct, f.sales_growth_5y_pct] }
