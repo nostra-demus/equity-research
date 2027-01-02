@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T03:38:09Z",
+  "generated_at": "2027-01-02T03:46:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-137",
+      "headline": "Kaltura Raises Its Full-Year Guidance",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/kaltura-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:34:39Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kaltura",
+          "ticker": "KLTR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-105",
       "headline": "Cash-strapped SpiceJet delays June quarterly results to January 30 amid mounting challenges",
@@ -1407,6 +1456,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-141",
+      "headline": "JetBlue plane makes emergency landing in Florida after nose gear failure; 5 injured",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/jetblue-plane-emergency-landing-florida-nose-gear-failure-5-injured-20064347.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:32:31Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Emergency landing and equipment failure pose operational and reputational risks to the airline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Emergency landing and equipment failure pose operational and reputational risks to the airline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JetBlue",
+          "ticker": "JBLU",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-125",
       "headline": "At least 31 killed in Colombia airstrike targeting paramilitaries",
       "headline_en": null,
@@ -1494,6 +1592,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-143",
+      "headline": "[심층 분석] 네이버파이낸셜·두나무 기업결합 불허…한국 디지털 금융산업의 혁신과 독과점 규제 딜레마",
+      "headline_en": "[In-depth analysis] Naver Financial-Dunamu merger rejected... Innovation and monopoly regulation dilemma in Korea's digital finance industry",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285122",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T07:04:27Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Regulatory rejection of the Naver Financial and Dunamu merger impacts the strategic growth and competitive landscape for these firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Regulatory rejection of the Naver Financial and Dunamu merger impacts the strategic growth and competitive landscape for these firms.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver Financial",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Dunamu",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1726,141 +1878,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-054",
-      "headline": "New tariff threats rattle Canadian auto industry as furniture makers await clarity",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-tariffs-auto-industry-furniture-makers-reaction/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:54:06Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Tariff threats create significant regulatory and operational risk for the Canadian automotive and furniture sectors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Tariff threats create significant regulatory and operational risk for the Canadian automotive and furniture sectors.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-122",
-      "headline": "Mumbai brothers eye ₹1,000 crore revenue, IPO by expanding their fashion business that has stayed profitable every year",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/mumbai-brothers-eye-1-000-crore-revenue-ipo-by-expanding-their-fashion-business-that-has-stayed-profitable-every-year-11798859103169.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:09:17Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Private company targets 10 billion INR revenue and an IPO, indicating growth and potential future market entry.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Private company targets 10 billion INR revenue and an IPO, indicating growth and potential future market entry.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-136",
-      "headline": "US-Israel-Iran war: Some flydubai flights impacted by temporary airspace closure in region",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/us-israel-iran-war-some-flydubai-flights-impacted-by-temporary-airspace-closure-in-region",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:25:44Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "flydubai flights are impacted by temporary regional airspace closures due to military conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "flydubai flights are impacted by temporary regional airspace closures due to military conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "flydubai",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
