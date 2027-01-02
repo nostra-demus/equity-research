@@ -45,7 +45,7 @@ export async function readFilers(file: string, filers: Map<number, Filer>, check
   }, check)
 }
 
-const COUNTRY: Record<string, string> = { US: 'USA', PR: 'USA', CA: 'Canada', BR: 'Brazil', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', CO: 'Colombia', PE: 'Peru', UY: 'Uruguay', PA: 'Panama', JP: 'Japan', TW: 'Taiwan', KR: 'South Korea', IN: 'India', CN: 'China', HK: 'Hong Kong', MO: 'Macau', SG: 'Singapore', MY: 'Malaysia',
+export const COUNTRY: Record<string, string> = { US: 'USA', PR: 'USA', CA: 'Canada', BR: 'Brazil', MX: 'Mexico', AR: 'Argentina', CL: 'Chile', CO: 'Colombia', PE: 'Peru', UY: 'Uruguay', PA: 'Panama', JP: 'Japan', TW: 'Taiwan', KR: 'South Korea', IN: 'India', CN: 'China', HK: 'Hong Kong', MO: 'Macau', SG: 'Singapore', MY: 'Malaysia',
   TH: 'Thailand', ID: 'Indonesia', PH: 'Philippines', VN: 'Vietnam', KZ: 'Kazakhstan', AU: 'Australia', NZ: 'New Zealand', IL: 'Israel', AE: 'United Arab Emirates', TR: 'Turkey', ZA: 'South Africa', GB: 'United Kingdom', IE: 'Ireland', FR: 'France', DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', LU: 'Luxembourg',
   CH: 'Switzerland', AT: 'Austria', IT: 'Italy', ES: 'Spain', PT: 'Portugal', DK: 'Denmark', SE: 'Sweden', NO: 'Norway', FI: 'Finland', IS: 'Iceland', GR: 'Greece', CY: 'Cyprus', MT: 'Malta', PL: 'Poland', CZ: 'Czech Republic', HU: 'Hungary', MC: 'Monaco', GG: 'Guernsey', JE: 'Jersey', IM: 'Isle of Man',
   BM: 'Bermuda', KY: 'Cayman Islands', BS: 'Bahamas', VG: 'British Virgin Islands', MH: 'Marshall Islands' }
