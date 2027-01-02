@@ -229,7 +229,50 @@ try {
   recordStart('claude')
   assert.equal(startCheckSnapshot(now + 4000).failedStart, undefined, 'a run that starts on that provider clears it')
 
-  // ---- 5. Only the installed engine service checks itself ----
+  // ---- 5. The saved state is served on /api/health, so nothing unusable in it may ever reach that route ----
+  // A file that parses but is not whole: each unusable part is dropped and the whole parts are kept. Before
+  // this, one provider entry without its times made the health route throw, which reads as an engine down.
+  const damaged = fresh('damaged')
+  fs.mkdirSync(damaged, { recursive: true })
+  fs.writeFileSync(path.join(damaged, 'start-check.json'), JSON.stringify({
+    v: 1,
+    rehearsal: { state: 'passed', at: now },
+    providers: {
+      claude: { ready: 'yes' },
+      codex: { ready: 'no', readyReason: 'No model Codex offers can run here.', readyAt: now, readySince: now, signIn: 'maybe', signInAt: 'yesterday', signInRefusals: 'many' },
+      gone: null, odd: 'text', wrong: { ready: 'perhaps', readyAt: now, readySince: now },
+    },
+    failedStarts: [{ at: 'x', provider: 'claude', what: 'w', reason: 'r' }, null, { at: now, provider: 'codex', what: 'screener sweep', reason: 'Failed to spawn codex CLI' }],
+  }))
+  resetStartCheckForTest(damaged)
+  const mended = startCheckSnapshot(now)
+  assert.deepEqual(Object.keys(mended.providers), ['codex'], 'only the whole provider entry is kept')
+  assert.deepEqual([mended.providers.codex.ready, mended.providers.codex.signIn, mended.providers.codex.signInAt, mended.providers.codex.closed], ['no', undefined, undefined, false])
+  assert.equal(mended.failedStart?.what, 'screener sweep', 'only the whole failed start is kept')
+  assert.equal(settleRehearsal(report('failed', 'x')).undoUpdate, true, 'and the last verdict survives the damage')
+  // Not JSON, the wrong version, the wrong shapes, nothing at all: begin again, and never throw.
+  for (const content of ['', 'not json', '[]', 'null', '{"v":2,"providers":{"claude":{"ready":"yes"}}}', '{"v":1,"providers":[1],"failedStarts":{"a":1},"rehearsal":"passed"}']) {
+    const dir = fresh(`damaged-${content.length}`)
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'start-check.json'), content)
+    resetStartCheckForTest(dir)
+    const served = startCheckSnapshot(now)
+    assert.deepEqual([served.state, served.undoUpdate, Object.keys(served.providers).length, served.failedStart], ['off', false, 0, undefined], JSON.stringify(content))
+    assert.equal(settleRehearsal(report('failed', 'x')).undoUpdate, false)
+  }
+  // A file that is there but cannot be read just now is neither empty nor overwritten: the next read finds it.
+  const blinking = fresh('blinking')
+  const blinkingFile = path.join(blinking, 'start-check.json')
+  fs.mkdirSync(blinkingFile, { recursive: true }) // reading a folder fails with an error that is not "missing"
+  resetStartCheckForTest(blinking)
+  assert.equal(startCheckSnapshot(now).state, 'off')
+  recordFailedStart({ provider: 'claude', what: 'w', reason: 'r' }, now)
+  assert.equal(fs.statSync(blinkingFile).isDirectory(), true, 'nothing was written over what could not be read')
+  fs.rmdirSync(blinkingFile)
+  fs.writeFileSync(blinkingFile, JSON.stringify({ v: 1, rehearsal: { state: 'passed', at: now }, providers: {}, failedStarts: [] }))
+  assert.equal(settleRehearsal(report('failed', 'x')).undoUpdate, true, 'the verdict is read once the file can be read again')
+
+  // ---- 6. Only the installed engine service checks itself ----
   assert.equal(startChecksEnabled({}), false)
   assert.equal(startChecksEnabled({ XPC_SERVICE_NAME: 'com.nostradamus.engine' }), true)
   assert.equal(startChecksEnabled({ XPC_SERVICE_NAME: 'com.nostradamus.engine', ENGINE_START_CHECK: '0' }), false)

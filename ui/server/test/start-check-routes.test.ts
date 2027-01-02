@@ -90,6 +90,17 @@ try {
   await checkProviders({ now }, { ...deps, signIn: async () => ({ ok: true }) })
   assert.equal((await providers()).claude.available, true)
 
+  // A saved state that is damaged never takes the health route down: the engine is up, and says so.
+  const damaged = path.join(fixture, 'damaged')
+  fs.mkdirSync(damaged, { recursive: true })
+  fs.writeFileSync(path.join(damaged, 'start-check.json'), JSON.stringify({ v: 1, rehearsal: null, providers: { claude: { ready: 'yes' } }, failedStarts: [{ at: 'x' }] }))
+  resetStartCheckForTest(damaged)
+  const mended = await app.inject({ url: '/api/health' })
+  assert.equal(mended.statusCode, 200)
+  assert.equal(mended.json().ok, true)
+  assert.deepEqual(mended.json().startCheck.providers, {})
+  assert.equal(watcher(mended.body), 'go')
+
   await app.close()
   console.log('start check routes: the watcher reads the real health route, and a refused sign-in closes its provider on the real provider route') // eslint-disable-line no-console
 } finally {

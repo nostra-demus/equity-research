@@ -87,21 +87,71 @@ let saved: Saved | null = null
 let boot: { state: 'off' | 'running' | 'passed' | 'failed' | 'unknown'; at: number; reason?: string; cases?: number; failed?: string[]; undoUpdate: boolean } =
   { state: 'off', at: Date.now(), undoUpdate: false }
 
+const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+const answers = (value: unknown): value is 'yes' | 'no' | 'unknown' => value === 'yes' || value === 'no' || value === 'unknown'
+
+/**
+ * Read a saved state, keeping only what is whole. Anything else in the file is dropped, part by part: a
+ * provider entry without its times, a failed start without its reason, a verdict that is neither pass nor
+ * fail. /api/health serves this state, so nothing unusable may ever reach it, and one bad entry must not cost
+ * the last verdict (which is what lets a broken update be undone).
+ */
+export function readSavedStartCheck(raw: string | null): Saved {
+  const fresh: Saved = { v: 1, rehearsal: null, providers: {}, failedStarts: [] }
+  let parsed: any = null
+  try { parsed = raw ? JSON.parse(raw) : null } catch { return fresh }
+  if (!parsed || typeof parsed !== 'object' || parsed.v !== 1) return fresh
+  const verdict = parsed.rehearsal
+  if (verdict && (verdict.state === 'passed' || verdict.state === 'failed') && finite(verdict.at)) {
+    fresh.rehearsal = { state: verdict.state, at: verdict.at, ...(typeof verdict.reason === 'string' ? { reason: verdict.reason } : {}) }
+  }
+  const providers = parsed.providers && typeof parsed.providers === 'object' && !Array.isArray(parsed.providers) ? parsed.providers : {}
+  for (const [provider, check] of Object.entries<any>(providers)) {
+    if (!check || typeof check !== 'object' || !answers(check.ready) || !finite(check.readyAt) || !finite(check.readySince)) continue
+    fresh.providers[provider] = {
+      ready: check.ready, readyAt: check.readyAt, readySince: check.readySince,
+      ...(typeof check.readyReason === 'string' ? { readyReason: check.readyReason } : {}),
+      ...(answers(check.signIn) ? { signIn: check.signIn } : {}),
+      ...(typeof check.signInReason === 'string' ? { signInReason: check.signInReason } : {}),
+      ...(finite(check.signInAt) ? { signInAt: check.signInAt } : {}),
+      ...(finite(check.signInRefusals) ? { signInRefusals: check.signInRefusals } : {}),
+    }
+  }
+  for (const entry of Array.isArray(parsed.failedStarts) ? parsed.failedStarts : []) {
+    if (!entry || !finite(entry.at) || typeof entry.provider !== 'string' || typeof entry.what !== 'string' || typeof entry.reason !== 'string') continue
+    fresh.failedStarts.push({ at: entry.at, provider: entry.provider, what: entry.what, reason: entry.reason })
+  }
+  fresh.failedStarts = fresh.failedStarts.slice(0, FAILED_STARTS_KEPT)
+  return fresh
+}
+
+/** The file is there and could not be read just now (not "missing", not "corrupt"). */
+let unreadable = false
+
 function load(): Saved {
   if (saved) return saved
-  let parsed: any = null
-  try { parsed = JSON.parse(fs.readFileSync(path.join(stateDir, FILE), 'utf8')) } catch { /* first start, or unreadable: begin again */ }
-  saved = parsed?.v === 1 && typeof parsed.providers === 'object' && Array.isArray(parsed.failedStarts)
-    ? { v: 1, rehearsal: parsed.rehearsal ?? null, providers: parsed.providers ?? {}, failedStarts: parsed.failedStarts }
-    : { v: 1, rehearsal: null, providers: {}, failedStarts: [] }
+  let raw: string | null = null
+  try {
+    raw = fs.readFileSync(path.join(stateDir, FILE), 'utf8')
+  } catch (error: any) {
+    if (error?.code !== 'ENOENT') {
+      // A passing fault (too many open files, a disk that blinked) is not an empty state. Work from nothing
+      // for this one call, read again next time, and never write over a file that could not be read.
+      unreadable = true
+      return readSavedStartCheck(null)
+    }
+  }
+  unreadable = false
+  saved = readSavedStartCheck(raw)
   return saved
 }
 
 function save(): void {
+  if (unreadable || !saved) return
   try {
     const file = path.join(stateDir, FILE)
     fs.mkdirSync(stateDir, { recursive: true })
-    fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(load(), null, 2)}\n`, { mode: 0o600 })
+    fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(saved, null, 2)}\n`, { mode: 0o600 })
     fs.renameSync(`${file}.tmp`, file)
   } catch { /* what is in memory stands; the next change writes again */ }
 }
@@ -289,28 +339,35 @@ export function recordStart(provider: string): void {
 
 /** The block /api/health serves. `state` comes first: the update watcher reads it as text. */
 export function startCheckSnapshot(now = Date.now()) {
-  const state = load()
-  // Only providers that are switched on now: one that was switched off is not "unable to run".
-  const providers = Object.fromEntries(Object.entries(state.providers).filter(([provider]) => enabledNow(provider)).map(([provider, check]) => [provider, {
-    ready: check.ready,
-    ...(check.readyReason ? { readyReason: check.readyReason } : {}),
-    readyAt: clock(check.readyAt),
-    readySince: clock(check.readySince),
-    ...(check.signIn ? { signIn: check.signIn } : {}),
-    ...(check.signInReason ? { signInReason: check.signInReason } : {}),
-    ...(check.signInAt ? { signInAt: clock(check.signInAt) } : {}),
-    closed: startCheckRefusal(provider as RunProvider) !== null,
-  }]))
-  const failedStart = state.failedStarts.find((entry) => now - entry.at < FAILED_START_SHOWN_MS)
-  return {
+  // The two fields the watcher acts on come from this start of the engine alone and are always served. The
+  // rest is detail read from the saved state: if any of it cannot be built, it is left out, because a health
+  // route that throws reads as an engine that is down.
+  const verdict = {
     state: boot.state,
     undoUpdate: boot.undoUpdate,
     at: clock(boot.at),
     ...(boot.reason ? { reason: boot.reason } : {}),
     ...(boot.cases !== undefined ? { cases: boot.cases } : {}),
     ...(boot.failed ? { failed: boot.failed } : {}),
-    providers,
-    ...(failedStart ? { failedStart: { ...failedStart, at: clock(failedStart.at) } } : {}),
+  }
+  type Served = { ready: ProviderCheck['ready']; readyReason?: string; readyAt: string; readySince: string; signIn?: ProviderCheck['signIn']; signInReason?: string; signInAt?: string; closed: boolean }
+  try {
+    const state = load()
+    // Only providers that are switched on now: one that was switched off is not "unable to run".
+    const providers: Record<string, Served> = Object.fromEntries(Object.entries(state.providers).filter(([provider]) => enabledNow(provider)).map(([provider, check]) => [provider, {
+      ready: check.ready,
+      ...(check.readyReason ? { readyReason: check.readyReason } : {}),
+      readyAt: clock(check.readyAt),
+      readySince: clock(check.readySince),
+      ...(check.signIn ? { signIn: check.signIn } : {}),
+      ...(check.signInReason ? { signInReason: check.signInReason } : {}),
+      ...(check.signInAt ? { signInAt: clock(check.signInAt) } : {}),
+      closed: startCheckRefusal(provider as RunProvider) !== null,
+    }]))
+    const failedStart = state.failedStarts.find((entry) => now - entry.at < FAILED_START_SHOWN_MS)
+    return { ...verdict, providers, ...(failedStart ? { failedStart: { ...failedStart, at: clock(failedStart.at) } } : {}) }
+  } catch {
+    return { ...verdict, providers: {} as Record<string, Served>, failedStart: undefined }
   }
 }
 
@@ -348,6 +405,7 @@ export function resetStartCheckForTest(dir: string, enabled: (provider: string) 
   enabledNow = enabled
   stateDir = dir
   saved = null
+  unreadable = false
   signInAsked.clear()
   boot = { state: 'off', at: Date.now(), undoUpdate: false }
 }
