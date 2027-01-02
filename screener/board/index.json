@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T05:03:02Z",
+  "generated_at": "2027-01-02T05:07:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-178",
+      "headline": "Gevo Posts Record Revenue of $83 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/gevo-posts-record-revenue-83-million",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T04:48:06Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Gevo reported record revenue of $83 million, a significant financial milestone for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Gevo reported record revenue of $83 million, a significant financial milestone for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gevo",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-176",
       "headline": "Emirates suspends Dubai flight check-in as UAE partially closes airspace",
@@ -95,55 +144,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-169",
-      "headline": "Gevo Posts Record Revenue of $83 Million",
-      "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/gevo-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T04:28:06Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Gevo reported record revenue of $83 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Gevo reported record revenue of $83 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gevo",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -379992,9 +379992,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 649,
-    "news_picked_today": 252,
-    "news_dropped_today": 397
+    "news_seen_today": 669,
+    "news_picked_today": 259,
+    "news_dropped_today": 410
   },
   "book_momentum": {
     "live_count": 8,
