@@ -62,30 +62,34 @@ export function group(data, names, key, equal = false) {
   const w = (i) => (equal ? 1 : data[i].value); const all = has.reduce((s, i) => s + w(i), 0)
   return has.reduce((s, i) => s + w(i) * data[i][key], 0) / all
 }
+/** One side minus the other, and null where either has no number: in JavaScript null minus null is 0, which would read as a result. */
+export const minus = (a, b) => (a === null || b === null ? null : a - b)
 /** Winners minus losers. Where one side is empty the whole market stands in for it. */
 const gap = (data, win, lose, key, equal) => {
   if (!win.length && !lose.length) return null
   const market = group(data, INDUSTRIES, key, equal)
-  return (win.length ? group(data, win, key, equal) : market) - (lose.length ? group(data, lose, key, equal) : market)
+  return minus(win.length ? group(data, win, key, equal) : market, lose.length ? group(data, lose, key, equal) : market)
 }
 export function scoreDate(data, win, lose, seed = 20261231, draws = 10000) {
   const out = {}
   for (const key of ['next12', 'next6']) for (const equal of [false, true]) {
     const mine = gap(data, win, lose, key, equal); const market = group(data, INDUSTRIES, key, equal)
-    const next = random(seed); let worse = 0
+    const next = random(seed); let worse = 0; let drawn = 0
     if (mine !== null) for (let d = 0; d < draws; d++) {
       const pool = [...INDUSTRIES]
       for (let i = 0; i < win.length + lose.length; i++) { const j = i + Math.floor(next() * (pool.length - i)); [pool[i], pool[j]] = [pool[j], pool[i]] }
-      if (gap(data, pool.slice(0, win.length), pool.slice(win.length, win.length + lose.length), key, equal) < mine) worse++
+      const other = gap(data, pool.slice(0, win.length), pool.slice(win.length, win.length + lose.length), key, equal)
+      if (other !== null) { drawn++; if (other < mine) worse++ }
     }
     const ranked = [...INDUSTRIES].sort((a, b) => data[b].before12 - data[a].before12)
     out[key + (equal ? '_equal' : '')] = { winners: round(group(data, win, key, equal)), losers: round(group(data, lose, key, equal)), market: round(market), gap: round(mine),
-      beats_random_pct: mine === null ? null : round(worse / draws * 100),
+      beats_random_pct: drawn ? round(worse / drawn * 100) : null,
       last_year_gap: mine === null ? null : round(gap(data, ranked.slice(0, win.length), lose.length ? ranked.slice(-lose.length) : [], key, equal)),
       opposite_of_last_year_gap: mine === null ? null : round(gap(data, win.length ? ranked.slice(-win.length) : [], ranked.slice(0, lose.length), key, equal)) }
   }
-  const middle = [...INDUSTRIES].map((i) => data[i].next12).sort((a, b) => a - b)[24]
-  return { ...out, winners_above_middle: `${win.filter((i) => data[i].next12 > middle).length} of ${win.length}`, losers_below_middle: `${lose.filter((i) => data[i].next12 < middle).length} of ${lose.length}` }
+  const known = INDUSTRIES.filter((i) => data[i].next12 !== null); const middle = known.map((i) => data[i].next12).sort((a, b) => a - b)[Math.floor(known.length / 2)]
+  const beyond = (names, test) => { const has = names.filter((i) => known.includes(i)); return names.length && !has.length ? null : `${has.filter((i) => test(data[i].next12)).length} of ${has.length}` }
+  return { ...out, winners_above_middle: beyond(win, (v) => v > middle), losers_below_middle: beyond(lose, (v) => v < middle) }
 }
 
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('score.mjs')) {

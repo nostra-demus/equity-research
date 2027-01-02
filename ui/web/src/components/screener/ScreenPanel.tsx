@@ -68,6 +68,8 @@ const rowOf = (c: ScreenCompany) => `${c.ticker} ${c.name}`
 const count = (n: number) => n.toLocaleString('en-US')
 /** The two parts of a list. A company with no answer at a filter stays in the list, and never among those that passed. */
 const PASSED = 'Passed every filter that is on'
+/** With a step open the list is of those left there, and the filters after it have not been asked yet. */
+const PASSED_SO_FAR = 'Passed the filters so far'
 const KEPT = 'Kept, something not known'
 type Sources = readonly Pick<ThemeSource, 'source_id' | 'name'>[]
 
@@ -316,7 +318,7 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const common = known.gaps.length > 1 ? [...each.values()].reduce((a, b) => a.filter(({ step: s }) => b.some((x) => x.step === s))) : []
   const gapsOf = (c: ScreenCompany) => (each.get(c) ?? []).filter(({ step: s }) => !common.some((x) => x.step === s))
   const keptName = common.length ? `${KEPT} for all: ${common.map(({ step: s }) => s.label).join(', ')}` : KEPT
-  const parts = known.gaps.length ? [{ name: PASSED, rows: visible.slice(0, known.passed.length) }, { name: keptName, rows: visible.slice(known.passed.length) }].filter((p) => p.rows.length) : [{ name: null, rows: visible }]
+  const parts = known.gaps.length ? [{ name: at ? PASSED_SO_FAR : PASSED, rows: visible.slice(0, known.passed.length) }, { name: keptName, rows: visible.slice(known.passed.length) }].filter((p) => p.rows.length) : [{ name: null, rows: visible }]
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
   /** Its link to the theme in what is ticked now. None from an older engine, and then the page has no such tag. */

@@ -273,6 +273,13 @@ test('a company that passed stands apart from one that is only kept, in the list
   // At an open step only what was asked so far counts against a company. HUSH lacks news, and that comes later.
   await row(page, 'Return on capital').click()
   await expect(kept.locator('.screen__coname')).toHaveText(['GAPS Works', 'TORN Works'])
+  // And nobody has passed every filter there: some of these fail a later one. The list and the table both say so.
+  const soFar = panel(page).getByRole('list', { name: 'Passed the filters so far' })
+  await expect(passed).toHaveCount(0); expect(await soFar.locator('.screen__coname').count()).toBeGreaterThan(2)
+  await panel(page).getByRole('button', { name: 'Full screen' }).click()
+  await expect(panel(page).getByRole('table').locator('tbody th').first()).toHaveText('Passed the filters so far')
+  await expect(panel(page).getByText('Passed every filter that is on')).toHaveCount(0)
+  await panel(page).getByRole('button', { name: 'Leave full screen' }).click()
   await row(page, 'Return on capital').click()
   // In the table those that passed stay first in every order.
   await panel(page).getByRole('button', { name: 'Full screen' }).click()

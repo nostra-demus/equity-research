@@ -4,7 +4,7 @@
 // Never writes into a saved folder. answers.json is written by hand, one line for each measured sentence.
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
-import { INDUSTRIES, group, label, scoreDate, votes } from '../score.mjs'
+import { INDUSTRIES, group, label, minus, scoreDate, votes } from '../score.mjs'
 
 const HERE = new URL('.', import.meta.url).pathname
 /** The boards that were saved, by their SHA-256 and that of their manifest. A new one gets a line. A line is never changed. */
@@ -41,7 +41,7 @@ export function score(m, returns, answers = {}) {
   const one = (whole) => { const e = expected(m, whole); return { ...e, result: e.winners.length || e.losers.length ? scoreDate(data, e.winners, e.losers) : null } }
   const by_theme = voicesOf(m).map((v) => {
     const c = votes([v]); const pick = (k) => Object.keys(c).filter((i) => c[i][k].length); const [gain, lose] = [pick('favour'), pick('avoid')]
-    const gap = (key) => (gain.length && lose.length ? Math.round((group(data, gain, key) - group(data, lose, key)) * 10) / 10 : null)
+    const gap = (key) => { const d = gain.length && lose.length ? minus(group(data, gain, key), group(data, lose, key)) : null; return d === null ? null : Math.round(d * 10) / 10 }
     return { theme_id: v.voice, gain, lose, gap_12_months: gap('next12'), gap_6_months: gap('next6') }
   })
   const sentences = m.themes.filter((t) => t.measure).map((t) => {
