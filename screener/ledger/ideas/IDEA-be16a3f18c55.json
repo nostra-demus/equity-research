@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-be16a3f18c55",
-  "idea_version": "IDEAV-b4967fe8704499f2",
-  "idea_version_started_at": "2027-01-01T03:36:47Z",
+  "idea_version": "IDEAV-b49a3ed49ee82df8",
+  "idea_version_started_at": "2027-01-02T01:31:09Z",
   "ticker": "XOM",
-  "company": "Exxon Mobil Corporation",
+  "company": "Exxon Mobil",
   "exchange": "NYSE",
   "ticker_verified": false,
   "listing_verified": false,
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "long",
   "pair_with": null,
-  "reason": "Rising oil prices due to geopolitical tensions in the Middle East will directly benefit oil producers like Exxon Mobil by increasing their revenue and profit margins.",
-  "why_now": "Brent crude prices jumped 7% to $90 on January 1, 2027, due to potential strikes against Iran, creating an immediate upward price pressure.",
-  "conviction": 70,
+  "reason": "Escalating geopolitical conflict in Iran threatens global oil supply, driving crude prices higher and benefiting integrated oil majors.",
+  "why_now": "The threat to obliterate Iran's energy infrastructure is a live catalyst as of January 2, 2027.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 24,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -49,17 +48,25 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-c4251fb7e186"
+    "EVT-6a1ecc4edad1",
+    "EVT-268454e7a74f",
+    "EVT-cda79712be42",
+    "EVT-eb3531e1c720",
+    "EVT-311b1061e261",
+    "EVT-b61897a91c6d"
   ],
-  "primary_source_event_id": "EVT-c4251fb7e186",
+  "primary_source_event_id": "EVT-6a1ecc4edad1",
   "source_headlines": [
-    "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90"
+    "Trump Threatens To 'Obliterate' Iran's Energy Infrastructure After Fresh Strikes",
+    "Trump escalates Iran attacks, sending oil prices higher",
+    "Oil prices climb, bitcoin slides as U.S. and Israel launch new strikes on Iran",
+    "Iran’s Supreme Leader targeted in attack; explosions heard in Dubai"
   ],
-  "source_headline": "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90",
-  "source_url": "https://timesofindia.indiatimes.com/business/international-business/oil-prices-jumps-as-trump-weighs-fresh-strikes-against-iran-brent-soars-7-to-90-per-barrel/articleshow/137214666.cms",
-  "source_name": "The Times of India (Business)",
+  "source_headline": "Trump Threatens To 'Obliterate' Iran's Energy Infrastructure After Fresh Strikes",
+  "source_url": "https://www.ndtvprofit.com/world/trump-threatens-to-obliterate-irans-energy-infrastructure-if-regional-supplies-are-hit-12540283#publisher=newsstand",
+  "source_name": "NDTV Profit",
   "materiality_max": 99,
-  "newest_source_at": "2027-01-01T03:10:51Z",
+  "newest_source_at": "2027-01-02T00:59:57Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +74,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-31T02:06:13Z",
-  "updated_at": "2027-01-01T03:36:47Z",
-  "decay_at": "2027-01-02T15:10:51Z",
+  "updated_at": "2027-01-02T01:31:09Z",
+  "decay_at": "2027-01-03T12:59:57Z",
   "status": "live",
   "promoted_signal_id": null
 }
