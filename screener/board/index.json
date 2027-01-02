@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:07:30Z",
+  "generated_at": "2027-01-02T02:16:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-075",
@@ -1493,6 +1493,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-091",
+      "headline": "TIM's Billing AI Cuts Call Handling Time by 86%",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/tim-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T02:04:25Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Operational efficiency improvement via AI is positive but lacks sufficient scale or financial quantification to be material.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Operational efficiency improvement via AI is positive but lacks sufficient scale or financial quantification to be material.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TIM",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-078",
       "headline": "U.S. drops \"Mother of All Bombs\" on Iran, official says",
       "headline_en": null,
@@ -1765,49 +1814,6 @@
       "launched_signal_id": null,
       "triage_score": 57,
       "triage_reason": "Military escalation between the US/Israel and Iran represents a major geopolitical shock.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 95,
-      "rank_factors": {
-        "materiality": 95,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-008",
-      "headline": "US, Israel strike Iran in New Year campaign",
-      "headline_en": null,
-      "url": "https://www.afr.com/world/middle-east/us-israel-strike-iran-in-new-year-campaign-20270102-p61pq9?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:07:29Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Military strikes by the US and Israel against Iran represent a major geopolitical escalation and supply shock risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Military strikes by the US and Israel against Iran represent a major geopolitical escalation and supply shock risk.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 95,
@@ -380090,9 +380096,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 259,
-    "news_picked_today": 105,
-    "news_dropped_today": 154
+    "news_seen_today": 276,
+    "news_picked_today": 110,
+    "news_dropped_today": 166
   },
   "book_momentum": {
     "live_count": 8,
