@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:44:10Z",
+  "generated_at": "2027-01-02T06:48:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-195",
@@ -795,6 +795,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-227",
+      "headline": "Alkem Laboratories Limited: Alkem Laboratories has informed the Exchange regarding Acquisition of to be incorporated companies",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_13311_WebXMLFile_20270102_121336359.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T06:43:37Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Alkem Laboratories is acquiring companies to be incorporated, indicating expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Alkem Laboratories is acquiring companies to be incorporated, indicating expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alkem Laboratories Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1623,6 +1672,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-228",
+      "headline": "Bharat Road Network Limited: BHARAT ROAD NETWTORK LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_15470_WebXMLFile_20270102_121227531.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T06:42:29Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Bharat Road Network Limited reported regulatory or legal actions taken against the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Bharat Road Network Limited reported regulatory or legal actions taken against the company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Road Network Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-191",
       "headline": "Shiva Granito Export Ltd (540072): The Exchange has received the disclosure under Regulation 29(1) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Five Elements Resources Pvt Ltd & Manisha Mayank",
       "headline_en": null,
@@ -1765,104 +1863,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-158",
-      "headline": "Mahanagar Telephone Nigam Limited: DISCLOSURE UNDER REGULATIONS 30 & 51 OF SEBI (LODR) REGULATIONS, 2015 - LETTER TO TRAI REGARDING SURRENDER OF 3G SPECTRUM & CLOSURE OF MTNL 3G MOBILE SERVICES IN DELHI AND MUMBAI LICENSED SERVICE AREAS (LSAS), W.E.F. 31.03.2027",
-      "headline_en": null,
-      "url": "https://nsearchives.nseindia.in/corporate/MTNL_02012027095015_LETTER_SE_02012027.pdf",
-      "source_name": "NSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T04:20:53Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "MTNL is surrendering 3G spectrum and closing 3G services in Delhi and Mumbai by 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "MTNL is surrendering 3G spectrum and closing 3G services in Delhi and Mumbai by 2027.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mahanagar Telephone Nigam Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-077",
-      "headline": "Energy Vault Sees 2027 Revenue of $600M-$700M",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/energy-vault-sees-2027-revenue-600m-700m",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:13:23Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Energy Vault provided a quantified revenue guidance range of $600M-$700M for 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Energy Vault provided a quantified revenue guidance range of $600M-$700M for 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Energy Vault",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -380185,9 +380185,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 963,
-    "news_picked_today": 362,
-    "news_dropped_today": 601
+    "news_seen_today": 982,
+    "news_picked_today": 368,
+    "news_dropped_today": 614
   },
   "book_momentum": {
     "live_count": 8,
