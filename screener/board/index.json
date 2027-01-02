@@ -1,6 +1,55 @@
 {
-  "generated_at": "2027-01-02T04:35:24Z",
+  "generated_at": "2027-01-02T04:42:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-169",
+      "headline": "Gevo Posts Record Revenue of $83 Million",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/gevo-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T04:28:06Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Gevo reported record revenue of $83 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Gevo reported record revenue of $83 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gevo",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-157",
       "headline": "Spire's Core Revenue Jumps 77% in Q3",
@@ -911,6 +960,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-166",
+      "headline": "Bhageria Industries Limited: Bhageria Industries Limited has informed the Exchange about Solar Power Project at Arangaon Dumala , Taluka Shrigonda, District Ahilyanagar, Maharashtra Commissioning under the MSKVY 2.0",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/BHAGERIA_02012027095818_Sign-Reg_30_Solar-010127.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T04:28:30Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Bhageria Industries has commissioned a new solar power project, indicating capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Bhageria Industries has commissioned a new solar power project, indicating capacity expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bhageria Industries Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-158",
       "headline": "Mahanagar Telephone Nigam Limited: DISCLOSURE UNDER REGULATIONS 30 & 51 OF SEBI (LODR) REGULATIONS, 2015 - LETTER TO TRAI REGARDING SURRENDER OF 3G SPECTRUM & CLOSURE OF MTNL 3G MOBILE SERVICES IN DELHI AND MUMBAI LICENSED SERVICE AREAS (LSAS), W.E.F. 31.03.2027",
       "headline_en": null,
@@ -1799,114 +1897,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-156",
-      "headline": "US-Israel strikes on Iran: Emirates halts Dubai check-in; Air India, IndiGo issue flight disruption alerts",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/travel/destinations/us-israel-strikes-iran-emirates-halts-dubai-check-in-air-india-indigo-flight-disruption-20064349.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:56:21Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Regional conflict is causing immediate operational disruptions to major airlines including Emirates, Air India, and IndiGo.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Regional conflict is causing immediate operational disruptions to major airlines including Emirates, Air India, and IndiGo.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Emirates",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-141",
-      "headline": "JetBlue plane makes emergency landing in Florida after nose gear failure; 5 injured",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/jetblue-plane-emergency-landing-florida-nose-gear-failure-5-injured-20064347.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:32:31Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Emergency landing and equipment failure pose operational and reputational risks to the airline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Emergency landing and equipment failure pose operational and reputational risks to the airline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JetBlue",
-          "ticker": "JBLU",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -380019,9 +380009,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 586,
-    "news_picked_today": 233,
-    "news_dropped_today": 353
+    "news_seen_today": 600,
+    "news_picked_today": 241,
+    "news_dropped_today": 359
   },
   "book_momentum": {
     "live_count": 8,
