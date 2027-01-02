@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-be16a3f18c55",
-  "idea_version": "IDEAV-b4967fe8704499f2",
-  "idea_version_started_at": "2027-01-01T03:36:47Z",
+  "idea_version": "IDEAV-3819f7b0dcc7d8c1",
+  "idea_version_started_at": "2027-01-02T03:12:17Z",
   "ticker": "XOM",
   "company": "Exxon Mobil Corporation",
   "exchange": "NYSE",
@@ -11,15 +11,15 @@
   "listing_verification_source": null,
   "direction": "long",
   "pair_with": null,
-  "reason": "Rising oil prices due to geopolitical tensions in the Middle East will directly benefit oil producers like Exxon Mobil by increasing their revenue and profit margins.",
-  "why_now": "Brent crude prices jumped 7% to $90 on January 1, 2027, due to potential strikes against Iran, creating an immediate upward price pressure.",
-  "conviction": 70,
+  "reason": "Direct military strikes on Iranian territory and critical infrastructure typically trigger an immediate geopolitical risk premium in global crude prices, benefiting large-cap upstream producers.",
+  "why_now": "Fresh strikes reported on January 2, 2027, and threats of 'historic' retaliation create an immediate supply-side shock window.",
+  "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 23,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
@@ -49,17 +49,19 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-c4251fb7e186"
+    "EVT-e2437dacd267",
+    "EVT-474a04651515"
   ],
-  "primary_source_event_id": "EVT-c4251fb7e186",
+  "primary_source_event_id": "EVT-e2437dacd267",
   "source_headlines": [
-    "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90"
+    "Iran War Live Updates: Dubai Residents Receive Emergency Alerts After Fresh Strikes, Iran Warns Of 'Historic, Unforgettable Lesson'",
+    "Did The US Just Strike Pickaxe Mountain, Iran's Most Secretive Nuclear Site?"
   ],
-  "source_headline": "Oil prices jump as Trump weighs fresh strikes against Iran; Brent crude soars 7% to $90",
-  "source_url": "https://timesofindia.indiatimes.com/business/international-business/oil-prices-jumps-as-trump-weighs-fresh-strikes-against-iran-brent-soars-7-to-90-per-barrel/articleshow/137214666.cms",
-  "source_name": "The Times of India (Business)",
-  "materiality_max": 99,
-  "newest_source_at": "2027-01-01T03:10:51Z",
+  "source_headline": "Iran War Live Updates: Dubai Residents Receive Emergency Alerts After Fresh Strikes, Iran Warns Of 'Historic, Unforgettable Lesson'",
+  "source_url": "https://www.ndtvprofit.com/world/iran-war-live-updates-us-strikes-iran-trump-warns-of-retaliation-against-energy-infrastructure-12540313#publisher=newsstand",
+  "source_name": "NDTV Profit",
+  "materiality_max": 100,
+  "newest_source_at": "2027-01-02T02:30:14Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +69,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-31T02:06:13Z",
-  "updated_at": "2027-01-01T03:36:47Z",
-  "decay_at": "2027-01-02T15:10:51Z",
+  "updated_at": "2027-01-02T03:12:17Z",
+  "decay_at": "2027-01-03T14:30:14Z",
   "status": "live",
   "promoted_signal_id": null
 }

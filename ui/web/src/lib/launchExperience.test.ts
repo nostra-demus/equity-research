@@ -7,6 +7,7 @@ import {
   preflightConfirmationMatches,
   requiresTypedSubjectConfirmation,
   typedSubjectConfirmationMatches,
+  runFailureWords,
 } from './launchExperience'
 import { isTechnicalReadinessFailure } from '../components/ReadinessWarnings'
 import { isPhysicallyEmptyReadiness, useStore } from './store'
@@ -71,10 +72,11 @@ const storeSource = readFileSync(fileURLToPath(new URL('./store.ts', import.meta
 const resumeConfirm = readFileSync(fileURLToPath(new URL('../components/ResumeConfirm.tsx', import.meta.url)), 'utf8')
 const commandBar = readFileSync(fileURLToPath(new URL('../components/CommandBar.tsx', import.meta.url)), 'utf8')
 const appSource = readFileSync(fileURLToPath(new URL('../App.tsx', import.meta.url)), 'utf8')
-assert.match(appSource, /<ResumeConfirm\s*\/>/, 'the universal manual-resume chooser must stay mounted')
+assert.match(appSource, /<ResumeConfirm\s*\/>/, 'the universal manual-resume popup must stay mounted')
 // Every popup that starts or finishes a run is built from the same parts, so none of them can say less.
 for (const [popup, source] of Object.entries({ launchConfirm, resumeConfirm, thesisPanel })) {
-  for (const part of ['RunChoice', 'RunEstimate', 'PlanUsage']) assert.match(source, new RegExp(`<${part}\\b`), `${popup} shows ${part}`)
+  // RunWith says what will run. It is read-only: the app chooses the provider and the model.
+  for (const part of ['RunWith', 'RunEstimate', 'PlanUsage']) assert.match(source, new RegExp(`<${part}\\b`), `${popup} shows ${part}`)
   assert.doesNotMatch(source, /Writes to main|Allowance impact|Estimate unavailable/, `${popup} speaks to a person, not an engineer`)
 }
 assert.match(commandBar, /Complete old run/, 'the selected company must expose saved completion beside Run full')
@@ -104,6 +106,24 @@ assert.equal(launchFailureMessage('spawn_failed', evidenceFailure), evidenceMess
 assert.equal(launchFailureMessage('out_of_credits', evidenceFailure), undefined,
   'the launch mapper does not replace quota-specific recovery')
 assert.doesNotMatch(launchFailureMessage('launch_failed', privateDiagnostic)!, /PRIVATE_DIAGNOSTIC|fixture-secret|\/private\//)
+
+// The Runs list says why a run failed in a few fixed words, read from the reason code alone.
+assert.equal(runFailureWords('launch_failed: invalid provider spawn gate identity'), 'Could not start')
+assert.equal(runFailureWords('spawn_failed'), 'Could not start')
+assert.equal(runFailureWords('out_of_credits: weekly limit'), 'Plan limit reached')
+assert.equal(runFailureWords('api_error_401: x'), 'Sign-in rejected')
+assert.equal(runFailureWords('api_error_429'), 'Rate limited')
+assert.equal(runFailureWords('api_error_529: overloaded'), 'Provider error')
+assert.equal(runFailureWords('publication_failed: push refused'), 'Results not saved')
+assert.equal(runFailureWords('nonzero_exit: code 1'), 'Stopped mid-run')
+assert.equal(runFailureWords('supervisor_restart'), 'Stopped by an app update')
+assert.equal(runFailureWords(`launch_failed: ${privateDiagnostic}`), 'Could not start', 'the computer’s own words never reach the row')
+assert.equal(runFailureWords('some_new_reason: detail'), '', 'a reason nobody has put into words shows nothing rather than a code')
+assert.equal(runFailureWords('incomplete: terminal proof missing'), '')
+assert.equal(runFailureWords(''), '')
+assert.equal(runFailureWords(undefined), '')
+const activityLog = readFileSync(fileURLToPath(new URL('../components/ActivityLog.tsx', import.meta.url)), 'utf8')
+assert.match(activityLog, /apill__why/, 'the Runs list shows the reason on the row, not only in a tooltip')
 
 // The same pre-spawn failure can be reported by a module or the first child of Continue. Both must show
 // the safe cause rather than a machine code, regardless of which provider owns the saved run.

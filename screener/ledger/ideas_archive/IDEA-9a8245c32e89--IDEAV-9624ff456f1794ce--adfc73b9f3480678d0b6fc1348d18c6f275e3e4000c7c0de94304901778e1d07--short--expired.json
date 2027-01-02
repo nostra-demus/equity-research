@@ -1,0 +1,78 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2027-01-02T02:06:31Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-9a8245c32e89",
+    "idea_version": "IDEAV-9624ff456f1794ce",
+    "idea_version_started_at": "2026-12-30T02:13:34Z",
+    "ticker": "NXT.AX",
+    "company": "NextDC",
+    "exchange": "Australian",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "NextDC's CEO is accused of soliciting interest from spurned suitors, raising concerns about management integrity and potential strategic missteps.",
+    "why_now": "Accusations against the CEO have surfaced.",
+    "conviction": 40,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 60,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 14,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "price and market expectations",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "unknown",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-ec9d5f7a0c6f"
+    ],
+    "primary_source_event_id": "EVT-ec9d5f7a0c6f",
+    "source_headlines": [
+      "NextDC’s spurned suitors accuse CEO of soliciting their interest"
+    ],
+    "source_headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
+    "source_url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
+    "source_name": "Australian Financial Review",
+    "materiality_max": 87,
+    "newest_source_at": "2026-12-30T01:59:01Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-30T02:13:34Z",
+    "updated_at": "2026-12-30T02:13:34Z",
+    "decay_at": "2026-12-31T13:59:01Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

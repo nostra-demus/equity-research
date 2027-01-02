@@ -30,6 +30,8 @@ interface UpdateDeps {
   works: (provider: RunProvider, fresh: boolean) => Promise<boolean | null>
   stateDir: string
   log: (message: string) => void
+  /** The npm that installs a CLI that came from npm. */
+  npm: string
 }
 
 const defaultDeps: UpdateDeps = {
@@ -41,6 +43,7 @@ const defaultDeps: UpdateDeps = {
   },
   stateDir: STATE_DIR,
   log: (message) => console.log(`[cli-update] ${message}`), // eslint-disable-line no-console
+  npm: 'npm',
 }
 
 let updating: Promise<unknown> | null = null
@@ -59,14 +62,34 @@ async function versionOf(command: string, env: NodeJS.ProcessEnv): Promise<strin
   return result.failed ? null : String(result.stdout ?? '').match(/\d+\.\d+\.\d+[\w.-]*/)?.[0] ?? null
 }
 
-/** How to put an exact earlier version back. null where the installer has no way to. */
-function restoreCommand(provider: RunProvider, command: string, version: string): [string, string[]] | null {
+/** The npm package a CLI was installed from and the folder it was installed under. null: not an npm install. */
+function npmInstallOf(command: string): { prefix: string; name: string } | null {
   let real = command
   try { real = fs.realpathSync(command) } catch { /* use the path as given */ }
   const npmPackage = real.match(/^(.*)\/lib\/node_modules\/(@openai\/codex|@anthropic-ai\/claude-code)\//)
-  if (npmPackage) return ['npm', ['install', '-g', '--prefix', npmPackage[1], `${npmPackage[2]}@${version}`]]
+  return npmPackage ? { prefix: npmPackage[1], name: npmPackage[2] } : null
+}
+
+/** How to put an exact earlier version back. null where the installer has no way to. */
+function restoreCommand(provider: RunProvider, command: string, version: string, npm: string): [string, string[]] | null {
+  const own = npmInstallOf(command)
+  if (own) return [npm, ['install', '-g', '--prefix', own.prefix, `${own.name}@${version}`]]
   return provider === 'claude' ? [command, ['install', version]] : null
 }
+
+const versionParts = (version: string): number[] => (version.match(/^(\d+)\.(\d+)\.(\d+)/) ?? []).slice(1).map(Number)
+
+/** true only when `candidate` is a later release than `installed`. Never a reason to step back. */
+function isNewer(candidate: string, installed: string): boolean {
+  const [a, b] = [versionParts(candidate), versionParts(installed)]
+  if (a.length !== 3 || b.length !== 3) return false
+  for (let index = 0; index < 3; index++) if (a[index] !== b[index]) return a[index] > b[index]
+  return false
+}
+
+/** The end of an installer's output, short enough for one log line. */
+const lastWords = (output: unknown): string =>
+  String(output ?? '').split('\n').map((line) => line.trim()).filter(Boolean).slice(-3).join(' | ').slice(0, 300) || 'no message'
 
 async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUpdateResult> {
   const command = deps.command(provider)
@@ -74,10 +97,29 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
   const worked = await deps.works(provider, false)
   const from = await versionOf(command, env)
   const result = await run(command, ['update'], env, UPDATE_TIMEOUT_MS)
-  const to = await versionOf(command, env)
+  let to = await versionOf(command, env)
+  let failure = result.failed ? lastWords(result.all) : null
   if (to && to === from) {
-    if (result.failed) deps.log(`${provider} ${from} could not be updated: ${String(result.all ?? '').trim().split('\n').at(-1)?.slice(0, 200)}`)
-    return { provider, from, to, outcome: result.failed ? 'failed' : 'current' }
+    // A CLI's own `update` upgrades the copy its installer finds first. On a computer with two copies that is
+    // not always the copy this engine runs: the live engine stayed on an old Codex for weeks while its
+    // `update` kept upgrading a second copy and reporting success, so nothing was logged and Codex stayed
+    // "not ready". When the copy in use did not move, ask the registry what is newest and install exactly
+    // that into the folder this copy lives in.
+    const own = npmInstallOf(command)
+    if (own) {
+      const asked = await run(deps.npm, ['view', own.name, 'version'], env, 60_000)
+      const newest = asked.failed ? null : String(asked.stdout ?? '').trim().match(/^\d+\.\d+\.\d+[\w.-]*$/)?.[0] ?? null
+      if (!newest) failure ??= `the newest version could not be read: ${lastWords(asked.all)}`
+      else if (isNewer(newest, from!)) {
+        const direct = await run(deps.npm, ['install', '-g', '--prefix', own.prefix, `${own.name}@${newest}`], env, UPDATE_TIMEOUT_MS)
+        to = await versionOf(command, env)
+        failure = to === from ? `${newest} is out, and installing it into ${own.prefix} changed nothing: ${lastWords(direct.all)}` : null
+      } else failure = null // already the newest there is; whatever `update` complained about cost nothing
+    }
+  }
+  if (to && to === from) {
+    if (failure) deps.log(`${provider} ${from} could not be updated: ${failure}`)
+    return { provider, from, to, outcome: failure ? 'failed' : 'current' }
   }
   // The same proof every launch needs. Only a CLI that worked before and now does not is put back: one that
   // was too old to work, or that nobody could check, is better off new.
@@ -85,7 +127,7 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
     deps.log(`${provider} ${from ?? 'unknown'} -> ${to}`)
     return { provider, from, to, outcome: 'updated' }
   }
-  const restore = from ? restoreCommand(provider, command, from) : null
+  const restore = from ? restoreCommand(provider, command, from, deps.npm) : null
   if (restore) await run(restore[0], restore[1], env, UPDATE_TIMEOUT_MS)
   const now = await versionOf(command, env)
   const restored = !!now && now === from

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { automaticResumeMatches, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, runModelText, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { automaticResumeMatches, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, pickRunProvider, planUsedUp, providerRuns, providerSaidNo, providerUsagePercentText, resumeExecutionDisposition, runModelText, RUN_PROVIDER_ORDER, selectedProviderProfile, type ProvidersRead, type ProviderStatus, trackedLaunchResponseMatches } from './provider'
 import { CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE } from './testProfiles'
 
 const CLAUDE_PROFILE = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
@@ -26,25 +26,65 @@ const providerRow = (provider: 'claude' | 'codex', availability: 'available' | '
   ...overrides,
 })
 
-const values = new Map<string, string>()
-const storage = {
-  getItem: (key: string) => values.get(key) ?? null,
-  setItem: (key: string, value: string) => { values.set(key, value) },
-}
+// --- the app chooses the provider; nobody picks it ---
+{
+  const row = (provider: 'claude' | 'codex', patch: Partial<ProviderStatus> = {}): ProviderStatus =>
+    ({ provider, enabled: true, available: true, checked: true, status: 'available', ...patch })
+  const both = (claude: Partial<ProviderStatus> = {}, codex: Partial<ProviderStatus> = {}): ProvidersRead =>
+    ({ claude: row('claude', claude), codex: row('codex', codex), catalogState: 'valid' })
+  const no = { available: false, status: 'unavailable', reason: 'signed out' }
+  const unasked = { available: false, checked: false, status: undefined }
+  const full = { ok: false, checked: true }
+  const room = { ok: true, checked: true }
 
-assert.equal(readRunProvider(storage), 'claude', 'existing users default to Claude')
-saveRunProvider('codex', storage)
-assert.equal(values.get(RUN_PROVIDER_STORAGE_KEY), 'codex')
-assert.equal(readRunProvider(storage), 'codex', 'the provider choice is sticky')
-values.set(RUN_PROVIDER_STORAGE_KEY, 'invalid')
-assert.equal(readRunProvider(storage), 'claude', 'malformed preferences fail safely to Claude')
-assert.equal(readRunProfileKey('claude', storage), CLAUDE_PROFILE.key, 'Claude defaults to highest-quality Opus')
-assert.equal(readRunProfileKey('codex', storage), '', 'with nothing saved, Codex follows the server default instead of a version written down here')
-saveRunProfileKey('claude', CLAUDE_SONNET_PROFILE.key, storage)
-saveRunProfileKey('codex', CODEX_SOL_ONLY_EXECUTION_PROFILE.key, storage)
-assert.equal(values.get(`${RUN_PROFILE_STORAGE_PREFIX}claude`), CLAUDE_SONNET_PROFILE.key)
-assert.equal(readRunProfileKey('claude', storage), CLAUDE_SONNET_PROFILE.key, 'Claude model choice is sticky')
-assert.equal(readRunProfileKey('codex', storage), CODEX_SOL_ONLY_EXECUTION_PROFILE.key, 'Codex model choice is sticky')
+  assert.deepEqual(RUN_PROVIDER_ORDER, ['claude', 'codex'], 'Claude first, then Codex')
+  assert.equal(pickRunProvider(both()), 'claude', 'both can run: Claude')
+  assert.equal(pickRunProvider(both(no)), 'codex', 'Claude says no: Codex, by itself')
+  assert.equal(pickRunProvider(both({}, no)), 'claude')
+  assert.equal(pickRunProvider(both({ enabled: false, available: false })), 'codex', 'Claude switched off: Codex')
+  assert.equal(pickRunProvider(both({ status: 'unknown', available: false })), 'codex', 'Claude could not be checked: Codex')
+  assert.equal(pickRunProvider(both(no, no)), 'claude', 'neither can run: the first, so its reason is the one shown')
+  assert.equal(pickRunProvider(both(no, no), { current: 'codex' }), 'claude', 'and it does not stay wherever it last was')
+  assert.equal(pickRunProvider(both({ enabled: false, available: false }, no)), 'codex', 'a provider that is switched off is not the one shown')
+  assert.equal(pickRunProvider(both({ enabled: false, available: false }, { enabled: false, available: false })), 'claude')
+
+  // A plan that is used up hands over; a plan nobody could read does not.
+  const usage = (claude: unknown, codex: unknown) => (provider: 'claude' | 'codex') => (provider === 'claude' ? claude : codex) as any
+  assert.equal(pickRunProvider(both(), { usage: usage(full, room) }), 'codex', 'Claude plan used up: Codex')
+  assert.equal(pickRunProvider(both(), { usage: usage(full, null) }), 'codex', 'an unread Codex plan is not a used-up plan')
+  assert.equal(pickRunProvider(both(), { usage: usage(full, full) }), 'claude', 'both used up: Claude, which waits for its limit')
+  assert.equal(pickRunProvider(both({}, no), { usage: usage(full, room) }), 'claude', 'a full plan still beats a provider that cannot run')
+  assert.equal(pickRunProvider(both(), { usage: usage(null, room) }), 'claude')
+  assert.equal(pickRunProvider(both({ usage: full as any })), 'codex', 'with nothing passed in, the plan reading on the provider row counts')
+  assert.equal(planUsedUp(null), false)
+  assert.equal(planUsedUp({ ok: false, checked: false }), false, 'a reading that did not happen says nothing')
+  assert.equal(planUsedUp(full), true)
+
+  // No jumping about while answers come in.
+  assert.equal(pickRunProvider(both(unasked)), 'claude', 'Claude has not answered its first check yet: wait for it, do not start on Codex')
+  assert.equal(pickRunProvider(both(unasked, unasked)), 'claude')
+  assert.equal(pickRunProvider(both({ ...unasked, checking: true })), 'claude')
+  assert.equal(pickRunProvider(both(no, unasked)), 'codex', 'Claude said no and Codex has not answered: Codex is next')
+  assert.equal(pickRunProvider(both({ ...no, checking: true }), { current: 'codex' }), 'codex', 'Claude being asked again after a no: stay on Codex until it says yes')
+  assert.equal(pickRunProvider(both({ ...no, checking: true })), 'codex', 'and never go back to it just because it is being asked')
+  assert.equal(pickRunProvider(both({ checking: true }), { current: 'claude' }), 'claude', 'a provider that runs is not left while it is checked again')
+  assert.equal(pickRunProvider(both({}, { checking: true }), { current: 'codex' }), 'claude', 'Claude is back: new runs return to it')
+  assert.equal(pickRunProvider(both(unasked, {}), { current: 'codex' }), 'codex', 'already on Codex: an unanswered Claude does not pull the run back')
+
+  // A saved run is finished by what started it, when that can run.
+  assert.equal(pickRunProvider(both(), { prefer: ['codex'] }), 'codex', 'started on Codex, Codex runs: Codex finishes it')
+  assert.equal(pickRunProvider(both({}, no), { prefer: ['codex'] }), 'claude', 'Codex cannot: Claude finishes it')
+  assert.equal(pickRunProvider(both({}, unasked), { prefer: ['codex'] }), 'codex', 'Codex not answered yet: it is waited for')
+  assert.equal(pickRunProvider(both(no, no), { prefer: ['codex'] }), 'codex')
+
+  assert.equal(providerSaidNo(undefined), true)
+  assert.equal(providerSaidNo(row('claude', unasked)), false, 'not asked is not a no')
+  assert.equal(providerSaidNo(row('claude', { ...no, checking: true })), false, 'being asked again is not a no yet')
+  assert.equal(providerSaidNo(row('claude', no)), true)
+  assert.equal(providerSaidNo(row('claude', { enabled: false })), true)
+  assert.equal(providerRuns(row('claude', { checking: true })), true)
+  assert.equal(providerRuns(row('claude', { status: 'unknown' })), false)
+}
 
 // A run says which model it used by the name people know, from whatever its record holds.
 assert.equal(runModelText({ provider: 'claude', profileKey: 'claude:opus:default', model: 'opus', modelId: 'claude-opus-5-6' }), 'Claude · Opus 5.6')
@@ -185,4 +225,4 @@ assert.equal(automaticResumeMatches([exactCodexRecord, exactCodexRecord], codexS
 assert.equal(automaticResumeMatches([exactCodexRecord, { provider: 'codex' }], codexSelection), false, 'automatic resume holds on any missing profile authority')
 assert.equal(automaticResumeMatches([{ provider: 'claude', executionProfile: CLAUDE_PROFILE }], claudeSelection), true)
 
-console.log('provider.test.ts: persistence/default/profile passed')
+console.log('provider.test.ts: automatic choice/default/profile passed')

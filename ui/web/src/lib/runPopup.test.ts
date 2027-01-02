@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { basisText, costTile, minutesText, moneyText, planRows, planWarning, priceLine, providerNotice, providerStateText, timeTile } from './runPopup'
+import { basisText, costTile, minutesText, moneyText, planRows, planWarning, priceLine, providerNotice, timeTile } from './runPopup'
 import { emptyProviders, type ProvidersRead } from './provider'
 import type { LaunchPreflight, Usage } from './types'
 
@@ -83,25 +83,40 @@ const providers = (codexPatch: object, catalogState: ProvidersRead['catalogState
   return { ...base, claude: { ...base.claude, ...ready }, codex: { ...base.codex, ...ready, ...codexPatch }, catalogState } as ProvidersRead
 }
 assert.equal(providerNotice('codex', providers({})), null)
-assert.deepEqual(providerStateText('codex', providers({})), { text: 'Ready', tone: 'good' })
 const checking = providers({ checking: true, checked: false })
 assert.equal(providerNotice('codex', checking)!.tone, 'wait')
-assert.equal(providerNotice('codex', checking)!.other, undefined)
-assert.equal(providerNotice('codex', checking, true)!.other, true, 'a slow check offers the other provider')
-for (const [patch, text] of [
-  [{ enabled: false }, /switched off/],
-  [{ available: false, status: 'unknown', reason: 'probe timed out' }, /Couldn’t check Codex/],
-  [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT auth file is missing. Run `codex login` and choose ChatGPT login.' }, /signed out/],
-  [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT login probe failed: Not logged in' }, /signed out/],
-  [{ available: false, status: 'unavailable', reason: 'the sandbox probe failed' }, /can’t run right now/],
+assert.equal(providerNotice('codex', checking)!.text, 'Checking that Codex can run.')
+assert.match(providerNotice('codex', checking, true)!.text, /taking longer than usual/)
+assert.equal(providerNotice('codex', checking)!.again, undefined, 'a check that is running has nothing to press')
+for (const [patch, text, again] of [
+  [{ enabled: false }, /switched off/, false],
+  [{ available: false, status: 'unknown', reason: 'probe timed out' }, /Couldn’t check Codex/, true],
+  [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT auth file is missing. Run `codex login` and choose ChatGPT login.' }, /signed out/, true],
+  [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT login probe failed: Not logged in' }, /signed out/, true],
+  [{ available: false, status: 'unavailable', reason: 'the sandbox probe failed' }, /can’t run right now/, true],
 ] as const) {
   const notice = providerNotice('codex', providers(patch))!
   assert.match(notice.text, text)
   assert.equal(notice.tone, 'bad')
-  assert.equal(notice.other, true)
+  assert.equal(!!notice.again, again, 'a way forward only where asking again can change the answer')
   assert.doesNotMatch(notice.text, /sandbox|probe|auth file|`/, 'the computer’s own words stay under Details')
+  assert.doesNotMatch(notice.text, /choose|Use Claude/i, 'nobody is asked to choose: the app has already moved to what can run')
 }
 assert.equal(providerNotice('claude', providers({}, 'unknown' as ProvidersRead['catalogState']))!.again, true)
+// The app moves to the other provider when it can run. So a refusal on screen means that neither can, and
+// it says so in one place, with each provider's own reason under Details.
+{
+  const neither = providers({ available: false, status: 'unavailable', reason: 'no model that can run research' })
+  neither.claude = { ...neither.claude, available: false, status: 'unavailable', reason: 'Not logged in' }
+  const notice = providerNotice('claude', neither)!
+  assert.equal(notice.text, 'Claude is signed out. It has to be signed in again on the computer that runs this app. Codex can’t run either.')
+  assert.equal(notice.detail, 'Claude: Not logged in Codex: no model that can run research')
+  assert.equal(notice.again, true)
+  const codexOff = providers({ enabled: false, available: false })
+  codexOff.claude = { ...codexOff.claude, available: false, status: 'unavailable', reason: 'the sandbox probe failed' }
+  assert.equal(providerNotice('claude', codexOff)!.text, 'Claude can’t run right now.', 'a provider that is switched off is not news')
+  assert.equal(providerNotice('claude', codexOff)!.detail, 'the sandbox probe failed')
+}
 
 // The phone loads its own stylesheet, so the shared parts must be styled from the shared file on both.
 const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -109,6 +124,14 @@ const text = (file: string) => fs.readFileSync(path.join(src, file), 'utf8')
 assert.match(text('styles/global.css'), /@import '\.\/run-parts\.css'/)
 assert.match(text('mobile/main.tsx'), /styles\/run-parts\.css/)
 for (const file of ['mobile/chat/RunFirst.tsx', 'mobile/sheets/PrefsSheet.tsx']) assert.match(text(file), /components\/RunParts'/)
+// Nothing on any screen lets a person pick the provider or the model of a run.
+const sources = (dir: string): string[] => fs.readdirSync(path.join(src, dir), { withFileTypes: true }).flatMap((entry) =>
+  entry.isDirectory() ? sources(path.join(dir, entry.name)) : /\.tsx$/.test(entry.name) ? [path.join(dir, entry.name)] : [])
+for (const file of [...sources('components'), ...sources('mobile')]) {
+  assert.doesNotMatch(text(file), /setRunProvider|setRunProfile|changeLaunchProvider|changeLaunchProfile|changeResumeProvider|changeResumeProfile|RunChoice|ProviderMiniSelector/,
+    `${file} must not offer a provider or model choice`)
+}
+assert.doesNotMatch(text('lib/provider.ts'), /localStorage|nsw\.run/, 'no saved provider or model: the app chooses on every visit')
 assert.doesNotMatch(text('components/RunParts.tsx'), /framer-motion/, 'the phone does not download the animation library')
 
 console.log('runPopup: estimates, plan usage and provider states passed')
