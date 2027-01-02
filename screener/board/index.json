@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T07:02:01Z",
+  "generated_at": "2027-01-02T07:06:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-229",
@@ -1414,6 +1414,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-245",
+      "headline": "US restricts China’s access to AI chips following Nvidia scandal",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/global/us-restricts-chinas-access-ai-chips-following-nvidia-scandal",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T06:59:40Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "US government is restricting China's access to AI chips, impacting the semiconductor sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "US government is restricting China's access to AI chips, impacting the semiconductor sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-102",
       "headline": "Aebi's Order Backlog Climbs 16% to $1.3 Billion",
       "headline_en": null,
@@ -1804,55 +1853,6 @@
         {
           "name": "Bharat Road Network Limited",
           "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-191",
-      "headline": "Shiva Granito Export Ltd (540072): The Exchange has received the disclosure under Regulation 29(1) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Five Elements Resources Pvt Ltd & Manisha Mayank",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/E5B30CAE_A1A8_43DF_8700_9FF22081D758_110247.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T05:32:52Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Disclosure of a substantial acquisition of shares under SEBI regulations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Disclosure of a substantial acquisition of shares under SEBI regulations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shiva Granito Export Ltd",
-          "ticker": "540072",
           "listing_country": "IN"
         }
       ],
@@ -380323,9 +380323,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 982,
-    "news_picked_today": 368,
-    "news_dropped_today": 614
+    "news_seen_today": 1077,
+    "news_picked_today": 392,
+    "news_dropped_today": 685
   },
   "book_momentum": {
     "live_count": 8,
