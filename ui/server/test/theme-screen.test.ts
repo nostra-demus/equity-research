@@ -267,8 +267,28 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const next = only({ ...nv, roi: 9, salesQoQ: 2 }, { ...year, end: '2026-12-31' })
   assert.deepEqual([next.return_pct, next.sources.return, next.sales_growth_pct, next.sources.growth], [20, { from: 'filing', at: '2026-12-31' }, 12, { from: 'filing', at: '2026-12-31' }], 'a quarter filed after the last reading stands alone: another quarter is no disagreement')
   assert.deepEqual(next.sources.sales, { from: 'finviz', at: READ }, 'a rank keeps its one measure, with its own day')
-  const later = companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', nv)], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: year, exchange: 'NASDAQ' } } }, NOW + 300 * 86_400_000).get('AAA')!
+  const later = companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', nv)], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: year, exchange: 'NASDAQ' } } }, NOW + 100 * 86_400_000).get('AAA')!
   assert.deepEqual([later.return_pct, later.sources.return], [20, both.sources.return], 'an aging filing never gives way to a reading that cannot know a newer quarter')
+
+  // Accounts are used for 200 days by a company that files every quarter, and for 490 by one that files once a year.
+  const aged = (days: number, more: Parameters<typeof company>[4] = {}) => companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', {}, more)], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: year } } }, Date.parse('2026-09-30') + days * 86_400_000).get('AAA')!
+  assert.deepEqual([aged(200).return_pct, aged(200).old_filing, aged(200).filing!.yearly], [20, undefined, undefined])
+  assert.deepEqual([aged(201).return_pct, aged(201).sales_growth_pct, aged(201).sales_musd, aged(201).loss_making, aged(201).filing, aged(201).sources], [null, null, null, false, null, {}], 'nothing is worked out from accounts that a newer report is overdue for')
+  assert.deepEqual(aged(201).old_filing, { end: '2026-09-30', url: URL }, 'but the company says what there is')
+  const yearly = { country: 'Israel' }; assert.deepEqual([aged(489, yearly).return_pct, aged(489, yearly).filing!.yearly, aged(491, yearly).return_pct], [20, true, null])
+  // A foreign company that gives its quarters is held to them, whatever form it files.
+  const gives = (days: number) => companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', {}, yearly)], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, quarterly: true } } } }, Date.parse('2026-09-30') + days * 86_400_000).get('AAA')!
+  assert.deepEqual([gives(200).return_pct, gives(200).filing!.yearly, gives(201).return_pct, gives(201).old_filing?.end], [20, undefined, null, '2026-09-30'], 'its twelve months are not its last full year')
+
+  // What a bank earns under contracts is its fees, and a landlord's is without the rent: no sales, no growth and no margin on them.
+  const fees = (industry: string, net_income: number, contracts_only?: true) => { const f = companyFacts([company('AAA', 'Alpha Inc', industry)], { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, net_income, ...(contracts_only ? { contracts_only } : {}), year: { end: '2025-12-31', sales: 300e6, sales_before: 200e6 } } } } }, NOW).get('AAA')!; return [f.sales_musd, f.sales_growth_pct, f.net_margin_pct, f.sales_growth_5y_pct] }
+  const nothing = [null, null, null, null]
+  assert.deepEqual(fees('Banks - Regional', 60e6, true), nothing); assert.deepEqual(fees('Banks - Regional', 60e6), [400, 12, 15, 8.4], 'its whole sales are')
+  assert.deepEqual([fees('REIT - Residential', 500e6, true), fees('REIT - Hotel & Motel', 60e6, true)], [nothing, [400, 12, 15, 8.4]], 'a trust that earns more than its contracts bring has other sales'); assert.deepEqual(fees('Semiconductors', 500e6, true).slice(0, 2), [400, 12])
+
+  // Without the long-term debt in the filing the return is not known, but it cannot be more than the income on equity alone.
+  const open = (numbers: object) => { const { long_term_debt: _d, ...rest } = year; const f = only({}, { ...rest, ...numbers }); return [f.return_pct, f.return_most] }
+  assert.deepEqual([open({}), open({ net_income: -5e6 }), open({ equity: -1 }), [only({}, year).return_pct, only({}, year).return_most]], [[null, 30], [null, 0], [null, undefined], [20, undefined]], 'debt can only lower it')
 
   // Closed, only who is on the list leaves the collector: what no filing gives is not known, and never a zero.
   const bare = (ticker: string, name: string): ScreenRow => { const c = company(ticker, name, 'Semiconductors'); return { ...c, price: null, finviz: identityOnly(c.finviz) } }
@@ -349,7 +369,13 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
       { ...market, version: 2, lines: Object.fromEntries(seven.map(({ t }) => [t, { ...market.lines.AAA, last: ['2026-12-10', 20] as [string, number] }])) })
     assert.deepEqual([all.get('C0')!.trailing_pe, all.get('C0')!.peer_pe, all.get('C0')!.pe_vs_peers_pct], [10, 45, -77.8])
   }
-  assert.deepEqual([a.sales_rank, a.industry_size, a.sales_share_pct], [null, null, null], 'with one company’s sales missing no place is certain')
+  assert.deepEqual([a.sales_rank, a.sales_place, a.industry_size, a.sales_share_pct], [null, [1, 2], 2, null], 'with one company’s sales missing it is first or second, and never simply first')
+  { // Three with sales and two without: each place is certain only within two.
+    const sizes = filings('AAA', 'BBB', 'CCC'); const of = (sales: number) => ({ accounts: { ...year, sales }, exchange: 'NASDAQ' })
+    Object.assign(sizes.companies, { AAA: of(900e6), BBB: of(500e6), CCC: of(100e6) })
+    const ranked = companyFacts(['AAA', 'BBB', 'CCC', 'DDD', 'EEE'].map((t) => bare(t, `${t} Inc`)), sizes, NOW)
+    assert.deepEqual(['AAA', 'BBB', 'CCC', 'DDD'].map((t) => ranked.get(t)!.sales_place), [[1, 3], [2, 4], [3, 5], undefined]); assert.equal(ranked.get('CCC')!.industry_size, 5)
+  }
   assert.deepEqual([...companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA', 'BBB'), NOW).values()].map((f) => f.sales_rank), [1, 2])
   const unpriced = companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA'), NOW)
   const dear = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Semiconductors'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), unpriced)!
