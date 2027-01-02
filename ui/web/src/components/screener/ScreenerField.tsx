@@ -9,7 +9,7 @@ import { EdgeLayer } from '../swarm/EdgeLayer'
 import { AgentTooltip } from '../AgentTooltip'
 import { Switchyard } from './Switchyard'
 import { RunPath } from './RunPath'
-import { ProviderMiniSelector } from '../ProviderMiniSelector'
+import { RunWithMini } from '../RunWithMini'
 import { runModelText } from '../../lib/provider'
 
 // The live shell paints before the discovered screener graph arrives. Keep that cold-start interval honest
@@ -230,7 +230,7 @@ export function ScreenerField() {
 
   const actions = (anyLive && liveRunId) || resumable || overridable ? (
     <div className="scsignal__actions">
-      {(resumable || overridable) && <ProviderMiniSelector />}
+      {(resumable || overridable) && <RunWithMini />}
       {anyLive && liveRunId && (
         <button type="button" className="scsignal__act scsignal__act--stop" disabled={!!stoppingRuns[liveRunId]} onClick={() => void cancelRun(liveRunId)} title="Stop the run — finished checks are saved so you can continue later">
           <span className="scsignal__act-glyph" aria-hidden>■</span> {stoppingRuns[liveRunId] ? 'Stopping…' : 'Stop'}

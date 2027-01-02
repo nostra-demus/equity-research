@@ -1,7 +1,7 @@
 import { useStore } from '../lib/store'
 import { manualResumeConfirmation, providerLaunchBlockedReason, providerNeedsCheck } from '../lib/provider'
 import { RunPopup } from './RunPopup'
-import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
+import { PlanUsage, RunEstimate, RunWith } from './RunParts'
 import { Spin } from './Spin'
 
 export function ResumeConfirm() {
@@ -9,8 +9,6 @@ export function ResumeConfirm() {
   const providers = useStore((s) => s.providers)
   const launchPending = useStore((s) => s.launchPending)
   const health = useStore((s) => s.health)
-  const changeProvider = useStore((s) => s.changeResumeProvider)
-  const changeProfile = useStore((s) => s.changeResumeProfile)
   const confirm = useStore((s) => s.confirmResume)
   const cancel = useStore((s) => s.cancelResume)
   if (!rc) return null
@@ -45,7 +43,7 @@ export function ResumeConfirm() {
         </div>
       }
     >
-      <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(choice) => void changeProvider(choice)} onProfile={(key) => void changeProfile(key)} />
+      <RunWith provider={provider} profileKey={profileKey} disabled={starting} />
       {/* A signal's remaining checks depend on what each one finds, so there is no plan to price. */}
       {rc.kind === 'run' && (rc.preflight || !planReady) && <RunEstimate provider={provider} preflight={rc.preflight} pricing={!planReady} />}
       <PlanUsage provider={provider} profileKey={profileKey} />
