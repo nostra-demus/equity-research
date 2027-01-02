@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { parseTrustedSources } from '../../shared/theme-board'
 import { isThemeScreenRead, type ScreenCompany, type ScreenLink, type ThemeScreenRead } from '../../shared/theme-screen'
 import type { SourceStatusRow } from '../../shared/source-status'
+import type { ScreenImpact } from '../../shared/theme-impact'
 
 // The Screening panel in a real browser, against the frozen board fixture and companies made up here. No engine
 // and no network: both answers are served by this file, and nothing in the panel can start a run.
@@ -675,6 +676,43 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(row(page, 'Return on capital')).toBeVisible()
 })
 
+test('what is known only between two bounds counts where it decides, and says why', async ({ page, context }) => {
+  const report = { end: '2026-10-31', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }; const gone = { return_pct: null, sources: { ...BOTH, return: undefined }, filing: report }
+  await open(page, context, () => ({ json: { ...screen, companies: [co('BEST'), co('MOST', { ...gone, return_most: 8.4 }), co('OPEN', { ...gone, return_most: 31, sales_rank: null, sales_place: [2, 7] }), co('OLDE', { ...gone, filing: null, old_filing: { end: '2025-12-31', url: report.url }, sales_growth_pct: null, sales_rank: null, sources: {} }), co('YEAR', { filing: { ...report, yearly: true } })] } }))
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName('Return on capital, Moat · past 12 months or last full year, 15% or more: 4 left, 1 removed, incl. 2 not known')
+  await row(page, 'Return on capital').click()
+  await expect(step(page, 'Return on capital').locator('.screen__facts')).toContainText('Too old to use: 1, oldest accounts to 31 Dec 2025')
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
+  await listed(page).filter({ hasText: 'MOST Works' }).click()
+  const answer = (name: string) => panel(page).locator('.screen__answers > div').filter({ hasText: name })
+  await expect(answer('Return on capital')).toContainText('At most 8.4% (to 31 Oct 2026): its filing does not show its long-term debt, which can only lower the return Filing')
+  await panel(page).getByRole('button', { name: 'Left', exact: true }).click()
+  await listed(page).filter({ hasText: 'OPEN Works' }).click()
+  await expect(answer('Sales rank in industry')).toContainText('Between #2 and #7 of 24 by sales: 5 of the others have no sales figure')
+  await listed(page).filter({ hasText: 'OLDE Works' }).click()
+  await expect(answer('Sales growth')).toContainText('Too old to use: accounts to 31 Dec 2025 Filing')
+})
+
+test('unticking a row says who stays through another one', async ({ page, context }) => {
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, co('BOTH', { groups: [gains, supplier] })] } }))
+  await row(page, 'Sector').click()
+  const line = step(page, 'Sector').locator('.screen__group').filter({ hasText: theme.sectors[gains].sub_sector }).first()
+  await expect(line).not.toContainText('still in'); await line.click()
+  await expect(line).toContainText('1 still in through another row'); await expect(listed(page)).toHaveText(['MINE Works', 'BOTH Works'], { useInnerText: true })
+})
+
+test('a search in full screen says which filter took a company of the theme out', async ({ page, context }) => {
+  await open(page, context)
+  await panel(page).getByRole('button', { name: 'Full screen' }).click()
+  const gone = panel(page).locator('.screen__gone'); await expect(gone).toHaveCount(0)
+  await panel(page).getByRole('searchbox').fill('lowr')
+  await expect(panel(page).locator('.screen__none')).toHaveText('No company matches the search.'); await expect(gone.getByRole('listitem')).toHaveText(['LOWR Works LOWRReturn on capital'])
+  await gone.getByRole('button', { name: 'Return on capital' }).click()
+  await expect(panel(page).locator('.screen__listhead h3')).toHaveText('1 company removed by Return on capital'); await expect(panel(page).locator('tbody th button')).toHaveText(['LOWR Works'])
+  await panel(page).getByRole('searchbox').fill('zzz'); await expect(panel(page).locator('.screen__none')).toHaveText('No company matches the search.'); await expect(gone).toHaveCount(0)
+  await row(page, 'Return on capital').click(); await expect(panel(page).locator('.screen__none')).toHaveText(['No company matches the search.', 'It is not in this theme.'])
+})
+
 test('full screen: a table to sort, search and download; Escape goes back', async ({ page, context }) => {
   await open(page, context)
   await panel(page).getByRole('button', { name: 'Full screen' }).click()
@@ -798,4 +836,53 @@ test('the sources of the numbers stand in the Data view, and in its place while 
   await expect(panel(page).getByRole('list', { name: 'Where each number comes from' })).toBeInViewport()
   sent = []; await page.reload(); await panel(page).getByRole('button', { name: /^Data/ }).click()
   await expect(panel(page).getByRole('list', { name: 'Where each number comes from' })).toBeVisible(); await expect(panel(page).locator('.hype__fold')).toHaveCount(0)
+})
+
+const PAGE = { url: 'https://example.com/guide', publisher: 'BEST, price rules', published: '2026-05-07', opened: '2026-12-31', place: 'p.3' }
+const IMPACT: ScreenImpact = {
+  state: 'ok',
+  driver: { name: 'Brent crude oil', unit: '$ a barrel', period: '2027 average', direction: 'down', low: 77, high: 85, agree: [{ name: 'ING', value: 77, url: 'https://example.com/ing', published: '2026-12-11', via: 'Bloomberg Línea, in Spanish' }, { name: 'EIA', value: 85, published: '2026-12-07' }], against: [{ name: 'IATA (airline budget)', value: 102 }],
+    now: { value: 90.8, at: '2026-12-24', name: 'Wire', url: 'https://example.com/now' }, past: { value: 86.3, from: '2025-10-01', to: '2026-09-30', pages: [{ period: 'Q4 2025', value: 63.73, page: PAGE }] } },
+  companies: { BEST: { metric: 'Earnings', basis: 'after_tax', currency: 'USD', rule: { price: 'liquids price', unit: '$ a barrel', per: 1, used: 13.8, written: { low: 60, high: 70 }, at: { low: 77, high: 90.8 }, stretched: true }, year: '2026', old: 'A newer one does not open', says: 'A change of $1 a barrel is worth about $600 million a year.', gap: 'A large move can be worth more or less for each dollar.', page: PAGE, assumes: 'It moves by the same dollars as Brent',
+    past: { low: -5580, high: -780 }, now: { low: -8280, high: -3480 }, past_of: { low_pct: -28.1, high_pct: -3.9, income_m: 19_850, end: '2026-09-30', url: 'https://www.sec.gov/x' } } },
+  looked: { MINE: { why: 'Its outlook gives no effect of a price change', page: PAGE } },
+}
+const FILINGS = { sources: { ...BOTH, sales: FILED, margin: FILED }, more: { from: 'filing' as const, at: '2026-09-30', values: { operating_margin: 18 } } }
+
+test('what a theme would do to a company’s numbers is a range with its base, its rule and what is not in it', async ({ page, context }) => {
+  let impact: unknown = IMPACT
+  await open(page, context, () => ({ json: { ...screen, impact, companies: screen.companies.map((c) => (c.ticker === 'GAPS' ? c : { ...c, ...FILINGS })) } }))
+  // One row for the theme, which removes nobody.
+  const head = panel(page).getByRole('button', { name: /^If it plays out/ })
+  await expect(head).toHaveText('If it plays outBrent crude oil at $77 to $85 a barrel1 company')
+  await head.click()
+  await expect(panel(page).locator('.timpact__worked .screen__facts')).toHaveText(/^2027 average\$77 ING ↗ 11 Dec 2026, via Bloomberg Línea\$85 EIA 7 Dec 2026Disagrees\$102 IATA \(airline budget\) no dateLatest price\$90.8 a barrel, 24 Dec Wire ↗Past year\$86.3 a barrel on average\s+Q4 2025 ↗ BEST, price rules, p.3, 7 May 2026$/)
+  await expect(panel(page).getByRole('list', { name: 'Companies with a number' }).getByRole('listitem')).toHaveText(['BEST Works Earnings, after tax, a year, all else held still Rule, 7 May 2026 ↗−$5.6bn to −$780m against the past year−$8.3bn to −$3.5bn against the latest priceStand-inStretchedOld rule'])
+  await expect(panel(page).locator('.timpact__worked h4')).toHaveText('Companies with a number a sum, not a forecast')
+  await head.click()
+  const card = async (name: string) => { await panel(page).locator('.screen__cobtn', { hasText: `${name} Works` }).click(); return panel(page).getByRole('region', { name: 'If the theme plays out' }) }
+  let shown = await card('BEST')
+  await expect(shown.getByRole('heading')).toHaveText('If the theme plays outa sum, not a forecast')
+  await expect(shown.locator('dt')).toHaveText(['Price', 'Earnings, after tax', 'Stand-in', 'Stretched', 'Old rule', 'Rule', 'Held still', 'Not in it', /^Sales/])
+  await expect(shown.locator('dd').nth(0)).toHaveText('Brent crude oil at $77 to $85 a barrel 2027 average, 2 of 3 forecasts')
+  await expect(shown.locator('dd').nth(1)).toHaveText('Against the past year −$5.6bn to −$780m $86.3 a barrel on average, Oct 2025 to Sept 2026 · −28% to −4% of net income, year to 30 Sept 2026Against the latest price −$8.3bn to −$3.5bn $90.8 a barrel on 24 Dec, held for a year')
+  await expect(shown.getByRole('link', { name: 'BEST, price rules, p.3, 7 May 2026 ↗' })).toHaveAttribute('href', PAGE.url)
+  await expect(shown.locator('.timpact__flag dd')).toHaveText(['The rule is for liquids price. Assumed: It moves by the same dollars as Brent', 'Written for $60 to $70 a barrel, used at $77 to $90.8 a barrel', 'A newer one does not open'])
+  await expect(shown.locator('dd').nth(5)).toContainText('2026 rule for $1 a barrel, used for up to $13.8')
+  // His own number: 10% of $2.0bn, at an 18% operating and a 40% gross margin. A word that is no number changes nothing.
+  const sales = shown.getByRole('textbox', { name: 'Your change in sales, in percent' })
+  await expect(shown.locator('dd').last()).toContainText('Operating profit +$36m to +$80m +10% to +22% · your number, not the theme’s')
+  await sales.fill('-20'); await expect(shown.locator('dd').last()).toContainText('−$160m to −$72m −44% to −20%')
+  await sales.fill('lots'); await expect(shown.locator('dd').last()).toContainText('−$160m to −$72m'); await sales.blur(); await expect(sales).toHaveValue('-20')
+  // Looked at without a rule, and nobody looked: both are gaps, and they do not say the same.
+  shown = await card('MINE'); await expect(shown.locator('dd').first()).toHaveText('Not estimated Its outlook gives no effect of a price change Page ↗')
+  shown = await card('GAPS'); await expect(shown.locator('dd')).toHaveText(['Not estimated Nobody has looked yet for its rule on Brent crude oil'])
+  // What a company expects for itself is a size beside the change. The change is from the latest price, and nothing says otherwise.
+  impact = { ...IMPACT, companies: { BEST: { ...(IMPACT as Extract<ScreenImpact, { state: 'ok' }>).companies.BEST, past: undefined, past_of: undefined, now: { low: 132, high: 313 }, now_of: { low_pct: 3.9, high_pct: 9.3, value_m: 3365, period: '2027' } } } }; await page.reload()
+  shown = await card('BEST')
+  await expect(shown.locator('dd').nth(1)).toHaveText('Against the latest price +$132m to +$313m $90.8 a barrel on 24 Dec, held for a year · +4% to +9% of the $3.4bn it expects for 2027')
+  // A theme without a price says so, and an older engine or an unknown shape shows nothing and keeps the screen.
+  impact = { state: 'none', why: 'No price or rate behind this theme has been worked out' }; await page.reload()
+  await expect(head).toHaveText('If it plays outNot estimatednot a filter'); await head.click(); await expect(panel(page).locator('.timpact__none')).toHaveText('No price or rate behind this theme has been worked out. ')
+  impact = { state: 'ok', driver: {} }; await page.reload(); await expect(listed(page).first()).toBeVisible(); await expect(head).toHaveCount(0)
 })

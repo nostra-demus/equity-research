@@ -21,7 +21,8 @@ import { affectedModules, focusKeysFor } from './intake'
 import { moduleRunAffordance, moduleRunInputModules } from './moduleRun'
 import { launchFailureMessage, preflightConfirmationMatches } from './launchExperience'
 import type { BridgeStatus } from './types'
-import type { ActiveRunLite, AgentNode, AskMemoryMeta, AskMemoryMode, BoardIdea, BoardInboxRow, BookFilterState, BookSort, ChatMessage, ChatScope, ChatStyle, ChatWork, ConvictionDetail, CoverageGroup, CycleSummary, DataNeedsRead, DataScanProgress, DataStatus, DeploymentLag, EventEnrichment, FeedbackSubmitInput, FeedbackType, FeedItem, HealthState, IntakePlan, IntensityStats, IntensityWindow, LaunchPreflight, ListingStatus, MarketFeedStatus, NewCompanyInput, NewsChatCompletedTurn, NewsChatEvidence, NewsChatReceipt, NewsChatWindow, NewsDiagnostics, NewsStatus, NodeRuntime, NodeStatus, PendingAdmission, QuoteRead, ReadinessReport, ResumableRunInfo, RunActivity, RunKind, RunPublicationPhase, ScreenerBoard, SignalIntakeInput, SignalState, SseEvent, SwarmGraph, SwarmMeta, SwarmSubjectSummary, ThesisPlan, ThesisPlanIntake, TickerSummary, Usage, WhatChangedRead } from './types'
+import type { ActiveRunLite, AgentNode, AskMemoryMeta, AskMemoryMode, BoardIdea, BoardInboxRow, BookFilterState, BookSort, ChatMessage, ChatScope, ChatStyle, ChatWork, ConvictionDetail, CoverageGroup, CycleSummary, DataNeedsRead, DataScanProgress, DataStatus, DeploymentLag, EventEnrichment, FeedbackSubmitInput, FeedbackType, FeedItem, HealthState, IntakePlan, IntensityStats, IntensityWindow, LaunchPreflight, ListingStatus, MarketFeedStatus, NewCompanyInput, NewsChatCompletedTurn, NewsChatEvidence, NewsChatReceipt, NewsChatWindow, NewsDiagnostics, NewsStatus, NodeRuntime, NodeStatus, PendingAdmission, QuoteRead, ReadinessReport, ResumableRunInfo, RunActivity, RunKind, RunPublicationPhase, ScreenerBoard, SignalIntakeInput, SignalState, SseEvent, StartTrouble, SwarmGraph, SwarmMeta, SwarmSubjectSummary, ThesisPlan, ThesisPlanIntake, TickerSummary, Usage, WhatChangedRead } from './types'
+import { readStartTrouble } from './startTrouble'
 import { isDataScanProgress } from './dataScan'
 import { feedbackInputFromItem, feedbackLabel, polarityOf } from './feedbackTypes'
 import { emptyBookFilters } from '../components/screener/BookFilters'
@@ -719,6 +720,8 @@ interface State {
   connected: boolean
   health: HealthState
   deploymentLag: DeploymentLag | null
+  /** What the engine's own check that a run can start has to say, or null (lib/types.ts readStartTrouble). */
+  startTrouble: StartTrouble | null
   // The benchmark feed's own health, read off the same /api/health poll. Only ever set from a validated
   // {state, detail} shape (see `_tickHealth`) — never trusted structure straight off the wire — and, like
   // deploymentLag, only updated on a proven-`ok` poll so a transient miss does not blank out the last
@@ -1735,8 +1738,9 @@ const popupMoveTried = new WeakSet<object>()
  * Each answer goes through followAutomaticChoice, which moves the app to the first provider that can run, so
  * the caller reads `get().runProvider` AFTER this returns. Nobody is asked to choose.
  * Returns the message to show when nothing may start: no provider can run, a check from an earlier click is
- * still going (two clicks must never become two paid runs), the run had to move to another provider on this
- * click (the person sees which before anything is spent), or what the person clicked on changed meanwhile.
+ * still going (two clicks must never become two paid runs), or what the person clicked on changed meanwhile
+ * (which includes a plan that had to be read again because the run moved to another provider). A run that
+ * moved provider with nothing on screen to read again starts on this click, and says so.
  */
 export async function readyLaunchProvider(get: () => State): Promise<Toast | null> {
   const blocked = (provider: RunProvider = get().runProvider) =>
@@ -1778,15 +1782,41 @@ export async function readyLaunchProvider(get: () => State): Promise<Toast | nul
       ? { msg: `Neither ${label} nor ${others.map(providerLabel).join(' nor ')} can run right now, so nothing was started. ${label}: ${reason}.`, tone: 'bad' }
       : { msg: `${reason}. Nothing was started.`, tone: 'bad' }
   }
-  // The run moved to another provider on this very click. Nothing is started on a provider the person has
-  // not been shown: the page now names the new one (and a plan on screen has been read again for it), and
-  // the next click starts it.
-  if (provider !== first) {
-    return { msg: `${providerLabel(first)} can’t run right now, so this now uses ${label}. Check it, then start it.`, tone: 'info' }
-  }
   const after = clickedOn()
-  return before.every((value, i) => value === after[i]) ? null
+  const unchanged = before.every((value, i) => value === after[i])
+  // The run moved to another provider on this very click. Where what the person was reading had to be read
+  // again for the new provider (a plan and its price), the click starts nothing: they see the new one first.
+  // Otherwise the run goes ahead now, on this click, and says which provider it uses and why (owner
+  // decision, 2027-01-02: a second click for the same run is one click too many). It is never silent.
+  if (provider !== first) {
+    if (!unchanged) return { msg: `${providerLabel(first)} can’t run right now, so this now uses ${label}. Check it, then start it.`, tone: 'info' }
+    announceProviderMove(get, `${providerLabel(first)} can’t run right now, so this run uses ${label}.`)
+    return null
+  }
+  return unchanged ? null
     : { msg: `The selection changed while ${label} was being checked, so nothing was started.`, tone: 'info' }
+}
+
+// A run that moved provider on its own click says so for as long as a person needs to read it. The launch
+// that follows puts up a message of its own within a moment (it started, it is already running, it could not
+// start), so the sentence also leads that one: whatever happened, it happened on the provider named.
+const PROVIDER_MOVE_SHOWN_MS = 6000
+let providerMove: { msg: string; until: number } | null = null
+
+function announceProviderMove(get: () => State, msg: string): void {
+  const toast: Toast = { msg, tone: 'info' }
+  useStore.setState({ toast })
+  setTimeout(() => { if (get().toast === toast) useStore.setState({ toast: null }) }, PROVIDER_MOVE_SHOWN_MS)
+  providerMove = { msg, until: Date.now() + PROVIDER_MOVE_SHOWN_MS }
+}
+
+/** The message to show, carrying the move that was just announced when there is one. */
+function withProviderMove(toast: Toast | null): Toast | null {
+  const move = providerMove
+  if (!toast || !move) return toast
+  providerMove = null
+  if (Date.now() > move.until || toast.msg.startsWith(move.msg)) return toast
+  return { ...toast, msg: `${move.msg} ${toast.msg}` }
 }
 
 /**
@@ -2084,6 +2114,7 @@ export const useStore = create<State>((set, get) => ({
   connected: true,
   health: 'connecting',
   deploymentLag: null,
+  startTrouble: null,
   marketFeed: null,
   newVersionReady: false,
   healthFailCount: 0,
@@ -4907,10 +4938,12 @@ export const useStore = create<State>((set, get) => ({
       launchErrorToast(get, e, t, 'calls dashboard')
     }
   },
-  setToast: (t) => {
+  setToast: (given) => {
+    const t = withProviderMove(given)
     set({ toast: t })
-    // An actionable toast lingers (you have to read it + reach the button); a plain one auto-clears fast.
-    if (t) setTimeout(() => { if (get().toast === t) set({ toast: null }) }, t.action ? 9000 : 3200)
+    // An actionable toast lingers (you have to read it + reach the button); a plain one auto-clears fast. One
+    // that says a run moved to another provider stays long enough to be read.
+    if (t) setTimeout(() => { if (get().toast === t) set({ toast: null }) }, t.action ? 9000 : t !== given ? PROVIDER_MOVE_SHOWN_MS : 3200)
   },
 
   startHealth: () => {
@@ -4958,6 +4991,7 @@ export const useStore = create<State>((set, get) => ({
     let outcome: 'ok' | 'engine' | 'session' = 'engine'
     let deploymentPending = false
     let deploymentLag: DeploymentLag | null = null
+    let startTrouble: StartTrouble | null = null
     let marketFeed: MarketFeedStatus | null = null
     let servedVersion: unknown = null
     try {
@@ -4991,6 +5025,7 @@ export const useStore = create<State>((set, get) => ({
         // The benchmark-feed health the wire never surfaced before: `outcome:'ok'` still means the ENGINE
         // is up even while its benchmark feed is stale or missing, so this is read independently of that
         // and never affects `health` itself — it is a second, lower-severity fact about one data source.
+        if (outcome === 'ok') startTrouble = readStartTrouble(j?.startCheck)
         const feed = j?.marketFeed
         if (outcome === 'ok' && feed && (feed.state === 'healthy' || feed.state === 'stale' || feed.state === 'missing')
           && typeof feed.detail === 'string') {
@@ -5015,7 +5050,7 @@ export const useStore = create<State>((set, get) => ({
       // A pending reviewed deploy keeps reads live but closes every paid admission at the server's kernel
       // barrier. Reflect that distinct state in the cockpit instead of claiming "Live" and letting a run
       // button reach a guaranteed 503/profile-refresh race. The next healthy poll returns to online.
-      set({ health: deploymentPending ? 'updating' : 'online', deploymentLag, marketFeed, healthFailCount: 0, lastHealthOkAt: Date.now(), connected: true })
+      set({ health: deploymentPending ? 'updating' : 'online', deploymentLag, marketFeed, startTrouble, healthFailCount: 0, lastHealthOkAt: Date.now(), connected: true })
       // Every proven-healthy poll repairs ONLY missing bootstrap pieces. This must not depend on a health
       // transition: /api/swarms can return an auth response while health was already online. The health
       // cadence bounds these attempts, and the underlying calls coalesce.

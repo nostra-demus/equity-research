@@ -88,6 +88,7 @@ import {
   verifyResearchMemoryBeforeSpawn,
 } from './research-memory'
 import { cliUpdateSettled } from './cli-updates'
+import { recordFailedStart, recordStart } from './start-check'
 import { acquireProviderRunDeployLease } from './deploy-barrier'
 import { assertPrivatePreparedRunRoot, captureOutputLineageAttempt, settleOutputLineageAttempt } from './evidence-lineage'
 import {
@@ -525,7 +526,7 @@ export function __setFailureNoteCommitter(fn: typeof commitRunFile): typeof comm
 // repo, and the marker/activity note surface in the UI. A failing tool or auth error can print an API key,
 // token, JWT, or signed URL to stderr — this stops a transient error stream from becoming a permanent git
 // artifact. Best-effort masking (targeted shapes, not a general DLP), applied at every persist point.
-function redactSecrets(s: string): string {
+export function redactSecrets(s: string): string {
   if (!s) return s
   return s
     .replace(/\b(sk|rk|pk|sk-ant|xoxb|xoxp)-[A-Za-z0-9_-]{12,}/gi, '$1-***REDACTED***') // Anthropic/OpenAI/Stripe/Slack
@@ -678,14 +679,24 @@ const failureNote = (reason: string, stderr: string): string =>
  * screener launch that failed before its provider started did). So the saved reason falls back to the run's
  * own last `run-error` here, at the one place all of them pass, instead of trusting each path to remember. */
 function finishRun(run: RunState, status: RunStatus): void {
-  if (!run.note && (status === 'error' || status === 'incomplete')) {
-    for (let index = run.eventLog.length - 1; index >= 0; index--) {
-      const event = run.eventLog[index]
-      if (event.type !== 'run-error') continue
-      if (event.status === status) run.note = failureNote(event.reason, event.message ?? '')
-      break
+  let neverStarted: string | null = null
+  for (let index = run.eventLog.length - 1; index >= 0; index--) {
+    const event = run.eventLog[index]
+    if (event.type !== 'run-error') continue
+    if (event.status === status && !run.note && (status === 'error' || status === 'incomplete')) {
+      run.note = failureNote(event.reason, event.message ?? '')
     }
+    if (status === 'error' && (event.reason === 'launch_failed' || event.reason === 'spawn_failed')) {
+      neverStarted = redactSecrets(String(event.message ?? event.reason).slice(0, 300)).replace(/\s+/g, ' ').trim()
+    }
+    break
   }
+  // The engine's own record of starts (start-check.ts): a run that never reached its provider is kept with its
+  // reason until that provider starts one, so the Status menu can name it before the next person clicks.
+  try {
+    if (neverStarted) recordFailedStart({ provider: run.provider, what: `${run.swarmId} ${run.kind} ${run.ticker}`.trim(), reason: neverStarted })
+    else if (run.modelId) recordStart(run.provider)
+  } catch { /* a record that cannot be written must never stop a run from ending */ }
   finishRegisteredRun(run, status)
 }
 

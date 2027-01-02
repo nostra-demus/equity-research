@@ -1,6 +1,105 @@
 {
-  "generated_at": "2027-01-02T11:04:34Z",
+  "generated_at": "2027-01-02T11:42:22Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-310",
+      "headline": "Baazar Style Retail Ltd (544243): Please find attached herewith Press Release titled \"Acquisition and Stock Split Update\"",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40f73fa7-a0f4-49aa-a212-d2397df596f8.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T11:17:01Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Baazar Style Retail announced an acquisition and a stock split.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Baazar Style Retail announced an acquisition and a stock split.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Style Retail Ltd",
+          "ticker": "544243",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-325",
+      "headline": "V2 Retail Ltd (532867): Q3FY27 Business Update Robust Revenue Growth of 46.3% YOY, Supported by Continued Network Expansion and Improving Store Productivity.",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ec5e0fa9-f76b-4f96-8b1a-b414c47e16b3.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T11:11:11Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The company reported strong Q3 FY27 revenue growth of 46.3% YoY.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company reported strong Q3 FY27 revenue growth of 46.3% YoY.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "V2 Retail Ltd",
+          "ticker": "532867",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-262",
       "headline": "Maiden Forgings Ltd (543874): Maiden Forgings sustains growth momentum in Q3 FY27: Revenue soars29.6% YoY to 68.30 Cr. ; Sales Volume jumps 11.8% YoY.",
@@ -189,6 +288,56 @@
         {
           "name": "LCC Projects Ltd",
           "ticker": "544918",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-316",
+      "headline": "Baazar Style Retail announces 5:1 stock split, to acquire High Spirit Commercial Ventures for Rs 400 crore",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/baazar-style-retail-announces-51-stock-split-to-acquire-high-spirit-commercial-ventures-for-rs-400-crore/articleshow/137246245.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T10:49:30Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Baazar Style Retail announced a 5:1 stock split and a Rs 400 crore acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Baazar Style Retail announced a 5:1 stock split and a Rs 400 crore acquisition.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Style Retail",
+          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -1192,6 +1341,65 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-329",
+      "headline": "IndiGo, Air India, AI Express, Akasa Air cancel 186 flights amid West Asia turmoil",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/air-india-ai-express-akasa-air-cancel-107-flights-amid-west-asia-turmoil/article71883025.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T11:18:16Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Multiple airlines cancelled 186 flights due to geopolitical turmoil in West Asia, indicating a significant operational disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Multiple airlines cancelled 186 flights due to geopolitical turmoil in West Asia, indicating a significant operational disruption.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Akasa Air",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-305",
       "headline": "Why have the US and Israel launched fresh strikes on Iran?",
       "headline_en": null,
@@ -1643,178 +1851,6 @@
       "triage_score": 99,
       "triage_reason": "The report of a major military strike involving the US and Iran represents a significant geopolitical escalation.",
       "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-129",
-      "headline": "'We decide When It Ends, Not You': Iran Warns US, Israel After Fresh Strikes, Says All Assets Now Targets",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/world/we-decide-when-it-ends-not-you-iran-warns-us-israel-after-fresh-strikes-says-all-assets-now-targets-12540540#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:23:40Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Iran has issued a direct threat against US and Israeli assets following fresh military strikes, signaling a significant escalation in geopolitical conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Iran has issued a direct threat against US and Israeli assets following fresh military strikes, signaling a significant escalation in geopolitical conflict.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-113",
-      "headline": "Did The US Just Strike Pickaxe Mountain, Iran's Most Secretive Nuclear Site?",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/world/did-the-us-just-strike-pickaxe-mountain-irans-most-secretive-nuclear-site-12540414#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:30:14Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Potential military strike on a nuclear site represents a major escalation in the conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Potential military strike on a nuclear site represents a major escalation in the conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-090",
-      "headline": "UAE issues missile alert as US, Israel launch fresh strikes on Iran",
-      "headline_en": null,
-      "url": "https://gulfnews.com/uae/uae-issues-missile-alert-as-us-israel-launch-fresh-strikes-on-iran-1.500802948",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:50:01Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "UAE issuing a missile alert due to strikes on Iran confirms the regional spread of the military conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "UAE issuing a missile alert due to strikes on Iran confirms the regional spread of the military conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-074",
-      "headline": "US, Israel launch heavy bombardment of Iran",
-      "headline_en": null,
-      "url": "https://www.al-monitor.com/originals/2027/01/us-israel-launch-heavy-bombardment-iran",
-      "source_name": "Al-Monitor",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:30:23Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Heavy bombardment of Iran by the US and Israel is a major escalation of conflict with global economic and market implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Heavy bombardment of Iran by the US and Israel is a major escalation of conflict with global economic and market implications.",
-      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 85,
       "rank_factors": {
@@ -335873,77 +335909,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-dba8408df9af",
-      "idea_version": "IDEAV-f6aa30a5b1fcdf41",
-      "idea_version_started_at": "2026-12-31T23:55:45Z",
-      "ticker": "JBLU",
-      "company": "JetBlue Airways",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A sharp spike in oil prices directly increases jet fuel expenses, compressing profit margins for carriers that lack comprehensive hedge coverage.",
-      "why_now": "Happening now on December 31, 2026, as ongoing oil price volatility immediately impacts airline operating costs.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d87cc6f4a7a8"
-      ],
-      "primary_source_event_id": "EVT-d87cc6f4a7a8",
-      "source_headlines": [
-        "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins"
-      ],
-      "source_headline": "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins",
-      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-31-jetblue-falls-13-oil-spike-squeezes-airline-margins",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-31T23:19:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-31T23:55:45Z",
-      "updated_at": "2026-12-31T23:55:45Z",
-      "decay_at": "2027-01-02T11:19:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e59ad6e6235f",
       "idea_version": "IDEAV-d6ab6c9980188232",
       "idea_version_started_at": "2027-01-02T01:06:50Z",
@@ -336008,6 +335973,150 @@
       "surfaced_at": "2027-01-02T01:06:50Z",
       "updated_at": "2027-01-02T01:06:50Z",
       "decay_at": "2027-01-03T12:01:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-2bc899677d83",
+      "idea_version": "IDEAV-b1d1b1998858cfd6",
+      "idea_version_started_at": "2027-01-02T11:37:40Z",
+      "ticker": "544243",
+      "company": "Baazar Style Retail Ltd",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company announced a 5:1 stock split and an acquisition for Rs 400 crore, which is expected to positively impact its growth and shareholder value.",
+      "why_now": "The acquisition and stock split were announced on January 2, 2027.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3072bd1e22ed",
+        "EVT-58b3c19abc5f"
+      ],
+      "primary_source_event_id": "EVT-3072bd1e22ed",
+      "source_headlines": [
+        "Baazar Style Retail Ltd (544243): Please find attached herewith Press Release titled \"Acquisition and Stock Split Update\"",
+        "Baazar Style Retail announces 5:1 stock split, to acquire High Spirit Commercial Ventures for Rs 400 crore"
+      ],
+      "source_headline": "Baazar Style Retail Ltd (544243): Please find attached herewith Press Release titled \"Acquisition and Stock Split Update\"",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40f73fa7-a0f4-49aa-a212-d2397df596f8.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-02T11:17:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T11:37:40Z",
+      "updated_at": "2027-01-02T11:37:40Z",
+      "decay_at": "2027-01-03T23:17:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-870ac2dc1a5f",
+      "idea_version": "IDEAV-e8ba928fcd183e7b",
+      "idea_version_started_at": "2027-01-02T11:37:40Z",
+      "ticker": "532867",
+      "company": "V2 Retail Ltd",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported robust revenue growth of 46.3% year-over-year, driven by network expansion and improved store productivity.",
+      "why_now": "The Q3FY27 business update was released on January 2, 2027.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b75bb30b169f"
+      ],
+      "primary_source_event_id": "EVT-b75bb30b169f",
+      "source_headlines": [
+        "V2 Retail Ltd (532867): Q3FY27 Business Update Robust Revenue Growth of 46.3% YOY, Supported by Continued Network Expansion and Improving Store Productivity."
+      ],
+      "source_headline": "V2 Retail Ltd (532867): Q3FY27 Business Update Robust Revenue Growth of 46.3% YOY, Supported by Continued Network Expansion and Improving Store Productivity.",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ec5e0fa9-f76b-4f96-8b1a-b414c47e16b3.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-02T11:11:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T11:37:40Z",
+      "updated_at": "2027-01-02T11:37:40Z",
+      "decay_at": "2027-01-03T23:11:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340817,6 +340926,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-dba8408df9af",
+      "idea_version": "IDEAV-f6aa30a5b1fcdf41",
+      "idea_version_started_at": "2026-12-31T23:55:45Z",
+      "ticker": "JBLU",
+      "company": "JetBlue Airways",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A sharp spike in oil prices directly increases jet fuel expenses, compressing profit margins for carriers that lack comprehensive hedge coverage.",
+      "why_now": "Happening now on December 31, 2026, as ongoing oil price volatility immediately impacts airline operating costs.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d87cc6f4a7a8"
+      ],
+      "primary_source_event_id": "EVT-d87cc6f4a7a8",
+      "source_headlines": [
+        "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins"
+      ],
+      "source_headline": "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins",
+      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-31-jetblue-falls-13-oil-spike-squeezes-airline-margins",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-31T23:19:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-31T23:55:45Z",
+      "updated_at": "2026-12-31T23:55:45Z",
+      "decay_at": "2027-01-02T11:19:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3e5e385d3ed1",
       "idea_version": "IDEAV-d7ba8912ca6c8980",
       "idea_version_started_at": "2026-12-31T03:26:28Z",
@@ -342185,297 +342365,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4845e9b52f26",
-      "idea_version": "IDEAV-2d67f04d56ebe225",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "00199",
-      "company": "ITC NEOCLOUD",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is acquiring an AI computing service company with significant assets and customer contracts, indicating strategic expansion and revenue potential.",
-      "why_now": "The transaction details and termination announcement were made on December 30, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-31a26ce0b251"
-      ],
-      "primary_source_event_id": "EVT-31a26ce0b251",
-      "source_headlines": [
-        "ITC NEOCLOUD (00199): SUPPLEMENTAL ANNOUNCEMENT RELATING TO DISCLOSEABLE TRANSACTION REGARDING THE ACQUISITION OF 80% EQUITY INTEREST IN AN ARTIFICIAL INTELLIGENCE COMPUTING SERVICE COMPANY HOLDING 26 DELIVERED HIGH PERFORMANCE SERVERS AND RMB648.96 MILLION CUSTOMER CONTRACTS; AND TERMINATION OF DISCLOSEABLE TRANSACTION"
-      ],
-      "source_headline": "ITC NEOCLOUD (00199): SUPPLEMENTAL ANNOUNCEMENT RELATING TO DISCLOSEABLE TRANSACTION REGARDING THE ACQUISITION OF 80% EQUITY INTEREST IN AN ARTIFICIAL INTELLIGENCE COMPUTING SERVICE COMPANY HOLDING 26 DELIVERED HIGH PERFORMANCE SERVERS AND RMB648.96 MILLION CUSTOMER CONTRACTS; AND TERMINATION OF DISCLOSEABLE TRANSACTION",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001265.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4b22833a8980",
-      "idea_version": "IDEAV-7cc41b7aafe53bcb",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "08021",
-      "company": "WLS Holdings",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
-      "why_now": "The profit warning was issued on December 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b9b2675360cc"
-      ],
-      "primary_source_event_id": "EVT-b9b2675360cc",
-      "source_headlines": [
-        "WLS HOLDINGS (08021): PROFIT WARNING"
-      ],
-      "source_headline": "WLS HOLDINGS (08021): PROFIT WARNING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001173.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d7ec1bf2baf2",
-      "idea_version": "IDEAV-288359c7d4058e0f",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "06888",
-      "company": "Freetech",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit warning, indicating a likely reduction in its financial performance.",
-      "why_now": "The profit warning was issued on December 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7dd6015060a0",
-        "EVT-b9b2675360cc"
-      ],
-      "primary_source_event_id": "EVT-7dd6015060a0",
-      "source_headlines": [
-        "FREETECH (06888): PROFIT WARNING",
-        "WLS HOLDINGS (08021): PROFIT WARNING"
-      ],
-      "source_headline": "FREETECH (06888): PROFIT WARNING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001165.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-dc3a56d30db0",
-      "idea_version": "IDEAV-b1ddfb5b4c405090",
-      "idea_version_started_at": "2026-12-30T11:37:53Z",
-      "ticker": "RS1",
-      "company": "RS Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cyber incident is expected to hit sales by up to £100 million, directly impacting revenue and profitability.",
-      "why_now": "The warning about the cyber incident's impact was issued on December 30, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1b75ce462fb2"
-      ],
-      "primary_source_event_id": "EVT-1b75ce462fb2",
-      "source_headlines": [
-        "RS Group warns of sales hit up to £100 million from cyber incident"
-      ],
-      "source_headline": "RS Group warns of sales hit up to £100 million from cyber incident",
-      "source_url": "https://www.independent.co.uk/news/business/shares-london-africa-middle-east-b3110069.html",
-      "source_name": "The Independent — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:19:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T11:37:53Z",
-      "updated_at": "2026-12-30T11:37:53Z",
-      "decay_at": "2026-12-31T23:19:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5cf7ccbe7b4b",
       "idea_version": "IDEAV-014cc9862871d279",
       "idea_version_started_at": "2026-12-31T11:48:32Z",
@@ -342918,37 +342807,111 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 539,
     "shown_count": 497,
-    "hidden_count": 45,
+    "hidden_count": 42,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 23
       },
       "short": {
-        "total_count": 272,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 20
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3286,
-      "oldest_retained_at": "2026-12-13T19:41:07Z",
+      "evicted_count": 3290,
+      "oldest_retained_at": "2026-12-14T10:25:13Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2034,
-          "oldest_retained_at": "2026-12-18T13:48:52Z"
+          "evicted_count": 2035,
+          "oldest_retained_at": "2026-12-18T14:10:22Z"
         },
         "short": {
-          "evicted_count": 1256,
-          "oldest_retained_at": "2026-12-13T19:41:07Z"
+          "evicted_count": 1259,
+          "oldest_retained_at": "2026-12-14T10:25:13Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-dba8408df9af",
+        "idea_version": "IDEAV-f6aa30a5b1fcdf41",
+        "idea_version_started_at": "2026-12-31T23:55:45Z",
+        "ticker": "JBLU",
+        "company": "JetBlue Airways",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A sharp spike in oil prices directly increases jet fuel expenses, compressing profit margins for carriers that lack comprehensive hedge coverage.",
+        "why_now": "Happening now on December 31, 2026, as ongoing oil price volatility immediately impacts airline operating costs.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "commodity_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d87cc6f4a7a8"
+        ],
+        "primary_source_event_id": "EVT-d87cc6f4a7a8",
+        "source_headlines": [
+          "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins"
+        ],
+        "source_headline": "Stock Market Today, Dec. 31: JetBlue Falls 13% as Oil Spike Squeezes Airline Margins",
+        "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-31-jetblue-falls-13-oil-spike-squeezes-airline-margins",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-31T23:19:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-31T23:55:45Z",
+        "updated_at": "2026-12-31T23:55:45Z",
+        "decay_at": "2027-01-02T11:19:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2027-01-02T11:19:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-99621ae0bc8f",
         "idea_version": "IDEAV-e63bb2a502e98d62",
@@ -346068,8 +346031,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T23:30:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T11:38:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346144,8 +346107,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T23:19:54Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T11:38:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346219,8 +346182,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T23:05:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T11:38:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346296,8 +346259,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T23:05:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T11:38:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -379845,86 +379808,12 @@
         "archived_at": "2026-12-17T00:50:28Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-43eebf5abc80",
-        "idea_version": "IDEAV-cc084b25bbc512ba",
-        "idea_version_started_at": "2026-12-14T00:38:06Z",
-        "ticker": "02330",
-        "company": "China Uptown Group",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is executing a share placement under a general mandate, which will dilute existing shareholders and increase the total share count.",
-        "why_now": "The filing was released on 2026-12-13, signaling immediate dilution pressure.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a5fea20637e8"
-        ],
-        "primary_source_event_id": "EVT-a5fea20637e8",
-        "source_headlines": [
-          "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-        ],
-        "source_headline": "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400023.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 82,
-        "newest_source_at": "2026-12-13T22:38:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T00:38:06Z",
-        "updated_at": "2026-12-14T00:38:06Z",
-        "decay_at": "2026-12-15T10:38:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T00:50:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3903,
-    "live_count": 74,
+    "surfaced_total": 3905,
+    "live_count": 75,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -379943,9 +379832,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2299,
-    "news_picked_today": 658,
-    "news_dropped_today": 1617
+    "news_seen_today": 2425,
+    "news_picked_today": 707,
+    "news_dropped_today": 1694
   },
   "book_momentum": {
     "live_count": 8,

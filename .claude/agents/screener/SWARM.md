@@ -21,11 +21,14 @@ schemas_root: frameworks/screener
 # slash command that refreshes it (/screener:themes), `screen` the map from the board's sector rows to the
 # listed companies the Screening panel filters (THEME_BOARD.md §11). Both files are written only by that
 # command, and are validated by scripts/validate_theme_board.py and scripts/validate_screen_map.py first.
+# `impact` holds what a price behind a theme is worth in a company's own numbers (THEME_BOARD.md §12), checked
+# by scripts/validate_impact_map.py. Without it the panel gives no such number.
 theme_board:
   path: screener/themes/board.json
   sources: theme_sources.json
   command: themes
   screen: screener/themes/screen_map.json
+  impact: screener/themes/impact_map.json
 publication_schemas:
   - "run:intake.json=intake.schema.json"
   - "run:signal_payload.json=signal_payload.schema.json"

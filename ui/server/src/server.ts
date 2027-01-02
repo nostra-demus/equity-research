@@ -28,19 +28,20 @@ import { execa } from 'execa'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { startCliUpdates } from './cli-updates'
+import { checkProviders, confirmSignIn, signInWorked, startCheckRefusal, startCheckSnapshot, startStartChecks } from './start-check'
 import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus } from './deploy-barrier'
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
 import { buildReportHtml, parseMeta, safeName } from './export'
 import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, HOST, NEWS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR, TOOLS, WATCH, WEB_DIST, connectorDispatchReady, feedbackDispatchReady, feedbackEmailReady, isDispatchAdmin, fetchedFiling, isPriceNote, isReservedDataFolder, pipelineScanReady } from './config'
-import { getCreditStatus } from './credit'
+import { getCreditStatus, setCreditStatus } from './credit'
 import { listTickers } from './data-status'
 import { dataScans } from './data-scan'
 import { ensureCompanyFolder, ensureCompanyIdentity, uploadToCompany, deleteDriveFile, deleteDriveFileStrict, driveErrorMessage, GDRIVE_ENABLED, readWatchlistFile, uploadToWatchlist } from './drive'
 import { attachmentExists, attachmentPath, deleteAttachment, readAttachment, saveAttachment, watchlistFilesAvailable } from './watchlist-files'
 import {
   assertClaudeCli, assertProviderAvailable, cancel, cancelAll, cancelSubject, readPlanUsage,
-  creditCheck, decideReadiness, drainProviderRunsForShutdown, estimate, isSealedResearchRun, launch,
+  creditCheck, decideReadiness, redactSecrets, drainProviderRunsForShutdown, estimate, isSealedResearchRun, launch,
   getParityCanaryChainStatus, queuePublicationIntent, reapDeadSubjectRuns, reconcileOrphanedProviderGroups, recoverReadyPublications, listReadyPublicationFailures, listSupersededReadyPublications, sigIdFor,
   isRecoverableParityInterruptionReason, moduleTerminalOutcome, subjectChainActive, todayDate, warmLaunchProbes,
   type RunProviderSelection,
@@ -414,6 +415,10 @@ app.get('/api/health', async (_req, reply) => {
     // The benchmark feed judged by the files THIS engine can read. It is here because every way its
     // refresher fails is quiet, and health is the one thing an operator checks without being told to.
     marketFeed: await marketFeedHealth([BENCHMARK_SYMBOL], new Date().toISOString().slice(0, 10)),
+    // The engine's own proof that a run can start (start-check.ts): the rehearsal taken at this start, the
+    // hourly provider checks, and the last run that never reached its provider. scripts/ops/deploy.sh reads
+    // `state` and `undoUpdate` from here after every update.
+    startCheck: startCheckSnapshot(),
     // The web app served right now. An open tab compares it with the id it was served with. Null while a
     // build is replacing ui/dist, which a tab reads as "nothing new".
     webBuild: await fs.promises.readFile(`${WEB_DIST}/index.html`, 'utf8').then(webBuildId, () => null),
@@ -928,6 +933,13 @@ app.get('/api/data-readiness/:ticker', async (req, reply) => {
 app.get('/api/credit', async () => getCreditStatus('claude'))
 app.post('/api/credit-check', async () => creditCheck())
 
+/** The plan numbers that come back with a sign-in answer are kept, like any other reading; a provider's own
+ * words are masked like every other saved failure text before they are kept or served. */
+const startCheckDeps = {
+  usage: (provider: RunProvider, usage: Parameters<typeof setCreditStatus>[0]) => setCreditStatus(usage, provider),
+  redact: redactSecrets,
+}
+
 async function providerStatus(provider: RunProvider, refresh = false) {
   const adapter = getProviderAdapter(provider)
   const enabled = isProviderEnabled(provider)
@@ -936,14 +948,18 @@ async function providerStatus(provider: RunProvider, refresh = false) {
     : { available: false, availability: 'unavailable' as const, reason: providerDisabledReason(provider) }
   const usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
   const resolved = adapter.resolveProfile({})
+  // A sign-in that refused a real test message twice (start-check.ts) cannot run anything, whatever the checks
+  // on this computer say. Reporting it here is what moves the page to the other provider before a click, with
+  // this reason on screen. The launch path keeps its own proof: this never refuses or redirects a run itself.
+  const refused = enabled && availability.available ? startCheckRefusal(provider) : null
   return {
     provider,
     label: adapter.profile.label,
     enabled,
-    available: enabled && availability.available,
-    availability: availability.availability,
+    available: enabled && availability.available && !refused,
+    availability: refused ? 'unavailable' as const : availability.availability,
     checked: true,
-    reason: availability.reason,
+    reason: refused ?? availability.reason,
     profile: resolved.executionProfile,
     defaultProfileKey: adapter.profile.defaultProfileKey,
     profiles: adapter.profile.profiles,
@@ -961,6 +977,12 @@ app.post('/api/providers/:provider/check', async (req, reply) => {
   if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request blocked' })
   const provider = (req.params as any).provider
   if (!isRunProvider(provider)) return reply.code(404).send({ error: 'unknown provider' })
+  // A person (or a click) asking again is also the moment to ask a sign-in that refused whether it answers now:
+  // at most once a minute, however many pages are open.
+  if (isProviderEnabled(provider) && startCheckRefusal(provider)) {
+    await checkProviders({ askSignIn: true, only: provider, signInGapMs: 60_000 }, startCheckDeps).catch(() => undefined)
+    return providerStatus(provider)
+  }
   return providerStatus(provider, true)
 })
 
@@ -8481,7 +8503,12 @@ async function start() {
     void warmFacets(REPO_ROOT, { archiveDir: NEWS.newsArchiveDir })
     // warm the once-per-process claude CLI probes so the FIRST launch click doesn't pay them (~1-4s)
     void warmLaunchProbes()
-    startCliUpdates()
+    // After a CLI update, one real word decides whether the new CLI stays. A single refusal can be a passing
+    // fault at the provider, so it is asked a second time before the update is called broken.
+    startCliUpdates({
+      signIn: async (provider, ask) => ask ? await confirmSignIn(provider, startCheckDeps) : signInWorked(provider),
+    })
+    startStartChecks(startCheckDeps)
     // Warm Codex Ask's local feature contract without starting a model turn or spending usage. The cache
     // remains bound to the executable identity, so an in-place CLI update is re-verified on the next Ask.
     if (CHAT.allowedModels.some((model) => model.startsWith('codex:'))) {
