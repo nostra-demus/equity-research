@@ -231,6 +231,14 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__apart { display: block; margin-top: 6px; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__news span { color: var(--text-faint); white-space: nowrap; }
 .screen__none, .screen__notice { padding: 20px 16px; margin: 0; font-size: 13px; color: var(--text-muted); }
+.screen__gone { padding: 12px 18px 20px; font-size: 13px; }
+.screen__gone h4 { margin: 0 0 6px; font-size: 13px; font-weight: var(--type-weight-semibold); }
+.screen__gone ul { margin: 0; padding: 0; list-style: none; }
+.screen__gone li { display: flex; align-items: center; gap: 12px; min-height: 32px; border-top: 1px solid var(--hairline); }
+.screen__gone li > span { min-width: 260px; }
+.screen__gone small { color: var(--text-muted); }
+.screen__gone button { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.screen__gone button:hover { text-decoration: underline; }
 .screen__notice p { margin: 0 0 12px; }
 .screen__more { margin: 4px 16px 24px; }
 .screen__wait { display: grid; gap: 8px; justify-items: center; padding: 14px 24px; }

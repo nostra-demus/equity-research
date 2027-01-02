@@ -640,6 +640,43 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(row(page, 'Return on capital')).toBeVisible()
 })
 
+test('what is known only between two bounds counts where it decides, and says why', async ({ page, context }) => {
+  const report = { end: '2026-10-31', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }; const gone = { return_pct: null, sources: { ...BOTH, return: undefined }, filing: report }
+  await open(page, context, () => ({ json: { ...screen, companies: [co('BEST'), co('MOST', { ...gone, return_most: 8.4 }), co('OPEN', { ...gone, return_most: 31, sales_rank: null, sales_place: [2, 7] }), co('OLDE', { ...gone, filing: null, old_filing: { end: '2025-12-31', url: report.url }, sales_growth_pct: null, sales_rank: null, sources: {} }), co('YEAR', { filing: { ...report, yearly: true } })] } }))
+  await expect(row(page, 'Return on capital')).toHaveAccessibleName('Return on capital, Moat · past 12 months or last full year, 15% or more: 4 left, 1 removed, incl. 2 not known')
+  await row(page, 'Return on capital').click()
+  await expect(step(page, 'Return on capital').locator('.screen__facts')).toContainText('Too old to use: 1, oldest accounts to 31 Dec 2025')
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
+  await listed(page).filter({ hasText: 'MOST Works' }).click()
+  const answer = (name: string) => panel(page).locator('.screen__answers > div').filter({ hasText: name })
+  await expect(answer('Return on capital')).toContainText('At most 8.4% (to 31 Oct 2026): its filing does not show its long-term debt, which can only lower the return Filing')
+  await panel(page).getByRole('button', { name: 'Left', exact: true }).click()
+  await listed(page).filter({ hasText: 'OPEN Works' }).click()
+  await expect(answer('Sales rank in industry')).toContainText('Between #2 and #7 of 24 by sales: 5 of the others have no sales figure')
+  await listed(page).filter({ hasText: 'OLDE Works' }).click()
+  await expect(answer('Sales growth')).toContainText('Too old to use: accounts to 31 Dec 2025 Filing')
+})
+
+test('unticking a row says who stays through another one', async ({ page, context }) => {
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, co('BOTH', { groups: [gains, supplier] })] } }))
+  await row(page, 'Sector').click()
+  const line = step(page, 'Sector').locator('.screen__group').filter({ hasText: theme.sectors[gains].sub_sector }).first()
+  await expect(line).not.toContainText('still in'); await line.click()
+  await expect(line).toContainText('1 still in through another row'); await expect(listed(page)).toHaveText(['MINE Works', 'BOTH Works'], { useInnerText: true })
+})
+
+test('a search in full screen says which filter took a company of the theme out', async ({ page, context }) => {
+  await open(page, context)
+  await panel(page).getByRole('button', { name: 'Full screen' }).click()
+  const gone = panel(page).locator('.screen__gone'); await expect(gone).toHaveCount(0)
+  await panel(page).getByRole('searchbox').fill('lowr')
+  await expect(panel(page).locator('.screen__none')).toHaveText('No company matches the search.'); await expect(gone.getByRole('listitem')).toHaveText(['LOWR Works LOWRReturn on capital'])
+  await gone.getByRole('button', { name: 'Return on capital' }).click()
+  await expect(panel(page).locator('.screen__listhead h3')).toHaveText('1 company removed by Return on capital'); await expect(panel(page).locator('tbody th button')).toHaveText(['LOWR Works'])
+  await panel(page).getByRole('searchbox').fill('zzz'); await expect(panel(page).locator('.screen__none')).toHaveText('No company matches the search.'); await expect(gone).toHaveCount(0)
+  await row(page, 'Return on capital').click(); await expect(panel(page).locator('.screen__none')).toHaveText(['No company matches the search.', 'It is not in this theme.'])
+})
+
 test('full screen: a table to sort, search and download; Escape goes back', async ({ page, context }) => {
   await open(page, context)
   await panel(page).getByRole('button', { name: 'Full screen' }).click()

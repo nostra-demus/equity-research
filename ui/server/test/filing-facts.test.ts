@@ -99,9 +99,10 @@ assert.deepEqual(stopped.quarter_sales, { now: 0, prior: 17638e6 })
 const silent: Flow = { quarters: caterpillar.quarters.map((q) => ({ ...q, val: 0 })), years: caterpillar.years.map((y) => ({ ...y, val: 0 })) }
 assert.deepEqual(accountsOf(1, { ...empty, sales: [silent], net_income: part(caterpillar, -0.1) })!.sales, undefined, 'no year of sales, so nothing is measured against it')
 
-const frame = (tag: string, ccp: string, rows: [number, number][], uom = 'USD') => ({ taxonomy: 'us-gaap', tag, ccp, uom, data: rows.map(([cik, val]) => {
+type Row = [cik: number, val: number, entityName?: string]
+const frame = (tag: string, ccp: string, rows: Row[], uom = 'USD') => ({ taxonomy: 'us-gaap', tag, ccp, uom, data: rows.map(([cik, val, entityName]) => {
   const year = ccp.slice(2, 6); const q = Number(ccp[7]); const end = q ? `${year}-${['03-31', '06-30', '09-30', '12-31'][q - 1]}` : `${year}-12-31`
-  return { cik, val, end, accn: '0000000001-26-000001', ...(ccp.endsWith('I') ? {} : { start: q ? `${year}-${['01-01', '04-01', '07-01', '10-01'][q - 1]}` : `${year}-01-01` }) }
+  return { cik, ...(entityName ? { entityName } : {}), val, end, accn: '0000000001-26-000001', ...(ccp.endsWith('I') ? {} : { start: q ? `${year}-${['01-01', '04-01', '07-01', '10-01'][q - 1]}` : `${year}-01-01` }) }
 }) })
 const PLANT = 'PropertyPlantAndEquipmentNet'; const ORDERS = 'RevenueRemainingPerformanceObligation'
 assert.equal(parseFrame(frame(PLANT, 'CY2026Q3I', [[1, 50], [2, 0]]), PLANT, 'CY2026Q3I').size, 2)
@@ -115,7 +116,7 @@ try {
   let clock = start
   let broken = false; let thin = false; let stumble = 0
   const asked: string[] = []
-  const table: Record<string, [number, number][]> = {
+  const table: Record<string, Row[]> = {
     [`${ORDERS} CY2026Q3I`]: [[10, 150], [40, 0], [50, 9], [60, -4]], [`${ORDERS} CY2025Q3I`]: [[10, 100], [20, 80], [40, 60], [50, 0], [60, 5]], // 20 last gave its order book in June
     [`${ORDERS} CY2026Q2I`]: [[10, 999], [20, 120], [40, 90]], [`${ORDERS} CY2025Q2I`]: [[10, 1], [20, 100], [40, 30]],
     [`${PLANT} CY2026Q3I`]: [[10, 70], [30, 5]], [`${PLANT} CY2025Q3I`]: [[10, 50]], // 30 is new: nothing to compare with
@@ -173,6 +174,32 @@ try {
   fs.writeFileSync(file, JSON.stringify({ ...value, version: 2, retrieved_at: new Date(clock).toISOString() }))
   const older = createFilingFacts(file, deps); assert.equal((await older.read())!.version, 2); await older.settled(); assert.equal((await older.read())!.version, 3)
   const enough = asked.length; await older.read(); await older.settled(); assert.equal(asked.length, enough); await older.close()
+
+  // A report that two companies hand in together: the SEC files it under either, and the name on it says whose the figures are.
+  const listed: [number, string, string][] = [[1, 'PARENT ENERGY INC', 'PAR'], [2, 'Power Co', 'PWR'], [3, 'Trust, Inc.', 'TRU'], [5, 'Twin Corp', 'TWN'], [6, 'Twin Inc', 'TWO'], [7, 'Bank Corp', 'BNK']]
+  const joint: Record<string, Row[]> = {
+    // June: each under its own number. September: the parent's under its power company, which is listed as well, and the trust's under a partnership that is not.
+    'StockholdersEquity CY2026Q2I': [[1, 90, 'Parent Energy, Inc.'], [2, 50, 'Power Co'], [3, 70, 'Trust, Inc.'], [5, 20, 'Twin'], [6, 30, 'Twin']],
+    'StockholdersEquity CY2026Q3I': [[2, 100, 'Parent Energy, Inc.'], [4, 80, 'Trust, Inc.'], [9, 8, 'Trust Inc'], [8, 25, 'Twin'], [7, 60, 'Bank Corp']],
+    'NetIncomeLoss CY2026Q3': [[2, 9, 'Parent Energy, Inc.'], [4, 7, 'Trust, Inc.'], [3, 5, 'Trust, Inc.'], [7, 6, 'Bank Corp']],
+    'Revenues CY2026Q2': [[1, 40, 'Parent Energy, Inc.'], [2, 15, 'Power Co'], [3, 21, 'Trust, Inc.'], [5, 12, 'Twin'], [6, 13, 'Twin']], 'Revenues CY2025Q2': [[1, 36, 'Parent Energy, Inc.'], [2, 14, 'Power Co'], [3, 20, 'Trust, Inc.'], [5, 11, 'Twin'], [6, 12, 'Twin']],
+    'Revenues CY2026Q3': [[2, 44, 'Parent Energy, Inc.'], [4, 22, 'Trust, Inc.'], [8, 14, 'Twin']], 'Revenues CY2025Q3': [[1, 40, 'Parent Energy, Inc.'], [3, 20, 'Trust, Inc.'], [5, 11, 'Twin'], [6, 12, 'Twin']],
+    'RevenueFromContractWithCustomerExcludingAssessedTax CY2026Q3': [[7, 4, 'Bank Corp']], 'RevenueFromContractWithCustomerExcludingAssessedTax CY2025Q3': [[7, 3, 'Bank Corp']],
+    [`${PLANT} CY2026Q3I`]: [[2, 300, 'Parent Energy, Inc.']], [`${PLANT} CY2025Q3I`]: [[1, 250, 'Parent Energy, Inc.'], [2, 150, 'Power Co']],
+  }
+  const together = createFilingFacts(path.join(dir, 'joint.json'), { ...deps, fetchJson: async (url: string) => {
+    if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: listed.map(([cik, name, ticker]) => [cik, name, ticker, 'NYSE']) }
+    const [, tag, unit, ccp] = /(?:us-gaap|dei)\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
+    return joint[`${tag} ${ccp}`] ? frame(tag, ccp, joint[`${tag} ${ccp}`], unit) : null
+  } })
+  await together.read(); await together.settled()
+  const { PAR, PWR, TRU, TWN, TWO, BNK } = (await together.read())!.companies
+  assert.deepEqual([PAR.accounts!.end, PAR.accounts!.equity, PAR.accounts!.quarter_sales], ['2026-09-30', 100, { now: 44, prior: 40 }], 'the parent has its own figures, filed under the company it files with')
+  assert.deepEqual([PWR.accounts!.end, PWR.accounts!.equity, PWR.accounts!.quarter_sales], ['2026-06-30', 50, { now: 15, prior: 14 }], 'and the other company is never given them')
+  assert.deepEqual([PAR.plant!.now, PAR.plant!.prior, PWR.plant], [300, 250, undefined], 'plant too: the parent’s two years, not its own against the other’s')
+  assert.deepEqual([TRU.accounts!.end, TRU.accounts!.equity], ['2026-09-30', 80], 'a name that is not exactly the same is somebody else'); assert.deepEqual([TWN, TWO].map((c) => [c.accounts!.end, c.accounts!.equity]), [['2026-06-30', 20], ['2026-06-30', 30]], 'two filers known by one name: nobody is given the figure on a guess')
+  assert.deepEqual([BNK.accounts!.contracts_only, PAR.accounts!.contracts_only], [true, undefined], 'sales under contracts are marked as such')
+  await together.close()
   // Closing in the middle of a download ends at once and saves nothing.
   const cut = path.join(dir, 'cut', 'filing-facts.json')
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })

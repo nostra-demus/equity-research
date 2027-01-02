@@ -13,6 +13,7 @@ import {
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Reason, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
+import { fullDay, keptElsewhere, removedBy } from '../../lib/themeScreen'
 import { sourceNames } from '../../lib/themeDesk'
 import { CompanySources } from './CompanySources'
 import { LINK_KINDS, type LinkKind, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNews, type ScreenNewsRead, type ThemeScreenRead } from '../../../../shared/theme-screen'
@@ -216,7 +217,7 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const here = useMemo(() => (market === null ? data : { ...data, companies: stages[0].left }), [data, market, stages])
   const looking = side === 'dropped' && at && dropped.length ? 'dropped' : 'left'
   const wanted = looking === 'dropped' ? dropped : stage.left
-  const sorted = useMemo(() => sortCompanies(wanted, settings, sort.key, sort.down), [wanted, settings, sort])
+  const sorted = useMemo(() => sortCompanies(wanted, settings, sort.key, sort.down, hasLinks(data.companies) ? (c) => linkNow(c, data.groups, picks).kind : undefined), [wanted, settings, sort, data, picks])
   const needle = full ? query.trim().toLowerCase() : ''
   const rows = needle ? sorted.filter((c) => `${c.name} ${c.ticker} ${c.industry ?? ''}`.toLowerCase().includes(needle)) : sorted
 
@@ -312,6 +313,8 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
   const linked = hasLinks(data.companies)
   const tie = (c: ScreenCompany) => (linked ? linkNow(c, data.groups, picks) : null)
   const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
+  /** The theme's other companies by the name that is searched for, each with the filter that took it out. */
+  const gone = needle && !at ? data.companies.flatMap((c) => { const by = `${c.name} ${c.ticker}`.toLowerCase().includes(needle) ? removedBy(stages, c) : null; return by ? [{ c, by }] : [] }) : []
 
   return (
     <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={at !== null || adding || openRow !== null || full || checking || undefined}>
@@ -338,6 +341,14 @@ function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }:
             ? <Table rows={visible} data={data} sources={sources} tie={linked ? tie : undefined} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
             : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} sources={sources} link={tie(c)} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
           {more}
+          {needle && !at && !rows.length && !gone.length && <p className="screen__none">It is not in this theme.</p>}
+          {gone.length > 0 && (
+            <div className="screen__gone">
+              <h4>In this theme, but removed by a filter</h4>
+              <ul>{gone.slice(0, PAGE).map(({ c, by }) => <li key={rowOf(c)}><span>{c.name} <small>{c.ticker}</small></span><button type="button" title={`Open ${by.label}`} onClick={() => { setAt(by.id); setSide('dropped') }}>{by.label}</button></li>)}</ul>
+              {gone.length > PAGE && <small>and {count(gone.length - PAGE)} more</small>}
+            </div>
+          )}
         </div>
       </div>}
     </aside>
@@ -358,7 +369,7 @@ function FunnelStep({ stage, kept, total, open, onOpen, step, settings, setSetti
       <div className="screen__row">
         {onRemove ? <button type="button" className="screen__cross" aria-label={`Remove the filter ${stage.label}`} title="Remove the filter" onClick={onRemove}>×</button>
           : step ? <button type="button" className="screen__switch" role="switch" aria-checked={!off} aria-label={stage.label} title={off ? 'Switch on' : 'Switch off'} onClick={() => setSettings(setStep(settings, step.id, off))} /> : <span />}
-        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} onClick={onOpen}>{stage.label}<small>{stage.note}{step?.id === 'moat' && settings.aiProof && !off && ', after AI'}</small></button>
+        <button type="button" className="screen__name" aria-expanded={open} aria-label={spoken} onClick={onOpen}>{stage.label}<small title={stage.note}>{stage.note}{step?.id === 'moat' && settings.aiProof && !off && ', after AI'}</small></button>
         {off ? <span className="screen__value">Off</span> : step?.level ? <LevelBox step={step} settings={settings} setSettings={setSettings} onOpen={open ? undefined : onOpen} /> : <span className="screen__value">{stage.setting}</span>}
         {!off && <>
           <span className="screen__track">
@@ -421,7 +432,7 @@ function RuleFacts({ step, reached, settings, news, home }: { step: Step; reache
   const measure = wordsFor(step.rule.measure, step.rule.measuredAt, home)
   const source = wordsFor(step.rule.source, step.rule.home, home)
   const old = tooOld(step, reached)
-  const gaps = old ? `Too old to use: ${count(old.n)}, read ${dayMonth(old.day)}` : newsGaps(step, reached, news)
+  const gaps = old ? `Too old to use: ${count(old.n)}, ${old.accounts ? `oldest accounts to ${fullDay(old.day)}` : `read ${dayMonth(old.day)}`}` : newsGaps(step, reached, news)
   return <Facts rows={[
     ['Measures', <>{measure}{step.rule.how && <small>{step.rule.how}</small>}</>], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
     ['Source', <>{source}{from.map((f) => <small key={f.from}>{SOURCE_NAME[f.from]} {count(f.n)} · {spanWords(f, step)}</small>)}{NEWS_STEPS.has(step.id) && <small>{newsRead(news)}</small>}</>],
@@ -586,6 +597,8 @@ function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side
   }), [data, all, side])
   if (!rows.length) return null
   const chosen = (i: number, industry: string) => picks.groups.includes(i) && !picks.out[i]?.includes(industry)
+  /** Unticking a row removes only who is in no other one. */
+  const elsewhere = (i: number, industry: string | null = null) => { const n = keptElsewhere(data.companies, data.groups, picks, i, industry); return n > 0 && <small>{count(n)} still in through another row</small> }
   const state = (r: typeof rows[number]) => ticked(r.subs.filter((s) => chosen(r.i, s.industry)).length, r.subs.length)
   const listed = rows.filter((r) => r.n)
   const states = listed.map(state)
@@ -608,7 +621,7 @@ function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side
               <div className="screen__pick">
                 <button type="button" className="screen__group" aria-pressed={now} disabled={!n} onClick={() => setPicks(pickGroups(picks, [i], now !== 'true'))}>
                   <i className="screen__tick" aria-hidden>{TICK[now]}</i>
-                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{g.not_known ? <small>{g.not_known}</small> : !n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
+                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{g.not_known ? <small>{g.not_known}</small> : !n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}{now === 'false' && elsewhere(i)}</span>
                   <span className="screen__size" aria-hidden><i style={{ width: `${n / most * 100}%` }} /></span>
                   <b>{count(n)}</b>
                 </button>
@@ -622,7 +635,7 @@ function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side
                     return (
                       <li key={s.industry} className="screen__pick">
                         <button type="button" className="screen__group" aria-pressed={on} onClick={() => setPicks(pickSubsector(picks, i, s.industry, r.everywhere))}>
-                          <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i><span>{subsectorName(s.industry)}</span>
+                          <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i><span>{subsectorName(s.industry)}{!on && elsewhere(i, s.industry)}</span>
                           <span className="screen__size" aria-hidden><i style={{ width: `${s.n / most * 100}%` }} /></span>
                           <b>{count(s.n)}</b>
                         </button>
@@ -753,7 +766,7 @@ function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, tog
   // The market value has a column of its own, also where it is a filter.
   const shown = stepsOf(settings).filter((s) => s.id !== 'size')
   const head = (key: SortKey, label: string, note?: string) => (
-    <th key={key} scope="col" aria-sort={sort.key === key ? (sort.down ? 'descending' : 'ascending') : undefined} title={note}>
+    <th key={key} scope="col" className={key === 'link' ? 'screen__linkhead' : undefined} aria-sort={sort.key === key ? (sort.down ? 'descending' : 'ascending') : undefined} title={note}>
       <button type="button" onClick={() => setSort({ key, down: sort.key === key ? !sort.down : !LOW_FIRST.has(key) })}>{label}<span aria-hidden>{sort.key === key ? (sort.down ? ' ↓' : ' ↑') : ''}</span></button>
     </th>
   )
@@ -761,7 +774,7 @@ function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, tog
     <div className="screen__tablewrap">
       <table className="screen__table">
         <thead><tr>
-          <th scope="col">Company</th>{tie && <th scope="col" className="screen__linkhead">Link to the theme</th>}{head('fits', 'Fits')}{head('size', 'Market value')}
+          <th scope="col">Company</th>{tie && head('link', 'Link to the theme')}{head('fits', 'Fits')}{head('size', 'Market value')}
           {shown.map((s) => head(s.id, s.label, `${noteOf(s, settings)}: ${levelWords(s, settings.levels[s.id], s.level && signOf(s, settings))}`))}
         </tr></thead>
         <tbody>

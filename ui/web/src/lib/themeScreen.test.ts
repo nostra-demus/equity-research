@@ -20,6 +20,8 @@ import assert from 'node:assert/strict'
 import { isThemeScreenRead, readLink, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNewsRead, ScreenSource } from '../../../shared/theme-screen'
 import { LINK_LABEL, STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, oldPrices, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, sharePrice, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
+import { keptElsewhere, removedBy } from './themeScreen'
+import type { LinkKind } from '../../../shared/theme-screen'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
@@ -80,18 +82,18 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const fresh = freshPicks(groups); const all = ['Steel', 'Cement', '']
   assert.deepEqual(subsectorsIn(list, 0), [{ industry: 'Steel', n: 2 }, { industry: 'Cement', n: 1 }, { industry: '', n: 1 }], 'the largest first, a company with no industry last')
   const left = (p: typeof fresh, s: Settings = off()) => { const stages = runFunnel(list, groups, p, s); return `${names(stage(stages, 'suppliers').left)} | ${stage(stages, 'sector').setting} | ${stage(stages, 'sector').note}` }
-  assert.equal(left(fresh), 'A1 A2 A3 A4 S1 | 1 of 2 | 3 of 4 subsectors')
+  assert.equal(left(fresh), 'A1 A2 A3 A4 S1 | 1 of 2 | 3 of 3 subsectors')
   const noSteel = pickSubsector(fresh, 0, 'Steel', all)
-  assert.equal(left(noSteel), 'A3 A4 S1 | 1 of 2 | 2 of 4 subsectors'); assert.deepEqual(pickSubsector(noSteel, 0, 'Steel', all), fresh, 'ticked again it is as before')
+  assert.equal(left(noSteel), 'A3 A4 S1 | 1 of 2 | 2 of 3 subsectors'); assert.deepEqual(pickSubsector(noSteel, 0, 'Steel', all), fresh, 'ticked again it is as before')
   // The same industry in another row is another choice.
-  assert.equal(left(pickGroups(noSteel, [1], true)), 'A3 A4 B1 S1 | 2 of 2 | 3 of 4 subsectors')
+  assert.equal(left(pickGroups(noSteel, [1], true)), 'A3 A4 B1 S1 | 2 of 2 | 3 of 3 subsectors')
   // The last one out switches the row off, and the first one in an off row is the only one in it.
   const none = all.reduce((p, x) => pickSubsector(p, 0, x, all), fresh)
   assert.deepEqual([none.groups, none.out], [[2, 3], {}]); const cement = pickSubsector(none, 0, 'Cement', all)
-  assert.equal(left(cement), 'A3 S1 | 1 of 2 | 1 of 4 subsectors'); assert.deepEqual(pickGroups(cement, [0], true).out, {}, 'the whole row in brings them all back')
+  assert.equal(left(cement), 'A3 S1 | 1 of 2 | 1 of 3 subsectors'); assert.deepEqual(pickGroups(cement, [0], true).out, {}, 'the whole row in brings them all back')
   // "Only" is that row or subsector alone, without the suppliers; only a supplier group is suppliers alone.
-  assert.equal(left(pickOnly(groups, 0, null, all)), 'A1 A2 A3 A4 | 1 of 2 | 3 of 4 subsectors'); assert.equal(left(pickOnly(groups, 0, 'Steel', all)), 'A1 A2 | 1 of 2 | 1 of 4 subsectors')
-  assert.equal(left(pickOnly(groups, 1, 'Steel', ['Steel'])), 'B1 | 1 of 2 | 1 of 4 subsectors'); assert.equal(left(pickOnly(groups, 2, null, ['Copper'])), 'S1 | 1 of 2 | 3 of 4 subsectors')
+  assert.equal(left(pickOnly(groups, 0, null, all)), 'A1 A2 A3 A4 | 1 of 2 | 3 of 3 subsectors'); assert.equal(left(pickOnly(groups, 0, 'Steel', all)), 'A1 A2 | 1 of 2 | 1 of 3 subsectors')
+  assert.equal(left(pickOnly(groups, 1, 'Steel', ['Steel'])), 'B1 | 1 of 2 | 1 of 3 subsectors'); assert.equal(left(pickOnly(groups, 2, null, ['Copper'])), 'S1 | 1 of 2 | 3 of 3 subsectors')
   // In one market only its subsectors are counted, also for a company that trades nowhere else.
   assert.equal(left(fresh, { ...off(), market: 'Taiwan' }), 'A3 | 1 of 1 | 1 of 1 subsectors'); assert.equal(left(noSteel, { ...off(), market: 'Taiwan' }), 'A3 | 1 of 1 | 1 of 1 subsectors')
 }
@@ -486,7 +488,7 @@ assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', 
   const shown = { text: 'It makes transformers for power grids.', url: page.url, gap: 'How much of its sales they are.', claim: 'Company’s own claim, Eaton, 28 Oct 2026' }
   assert.deepEqual(reasonFor(page), shown)
   assert.deepEqual(reasonFor(linkIn(list[0], 0), ['Capital Group', 'Citrini']), { text: 'Named by Capital Group, Citrini: Named for grid orders.', also: shown })
-  assert.equal(reasonFor(linkIn(list[2], 2)).claim, 'Press, Eaton, no date on the page')
+  assert.equal(reasonFor(linkIn(list[2], 2)).claim, 'Press, Eaton, no date on the page, opened 30 Dec 2026', 'the reader sees how old our look at it is')
   assert.equal(reasonFor({ ...page, by: 'filing' }).claim, 'Company filing, Eaton, 28 Oct 2026'); assert.equal(reasonFor({ ...page, by: 'official' }).claim, 'Official, Eaton, 28 Oct 2026')
   assert.deepEqual(reasonFor({ kind: 'industry', industry: 'Airlines', condition: 'debt to equity of 2 or more' }), { text: 'In this theme because its whole industry is: Airlines, for companies with debt to equity of 2 or more. Not checked one by one.' })
   assert.deepEqual([reasonFor({ kind: 'unchecked' }), reasonFor({ kind: 'unchecked', industry: 'Steel' })], [{ text: 'Nobody has checked this one yet.' }, { text: 'Nobody has checked this one yet. It is here through its industry: Steel.' }])
@@ -512,4 +514,57 @@ assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', 
   const csv = toCsv([co('A', { name: '=HYPERLINK("x")', loss_making: true, price_change_1y_pct: -12 }), co('B', { name: 'Black, Decker' })], groups, freshSettings()).split('\r\n')
   assert.equal(csv.length, 3); assert.ok(csv[1].startsWith(`"'=HYPERLINK(""x"")",A,`)); assert.ok(csv[1].includes(',Loss,') && csv[1].includes(',-12,')); assert.ok(csv[2].startsWith('"Black, Decker",B,'))
 }
+// What is only known between two bounds is an answer where the level lies outside them, and not known where it lies between.
+{
+  const list = [co('FIRST', { sales_rank: 2, industry_size: 9 }), co('IN', { sales_place: [1, 4], industry_size: 9, sources: { sales: { from: 'filing', at: '2026-10-31' } }, filing: { end: '2026-10-31', url: 'https://example.com/f' } }), co('OPEN', { sales_place: [4, 7], industry_size: 9 }), co('OUT', { sales_place: [6, 9], industry_size: 9 }), co('GAP')]
+  const s = setStep(off(), 'monopoly', true, 5); const verdicts = (id: StepId, settings: Settings) => list.map((c) => verdictOf(stepOf(id), c, settings))
+  assert.deepEqual(verdicts('monopoly', s), ['pass', 'pass', 'unknown', 'fail', 'unknown']); assert.deepEqual(verdicts('monopoly', setStep(s, 'monopoly', true, 7)), ['pass', 'pass', 'pass', 'unknown', 'unknown'])
+  assert.deepEqual(list.map((c) => stepOf('monopoly').show(c)), ['#2', '#1–4', '#4–7', '#6–9', null])
+  const rank = spread(stepOf('monopoly'), list, s); assert.equal(rank.unknown, 2); assert.deepEqual(rank.bars.flatMap((b) => (b.stay || b.go ? [[b.to, b.stay, b.go]] : [])), [[1, 1, 0], [2, 1, 0], [6, 0, 1]])
+  assert.equal(names(sortCompanies(list, s, 'monopoly', false)), 'IN FIRST OPEN OUT GAP')
+  const card = (c: ScreenCompany, id: StepId, settings: Settings) => answersFor(c, settings).find((a) => a.id === id)!
+  assert.equal(card(list[1], 'monopoly', s).text, 'Between #1 and #4 of 9 by sales (to 31 Oct 2026): 3 of the others have no sales figure')
+
+  const filing = { end: '2026-10-31', url: 'https://example.com/f' }; const t = setStep(off(), 'moat', true, 15); const moat = stepOf('moat')
+  const low = co('LOW', { return_most: 8.2, filing }); const high = co('HIGH', { return_most: 31, filing }); const loss = co('LOSS', { return_most: 0, filing })
+  assert.deepEqual([low, high, loss].map((c) => [verdictOf(moat, c, t), moat.show(c)]), [['fail', '≤ 8.2%'], ['unknown', '≤ 31%'], ['fail', '< 0%']], 'debt can only lower it, so a high one proves nothing')
+  assert.deepEqual([card(low, 'moat', t).text, card(loss, 'moat', t).text, card(low, 'moat', t).links], ['At most 8.2% (to 31 Oct 2026): its filing does not show its long-term debt, which can only lower the return', 'Below 0%, after a loss (to 31 Oct 2026): its filing does not show its long-term debt, which can only lower the return', [{ url: filing.url, label: 'Filing' }]])
+  assert.deepEqual(sourcesOf(moat, [low, high]), [{ from: 'filing', n: 2, first: '2026-10-31', last: '2026-10-31' }])
+}
+
+// Accounts that are too old: nothing is worked out from them, and the step and the card say so.
+{
+  const old = co('OLD', { old_filing: { end: '2025-12-31', url: 'https://example.com/old' } }); const older = co('OLDER', { old_filing: { end: '2025-09-30', url: 'https://example.com/old' } })
+  const s = setStep(off(), 'moat', true); const moat = stage(runFunnel([old, older, co('NEW', { return_pct: 20 })], groups, freshPicks(groups), s), 'moat')
+  assert.deepEqual([moat.note, moat.unknown], ['Moat · past 12 months', 2]); assert.deepEqual(tooOld(stepOf('moat'), [old, older]), { n: 2, day: '2025-09-30', accounts: true })
+  const answer = (id: StepId) => answersFor(old, s).find((a) => a.id === id)!
+  assert.deepEqual([answer('moat').text, answer('moat').links], ['Too old to use: accounts to 31 Dec 2025', [{ url: 'https://example.com/old', label: 'Filing' }]]); assert.equal(answer('orders').text, 'No number yet', 'the order book has a day of its own')
+  assert.equal(tooOld(stepOf('discovered'), [old]), null, 'a share price is no part of the accounts')
+}
+
+// The stretch of time a number is about: a company that files once a year has a year of accounts, never the past twelve months.
+{
+  const filed = (ticker: string, from: 'filing' | 'annual' | 'twse', yearly?: true) => co(ticker, { return_pct: 20, sales_growth_pct: 12, gross_margin_pct: 40, more: { from, at: '2025-12-31', values: { operating_margin: 9 } }, sources: { return: { from, at: '2025-12-31' }, growth: { from, at: '2025-12-31' }, margin: { from, at: '2025-12-31' } }, filing: from === 'twse' ? null : { end: '2025-12-31', url: 'https://example.com/f', ...(yearly ? { yearly } : {}) } })
+  const s = addStep(addStep(setStep(setStep(off(), 'moat', true), 'scale', true), stepOf('gross')), stepOf('operating_margin'))
+  const note = (id: StepId, ...list: ScreenCompany[]) => stage(runFunnel(list, groups, freshPicks(groups), s), id).note
+  const [us, abroad, france, taiwan] = [filed('US', 'filing'), filed('ABROAD', 'filing', true), filed('FR', 'annual'), filed('TW', 'twse')]
+  assert.deepEqual([note('moat', us), note('moat', us, abroad), note('moat', us, france)], ['Moat · past 12 months', 'Moat · past 12 months or last full year', 'Moat · past 12 months or last full year'])
+  assert.deepEqual([note('scale', us, abroad), note('scale', us, france), note('scale', us, taiwan), note('scale', us, france, taiwan)], ['Scale · latest quarter on a year ago', 'Scale · latest quarter or year on a year ago', 'Scale · latest quarter or year on a year ago', 'Scale · latest quarter or year on a year ago'])
+  const said = (c: ScreenCompany) => ['moat', 'gross', 'operating_margin'].map((id) => answersFor(c, s).find((a) => a.id === id)!.text)
+  assert.deepEqual(said(abroad), ['20% return on capital (year to 31 Dec 2025), 40% gross margin', '40% (year to 31 Dec 2025)', '9% · year to 31 Dec 2025'])
+  assert.deepEqual(said(us), ['20% return on capital (to 31 Dec 2025), 40% gross margin', '40% · past 12 months (to 31 Dec 2025)', '9% · past 12 months'])
+}
+
+// A company in two rows leaves only when both are unticked. And of two that fit as well, the better evidenced comes first.
+{
+  const two = [co('BOTH', { groups: [0, 1], market_cap_musd: 9000 }), co('ONE', { groups: [0] }), co('TWO', { groups: [1], industry: 'Steel' })]; const picks = { groups: [1], out: {}, chain: 'all' as const }
+  assert.deepEqual([keptElsewhere(two, groups, picks, 0), keptElsewhere(two, groups, picks, 0, 'Copper'), keptElsewhere(two, groups, picks, 0, 'Steel'), keptElsewhere(two, groups, picks, 1)], [1, 1, 0, 0], 'what is ticked is not "still in"')
+  assert.equal(keptElsewhere([co('WIRE', { groups: [0, 2] })], groups, { groups: [2], out: {}, chain: 'direct' }, 0), 0, 'suppliers that are left out keep nobody in')
+  const stages = runFunnel([co('GOOD', { return_pct: 30 }), co('LOW', { return_pct: 2 }), co('LOSER', { groups: [1] })], groups, freshPicks(groups), setStep(off(), 'moat', true)); assert.deepEqual(stages[0].left.map((c) => removedBy(stages, c)?.label ?? null), [null, 'Return on capital', 'Sector'])
+  const kinds = { BOTH: 'unchecked', ONE: 'named', TWO: 'part' } as Record<string, LinkKind>; const tie = (c: ScreenCompany) => kinds[c.ticker]
+  assert.equal(names(sortCompanies(two, off(), 'fits', true, tie)), 'ONE TWO BOTH'); assert.equal(names(sortCompanies(two, off(), 'fits', true)), 'BOTH ONE TWO', 'without links the larger one first')
+  assert.equal(names(sortCompanies(two, off(), 'link', true, tie)), 'ONE TWO BOTH'); assert.equal(names(sortCompanies(two, off(), 'link', false, tie)), 'BOTH TWO ONE')
+  assert.equal(names(sortCompanies([co('FIT', { return_pct: 30 }), two[1]], off(), 'fits', true, (c) => (c.ticker === 'FIT' ? 'unchecked' : 'named'))), 'FIT ONE', 'a link never goes before a better fit')
+}
+
 console.log('themeScreen: funnel counts, honest gaps, suppliers, scores, settings, spreadsheet')
