@@ -1184,7 +1184,7 @@ viol.extend(cgc.eval_ag_calibration_feedback_gate(_live_date, _calib_asof_live, 
 # check BO — synthesizer.md Pre-Write Gate 4D same-company decision memory (live pre-publish; mirrors
 # eval.py check BO via the same calibration_gate_checks.py module as AG). AG reads back the engine's
 # AGGREGATE record; 4D is the per-issuer half: when an identity-matched earlier run of this issuer has
-# a review on file carrying a lesson (genuine miss / error_taxonomy / future_research_check), the thesis
+# a review on file carrying a lesson (genuine miss / error_taxonomy / a forecast's miss_cause / future_research_check), the thesis
 # must carry a `Memory check:` line naming the prior call and the CURRENT-run evidence that rechecked
 # it — or admit `no defense evidence found`, which caps the headline at Watchlist and conviction at 60.
 # Applicability is derived from the filesystem (never self-reported), and reviews are cut off at

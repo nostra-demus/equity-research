@@ -51,6 +51,8 @@ import json
 import os
 import re
 
+from overdue_checks import MISS_ERRORS, miss_cause  # check BZ's closed list of causes
+
 
 def isdate(s):
     try:
@@ -454,6 +456,9 @@ def find_prior_memory(analyses_root, run_name, record, cutoff_date):
     check = learning.get("future_research_check")
     tags = [t for t in (rev.get("error_taxonomy") or []) if isinstance(t, str) and t.strip()] \
         if isinstance(rev.get("error_taxonomy"), list) else []
+    # A missed forecast's own cause (check BZ) is a lesson even when the overall call is still on track.
+    rows = rev.get("forecast_results")
+    tags += sorted({c for c in map(miss_cause, rows if isinstance(rows, list) else []) if c in MISS_ERRORS} - set(tags))
     quality = rev.get("decision_quality") if isinstance(rev.get("decision_quality"), str) else ""
     has_lesson = quality == "genuine miss" or bool(tags) or (isinstance(check, str) and bool(check.strip()))
     if not has_lesson:

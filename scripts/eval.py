@@ -23,6 +23,7 @@ from overdue_checks import (
     eval_br_forecast_resolution_reversal,
     eval_bt_review_settlement,
     eval_bv_review_comparison,
+    eval_bz_miss_cause,
     forecast_reversals_open,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
@@ -3861,6 +3862,33 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BV {_nm} -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BZ: a missed forecast says why it missed ----
+    _bzN="2027-01-10_90d_decision_review.json"
+    def _bzV(st="falsified",cause=None,**k): return {"forecast_results":[dict({"forecast_index":1,"status":st},**({} if cause is None else {"miss_cause":cause}),**k)]}
+    def _bzC(c,r="earnings/01 already showed a beat in 5 of 10 third quarters"): return {"category":c,"reason":r}
+    bzcases=[  # (name, review, basename, None=N/A, []=clean, [substr]=flagged)
+        ("predates the contract",_bzV(),"2027-01-03_90d_decision_review.json",None),
+        ("a miss with no cause (NHY, NU, TMCV)",_bzV(),_bzN,["forecast 1 is 'falsified' but its miss_cause is None"]),
+        ("a timed-out forecast is a miss too (SMPL, UBER)",_bzV("Expired"),_bzN,["forecast 1 is 'expired'"]),
+        ("a named error",_bzV(cause=_bzC("Bad  base rate")),_bzN,[]),
+        ("chance, said openly",_bzV(cause=_bzC("no process error shown","Stated at 55%; the miss is inside those odds.")),_bzN,[]),
+        ("an invented category",_bzV(cause=_bzC("bad luck")),_bzN,["'bad luck'"]),
+        ("a whole-call label is not a forecast cause",_bzV(cause=_bzC("false negative")),_bzN,["'false negative'"]),
+        ("no reason",_bzV(cause=_bzC("bad math"," - ")),_bzN,["and a reason"]),
+        ("a bare string",_bzV(cause="bad math"),_bzN,["record {category, reason}"]),
+        ("unhashable category",_bzV(cause=_bzC(["bad math"])),_bzN,["record {category, reason}"]),
+        ("hits and open rows owe nothing",{"forecast_results":[{"forecast_index":1,"status":"confirmed"},{"forecast_index":2,"status":"still open"},{"forecast_index":3,"status":"not assessable"}]},_bzN,[]),
+        ("only the bare miss is named",{"forecast_results":[dict(_bzV(cause=_bzC("timing error"))["forecast_results"][0]),{"forecast_index":2,"status":"falsified"}]},_bzN,["forecast 2"]),
+        ("a misnamed file is not exempt",_bzV(),"final_decision_review.json",["forecast 1"]),
+        ("malformed rows are check BT's",{"forecast_results":["x",None]},_bzN,[]),
+        ("not an object",[],_bzN,[]),
+    ]
+    for _nm,_rv,_bn,_want in bzcases:
+        got=eval_bz_miss_cause(_rv,_bn); j="\n".join(got or [])
+        ok=(got is None) if _want is None else got is not None and len(got)==len(_want) and all(w in j for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BZ {_nm} -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
     _aw_open      = {"criterion":"c1","monitor":"FY2026 results release (~March 2027)"}
     _aw_iso       = {"criterion":"c2","monitor":"resolves 2026-07-22"}
@@ -6201,6 +6229,12 @@ for drp in runs:
         retro.append({"check":"BV_review_comparison","status":"ADVISORY","detail":"; ".join(_bvr),
                       "note":"file a corrected _vN review (DECISION_LEDGER.md §8; filed reviews are append-only); "
                              "informational only, does not affect pass/gate_eligible/suite_pass"})
+    # BZ: a filed review that records a missed forecast without saying why. ADVISORY here, like BT.
+    _bzr=[f"{_r['_basename']}: {_i}" for _r in _btv for _i in eval_bz_miss_cause(_r,_r["_basename"]) or []]
+    if _bzr:
+        retro.append({"check":"BZ_miss_cause","status":"ADVISORY","detail":"; ".join(_bzr),
+                      "note":"file a corrected _vN review (DECISION_LEDGER.md §8; filed reviews are append-only); "
+                             "informational only, does not affect pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED and that no outcome review dated on/after
     # that event has settled in kill_criteria_results[]. Advisory by construction — same reason as AS:
     # overdue-ness is the calendar, not a defect in the run.
@@ -6393,6 +6427,12 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["check 
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BV", "comparison_gap"]
 FRAMEWORK_CONTRACTS["scripts/decision_publication_gate.py"] += ["eval_bv_review_comparison"]
 FRAMEWORK_CONTRACTS.setdefault("scripts/fetch_market_feed.py", []).extend(["def benchmark_leg", "--benchmark-leg"])
+# Check BZ: the cause a review states is only useful while the gate demands it and both readers consume it.
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["check **BZ**", "miss_cause", "no process error shown"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BZ", "miss_cause"]
+FRAMEWORK_CONTRACTS["scripts/decision_publication_gate.py"] += ["eval_bz_miss_cause"]
+FRAMEWORK_CONTRACTS.setdefault("scripts/calibrate.py", []).extend(["def forecast_misses", "n_cause_not_recorded"])
+FRAMEWORK_CONTRACTS.setdefault("scripts/calibration_gate_checks.py", []).extend(["map(miss_cause"])
 # Check AW × reviews: a kill criterion is settled only by a review's kill_criteria_results[] row — the
 # authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]
