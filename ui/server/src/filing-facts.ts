@@ -6,16 +6,19 @@ import { createSourceStore, type Source, type SourceDeps } from './source-store'
 // free file per line of the accounts and per period ("frames"), so a day costs about 165 requests and never one
 // per company. Every figure is the company's own filing, with the day its period ended and a link.
 //
-// Three rules hold for every figure here:
+// Four rules hold for every figure here:
 //   - a year is the twelve months to a quarter's end, a quarter is compared with the same quarter a year before, and all of
 //     a company's figures end on the same day. Where the filings do not add up to that, there is no figure;
 //   - most companies never file their last quarter on its own. It is the year less the other three;
-//   - one line can carry several names in the filings. They are tried in order and never mixed within one figure.
+//   - one line can carry several names in the filings. They are tried in order and never mixed within one figure;
+//   - a figure is the company's whose name is on the report (`filers`), which is not always the one the SEC files it under.
 
 /** Balances: what stood on the books on one day. */
 const TAGS = { order_book: 'RevenueRemainingPerformanceObligation', plant: 'PropertyPlantAndEquipmentNet' } as const
 type Line = keyof typeof TAGS
 const SALES = ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'RevenuesNetOfInterestExpense'] as const
+/** Sales under contracts with customers. That leaves out a bank's interest and a landlord's rent. */
+const CONTRACTS = /^RevenueFromContract/
 const EQUITY = 'StockholdersEquity'
 const DEBT = ['LongTermDebtNoncurrent', 'LongTermDebt', 'LongTermDebtAndCapitalLeaseObligations'] as const
 const SHARES = 'WeightedAverageNumberOfDilutedSharesOutstanding'
@@ -43,8 +46,12 @@ const GROWTH_YEARS = 5
 export interface FilingAccounts {
   end: string
   url: string
+  /** `end` is the end of a quarter, not of a year that the company filed. */
+  quarterly?: true
   quarter_sales?: { now: number; prior: number }
   sales?: number
+  /** The sales, of the quarter or the year, are those under contracts with customers: the filing gives no wider line. */
+  contracts_only?: true
   gross_profit?: number
   net_income?: number
   /** The yearly report that the twelve months of `net_income` start from, where no filing states them as one figure. */
@@ -98,7 +105,9 @@ export const frameUrl = (tag: string, period: string, unit = 'USD', taxonomy: Ta
 const SEC_FRAMES_PAGE = 'https://www.sec.gov/search-filings/edgar-application-programming-interfaces'
 export const SEC_TICKERS_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
 
-export type Fact = { val: number; start: string | null; end: string; accn: string }
+export type Fact = { val: number; start: string | null; end: string; accn: string
+  /** The name on the report. */
+  by?: string }
 const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v))
 /** One frame, keyed by the filer's number. */
 export function parseFrame(raw: unknown, tag: string, period: string, unit = 'USD'): Map<number, Fact> {
@@ -108,23 +117,53 @@ export function parseFrame(raw: unknown, tag: string, period: string, unit = 'US
   for (const d of f.data) {
     if (!d || !Number.isInteger(d.cik) || typeof d.val !== 'number' || !Number.isFinite(d.val)) continue
     if (!isDay(d.end) || !/^\d{10}-\d{2}-\d{6}$/.test(d.accn) || !period.endsWith('I') && !isDay(d.start)) continue
-    facts.set(d.cik, { val: d.val, start: d.start ?? null, end: d.end, accn: d.accn })
+    facts.set(d.cik, { val: d.val, start: d.start ?? null, end: d.end, accn: d.accn, ...(typeof d.entityName === 'string' && d.entityName ? { by: d.entityName } : {}) })
   }
   return facts
 }
-export function parseTickers(raw: unknown): Map<number, { ticker: string; exchange: string | null }[]> {
+export function parseTickers(raw: unknown): Map<number, { ticker: string; exchange: string | null; name: string }[]> {
   const f = raw as any
   if (!f || !Array.isArray(f.fields) || !Array.isArray(f.data)) throw new Error('The SEC ticker list has an unexpected form.')
-  const [cik, ticker, exchange] = ['cik', 'ticker', 'exchange'].map((name) => f.fields.indexOf(name))
-  if (cik < 0 || ticker < 0 || exchange < 0) throw new Error('The SEC ticker list has an unexpected form.')
-  const tickers = new Map<number, { ticker: string; exchange: string | null }[]>()
+  const [cik, ticker, exchange, name] = ['cik', 'ticker', 'exchange', 'name'].map((field) => f.fields.indexOf(field))
+  if (cik < 0 || ticker < 0 || exchange < 0 || name < 0) throw new Error('The SEC ticker list has an unexpected form.')
+  const tickers: ReturnType<typeof parseTickers> = new Map()
   for (const row of f.data) {
     if (!Array.isArray(row) || !Number.isInteger(row[cik]) || typeof row[ticker] !== 'string' || !/^[A-Z0-9.-]{1,12}$/.test(row[ticker])) continue
-    tickers.set(row[cik], [...(tickers.get(row[cik]) ?? []), { ticker: row[ticker], exchange: typeof row[exchange] === 'string' && row[exchange] ? row[exchange] : null }])
+    tickers.set(row[cik], [...(tickers.get(row[cik]) ?? []), { ticker: row[ticker], exchange: typeof row[exchange] === 'string' && row[exchange] ? row[exchange] : null, name: typeof row[name] === 'string' ? row[name] : '' }])
   }
   if (!tickers.size) throw new Error('The SEC ticker list is empty.')
   return tickers
 }
+const LEGAL = /\b(the|inc|incorporated|corp|corporation|co|company|ltd|limited|plc|llc|lp|group|holdings?|trust)\b/g
+/** A filer's name without its legal form and the state behind it ("ENTERGY CORP /DE/"). */
+const nameOf = (name: string) => name.toLowerCase().replace(/\/[a-z]{2,3}\/?\s*$/, '').replace(/[.'’]/g, '').replace(LEGAL, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
+/** Whose a figure is. Two companies can hand in one report: a parent and its power company, a property trust and the
+ *  partnership that holds its buildings. Since the middle of 2026 the SEC's files have most of those under the number of the
+ *  second, with the name of the first on them, and the figures are the first one's (held against seven such reports on
+ *  2 January 2027: NextEra, Duke, Entergy, PSEG, Prologis, BXP and OneMain). So a figure goes to the listed filer that is
+ *  known under exactly that name from other files. Where two are, it is the one that the SEC's list of tickers calls so, or
+ *  else it stays where it is. */
+function filers(tickers: Tickers) {
+  const under = new Map<string, Set<number>>()
+  const owner = (name: string): number | undefined => {
+    const known = [...under.get(name) ?? []]
+    const own = known.length > 1 ? known.filter((cik) => nameOf(tickers.get(cik)![0].name) === nameOf(name)) : known
+    return own.length === 1 ? own[0] : undefined
+  }
+  return {
+    /** Takes down the names that listed filers go by. */
+    meet(frame: Map<number, Fact>) { for (const [cik, { by }] of frame) if (by && tickers.has(cik)) under.set(by, (under.get(by) ?? new Set()).add(cik)) },
+    /** Gives each figure to its owner. One that the owner has under its own number stays, and of two others that differ none is
+     *  taken. Where each goes is settled before any is moved, so the order of the rows changes nothing. */
+    settle(frame: Map<number, Fact>) {
+      const moving = [...frame].flatMap(([cik, fact]) => { const to = fact.by === undefined ? undefined : owner(fact.by); return to === undefined || to === cik ? [] : [{ cik, to, fact }] })
+      for (const { cik } of moving) frame.delete(cik)
+      for (const { to, fact } of moving.filter((m) => !frame.has(m.to) && !moving.some((o) => o.to === m.to && o.fact.val !== m.fact.val))) frame.set(to, fact)
+      return frame
+    },
+  }
+}
+
 /** The filing's own index page. The files this reads do not name the report itself; `reportPage` (company-filings.ts) finds it. */
 const filingUrl = (cik: number, accn: string) => `https://www.sec.gov/Archives/edgar/data/${cik}/${accn.replace(/-/g, '')}/${accn}-index.htm`
 
@@ -182,6 +221,7 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'debt' | 'operating_income' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
   if (quarter) accounts.quarter_sales = { now: quarter.v, prior: quarterTo(quarter.flow, end - 364 * DAY_MS)! }
   if (year && year.v > 0) accounts.sales = year.v
+  if ([quarter, year].some((found) => found && CONTRACTS.test(SALES[lines.sales.indexOf(found.flow)] ?? ''))) accounts.contracts_only = true
   put('gross_profit', yearTo(lines.gross_profit, end))
   put('net_income', yearTo(lines.net_income, end))
   const base = accounts.net_income === undefined || lines.net_income.years.some((f) => near(f.end, end)) ? undefined : lastYear(lines.net_income, end)
@@ -222,7 +262,9 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
     const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - paid } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : per_share !== undefined && per_share >= 0 ? { per_share } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
     if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
   }
-  return Object.keys(accounts).length > 2 ? accounts : null
+  if (Object.keys(accounts).length <= 2) return null
+  if (![...lines.sales, lines.net_income].some((flow) => flow.years.some((f) => near(f.end, end)))) accounts.quarterly = true
+  return accounts
 }
 
 export function isFilingFacts(value: unknown): value is FilingFacts {
@@ -250,11 +292,11 @@ type Put = (cik: number, end: string, write: (company: FilingCompany) => void) =
 /** One balance now and a year before, for every listed company that reports it. Newest quarter first, and only where the
  *  same company also reported the line a year before. Some give it once a year, so older quarters fill in the ones
  *  still missing. */
-async function yearOnYear(sec: Source, line: Line, named: Named, latest: Quarter, quarters: number, tickers: Tickers, put: Put): Promise<void> {
+async function yearOnYear(read: (named: Named, period: string) => Promise<Map<number, Fact>>, line: Line, named: Named, latest: Quarter, quarters: number, tickers: Tickers, put: Put): Promise<void> {
   const frames = new Map<string, Map<number, Fact>>()
   const balance = async (q: Quarter) => {
     const period = onDay(q)
-    if (!frames.has(period)) frames.set(period, await readFrame(sec, named, period))
+    if (!frames.has(period)) frames.set(period, await read(named, period))
     return frames.get(period)!
   }
   for (let back = 0; back < quarters; back++) {
@@ -286,18 +328,19 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
   const latest = latestFiledQuarter(now)
   const { found, put } = gather(tickers)
-  for (const line of Object.keys(TAGS) as Line[]) await yearOnYear(sec, line, { tag: TAGS[line] }, latest, QUARTERS_BACK, tickers, put)
+  const names = filers(tickers); const frames: Map<number, Fact>[] = []
+  const read = async (named: Named, period: string) => { const frame = await readFrame(sec, named, period); names.meet(frame); frames.push(frame); return frame }
   const next = before(latest, -1)
   const flow = async (tag: string, unit = 'USD', quarters = FLOW_QUARTERS, years = FLOW_YEARS, ago = 0): Promise<(cik: number) => Flow> => {
     const q: Map<number, Fact>[] = []; const y: Map<number, Fact>[] = []
-    for (let back = 0; back < quarters; back++) q.push(await readFrame(sec, { tag, unit }, inQuarter(before(next, back))))
-    for (let back = 0; back < years; back++) y.push(await readFrame(sec, { tag, unit }, `CY${next.year - ago - back}`))
+    for (let back = 0; back < quarters; back++) q.push(await read({ tag, unit }, inQuarter(before(next, back))))
+    for (let back = 0; back < years; back++) y.push(await read({ tag, unit }, `CY${next.year - ago - back}`))
     const of = (periods: Map<number, Fact>[], cik: number) => periods.flatMap((m) => m.get(cik) ?? [])
     return (cik) => ({ quarters: of(q, cik), years: of(y, cik) })
   }
   const balances = async (tag: string, named: Omit<Named, 'tag'> = {}): Promise<(cik: number) => Fact[]> => {
     const days: Map<number, Fact>[] = []
-    for (let back = 0; back < 3; back++) days.push(await readFrame(sec, { tag, ...named }, onDay(before(next, back))))
+    for (let back = 0; back < 3; back++) days.push(await read({ tag, ...named }, onDay(before(next, back))))
     return (cik) => days.flatMap((m) => m.get(cik) ?? [])
   }
   const sales = []; for (const tag of SALES) sales.push(await flow(tag))
@@ -314,6 +357,9 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const dividends = await years(DIVIDENDS); const per_share = await years(PER_SHARE, 0, 'USD-per-shares')
   const before5 = []; for (const tag of SALES) before5.push(await years(tag, GROWTH_YEARS))
   const each = <T,>(reads: ((cik: number) => T)[], cik: number) => reads.map((read) => read(cik))
+  // Every name has been met by now, so each figure finds its owner, in the files above and in the two lines still to come.
+  for (const frame of frames) names.settle(frame)
+  for (const line of Object.keys(TAGS) as Line[]) await yearOnYear(async (named, period) => names.settle(await readFrame(sec, named, period)), line, { tag: TAGS[line] }, latest, QUARTERS_BACK, tickers, put)
   for (const cik of tickers.keys()) {
     const accounts = accountsOf(cik, { sales: each(sales, cik), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: each(debt, cik),
       operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), capex_more: each(software, cik), dividends: dividends(cik), per_share: per_share(cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
@@ -340,7 +386,7 @@ async function collectForeign(sec: Source, now: number): Promise<FilingFacts> {
   const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
   const { found, put } = gather(tickers)
   for (const named of FOREIGN) for (const line of Object.keys(TAGS) as Line[]) {
-    await yearOnYear(sec, line, { ...named, tag: (named.taxonomy === 'ifrs-full' ? IFRS_TAGS : TAGS)[line] }, latestFiledQuarter(now), YEARLY_QUARTERS, tickers, put)
+    await yearOnYear((named, period) => readFrame(sec, named, period), line, { ...named, tag: (named.taxonomy === 'ifrs-full' ? IFRS_TAGS : TAGS)[line] }, latestFiledQuarter(now), YEARLY_QUARTERS, tickers, put)
   }
   return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
 }

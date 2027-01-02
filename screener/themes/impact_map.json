@@ -1,0 +1,644 @@
+{
+ "schema_version": "theme-impact/v1",
+ "as_of": "2026-12-31",
+ "outlook_board": "commodity/themes/board.json",
+ "drivers": [
+  {
+   "id": "brent",
+   "commodity": "Brent crude oil",
+   "unit": "$ a barrel",
+   "period": "2027 average",
+   "units": {
+    "$ a gallon": 42
+   },
+   "past": [
+    {
+     "period": "Q4 2025",
+     "from": "2025-10-01",
+     "to": "2025-12-31",
+     "value": 63.7,
+     "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/879764/000110465926013065/tm265640d1_ex99-1.htm",
+      "publisher": "TotalEnergies, fourth quarter 2025 results",
+      "published": "2026-02-11",
+      "opened": "2026-12-31"
+     }
+    },
+    {
+     "period": "January to September 2026",
+     "from": "2026-01-01",
+     "to": "2026-09-30",
+     "value": 93.9,
+     "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/879764/000110465926119833/tm2628392d1_ex99-1.htm",
+      "publisher": "TotalEnergies, third quarter 2026 results",
+      "published": "2026-10-29",
+      "opened": "2026-12-31"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "commodity": "Gold",
+   "unit": "$ an ounce",
+   "period": "2027 average",
+   "past": [
+    {
+     "period": "Q4 2025",
+     "from": "2025-10-01",
+     "to": "2025-12-31",
+     "value": 4135.2,
+     "source": {
+      "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+      "publisher": "World Gold Council, Gold Demand Trends Q3 2026",
+      "published": "2026-11",
+      "opened": "2026-12-31",
+      "place": "p.2, table 1"
+     }
+    },
+    {
+     "period": "Q1 2026",
+     "from": "2026-01-01",
+     "to": "2026-03-31",
+     "value": 4872.9,
+     "source": {
+      "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+      "publisher": "World Gold Council, Gold Demand Trends Q3 2026",
+      "published": "2026-11",
+      "opened": "2026-12-31",
+      "place": "p.2, table 1"
+     }
+    },
+    {
+     "period": "Q2 2026",
+     "from": "2026-04-01",
+     "to": "2026-06-30",
+     "value": 4506.3,
+     "source": {
+      "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+      "publisher": "World Gold Council, Gold Demand Trends Q3 2026",
+      "published": "2026-11",
+      "opened": "2026-12-31",
+      "place": "p.2, table 1"
+     }
+    },
+    {
+     "period": "Q3 2026",
+     "from": "2026-07-01",
+     "to": "2026-09-30",
+     "value": 4262.2,
+     "source": {
+      "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+      "publisher": "World Gold Council, Gold Demand Trends Q3 2026",
+      "published": "2026-11",
+      "opened": "2026-12-31",
+      "place": "p.2, table 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "copper",
+   "commodity": "Copper",
+   "unit": "$ a tonne",
+   "period": "2027 average",
+   "units": {
+    "$ a pound": 2204.62
+   },
+   "past": [
+    {
+     "period": "Q4 2025",
+     "from": "2025-10-01",
+     "to": "2025-12-31",
+     "value": 11089.2,
+     "source": {
+      "url": "https://www.teck.com/news/news-releases/2026/teck-reports-unaudited-fourth-quarter-results-for-2025",
+      "publisher": "Teck, fourth quarter 2025 results",
+      "published": "2026-02-18",
+      "opened": "2026-12-31",
+      "stated": {
+       "value": 5.03,
+       "unit": "$ a pound"
+      }
+     }
+    },
+    {
+     "period": "January to September 2026",
+     "from": "2026-01-01",
+     "to": "2026-09-30",
+     "value": 13426.1,
+     "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/886986/000095014226002897/eh260849343_ex9902.htm",
+      "publisher": "Teck, third quarter 2026 report",
+      "published": "2026-10-28",
+      "opened": "2026-12-31",
+      "stated": {
+       "value": 6.09,
+       "unit": "$ a pound"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "themes": [
+  {
+   "theme_id": "energy-shock-fades",
+   "driver": "brent",
+   "direction": "down"
+  },
+  {
+   "theme_id": "gold-as-the-hedge",
+   "driver": "gold",
+   "direction": "up"
+  },
+  {
+   "theme_id": "power-is-the-bottleneck",
+   "driver": "copper",
+   "direction": "up"
+  },
+  {
+   "theme_id": "rates-stay-high",
+   "none": "Banks publish what a move away from the market's own rate path does. That path already holds the rises this theme expects, so the rule gives no number for it.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000353/bac06302026ex992.htm",
+    "publisher": "Bank of America, second quarter 2026 presentation",
+    "published": "2026-07-14",
+    "opened": "2026-12-31",
+    "place": "slides 9 and 29"
+   }
+  }
+ ],
+ "companies": [
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "name": "Chevron",
+   "driver": "brent",
+   "metric": "Earnings",
+   "basis": "after_tax",
+   "of_net_income": true,
+   "year": "2026",
+   "rule": {
+    "per": 1,
+    "unit": "$ a barrel",
+    "effect_m": 600,
+    "currency": "USD",
+    "moves": "with",
+    "price": "Brent"
+   },
+   "stale": "Chevron has replaced this guidance since. The newer file does not open, on its own site either",
+   "says": "A change of $1 a barrel in Brent is worth $600 million of after-tax earnings and cash flow in 2026.",
+   "gap": "Currency effects and one-off items. A large move can be worth more or less for each dollar.",
+   "source": {
+    "url": "https://chevroncorp.gcs-web.com/static-files/e343663d-4660-404a-b99c-86c33b543bd7",
+    "publisher": "Chevron, fourth quarter 2025 call",
+    "published": "2026-01-30",
+    "opened": "2026-12-31",
+    "place": "slide 15"
+   }
+  },
+  {
+   "tickers": [
+    "XOM"
+   ],
+   "name": "Exxon Mobil",
+   "driver": "brent",
+   "metric": "Upstream earnings",
+   "basis": "after_tax",
+   "of_net_income": true,
+   "year": "2026",
+   "rule": {
+    "per": 1,
+    "unit": "$ a barrel",
+    "effect_m": 700,
+    "currency": "USD",
+    "moves": "with",
+    "price": "Brent"
+   },
+   "says": "For 2026, a change of $1 a barrel in Brent has an after-tax effect of about $700 million a year on Upstream earnings, without derivatives.",
+   "gap": "Refining and chemicals. About a tenth of it is gas sold at prices tied to oil.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+    "publisher": "Exxon Mobil, 2025 annual report (10-K)",
+    "published": "2026-02-18",
+    "opened": "2026-12-31",
+    "place": "p.62"
+   }
+  },
+  {
+   "tickers": [
+    "BP",
+    "BP.L"
+   ],
+   "name": "BP",
+   "driver": "brent",
+   "metric": "Adjusted earnings before financing",
+   "basis": "not_stated",
+   "year": "2026",
+   "rule": {
+    "per": 1,
+    "unit": "$ a barrel",
+    "effect_m": 180,
+    "currency": "USD",
+    "moves": "with",
+    "price": "Brent"
+   },
+   "says": "Brent up or down $1 a barrel is worth $180m of adjusted earnings before financing in 2026.",
+   "gap": "Trading and refining.",
+   "source": {
+    "url": "https://www.bp.com/investors/results-reporting-and-presentations/modelling-guidance",
+    "publisher": "BP, modelling guidance",
+    "published": "2026-12-15",
+    "opened": "2026-12-31"
+   }
+  },
+  {
+   "tickers": [
+    "TTE",
+    "TTE.PA"
+   ],
+   "name": "TotalEnergies",
+   "driver": "brent",
+   "metric": "Adjusted net operating income",
+   "basis": "after_tax",
+   "year": "2026",
+   "rule": {
+    "per": 10,
+    "unit": "$ a barrel",
+    "effect_m": 2300,
+    "currency": "USD",
+    "moves": "with",
+    "price": "its liquids price",
+    "written": {
+     "low": 60,
+     "high": 70
+    }
+   },
+   "assumes": "Its liquids price moves by the same dollars as Brent",
+   "says": "A change of $10 a barrel in its liquids price moves adjusted net operating income by $2.3 billion in 2026, with Brent at $60 to $70.",
+   "gap": "Interest on its debt. What gas prices and refining do.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/879764/000110465926119833/tm2628392d1_ex99-1.htm",
+    "publisher": "TotalEnergies, third quarter 2026 results",
+    "published": "2026-10-29",
+    "opened": "2026-12-31",
+    "place": "part E"
+   }
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "name": "Occidental",
+   "driver": "brent",
+   "metric": "Cash",
+   "basis": "before_tax",
+   "year": "2026",
+   "rule": {
+    "per": 1,
+    "unit": "$ a barrel",
+    "effect_m": 265,
+    "currency": "USD",
+    "moves": "with",
+    "price": "WTI"
+   },
+   "assumes": "WTI, nine tenths of the amount, moves by the same dollars as Brent",
+   "says": "A change of $1 a barrel moves the pre-tax cash in its 2026 budget by about $240 million for WTI and $25 million for Brent, $265 million together.",
+   "gap": "Tax. Natural gas prices. Adding the two amounts is our step.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
+    "publisher": "Occidental, 2025 annual report (10-K)",
+    "published": "2026-02-18",
+    "opened": "2026-12-31",
+    "place": "Item 7A"
+   }
+  },
+  {
+   "tickers": [
+    "AAL"
+   ],
+   "name": "American Airlines",
+   "driver": "brent",
+   "metric": "Fuel bill",
+   "basis": "cost",
+   "year": "2026",
+   "rule": {
+    "per": 0.01,
+    "unit": "$ a gallon",
+    "effect_m": 50,
+    "currency": "USD",
+    "moves": "with",
+    "price": "jet fuel"
+   },
+   "assumes": "Jet fuel moves by the same dollars as Brent",
+   "says": "One cent more for a gallon of jet fuel adds about $50 million to its 2026 fuel bill. It holds no fuel hedges.",
+   "gap": "Fares. Cheaper fuel can also mean cheaper tickets, so this is not its profit.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+    "publisher": "American Airlines, 2025 annual report (10-K)",
+    "published": "2026-02-18",
+    "opened": "2026-12-31"
+   }
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "name": "Delta Air Lines",
+   "driver": "brent",
+   "metric": "Fuel bill",
+   "basis": "cost",
+   "year": "2026",
+   "rule": {
+    "per": 0.01,
+    "unit": "$ a gallon",
+    "effect_m": 40,
+    "currency": "USD",
+    "moves": "with",
+    "price": "jet fuel"
+   },
+   "assumes": "Jet fuel moves by the same dollars as Brent",
+   "says": "One cent more for a gallon of jet fuel adds about $40 million to a year’s fuel bill, at about four billion gallons.",
+   "gap": "Fares. Cheaper fuel can also mean cheaper tickets, so this is not its profit. Its own refinery. The page names no year.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+    "publisher": "Delta Air Lines, 2025 annual report (10-K)",
+    "published": "2026-02-11",
+    "opened": "2026-12-31",
+    "place": "Fuel Price Risk"
+   }
+  },
+  {
+   "tickers": [
+    "UAL"
+   ],
+   "name": "United Airlines",
+   "driver": "brent",
+   "metric": "Fuel bill",
+   "basis": "cost",
+   "year": "2026",
+   "rule": {
+    "per": 1,
+    "unit": "$ a barrel",
+    "effect_m": 116,
+    "currency": "USD",
+    "moves": "with",
+    "price": "jet fuel"
+   },
+   "assumes": "Jet fuel moves by the same dollars as Brent",
+   "says": "A change of $1 a barrel in jet fuel moves its 2026 fuel bill by about $116 million. It does not hedge the price.",
+   "gap": "Fares. Cheaper fuel can also mean cheaper tickets, so this is not its profit.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm",
+    "publisher": "United Airlines, 2025 annual report (10-K)",
+    "published": "2026-02-12",
+    "opened": "2026-12-31"
+   }
+  },
+  {
+   "tickers": [
+    "CCL"
+   ],
+   "name": "Carnival",
+   "driver": "brent",
+   "metric": "Adjusted net income",
+   "basis": "after_tax",
+   "year": "2027",
+   "rule": {
+    "per_pct": 10,
+    "effect_m": 206,
+    "currency": "USD",
+    "moves": "against",
+    "price": "its fuel cost"
+   },
+   "outlook": {
+    "value_m": 3365,
+    "period": "2027"
+   },
+   "assumes": "Its fuel cost moves by the same percentage as Brent, counted from the latest price",
+   "says": "A change of 10% in its fuel cost moves 2027 adjusted net income by $206 million. It expects about $3,365 million, with fuel at $781 a tonne.",
+   "gap": "Which oil price stands behind the $781, so how far the latest price already is from its outlook. What guests would spend.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm",
+    "publisher": "Carnival, fourth quarter 2026 results",
+    "published": "2026-12-18",
+    "opened": "2026-12-31",
+    "place": "Sensitivities"
+   }
+  },
+  {
+   "tickers": [
+    "NEM"
+   ],
+   "name": "Newmont",
+   "driver": "gold",
+   "metric": "Revenue",
+   "basis": "revenue",
+   "year": "2026",
+   "rule": {
+    "per": 100,
+    "unit": "$ an ounce",
+    "effect_m": 505,
+    "currency": "USD",
+    "moves": "with",
+    "price": "gold",
+    "written": {
+     "low": 4500,
+     "high": 4500
+    }
+   },
+   "says": "A change of $100 an ounce in gold is worth $505 million of revenue, before tax, in its 2026 guidance.",
+   "gap": "Royalties and taxes that rise with the price.",
+   "source": {
+    "url": "https://s24.q4cdn.com/382246808/files/doc_earnings/2026/q3/presentation/Newmont-Q3-2026-Earnings-Presentation_Final.pdf",
+    "publisher": "Newmont, third quarter 2026 presentation",
+    "published": "2026-10-22",
+    "opened": "2026-12-31",
+    "place": "slide 15"
+   }
+  },
+  {
+   "tickers": [
+    "B"
+   ],
+   "name": "Barrick Mining",
+   "driver": "gold",
+   "metric": "EBITDA, its own share",
+   "basis": "ebitda",
+   "year": "2026",
+   "rule": {
+    "per": 100,
+    "unit": "$ an ounce",
+    "effect_m": 270,
+    "currency": "USD",
+    "moves": "with",
+    "price": "gold",
+    "written": {
+     "low": 4500,
+     "high": 4500
+    }
+   },
+   "says": "A change of $100 an ounce in gold moves its own share of 2026 EBITDA by $270 million, and $390 million with its partners’ part.",
+   "gap": "Interest and depreciation. It said $300 million in February and gives no reason for the change.",
+   "source": {
+    "url": "https://www.barrick.com/English/news/news-details/2026/q3-2026-results/default.aspx",
+    "publisher": "Barrick, third quarter 2026 results",
+    "published": "2026-11-09",
+    "opened": "2026-12-31",
+    "place": "endnote 10"
+   }
+  },
+  {
+   "tickers": [
+    "FCX"
+   ],
+   "name": "Freeport-McMoRan",
+   "driver": "copper",
+   "metric": "EBITDA",
+   "basis": "ebitda",
+   "year": "2027 to 2028",
+   "rule": {
+    "per": 0.1,
+    "unit": "$ a pound",
+    "effect_m": 390,
+    "currency": "USD",
+    "moves": "with",
+    "price": "copper",
+    "written": {
+     "low": 5,
+     "high": 7
+    }
+   },
+   "says": "A change of $0.10 a pound in copper moves EBITDA by $390 million a year, on average for 2027 and 2028.",
+   "gap": "Interest, depreciation and its partners’ part. Written with gold at $4,000 an ounce.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000045/fcx3q26cc_final.htm",
+    "publisher": "Freeport, third quarter 2026 presentation",
+    "published": "2026-10-27",
+    "opened": "2026-12-31",
+    "place": "slide 9"
+   }
+  },
+  {
+   "tickers": [
+    "SCCO"
+   ],
+   "name": "Southern Copper",
+   "driver": "copper",
+   "metric": "Net income",
+   "basis": "after_tax",
+   "of_net_income": true,
+   "year": "2026",
+   "rule": {
+    "per": 0.1,
+    "unit": "$ a pound",
+    "effect_m": 120,
+    "currency": "USD",
+    "moves": "with",
+    "price": "copper"
+   },
+   "says": "For 2026, a change of $0.10 a pound in copper moves yearly net income by $120 million, at 2025 tax rates.",
+   "gap": "Costs that change with the price. What its silver, zinc and molybdenum do.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm",
+    "publisher": "Southern Copper, 2025 annual report (10-K)",
+    "published": "2026-02-27",
+    "opened": "2026-12-31",
+    "place": "p.103"
+   }
+  },
+  {
+   "tickers": [
+    "TECK"
+   ],
+   "name": "Teck",
+   "driver": "copper",
+   "metric": "Profit for its shareholders",
+   "basis": "after_tax",
+   "year": "2026",
+   "rule": {
+    "per": 0.01,
+    "unit": "$ a pound",
+    "effect_m": 8,
+    "currency": "CAD",
+    "moves": "with",
+    "price": "copper"
+   },
+   "says": "A change of US$0.01 a pound in copper moves yearly profit for shareholders by C$8 million, at 492,500 tonnes a year.",
+   "gap": "What the merger with Anglo American changes. Price adjustments on earlier sales.",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/886986/000095014226002897/eh260849343_ex9902.htm",
+    "publisher": "Teck, third quarter 2026 report",
+    "published": "2026-10-28",
+    "opened": "2026-12-31",
+    "place": "p.28 and 29"
+   }
+  }
+ ],
+ "looked": [
+  {
+   "tickers": [
+    "COP"
+   ],
+   "name": "ConocoPhillips",
+   "driver": "brent",
+   "why": "Its 2025 annual report gives no effect of a price change",
+   "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+    "publisher": "ConocoPhillips, 2025 annual report (10-K)",
+    "published": "2026-02-17",
+    "opened": "2026-12-31"
+   }
+  },
+  {
+   "tickers": [
+    "SHEL",
+    "SHEL.L"
+   ],
+   "name": "Shell",
+   "driver": "brent",
+   "why": "Its effect of a price change is drawn as a bar without a readable number",
+   "source": {
+    "url": "https://www.shell.com/investors/investor-presentations/_jcr_content/root/main/section_1529014047_c_540020954/tabs/tab/text_copy.multi.stream/1761789808597/a9cc8250e8b89cc20d8e670362fa159fb50c4860/financial-modelling-guidance.pdf",
+    "publisher": "Shell, financial modelling guidance",
+    "published": "2025-10-30",
+    "opened": "2026-12-31",
+    "place": "slides 12 and 13"
+   }
+  },
+  {
+   "tickers": [
+    "E",
+    "ENI.MI"
+   ],
+   "name": "Eni",
+   "driver": "brent",
+   "why": "It gives 0.11 billion euros for each dollar of Brent, and does not name the figure it moves",
+   "source": {
+    "url": "https://www.eni.com/content/dam/enicom/documents/press-release/migrated/2026-en/10/PR-2026-third-quarter-results.pdf",
+    "publisher": "Eni, third quarter 2026 results",
+    "published": null,
+    "opened": "2026-12-31",
+    "place": "p.4, note 2"
+   }
+  },
+  {
+   "tickers": [
+    "AEM"
+   ],
+   "name": "Agnico Eagle",
+   "driver": "gold",
+   "why": "It gives the effect of the gold price on its costs only",
+   "source": {
+    "url": "https://s205.q4cdn.com/243646470/files/doc_news/2026/AEM-News-Release-Q4-2025-FINAL.pdf",
+    "publisher": "Agnico Eagle, fourth quarter 2025 results",
+    "published": "2026-02-12",
+    "opened": "2026-12-31",
+    "place": "p.24"
+   }
+  }
+ ]
+}
