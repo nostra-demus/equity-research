@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:16:03Z",
+  "generated_at": "2027-01-02T01:20:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-058",
@@ -1506,6 +1506,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-064",
+      "headline": "Israel Targets Iran's Supreme Leader Mojtaba Khamenei In Mashhad Strike As US-Israeli Offensive Resumes",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/israel-targets-irans-supreme-leader-mojtaba-khamenei-in-mashhad-strike-as-us-israeli-offensive-resumes",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:35:22Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "A significant escalation in the Middle East conflict involving a strike on Iranian leadership and the resumption of an offensive poses major geopolitical and energy supply risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "A significant escalation in the Middle East conflict involving a strike on Iranian leadership and the resumption of an offensive poses major geopolitical and energy supply risks.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-031",
       "headline": "U.S. and Israel launch joint strikes against Iran",
       "headline_en": null,
@@ -1735,49 +1778,6 @@
       "launched_signal_id": null,
       "triage_score": 52,
       "triage_reason": "Military strikes on Iran represent a major geopolitical escalation affecting global markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-011",
-      "headline": "Israel tried to assassinate Iran supreme leader Mojtaba Khamenei",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/west-asia/israel-tried-to-assassinate-iran-supreme-leader-mojtaba-khamenei-4275020",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-01T23:48:45Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "An attempted assassination of a head of state is a severe geopolitical escalation event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "An attempted assassination of a head of state is a severe geopolitical escalation event.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 90,
@@ -380196,9 +380196,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 160,
-    "news_picked_today": 66,
-    "news_dropped_today": 94
+    "news_seen_today": 165,
+    "news_picked_today": 68,
+    "news_dropped_today": 97
   },
   "book_momentum": {
     "live_count": 8,
