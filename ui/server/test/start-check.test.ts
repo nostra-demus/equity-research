@@ -13,8 +13,8 @@ import { fileURLToPath } from 'node:url'
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'nostra-start-check-'))
 process.env.ENGINE_STATE_DIR = path.join(fixture, 'state')
 const {
-  checkProviders, recordFailedStart, recordStart, resetStartCheckForTest, runRehearsal, settleRehearsal,
-  signInWorked, startCheckRefusal, startCheckSnapshot, startChecksEnabled,
+  askSignIn, checkProviders, confirmSignIn, recordFailedStart, recordStart, resetStartCheckForTest, runRehearsal,
+  settleRehearsal, signInWorked, startCheckRefusal, startCheckSnapshot, startChecksEnabled,
 } = await import('../src/start-check')
 type Report = Awaited<ReturnType<typeof runRehearsal>>
 
@@ -59,13 +59,52 @@ try {
   const declared = fs.readFileSync(manifest, 'utf8')
   assert.match(declared, /^run_root_template: /m)
   fs.writeFileSync(manifest, declared.replace(/^run_root_template: (\S+)\/\{/m, 'run_root_template: $1/not allowed/{'))
+  // A second tab of the inbox kind (sweep and signal). Each rehearsal must start in the tab it is named for:
+  // left to itself the launcher sends those two kinds to the first inbox tab, so a second one would be
+  // reported as proven without one of its runs ever starting.
+  const inbox = swarmDirs.find((name) => passed.cases.some((one) => one.swarm === name && one.kind === 'sweep'))
+  assert.ok(inbox, 'a swarm with a sweep exists')
+  const twin = 'scout'
+  const renamed = (text: string) => text.split(inbox!).join(twin).split(inbox![0].toUpperCase() + inbox!.slice(1)).join('Scout')
+  const clone = (from: string, to: string) => {
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      const source = path.join(from, entry.name)
+      const target = path.join(to, renamed(entry.name))
+      if (entry.isDirectory()) { fs.mkdirSync(target, { recursive: true }); clone(source, target) }
+      else fs.writeFileSync(target, renamed(fs.readFileSync(source, 'utf8')))
+    }
+  }
+  for (const parent of [['.claude', 'agents'], ['.claude', 'commands'], ['frameworks']]) {
+    const from = path.join(broken, ...parent, inbox!)
+    if (!fs.existsSync(from)) continue
+    fs.mkdirSync(path.join(broken, ...parent, twin), { recursive: true })
+    clone(from, path.join(broken, ...parent, twin))
+  }
   const failing = await runRehearsal({ source: broken, env: rehearsalEnv })
   assert.equal(failing.state, 'failed')
+  for (const kind of ['sweep', 'signal']) {
+    const own = failing.cases.filter((one) => one.swarm === twin && one.kind === kind)
+    assert.ok(own.length > 0 && own.every((one) => one.ok), `the second inbox tab's ${kind} starts: ${own[0]?.reason ?? 'not rehearsed'}`)
+  }
   const refused = failing.cases.filter((one) => one.swarm === victim && !one.ok)
   assert.ok(refused.length > 0 && refused.every((one) => one.reason), 'the broken starts are named with their reason')
   assert.ok(refused.some((one) => /invalid provider spawn gate identity/.test(one.reason ?? '')), `the engine's own reason is kept: ${refused[0]?.reason}`)
   assert.ok(failing.cases.some((one) => one.swarm !== victim && one.ok), 'the tabs that still start are not blamed')
   assert.match(failing.reason ?? '', new RegExp(`^${victim} \\w+ on `))
+
+  // Now only the second inbox tab is broken. Its own starts fail, and the first inbox tab's do not: so each
+  // was started where it was named, and neither stood in for the other.
+  fs.writeFileSync(manifest, declared)
+  const twinManifest = path.join(broken, '.claude', 'agents', twin, 'SWARM.md')
+  fs.writeFileSync(twinManifest, fs.readFileSync(twinManifest, 'utf8').replace(/^run_root_template: (\S+)\/\{/m, 'run_root_template: $1/not allowed/{'))
+  const twinFailing = await runRehearsal({ source: broken, env: rehearsalEnv })
+  assert.equal(twinFailing.state, 'failed')
+  assert.deepEqual(
+    [...new Set(twinFailing.cases.filter((one) => !one.ok).map((one) => one.swarm))], [twin],
+    `only the broken tab fails: ${twinFailing.reason}`,
+  )
+  assert.ok(twinFailing.cases.filter((one) => one.swarm === twin).length >= 4, 'sweep and signal, on both providers')
+  assert.ok(twinFailing.cases.filter((one) => one.swarm === inbox).every((one) => one.ok))
 
   // A rehearsal that cannot be set up says "unknown", never "failed": it proves nothing about runs.
   const noSource = await runRehearsal({ source: path.join(fixture, 'no-such-folder'), env: rehearsalEnv })
@@ -108,9 +147,10 @@ try {
   }
   let answer: Record<string, { ok: boolean; reason?: string; usage?: any } | null> = { claude: { ok: true }, codex: { ok: true } }
   const usageSeen: string[] = []
+  const proven: string[] = []
   const deps = {
     providers: () => ['claude', 'codex'] as const as any,
-    ready: async (provider: string) => ready[provider],
+    ready: async (provider: string) => { proven.push(provider); return ready[provider] },
     signIn: async (provider: string) => { asked.push(provider); return answer[provider] },
     usage: (provider: string) => { usageSeen.push(provider) },
     log: (line: string) => { logs.push(line) },
@@ -215,6 +255,63 @@ try {
   assert.deepEqual(asked, ['codex'])
   await checkProviders({ now: now + 61_000, askSignIn: true, only: 'codex' as any, signInGapMs: 60_000 }, deps)
   assert.deepEqual(asked, ['codex', 'codex'])
+
+  // The timer looks every five minutes and leaves alone a provider that is well and was proven within the
+  // hour, so the cost stays one free proof an hour each. A provider in trouble is looked at every time,
+  // whoever found the trouble: the timer, a CLI update, or a person pressing "Check again".
+  now += HOUR
+  await checkProviders({ now }, deps)
+  proven.length = 0
+  asked.length = 0
+  now += 5 * 60_000
+  await checkProviders({ now, onlyDue: true }, deps)
+  assert.deepEqual(proven, [], 'nothing is due five minutes after a good check')
+  answer = { ...answer, codex: { ok: false, reason: 'token expired' } }
+  await checkProviders({ now, askSignIn: true, only: 'codex' as any }, deps) // found by something other than the timer
+  proven.length = 0
+  asked.length = 0
+  now += 5 * 60_000
+  await checkProviders({ now, onlyDue: true }, deps)
+  assert.deepEqual(proven, ['codex'], 'only the provider in trouble is looked at')
+  assert.deepEqual(asked, ['codex'])
+  assert.ok(startCheckRefusal('codex' as any), 'and its second refusal closes it')
+  answer = { ...answer, codex: { ok: true } }
+  now += 5 * 60_000
+  await checkProviders({ now, onlyDue: true }, deps)
+  assert.equal(startCheckRefusal('codex' as any), null)
+  proven.length = 0
+  now += HOUR
+  await checkProviders({ now, onlyDue: true }, deps)
+  assert.deepEqual(proven, ['claude', 'codex'], 'an hour on, both are proven again')
+
+  // The answer that decides whether a CLI update stays is the sign-in's answer NOW. The saved state keeps a
+  // refusal through a silence, which is right for the page; read for this decision it turned "refused once,
+  // then no answer" into two refusals, and a good update was undone.
+  fresh('confirm')
+  const replies: Array<{ ok: boolean; reason?: string } | null> = []
+  let waits = 0
+  const confirmDeps = { ...deps, signIn: async () => replies.shift() ?? null }
+  const confirm = (...next: Array<{ ok: boolean; reason?: string } | null>) => {
+    replies.splice(0, replies.length, ...next)
+    return confirmSignIn('claude' as any, confirmDeps, async () => { waits += 1 })
+  }
+  assert.equal(await confirm({ ok: true }), true)
+  assert.equal(waits, 0, 'a sign-in that answers is asked once')
+  assert.equal(await confirm({ ok: false, reason: 'busy' }, null), null, 'a refusal and then silence is not two refusals')
+  assert.equal(waits, 1)
+  assert.equal(signInWorked('claude' as any), false, 'the page still reads the refusal')
+  assert.equal(startCheckRefusal('claude' as any), null, 'and one refusal closes nothing')
+  assert.equal(await confirm({ ok: false, reason: 'busy' }, { ok: true }), true, 'a passing fault is forgiven')
+  assert.equal(await confirm({ ok: false, reason: 'Invalid bearer token' }, { ok: false, reason: 'Invalid bearer token' }), false)
+  assert.ok(startCheckRefusal('claude' as any), 'two refusals in a row close the provider')
+  assert.equal(await confirm(null), null, 'no answer at all decides nothing')
+  // The old CLI is back and answers: the provider opens again at once, not an hour later.
+  assert.equal(await confirm({ ok: true }), true)
+  assert.equal(startCheckRefusal('claude' as any), null)
+  // A provider that is not ready is not asked, and that is not a refusal either.
+  ready = { ...ready, claude: { availability: 'unavailable', reason: 'not signed in' } }
+  assert.equal(await askSignIn('claude' as any, confirmDeps), null)
+  ready = { ...ready, claude: { availability: 'available' } }
 
   // ---- 4. A run that never reached its provider is remembered with its reason ----
   fresh('failed-starts')

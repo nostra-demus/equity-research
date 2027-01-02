@@ -57,13 +57,25 @@ try {
   set('2.1.358', '2.1.401')
   assert.equal((await withSignIn(true, false))?.[0].outcome, 'rolled_back')
   assert.equal(installed(), '2.1.358')
-  assert.deepEqual(asked, [false, true], 'the last answer is read for free; one word is sent only after a real update')
+  // The old CLI is asked once it is back: the refusals were the new one's, and without this the provider stays
+  // reported as unable to run until the next hourly check.
+  assert.deepEqual(asked, [false, true, true], 'the last answer is read for free; a word is sent after a real update, and again to the CLI put back')
   // A sign-in that was already refusing, or that nobody has an answer from, is not the update's doing.
   assert.equal((await withSignIn(false, false))?.[0].outcome, 'updated')
   set('2.1.358', '2.1.402')
   assert.equal((await withSignIn(null, false))?.[0].outcome, 'updated')
   set('2.1.358', '2.1.403')
   assert.equal((await withSignIn(true, null))?.[0].outcome, 'updated', 'no answer is not a refusal')
+  // An update undone because the computer's own checks failed never reached the sign-in, so nothing is sent.
+  set('2.1.358', '2.1.404')
+  asked.length = 0
+  const notReady = await updateClis(['claude'], {
+    command: () => cli, env: () => ({ PATH: process.env.PATH }), stateDir, log: (line) => { logs.push(line) },
+    works: async () => installed() !== '2.1.404', signIn: async (_provider, ask) => { asked.push(ask); return true },
+  })
+  assert.equal(notReady?.[0].outcome, 'rolled_back')
+  assert.deepEqual(asked, [false])
+  set('2.1.403', '2.1.403')
   asked.length = 0
   assert.equal((await withSignIn(true, false))?.[0].outcome, 'current')
   assert.deepEqual(asked, [false], 'nothing is sent when nothing was updated')

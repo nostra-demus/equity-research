@@ -130,9 +130,8 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
   // on this computer and still be refused by the provider it talks to. Only a CLI that worked before and now
   // does not is put back: one that was too old to work, or that nobody could check, is better off new.
   const ready = to ? await deps.works(provider, true) : false
-  const broke = ready === false
-    ? worked === true
-    : answered === true && ready === true && await deps.signIn(provider, true) === false
+  const askSignIn = ready === true && answered === true
+  const broke = ready === false ? worked === true : askSignIn && await deps.signIn(provider, true) === false
   if (to && !broke) {
     deps.log(`${provider} ${from ?? 'unknown'} -> ${to}`)
     return { provider, from, to, outcome: 'updated' }
@@ -141,7 +140,12 @@ async function updateOne(provider: RunProvider, deps: UpdateDeps): Promise<CliUp
   if (restore) await run(restore[0], restore[1], env, UPDATE_TIMEOUT_MS)
   const now = await versionOf(command, env)
   const restored = !!now && now === from
-  if (restored) await deps.works(provider, true)
+  if (restored) {
+    await deps.works(provider, true)
+    // The refusals that undid the update were the new CLI's. Ask the old one, so that the provider is not left
+    // reported as unable to run when it is working again.
+    if (askSignIn) await deps.signIn(provider, true)
+  }
   deps.log(`${provider} ${to ?? 'update'} did not work here; ${restored ? `back on ${from}` : 'it could not be put back'}`)
   return { provider, from, to: now, outcome: restored ? 'rolled_back' : 'broken' }
 }

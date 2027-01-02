@@ -28,7 +28,7 @@ import { execa } from 'execa'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { startCliUpdates } from './cli-updates'
-import { checkProviders, signInWorked, startCheckRefusal, startCheckSnapshot, startStartChecks } from './start-check'
+import { checkProviders, confirmSignIn, signInWorked, startCheckRefusal, startCheckSnapshot, startStartChecks } from './start-check'
 import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus } from './deploy-barrier'
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
@@ -8506,14 +8506,7 @@ async function start() {
     // After a CLI update, one real word decides whether the new CLI stays. A single refusal can be a passing
     // fault at the provider, so it is asked a second time before the update is called broken.
     startCliUpdates({
-      signIn: async (provider, ask) => {
-        if (!ask) return signInWorked(provider)
-        await checkProviders({ askSignIn: true, only: provider }, startCheckDeps)
-        if (signInWorked(provider) !== false) return signInWorked(provider)
-        await new Promise((resolve) => setTimeout(resolve, 30_000))
-        await checkProviders({ askSignIn: true, only: provider }, startCheckDeps)
-        return signInWorked(provider)
-      },
+      signIn: async (provider, ask) => ask ? await confirmSignIn(provider, startCheckDeps) : signInWorked(provider),
     })
     startStartChecks(startCheckDeps)
     // Warm Codex Ask's local feature contract without starting a model turn or spending usage. The cache

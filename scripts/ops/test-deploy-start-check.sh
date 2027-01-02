@@ -49,9 +49,13 @@ python3 -I - "$ROOT/ui/server/src/start-check.ts" <<'PY'
 import re, sys
 source = open(sys.argv[1], encoding="utf-8").read()
 block = source[source.index("export function startCheckSnapshot"):]
-returned = block[block.index("  return {"):]
-fields = re.findall(r"^    ([a-zA-Z]+)[:,]", returned, re.M)
+block = block[:block.index("\n}\n")]
+verdict = block[block.index("  const verdict = {"):]
+fields = re.findall(r"^    ([a-zA-Z]+)[:,]", verdict, re.M)
 assert fields[:2] == ["state", "undoUpdate"], fields[:4]
+# Every answer the function gives begins with that verdict, so the two fields are always served first.
+answers = re.findall(r"^\s+return \{ (\S+)", block, re.M)
+assert answers and all(first == "...verdict," for first in answers), answers
 PY
 
 # The gate is wired where the engine is restarted onto new code, after the health check and before the

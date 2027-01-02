@@ -249,7 +249,7 @@ const defaultCheckDeps: ProviderCheckDeps = {
   log: (message) => console.log(`[start-check] ${message}`), // eslint-disable-line no-console
 }
 
-let checking: Promise<boolean> | null = null
+let checking: Promise<unknown> | null = null
 /** When each sign-in was last asked, answered or not. */
 const signInAsked = new Map<string, number>()
 
@@ -258,19 +258,33 @@ const signInAsked = new Map<string, number>()
  * its last answer is older than six hours, when it refused last time, or when `askSignIn` says an update or a
  * person wants it now. Returns true when something needs another look soon.
  */
-export async function checkProviders(
-  options: { askSignIn?: boolean; only?: RunProvider; now?: number; /** Never ask a sign-in twice within this long. */ signInGapMs?: number } = {},
-  overrides: Partial<ProviderCheckDeps> = {},
-): Promise<boolean> {
-  while (checking) await checking.catch(() => false)
+export async function checkProviders(options: CheckOptions = {}, overrides: Partial<ProviderCheckDeps> = {}): Promise<boolean> {
+  return (await checkOnce(options, overrides)).again
+}
+
+interface CheckOptions {
+  askSignIn?: boolean
+  only?: RunProvider
+  now?: number
+  /** Never ask a sign-in twice within this long. */
+  signInGapMs?: number
+  /** The timer's own call: leave alone a provider that is well and was proven within the hour. */
+  onlyDue?: boolean
+}
+
+/** One check. `answers` holds what each sign-in asked in THIS check said: true (answered) or false (refused). */
+async function checkOnce(options: CheckOptions, overrides: Partial<ProviderCheckDeps>): Promise<{ again: boolean; answers: Map<string, boolean> }> {
+  while (checking) await checking.catch(() => undefined)
   const deps = { ...defaultCheckDeps, ...overrides }
   const work = (async () => {
     const state = load()
+    const answers = new Map<string, boolean>()
     let again = false
     for (const provider of deps.providers()) {
       if (options.only && options.only !== provider) continue
       const now = options.now ?? Date.now()
       const before = state.providers[provider]
+      if (options.onlyDue && before && before.ready === 'yes' && before.signIn !== 'no' && now - before.readyAt < CHECK_EVERY_MS) continue
       let ready: ProviderCheck['ready'] = 'unknown'
       let readyReason: string | undefined
       try {
@@ -295,6 +309,7 @@ export async function checkProviders(
         try { proof = await deps.signIn(provider) } catch { /* no answer */ }
         if (proof?.usage) deps.usage(provider, proof.usage)
         if (proof) {
+          answers.set(provider, proof.ok)
           check.signIn = proof.ok ? 'yes' : 'no'
           check.signInAt = now
           check.signInReason = proof.ok ? undefined : deps.redact(String(proof.reason ?? '')).replace(/\s+/g, ' ').trim().slice(0, 300) || undefined
@@ -309,10 +324,36 @@ export async function checkProviders(
       if (ready !== 'yes' || check.signIn === 'no') again = true
     }
     save()
-    return again
+    return { again, answers }
   })()
   checking = work
   try { return await work } finally { checking = null }
+}
+
+/**
+ * Ask one sign-in now and return what it said THIS time: true (it answered), false (it refused), or null (it
+ * was not ready to be asked, or gave no answer). The saved state keeps an earlier refusal through a silence,
+ * which is right for what the page is told and wrong for a decision that needs a fresh answer.
+ */
+export async function askSignIn(provider: RunProvider, overrides: Partial<ProviderCheckDeps> = {}, now?: number): Promise<boolean | null> {
+  const { answers } = await checkOnce({ askSignIn: true, only: provider, ...(now !== undefined ? { now } : {}) }, overrides)
+  return answers.get(provider) ?? null
+}
+
+/**
+ * The answer that decides whether a CLI update stays. One refusal can be a passing fault at the provider, so
+ * it counts only when the sign-in refuses a second time, a little later. A second ask that gets no answer is
+ * not a refusal: the update stays, and the hourly check carries on from there.
+ */
+export async function confirmSignIn(
+  provider: RunProvider,
+  overrides: Partial<ProviderCheckDeps> = {},
+  wait: () => Promise<void> = () => new Promise((resolve) => setTimeout(resolve, 30_000)),
+): Promise<boolean | null> {
+  const first = await askSignIn(provider, overrides)
+  if (first !== false) return first
+  await wait()
+  return await askSignIn(provider, overrides)
 }
 
 /** What the last sign-in answer was, without asking again: true, false, or null when nothing is known. */
@@ -392,10 +433,12 @@ export function startStartChecks(overrides: Partial<ProviderCheckDeps> = {}): vo
     try { settleRehearsal({ state: 'unknown', cases: [], reason: String(error?.message || error).slice(0, 300), ms: 0 }) } catch { /* nothing more to do */ }
   })
   const next = (delay: number) => { setTimeout(() => { void tick() }, delay).unref() }
+  // The timer looks every five minutes and the check decides what is due: a provider that is well is proven
+  // once an hour, one that is not is looked at each time. So trouble found by anything else (a CLI update, a
+  // person pressing "Check again") is followed up within minutes, whoever found it.
   const tick = async () => {
-    let again = false
-    try { again = await checkProviders({}, overrides) } catch { again = true }
-    next(again ? RETRY_MS : CHECK_EVERY_MS)
+    try { await checkProviders({ onlyDue: true }, overrides) } catch { /* the next look is five minutes away */ }
+    next(RETRY_MS)
   }
   next(FIRST_CHECK_MS)
 }

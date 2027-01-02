@@ -111,12 +111,12 @@ async function rehearse(): Promise<RehearsalReport> {
           plans.push({ swarm: swarm.id, kind: 'module', params: { kind: 'module', swarm: swarm.id, ticker: 'REHEARSAL', module: moduleDirs[0] } })
         }
       } else if (swarm.inboxRoot) {
-        plans.push({ swarm: swarm.id, kind: 'sweep', params: { kind: 'sweep' } })
-        plans.push({ swarm: swarm.id, kind: 'signal', params: { kind: 'signal', intake: { headline: 'Start rehearsal: no real event' } } })
+        plans.push({ swarm: swarm.id, kind: 'sweep', params: { kind: 'sweep', swarm: swarm.id } })
+        plans.push({ swarm: swarm.id, kind: 'signal', params: { kind: 'signal', swarm: swarm.id, intake: { headline: 'Start rehearsal: no real event' } } })
       }
     }
 
-    const logged = (runId: string): Array<{ event: string; note?: string; modelId?: string }> => {
+    const logged = (runId: string): Array<{ event: string; note?: string; modelId?: string; swarm?: string }> => {
       let raw = ''
       try { raw = fs.readFileSync(ACTIVITY_LOG_PATH, 'utf8') } catch { /* nothing logged yet */ }
       return raw.split('\n').filter(Boolean).map((line) => JSON.parse(line)).filter((row) => row.runId === runId)
@@ -136,10 +136,15 @@ async function rehearse(): Promise<RehearsalReport> {
           }
           const rows = logged(runId)
           const finished = rows.find((row) => row.event === 'finished')
-          one.ok = rows.some((row) => row.event === 'launched') && finished?.modelId === STAND_IN_MODEL
-          if (!one.ok) one.reason = String(finished?.note || (finished ? 'the provider never started' : 'the run did not end in time')).slice(0, 400)
+          const launched = rows.find((row) => row.event === 'launched')
+          // The run's own record names the swarm it ran in. A start that landed in another swarm rehearsed
+          // that one, not this one, and must not pass in this one's name.
+          const ranIn = launched?.swarm ?? RESEARCH_SWARM_ID
+          const elsewhere = launched && ranIn !== plan.swarm ? `the run started in ${ranIn}, not in ${plan.swarm}` : null
+          one.ok = !!launched && !elsewhere && finished?.modelId === STAND_IN_MODEL
+          if (!one.ok) one.reason = String(elsewhere || finished?.note || (finished ? 'the provider never started' : 'the run did not end in time')).slice(0, 400)
           // A run that was still going when the wait ran out proves nothing either way (a busy computer).
-          if (!one.ok && !finished) one.inconclusive = true
+          if (!one.ok && !finished && !elsewhere) one.inconclusive = true
         } catch (error: any) {
           one.reason = String(error?.message || error).slice(0, 400)
         }

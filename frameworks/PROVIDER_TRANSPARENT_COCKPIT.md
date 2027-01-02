@@ -232,7 +232,9 @@ For every admitted tracked launch:
   1. **A rehearsal after every restart.** The engine runs its own `launch()` for every discovered swarm and
      every enabled provider, in a throwaway copy of the program with a stand-in provider, so nothing is
      spent, written or published (`ui/server/src/start-rehearsal.ts`). What it starts in each swarm is read
-     from the swarm's manifest, so a swarm added later is rehearsed with no edit (CLAUDE.md §26). The verdict
+     from the swarm's manifest, so a swarm added later is rehearsed with no edit (CLAUDE.md §26). Each start
+     names its swarm, and it counts only when the run's own record shows it started in that swarm: a start
+     that landed in another swarm fails, so one swarm can never be reported as proven by another's run. The verdict
      is served on `/api/health` (`startCheck`). The update watcher waits for it after the health check, and
      an update whose rehearsal **failed** where the last verdict before it was a **pass** is undone exactly
      like one that failed to boot (`scripts/ops/deploy.sh`, `start_check_gate`). Only that explicit verdict
@@ -244,7 +246,11 @@ For every admitted tracked launch:
      the sign-in cannot be read for free (about four words a day), and a free question to the Codex account. One refusal may be a passing fault and closes nothing; two in a row, minutes apart,
      make `/api/providers` report that provider as unable to run, with the provider's own words, until it
      answers again. No answer is never a refusal. A CLI update after which a sign-in that answered now
-     refuses is put back, like one that fails the readiness proof.
+     refuses is put back, like one that fails the readiness proof. That decision reads what the sign-in says
+     at that moment, twice: a refusal followed by no answer is not two refusals, and the update stays. Once
+     the old CLI is back its sign-in is asked again, so the provider is not left closed by the refusals of a
+     CLI that is no longer installed. A provider in trouble is looked at every five minutes, whoever found
+     the trouble.
   3. **A run that never reached its provider is remembered** with its reason until that provider starts a
      run, for a day at most.
   What these find is read in the Status menu, in plain words with the real reason, ahead of a stuck update;
