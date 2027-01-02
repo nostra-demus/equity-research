@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:51:21Z",
+  "generated_at": "2027-01-02T04:02:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-137",
@@ -911,6 +911,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-146",
+      "headline": "Major Scare At Florida Airport As JetBlue Plane With 141 On Board Skids Off Runway, 5 Passengers Hospitalised | Video",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/major-scare-at-florida-airport-as-jetblue-plane-with-141-on-board-skids-off-runway-5-passengers-hospitalised-video",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:07:05Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "JetBlue flight incident involving runway excursion and passenger injuries poses operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "JetBlue flight incident involving runway excursion and passenger injuries poses operational and reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JetBlue Airways",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-115",
       "headline": "Emirates temporarily suspends check-ins for flights departing Dubai",
       "headline_en": null,
@@ -1102,6 +1151,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-147",
+      "headline": "EquipmentShare's Q3 Revenue Jumps 55%",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/equipmentshare-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:51:44Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "EquipmentShare reported a 55% revenue increase in Q3, indicating strong growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "EquipmentShare reported a 55% revenue increase in Q3, indicating strong growth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EquipmentShare",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1787,98 +1885,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-041",
-      "headline": "Madhya Pradesh’s ₹350 Crore Challenger 3500 Aircraft Clears Flight Test, To Be Ready For VIP Travel",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/madhya-pradeshs-350-crore-challenger-3500-aircraft-clears-flight-test-to-be-ready-for-vip-travel",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:30:00Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "The Madhya Pradesh government successfully tested a new ₹350 crore Challenger 3500 aircraft for VIP transport.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "The Madhya Pradesh government successfully tested a new ₹350 crore Challenger 3500 aircraft for VIP transport.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bombardier",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-118",
-      "headline": "RBI launches 4 initiatives to simplify banking: What changes for banks and customers",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-launches-4-digital-initiatives-to-simplify-banking-what-changes-for-banks-and-customers/articleshow/137237753.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:54:59Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "The RBI is implementing 4 new initiatives to simplify banking, which will impact operational efficiency for Indian financial institutions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The RBI is implementing 4 new initiatives to simplify banking, which will impact operational efficiency for Indian financial institutions.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -379777,9 +379783,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 460,
-    "news_picked_today": 186,
-    "news_dropped_today": 274
+    "news_seen_today": 485,
+    "news_picked_today": 192,
+    "news_dropped_today": 293
   },
   "book_momentum": {
     "live_count": 8,
