@@ -126,9 +126,13 @@ export interface ScreenCompany {
   sources: Partial<Record<Sourced, ScreenSource>>
   /** The company's newest accounts at the SEC, or its yearly report where Europe asks for one. */
   filing: { end: string; url: string
+    /** A foreign company whose newest figures are a full year's, so its twelve months are its last full year. */
+    yearly?: true
     /** The dollars behind `return_pct`, where the filing gives it. No `debt` for banks and insurers. `year`: the yearly
      *  report that the twelve months of income start from, where the newest filing does not state them itself. */
     return_of?: { income: number; equity: number; debt?: number; year?: { end: string; url: string } } } | null
+  /** The newest accounts there are, where they are too old to say anything about now. Nothing is worked out from them. */
+  old_filing?: { end: string; url: string }
   /** Absent from an older engine. null: no source has one. */
   share_price?: SharePriceNow | null
   market_cap_musd: number | null
@@ -137,9 +141,13 @@ export interface ScreenCompany {
   /** Return on invested capital, or on equity for banks and insurers, where invested capital means little. */
   return_pct: number | null
   return_basis: 'capital' | 'equity'
+  /** The most `return_pct` can be, where the filing does not show the long-term debt. 0: it lost money, so it is below zero. */
+  return_most?: number
   gross_margin_pct: number | null
   /** Sales rank and share among the covered companies of the same industry. */
   sales_rank: number | null
+  /** The first and the last place it can have, where others of its industry have no sales figure. `sales_rank` is then null. */
+  sales_place?: [first: number, last: number]
   sales_share_pct: number | null
   industry_size: number | null
   forward_pe: number | null
@@ -233,6 +241,7 @@ const isFiling = (v: unknown): v is ScreenFiling => {
   return !!f && typeof f.now === 'number' && Number.isFinite(f.now) && typeof f.prior === 'number' && f.prior > 0 && text(f.end) && link(f.url) && (f.currency === undefined || text(f.currency))
 }
 
+const isReport = (v: any) => !!v && text(v.end) && link(v.url)
 const isSource = (v: unknown): v is ScreenSource => {
   const s = v as ScreenSource | null
   return !!s && SOURCE_IDS.includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other) && text(s.other_at)) && (s.other_from === undefined || SOURCE_IDS.includes(s.other_from))
@@ -268,7 +277,8 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && (c.american === undefined || c.american === true)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
-    && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url) && (c.filing.return_of === undefined || !!c.filing.return_of && [c.filing.return_of.income, c.filing.return_of.equity, c.filing.return_of.debt ?? 0].every(Number.isFinite) && (c.filing.return_of.year === undefined || text(c.filing.return_of.year?.end) && link(c.filing.return_of.year.url))))
+    && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || isReport(c.filing) && (c.filing.yearly === undefined || c.filing.yearly === true) && (c.filing.return_of === undefined || !!c.filing.return_of && [c.filing.return_of.income, c.filing.return_of.equity, c.filing.return_of.debt ?? 0].every(Number.isFinite) && (c.filing.return_of.year === undefined || text(c.filing.return_of.year?.end) && link(c.filing.return_of.year.url))))
+    && (c.old_filing === undefined || isReport(c.old_filing)) && (c.return_most === undefined || Number.isFinite(c.return_most)) && (c.sales_place === undefined || Array.isArray(c.sales_place) && c.sales_place.length === 2 && c.sales_place.every(Number.isInteger))
     && (c.share_price === undefined || c.share_price === null || isPriceNow(c.share_price)) && (c.more === null || isMore(c.more)) && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
     && (c.insider_trades === null || Number.isInteger(c.insider_trades?.bought) && Number.isInteger(c.insider_trades?.sold))
     && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
