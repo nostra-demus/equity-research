@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:25:50Z",
+  "generated_at": "2027-01-02T00:35:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-014",
@@ -328,6 +328,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-030",
+      "headline": "JetBlue plane slides partially off Florida runway after nose gear failure",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:17:54Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "A JetBlue aircraft experienced a nose gear failure and runway excursion, posing operational and safety risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "A JetBlue aircraft experienced a nose gear failure and runway excursion, posing operational and safety risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JetBlue",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-027",
+      "headline": "Bain Capital Specialty Finance Reviews Dividend",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bain-capital-specialty-finance-reviews-dividend",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:19:56Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Bain Capital Specialty Finance is conducting a review of its dividend policy, which may lead to a change in capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Bain Capital Specialty Finance is conducting a review of its dividend policy, which may lead to a change in capital allocation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bain Capital Specialty Finance",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-004",
       "headline": "Budget outlay may rise 8-10%, pay award may test prudence",
       "headline_en": null,
@@ -635,6 +733,141 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-029",
+      "headline": "Viant Links Its Ad Platform to ChatGPT and Claude",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/viant-links-its-ad-platform-chatgpt-and-claude",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:01:34Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Viant is integrating its advertising platform with AI models ChatGPT and Claude, potentially enhancing product capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 55,
+      "triage_reason": "Viant is integrating its advertising platform with AI models ChatGPT and Claude, potentially enhancing product capabilities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Viant",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-031",
+      "headline": "U.S. and Israel launch joint strikes against Iran",
+      "headline_en": null,
+      "url": "https://japantoday.com/category/world/U.S.-and-Israel-launch-joint-strikes-against-Iran",
+      "source_name": "Japan Today",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:30:45Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The launch of joint US-Israeli strikes against Iran marks a significant military escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "The launch of joint US-Israeli strikes against Iran marks a significant military escalation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-032",
+      "headline": "Iran war resumes as US and Israel launch new bombing campaign",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iran-war-resumes-as-us-and-israel-launch-new-bombing-campaign/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T00:23:23Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The resumption of war between Iran and the US/Israel is a major geopolitical event with global market implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "The resumption of war between Iran and the US/Israel is a major geopolitical event with global market implications.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-024",
       "headline": "US and Israel carry out 'aggressive strike' in Hamadan, report says",
       "headline_en": null,
@@ -807,6 +1040,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-028",
+      "headline": "Live updates: Trump announces US-Israeli strikes against Iran; Democrats line up against conflict",
+      "headline_en": null,
+      "url": "https://thehill.com/homenews/administration/6311263-live-updates-donald-trump-iran-cuba-dc-projects/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-01T23:37:48Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The announcement of US-Israeli military strikes against Iran represents a major geopolitical escalation and conflict resumption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "The announcement of US-Israeli military strikes against Iran represents a major geopolitical escalation and conflict resumption.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-025",
       "headline": "Trump says US and Israel launch heavy strikes on Iran",
       "headline_en": null,
@@ -821,6 +1097,49 @@
       "launched_signal_id": null,
       "triage_score": 51,
       "triage_reason": "Reports of heavy military strikes on Iran signal a major escalation in regional conflict.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-033",
+      "headline": "US and Israel launch joint attack on Iran, Tehran retaliates with missiles",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2027-01-01T23:14:56Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The escalation of conflict with missile retaliation from Iran constitutes a major geopolitical shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "The escalation of conflict with missile retaliation from Iran constitutes a major geopolitical shock.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 90,
@@ -379467,7 +379786,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6793,
+    "inbox_unconsumed": 6800,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -379476,9 +379795,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 61,
-    "news_picked_today": 26,
-    "news_dropped_today": 35
+    "news_seen_today": 79,
+    "news_picked_today": 33,
+    "news_dropped_today": 46
   },
   "book_momentum": {
     "live_count": 8,
