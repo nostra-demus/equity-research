@@ -32,7 +32,8 @@ BT (``overdue_checks.eval_bt_review_settlement``) against the run's own decision
 already filed beside it. Reviews are append-only, so this is the last point at which one that settles
 nothing, settles the wrong entry, or silently rewrites an earlier verdict can still be corrected. Check BV
 (``overdue_checks.eval_bv_review_comparison``) also refuses one that neither compares the call with its
-benchmark nor says which fact is missing. The
+benchmark nor says which fact is missing, and check BZ (``overdue_checks.eval_bz_miss_cause``) one that
+records a missed forecast without saying why it missed. The
 name match is as broad as the glob the readers use, so a misnamed review is refused, not skipped.
 
 Swarm JSON admission is additive. A trusted SWARM.md may declare ``publication_schemas`` entries
@@ -284,9 +285,10 @@ def is_terminal_decision_path(relative: bytes) -> bool:
 
 
 def review_issues(repo: pathlib.Path, relative: bytes, review_file: str) -> list[str]:
-    """Checks BT and BV on one new outcome review's exact bytes. Empty = publishable."""
+    """Checks BT, BV and BZ on one new outcome review's exact bytes. Empty = publishable."""
     # Imported here: only a review needs it, and every other publication must not depend on it.
-    from overdue_checks import eval_bt_review_settlement, eval_bv_review_comparison, load_run_reviews
+    from overdue_checks import (eval_bt_review_settlement, eval_bv_review_comparison, eval_bz_miss_cause,
+                                load_run_reviews)
     run_root, basename = (os.fsdecode(part) for part in RESEARCH_REVIEW_PATH.fullmatch(relative).groups())
     try:
         record = json.loads(read_beneath(repo, f"{run_root}/decision_record.json"))
@@ -295,13 +297,14 @@ def review_issues(repo: pathlib.Path, relative: bytes, review_file: str) -> list
         return [f"review or decision record is not readable JSON: {error}"]
     earlier = [row for row in load_run_reviews(repo / run_root) if row.get("_basename") != basename]
     return ((eval_bt_review_settlement(record, review, basename, earlier) or [])
-            + (eval_bv_review_comparison(record, review, basename, earlier) or []))
+            + (eval_bv_review_comparison(record, review, basename, earlier) or [])
+            + (eval_bz_miss_cause(review, basename) or []))
 
 
 def report_review(relative: bytes, issues: list[str]) -> int:
     if not issues:
         return 0
-    print(f"DECISION-PUBLICATION-GATE: FAIL — check BT/BV rejected outcome review {os.fsdecode(relative)}",
+    print(f"DECISION-PUBLICATION-GATE: FAIL — check BT/BV/BZ rejected outcome review {os.fsdecode(relative)}",
           file=sys.stderr)
     sys.stderr.write("".join(f"  - {issue}\n" for issue in issues))
     return 1

@@ -307,7 +307,13 @@ def main():
              prior_line + "rechecked in analyses/TEST_2026-05-01/catalyst/01_catalyst-calendar.md.\n",
              "PROVISIONAL", ["cites no current-run artifact"]),
             ("prior run quoted in another currency is a different line — no obligation", "HKD", "", "PASS", []),
+            ("on-track prior call with one explained forecast miss (check BZ)", "USD", "", "PROVISIONAL",
+             ["same-company memory check missing", "bad base rate"]),
+            ("on-track prior call whose miss shows no process error", "USD", "", "PASS", []),
         ]
+        miss_review = lambda category: {"decision_quality": "not assessable", "error_taxonomy": [], "forecast_results": [
+            {"forecast_index": 1, "status": "falsified", "miss_cause": {"category": category, "reason": "Stated at 55%."}}]}
+        bo_reviews = {bo_cases[-2][0]: miss_review("bad base rate"), bo_cases[-1][0]: miss_review("no process error shown")}
         for index, (name, prior_currency, memory_line, verdict, diagnostics) in enumerate(bo_cases):
             sandbox = os.path.join(tmp, f"bo_case{index}")
             run_root = os.path.join(sandbox, "analyses", f"TEST_{PRE_CUTOFF_DATE}")
@@ -326,8 +332,9 @@ def main():
                            "decision": "Watchlist"}, f)
             with open(os.path.join(prior_root, "reviews", "2026-05-20_ad-hoc_decision_review.json"), "w",
                       encoding="utf-8") as f:
-                json.dump({"decision_quality": "genuine miss", "error_taxonomy": ["timing error"],
-                           "learning": {"future_research_check": "Recheck the catalyst date."}}, f)
+                json.dump(bo_reviews.get(name, {
+                    "decision_quality": "genuine miss", "error_taxonomy": ["timing error"],
+                    "learning": {"future_research_check": "Recheck the catalyst date."}}), f)
             output = run_block(block_path, sandbox, run_root)
             gates = [line for line in output.splitlines() if line.startswith("GATE:")]
             if (len(gates) == 1 and gates[0].startswith(f"GATE: {verdict} — ")
