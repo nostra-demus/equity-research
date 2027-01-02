@@ -254,6 +254,23 @@ If the named document prints the figure on a different definition from `settles_
 
 **Link every row to its ledger entry.** Each `forecast_results` element MUST also carry `forecast_index` — the 1-based position of the entry in the record's `forecast_ledger` — and SHOULD copy the `prediction` text verbatim. `decision_record.json` is immutable, so this review is the only place the forecast is ever settled: the overdue check (AS — `scripts/overdue_checks.py`, the `/research:track` dashboard and the cockpit's "needs attention" list) and `/research:calibrate` both join results back to the ledger by `forecast_index`, a `forecast #N` reference, or identical prediction text — never by array position. A row that matches none of those resolves nothing, and its forecast keeps reading "overdue". If a later review cannot re-assess a forecast an earlier review already settled, carry the earlier `confirmed` / `falsified` / `expired` status forward with its original evidence rather than downgrading it to `not assessable` — a walked-back resolution is reported as a CONTRADICTION for a human to adjudicate. If the earlier verdict was itself unsound (wrong event, unmatched basis, unreliable source), you may reopen it, but the row MUST carry the `supersedes_prior_resolution` object described below, naming the withdrawn verdict and what was wrong with it. Otherwise `/research:calibrate` lists the forecast as a disputed verdict: withdrawing a recorded miss takes it out of the Brier sample.
 
+**Say why every miss missed (`miss_cause`, check BZ; reviews dated on/after 2027-01-04).** Every row whose `status` is `falsified` or `expired` carries the cause, even when the overall thesis is `on-track` and even when the row only carries an earlier review's miss forward:
+
+```json
+"miss_cause": {
+  "category": "bad base rate",
+  "reason": "(Example figures.) The ledger's 65% rested on three straight guidance beats; the ten-year record already in earnings/01 shows a beat in 5 of 10 third quarters."
+}
+```
+
+- `category` is exactly one `CLAUDE.md` §20 label — `missing data`, `stale data`, `bad source`, `bad extraction`, `bad math`, `bad base rate`, `bad causal inference`, `management deception`, `exogenous shock`, `timing error`, `valuation multiple error`, `ignored red flag` — or `no process error shown`.
+- Name an error only if evidence dated on or before the decision date shows it. The two exceptions are `exogenous shock` and `management deception`, which only later evidence can show: cite that evidence and its date. Open the forecast's `evidence_today` and its owner module's file in the run folder, and name in `reason` the step that failed. The outcome itself is not proof of an error (§11 hindsight rule).
+- `no process error shown` is the honest answer when the miss sits within the stated odds, or the record cannot show what went wrong. Say which, with the stated probability. It is not a default: a forecast that named the wrong event, the wrong window or the wrong definition had an error.
+- A figure that was right but arrived after the window closed is a `timing error`.
+- When carrying a miss forward, copy the earlier `miss_cause`. If you now read the cause differently, say why in `reason`.
+
+`/research:calibrate` counts each miss once per run in the §20 error tally, however many reviews repeat it. Every future run must defend against a leading category, and the next run on this company must recheck the error you name here.
+
 **Own any verdict reversal — never silently flip a `confirmed` into a `falsified` (or back).** A forecast's directional verdict is the record of whether the engine was right. If an earlier review settled a forecast `confirmed` and new evidence now makes it `falsified` (or the reverse), you MAY record the reversal — the engine is allowed to change its mind when the facts change — but the reversing `forecast_results` row MUST own it with a `supersedes_prior_resolution` object:
 
 ```json
@@ -323,7 +340,7 @@ If `entry_price` is `null`, default `decision_quality` to `not assessable` (no p
 Populate `error_taxonomy` **only** if the call went wrong, or the thesis is `broken`/`at-risk` for a process reason. Otherwise leave it `[]`. Use the taxonomy from `CLAUDE.md` §20 + `DECISION_LEDGER.md` §12:
 `missing data`, `stale data`, `bad source`, `bad extraction`, `bad math`, `bad base rate`, `bad causal inference`, `management deception`, `exogenous shock`, `timing error`, `valuation multiple error`, `ignored red flag`, `false positive`, `false negative`, `thesis drift`, `catalyst delay`, `beta confusion`.
 
-A `not assessable` or `on-track`/`confirmed` review with a sound process should have an empty `error_taxonomy`.
+A `not assessable` or `on-track`/`confirmed` review with a sound process should have an empty `error_taxonomy`. This array judges the call as a whole. The cause of a single missed forecast goes in that row's `miss_cause` (§6), whether or not this array is empty.
 
 ## 10. Module calibration notes (`module_calibration_notes`)
 
@@ -430,7 +447,7 @@ Write the file to the Step-4 output path with the Write tool (or a Bash heredoc 
 python3 -m json.tool "<review_file>" >/tmp/review_check.json && echo "OK valid JSON" || echo "FAIL invalid JSON"
 ```
 
-Then check that the review settles what it says it settles (check **BT**) and can be compared with the market or says why not (check **BV**, reviews dated on/after 2026-12-31). It joins the file to this run's `decision_record.json` and to the reviews already filed:
+Then check that the review settles what it says it settles (check **BT**) and can be compared with the market or says why not (check **BV**, reviews dated on/after 2026-12-31), and says why each missed forecast missed (check **BZ**, reviews dated on/after 2027-01-04). It joins the file to this run's `decision_record.json` and to the reviews already filed:
 
 ```bash
 python3 scripts/decision_publication_gate.py --repo . --check "<review_file>" --publication-path "<review_file>" && echo "OK review settles"
@@ -442,9 +459,10 @@ python3 scripts/decision_publication_gate.py --repo . --check "<review_file>" --
 - changes a forecast an earlier review settled without `supersedes_prior_resolution` naming that verdict;
 - records a `triggered` kill criterion under a thesis that is not `broken` or `at-risk`;
 - has no `return_measurement` block, or one the scorer would drop as contradictory (dates that do not match, a scalar that disagrees with its own points);
-- has no usable stock-versus-benchmark comparison and no `comparison_gap`, or turns down the S&P 500 for excluding dividends.
+- has no usable stock-versus-benchmark comparison and no `comparison_gap`, or turns down the S&P 500 for excluding dividends;
+- records a `falsified` or `expired` forecast with no `miss_cause`, an unlisted `category`, or no `reason`.
 
-If either check fails, fix the file you just wrote and run both again before continuing. Correct the row from the evidence. Never pick a status, add a `reason`, or drop a row only to make the check pass: if a fact is missing, `not assessable` with what is missing is a valid row. The same check runs again when the review is published, where a refusal discards the whole run's publication and can no longer be corrected in place.
+If either check fails, fix the file you just wrote and run both again before continuing. Correct the row from the evidence. Never pick a status or a `miss_cause` category, add a `reason`, or drop a row only to make the check pass: if a fact is missing, `not assessable` with what is missing is a valid row. The same check runs again when the review is published, where a refusal discards the whole run's publication and can no longer be corrected in place.
 
 ## 13. Write the memo delta markdown
 

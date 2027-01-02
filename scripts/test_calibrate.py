@@ -456,6 +456,37 @@ def test_all_reviews_tallied():
     check(pod["vindicated"] == 1 and pod["too_early"] == 1, "both reviews' pre-mortem outcomes counted")
 
 
+def test_forecast_miss_causes():
+    # Check BZ: a miss carried through several reviews is one lesson, and an unexplained miss stays visible.
+    def row(i, status, cause=None):
+        r = {"forecast_index": i, "status": status}
+        return dict(r, miss_cause={"category": cause, "reason": "known on the decision date"}) if cause else r
+    def rev(date, window, rows, tags=()):
+        return {"review_date": date, "review_window": window, "_version": 1, "forecast_results": rows, "error_taxonomy": list(tags)}
+    ledger = [{"prediction": f"P{i}", "probability": 60 + i} for i in range(1, 7)]
+    standing = [{"run_root": "analyses/MISS_2026-06-01", "record": {
+        "ticker": "MISS", "decision": "Watchlist", "decision_date": "2026-06-01", "basket": "Watchlist",
+        "forecast_ledger": ledger}}]
+    reviews = [
+        rev("2026-07-01", "30d", [row(1, "falsified", "bad base rate"), row(2, "falsified", "timing error"),
+                                  row(3, "falsified"), row(4, "falsified", "bad math"), row(6, "falsified", "stale data")]),
+        rev("2026-09-01", "90d", [row(1, "falsified", "bad base rate"), row(2, "expired"), row(3, "falsified"),
+                                  dict(row(4, "confirmed", "bad math"), supersedes_prior_resolution={"prior_status": "falsified", "reason": "restated"}),
+                                  row(5, "expired", "no process error shown"), row(6, "falsified", "stale data")], ["Stale data"]),
+    ]
+    out = C.build(standing=standing, today="2026-09-18", reviews_provider=lambda r: reviews)
+    et, fm = out["error_taxonomy_distribution"], out["forecast_misses"]
+    check(et == {"Stale data": 1, "bad base rate": 1, "timing error": 1},
+          f"each miss counted once per run; a category tagged on the whole call is not added twice (got {et})")
+    check([(m["ledger_index"], m["category"]) for m in fm["rows"]] == [
+        (0, "bad base rate"), (1, "timing error"), (2, None), (4, "no process error shown"), (5, "stale data")],
+        f"an overturned miss drops out; a bare repeat keeps the cause already given (got {fm['rows']})")
+    check((fm["n"], fm["n_error_named"], fm["n_no_process_error_shown"], fm["n_cause_not_recorded"]) == (5, 3, 1, 1),
+          "the split adds up and the unexplained miss is counted")
+    md = C.render_markdown(out)
+    check("MISS 2026-06-01 #3 (63%): cause not recorded" in md, "the unexplained miss is named in the scoreboard")
+
+
 def test_false_comfort_named():
     # Bug-8 guard: a false_comfort case is kept WITH its ticker/run, not just counted
     rr = "analyses/FC_2026-06-01"
@@ -2009,6 +2040,7 @@ def main():
     for fn in (test_incomplete_beta, test_clopper_pearson, test_brier_and_murphy, test_e_value,
                test_effective_n, test_months_to_significance_honesty, test_forecast_join_never_misscores,
                test_fraction_slip_excluded, test_effective_n_clusters_by_ticker, test_all_reviews_tallied,
+               test_forecast_miss_causes,
                test_forecast_join_terminal_sentence_period, test_forecast_period_fallback_rejects_changed_claims,
                test_forecast_period_fallback_preserves_ambiguity_and_references, test_forecast_period_variants_count_once,
                test_forecast_hcg_identity_and_review_history, test_forecast_fallback_preserves_reader_differences,
