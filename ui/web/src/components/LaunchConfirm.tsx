@@ -5,7 +5,7 @@ import { moduleRunConfirmation } from '../lib/moduleRun'
 import { requiresTypedSubjectConfirmation, typedSubjectConfirmationMatches } from '../lib/launchExperience'
 import { Spin } from './Spin'
 import { RunPopup } from './RunPopup'
-import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
+import { PlanUsage, RunEstimate, RunWith } from './RunParts'
 import { providerLaunchBlockedReason, providerNeedsCheck } from '../lib/provider'
 
 export function LaunchConfirm() {
@@ -15,14 +15,12 @@ export function LaunchConfirm() {
   const confirmRerun = useStore((s) => s.confirmRerun)
   const cancel = useStore((s) => s.cancelLaunch)
   const providers = useStore((s) => s.providers)
-  const changeProvider = useStore((s) => s.changeLaunchProvider)
-  const changeProfile = useStore((s) => s.changeLaunchProfile)
   const launchPending = useStore((s) => s.launchPending)
   const health = useStore((s) => s.health)
   const [typed, setTyped] = useState('')
   useEffect(() => {
-    // A typed spend confirmation belongs to one exact provider/profile price. Re-pricing the modal must
-    // require a fresh acknowledgement even when the ticker itself did not change.
+    // A typed spend confirmation belongs to one exact provider/profile price. When the app moves the run to
+    // another provider, or a newer model arrives, the popup asks for a fresh acknowledgement.
     setTyped('')
   }, [lc?.selection.provider, lc?.selection.expectedProfileKey, lc?.selection.model, lc?.selection.reasoningLevel])
   if (!lc) return null
@@ -68,7 +66,7 @@ export function LaunchConfirm() {
         </button>
       </div>
     </>}>
-      <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(choice) => void changeProvider(choice)} onProfile={(key) => void changeProfile(key)} />
+      <RunWith provider={provider} profileKey={profileKey} disabled={starting} />
       <RunEstimate provider={provider} preflight={lc.preflight} pricing={lc.pricing} />
       <PlanUsage provider={provider} profileKey={profileKey} />
       {copy.facts.length > 0 && <ul className="runpop__facts">{copy.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>}

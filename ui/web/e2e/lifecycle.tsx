@@ -60,7 +60,11 @@ function Harness() {
         selectToken: 1,
         runProvider: provider,
         runProfileKeys: { claude: CLAUDE_PROFILE.key, codex: CODEX_EXECUTION_PROFILE.key },
-        providers,
+        // Nobody picks the provider. Codex is the app's choice when Claude cannot run, so that is how the
+        // Codex lifecycle is reached here: Claude is switched off on this fixture engine.
+        providers: provider === 'codex'
+          ? { ...providers, claude: { ...providers.claude, enabled: false, available: false, status: 'unavailable' } }
+          : providers,
         activityOpen: true,
       })
       await Promise.all([

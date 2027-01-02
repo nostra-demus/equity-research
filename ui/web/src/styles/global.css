@@ -122,7 +122,6 @@ a { color: inherit; }
 .memengine p[data-severity='critical'] { color: var(--bad); }
 .barmenu__statusrow--provider { overflow: visible; }
 .barmenu__statusrow--provider .providerpick { display: flex; justify-content: space-between; align-items: center; }
-.barmenu__statusrow--provider .providerseg--top { display: flex; }
 .barmenu__statusrow--provider .tickerpick__menu { top: 38px; right: -1px; }
 
 /* ticker picker */
@@ -170,24 +169,15 @@ a { color: inherit; }
 }
 .creditbadge:hover { border-color: var(--hairline-strong); }
 .creditbadge__dot { width: 7px; height: 7px; border-radius: 50%; }
-.providerseg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface-2); }
-.providerseg__btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 28px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-muted); font: inherit; font-size: 12px; cursor: pointer; }
-.providerseg__btn--on { color: var(--text); background: var(--surface-1); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .providerpick { display: flex; align-items: center; gap: 4px; }
-.providerseg--top { display: flex; flex: none; }
-.providerseg--top .providerseg__btn { min-width: 76px; gap: 5px; padding: 0 8px; }
-.providerseg--top .providerseg__btn small { color: var(--text-faint); font: 500 9px/1 var(--font-mono); }
-.providerseg--top .providerseg__btn--on small { color: var(--accent-bright); }
 .creditbadge--details { padding: 0 8px; gap: 5px; }
+.creditbadge--details small { color: var(--text-faint); font: 500 9.5px/1 var(--font-mono); }
 
-/* Reusable launch-local provider control. It lives beside the action it governs so the selected plan is
-   visible at the final click, even when the global command bar is outside the reader's line of sight. */
+/* What a button that starts a run without a popup will run on (components/RunWithMini.tsx). It sits beside the
+   action, so the plan that pays is in view at the final click. Read-only: the app chooses. */
 .provider-mini { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
-.provider-mini .providerseg { display: flex; flex: none; }
-.provider-mini .providerseg__btn { height: 24px; padding: 0 7px; font-size: 10.5px; }
-.provider-mini__status { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 11px; }
-.provider-mini__status--bad { color: var(--bad); }
-.provider-mini__model { max-width: 190px; height: 24px; padding: 0 22px 0 9px; border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 600 10.5px/1 var(--font-sans); cursor: pointer; }
+.provider-mini__status { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 11px; }
+.provider-mini__status--bad { max-width: 320px; color: var(--bad); }
 .provider-mini__again { padding: 0; border: 0; background: none; color: var(--accent-bright); font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
 .tickerpick__menu.providermenu { display: flex; flex-direction: column; gap: 14px; width: min(400px, 92vw); max-height: min(80vh, 640px); padding: 14px; }
 
@@ -1271,6 +1261,8 @@ a { color: inherit; }
 
 .apill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: color var(--dur-fast) var(--ease); }
 .apill__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; transition: background-color var(--dur-fast) var(--ease); }
+/* why a run failed, in a few plain words under its status (lib/launchExperience.ts, runFailureWords) */
+.apill__why { display: block; margin-top: 2px; color: var(--text-muted); font-size: 10.5px; font-weight: 500; white-space: nowrap; }
 
 /* per-row actions (Resume + reports ⋯) — right-aligned in the actions column */
 .arow-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }

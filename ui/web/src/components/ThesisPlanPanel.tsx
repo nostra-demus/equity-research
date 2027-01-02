@@ -7,7 +7,7 @@ import type { ModulePlanEntry, ThesisPlan } from '../lib/types'
 import './ThesisPlanPanel.css'
 import { providerLaunchBlockedReason } from '../lib/provider'
 import { costTile, priceLine } from '../lib/runPopup'
-import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
+import { PlanUsage, RunWith, RunEstimate } from './RunParts'
 
 /** "2026-07-03" → "Jul 3". Falls back to the raw string for anything unexpected. */
 function shortDate(iso?: string | null): string {
@@ -139,9 +139,7 @@ export function ThesisPlanPanel() {
   const analyzeThenScope = useStore((s) => s.analyzeIntake)
   const reopen = useStore((s) => s.openThesisPlan)
   const provider = useStore((s) => s.runProvider)
-  const setProvider = useStore((s) => s.setRunProvider)
   const profileKey = useStore((s) => s.runProfileKeys[provider])
-  const setProfile = useStore((s) => s.setRunProfile)
   const providers = useStore((s) => s.providers)
   const providerProblem = providerLaunchBlockedReason(providers[provider], providers.catalogState)
   // The CSS handles the row stagger / press / skeleton under prefers-reduced-motion, but the modal's own
@@ -302,7 +300,7 @@ export function ThesisPlanPanel() {
 
             {canRun && (
               <div className="tpp__run">
-                <RunChoice provider={provider} profileKey={profileKey} disabled={busyOnTicker} onProvider={(choice) => { setProvider(choice); void reopen() }} onProfile={(key) => { setProfile(provider, key); void reopen() }} />
+                <RunWith provider={provider} profileKey={profileKey} disabled={busyOnTicker} />
                 <RunEstimate provider={provider} preflight={p} pricing={pricing} />
                 <PlanUsage provider={provider} profileKey={profileKey} />
                 <div className="tpp__saving">

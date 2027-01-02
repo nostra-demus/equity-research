@@ -14,7 +14,7 @@ import { DATA_DIR, HOST, LAUNCH_GUARDS, MAX_CONCURRENT_RUNS, PORT, PUBLICATION_S
 import { getCreditStatus, setCreditStatus } from './credit'
 import { writeAgentMetrics } from './agent-metrics'
 import { startRunWatcher, sweepRunOutputs } from './fs-watcher'
-import { createRun, emit, emitTransient, finishRun, getRun, IN_FLIGHT_STATUSES, inFlightRunsForSubject, listRuns, recordActivity, setActiveSubjectRun, type ExpectedAgent, type RunState } from './registry'
+import { createRun, emit, emitTransient, finishRun as finishRegisteredRun, getRun, IN_FLIGHT_STATUSES, inFlightRunsForSubject, listRuns, recordActivity, setActiveSubjectRun, type ExpectedAgent, type RunState } from './registry'
 import { clearRunMarker, hasRunMarker, isValidCalendarISODate, readRunMarker, resolveRunRoot, writeRunMarker, writeSupervisorRunFile } from './outputs'
 import { assertCommitRunAllowed, commitRunScriptFor } from './commit-run'
 import { isReadinessCancelledError, ReadinessCancelledError, runReadiness } from './readiness'
@@ -671,6 +671,23 @@ export function resetAdmittedFullRelaunch(runRoot: string): void {
 // here surfaces WHY a run stopped both in the queryable log and the UI, with no new field or web code (A4).
 const failureNote = (reason: string, stderr: string): string =>
   reason + (stderr?.trim() ? `: ${redactSecrets(stderr.slice(-300)).replace(/\s+/g, ' ').trim()}` : '')
+
+/** Every run in every swarm ends here, and a run that ends badly keeps its reason. Most failure paths set
+ * `run.note` themselves; several only emitted the `run-error` event, which nobody can read once the page
+ * that started the run is gone. Those runs then sat in the Runs list as a bare "error" (every commodity and
+ * screener launch that failed before its provider started did). So the saved reason falls back to the run's
+ * own last `run-error` here, at the one place all of them pass, instead of trusting each path to remember. */
+function finishRun(run: RunState, status: RunStatus): void {
+  if (!run.note && (status === 'error' || status === 'incomplete')) {
+    for (let index = run.eventLog.length - 1; index >= 0; index--) {
+      const event = run.eventLog[index]
+      if (event.type !== 'run-error') continue
+      if (event.status === status) run.note = failureNote(event.reason, event.message ?? '')
+      break
+    }
+  }
+  finishRegisteredRun(run, status)
+}
 
 /**
  * scripts/commit-run.sh reserves this exit code for exactly one outcome: the data catalogue validator
