@@ -75,8 +75,9 @@ test('an Access login redirect is sign-in expiry, not an engine outage', async (
   expect((await state(request)).spawnCount).toBe(0)
 })
 
-// The phone starts the same paid run as the desktop, so it asks the same way first: Run opens the choice with its
-// price, a provider whose last answer was a failure is checked again by itself, and only the second tap spends.
+// The phone starts the same paid run as the desktop, so it asks the same way first: Run opens the sheet with what
+// will run and its price, a provider whose last answer was a failure is checked again by itself, and only the
+// second tap spends.
 const confirmPhoneRun = (page: Page) => page.getByRole('dialog').getByRole('button', { name: 'Run Supply Demand' })
 async function openPhoneRun(page: Page, lastCheck: 'available' | 'unavailable', check: Promise<void> = Promise.resolve()): Promise<string[]> {
   const profiles = {
@@ -129,7 +130,9 @@ async function openPhoneChat(page: Page, subject: string): Promise<void> {
 for (const lastCheck of ['available', 'unavailable'] as const) {
   test(`phone Run reaches the engine when the last provider check said ${lastCheck}`, async ({ page }) => {
     const launches = await openPhoneRun(page, lastCheck)
-    await expect(page.getByRole('dialog').getByRole('radio', { name: 'Codex' })).toBeVisible()
+    // The sheet names what will run. There is nothing to choose: no provider switch and no model list.
+    await expect(page.getByRole('dialog').locator('.runwith__line')).toContainText('Claude')
+    await expect(page.getByRole('dialog').getByRole('radio')).toHaveCount(0)
     expect(launches).toEqual([])
     await confirmPhoneRun(page).click()
     await expect(page.getByText('fixture engine received the run')).toBeVisible()
@@ -159,7 +162,8 @@ for (const provider of ['claude', 'codex'] as const) {
     await page.getByTestId('run-full').click()
     const launchDialog = page.locator('.modal').filter({ hasText: 'Run full research on KAR' })
     await expect(launchDialog).toBeVisible()
-    await expect(page.getByRole('radio', { name: provider === 'claude' ? 'Claude' : 'Codex' })).toHaveAttribute('aria-checked', 'true')
+    await expect(launchDialog.locator('.runwith__line')).toContainText(provider === 'claude' ? 'Claude' : 'Codex')
+    await expect(launchDialog.getByRole('radio')).toHaveCount(0) // nobody chooses the provider or the model
     if (provider === 'codex') {
       await expect(launchDialog).toContainText('In your plan')
       await expect(launchDialog).not.toContainText('$')

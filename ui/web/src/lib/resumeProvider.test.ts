@@ -50,6 +50,9 @@ const originalThesisPlan = api.thesisPlan
 const originalRunThesisPlan = api.runThesisPlan
 const originalRunThesisPlanModule = api.runThesisPlanModule
 const originalPendingAdmissions = api.pendingAdmissions
+const originalProviderCheck = api.providerCheck
+const originalProviderUsage = api.providerUsage
+api.providerUsage = async () => null
 
 try {
   let runLaunches = 0
@@ -119,14 +122,10 @@ try {
   let dialog = useStore.getState().resumeConfirm
   assert.equal(runLaunches, 0, 'opening Resume never submits a request')
   assert.equal(dialog?.kind, 'run')
-  assert.equal(dialog?.selection.expectedProfileKey, opusProfile.key, 'the chooser starts on the current reviewed profile')
-  assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'profile-drift')
-  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /more than one model/)
-
-  await useStore.getState().changeResumeProfile(sonnetProfile.key)
-  dialog = useStore.getState().resumeConfirm
-  assert.equal(dialog?.selection.expectedProfileKey, sonnetProfile.key)
+  assert.equal(dialog?.selection.provider, 'claude')
+  assert.equal(dialog?.selection.expectedProfileKey, sonnetProfile.key, 'the run is finished by the model that started it, not by today\'s default')
   assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'exact')
+  assert.equal(manualResumeConfirmation(dialog!.records, dialog!.selection), null, 'so there is nothing to warn about')
   const reviewedFullReceipt = dialog?.kind === 'run' ? dialog.reviewedPlan?.continuationReceipt : undefined
   const planReadsAtFullConsent = planReads
   plannedFingerprint = `sha256:${'9'.repeat(64)}` // saved artifact changed after the modal opened
@@ -134,7 +133,7 @@ try {
   assert.equal(runLaunches, 0, 'research Continue never uses generic /api/launch')
   assert.equal(completionLaunches, 1)
   assert.equal(completionSourceRoot, partialRun.runRoot, 'the selected saved root reaches the plan-run POST')
-  assert.equal(runSelection.expectedProfileKey, sonnetProfile.key, 'confirm submits the exact model shown in the chooser')
+  assert.equal(runSelection.expectedProfileKey, sonnetProfile.key, 'confirm submits the exact model shown in the popup')
   assert.equal(planReads, planReadsAtFullConsent,
     'full Continue confirm never re-fetches and silently widens the payable plan shown in the modal')
   assert.equal(submittedReceipt, reviewedFullReceipt,
@@ -186,18 +185,36 @@ try {
   assert.equal(submittedModuleReceipt, reviewedModuleReceipt,
     'module Continue submits the exact reviewed receipt; server-side drift returns 409 before writes/spend')
 
-  useStore.setState({ resumeConfirm: null, launchPending: null, runProvider: 'claude', runProfileKeys: { claude: opusProfile.key, codex: CODEX_EXECUTION_PROFILE.key } })
+  // A model the server no longer offers: the newest one finishes the run, and the popup says so.
+  useStore.setState({ resumeConfirm: null, launchPending: null, providers: { ...providers, claude: { ...providers.claude, profiles: [option('claude', opusProfile)] } } })
   await useStore.getState().resumeRun(partialRun)
-  await useStore.getState().changeResumeProvider('codex')
   dialog = useStore.getState().resumeConfirm
-  assert.equal(dialog?.selection.provider, 'codex')
+  assert.equal(dialog?.selection.expectedProfileKey, opusProfile.key)
+  assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'profile-drift')
+  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /more than one model/)
+  useStore.getState().cancelResume()
+
+  // The provider that started the run stops running while the popup is open: the popup moves to the one
+  // that can finish it, is planned again, and says that the report will be marked as mixed.
+  useStore.setState({ resumeConfirm: null, launchPending: null, runProvider: 'claude', providers })
+  await useStore.getState().resumeRun(partialRun)
+  assert.equal(useStore.getState().resumeConfirm?.selection.provider, 'claude')
+  const planReadsBeforeMove = planReads
+  api.providerCheck = (async () => ({ ...providers.claude, available: false, status: 'unavailable', reason: 'Not logged in' })) as typeof api.providerCheck
+  await useStore.getState().refreshProviders('claude')
+  for (let i = 0; i < 20; i++) await Promise.resolve()
+  dialog = useStore.getState().resumeConfirm
+  assert.equal(dialog?.selection.provider, 'codex', 'nobody is asked to choose')
+  assert.equal(planReads, planReadsBeforeMove + 1, 'the new provider gets its own plan')
   assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'provider-change')
+  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /Mixed \(Claude → Codex\)/)
+  useStore.setState({ providers })
   useStore.getState().cancelResume()
   assert.equal(useStore.getState().resumeConfirm, null)
   assert.equal(runLaunches, 0, 'cancel never submits a generic request')
   assert.equal(completionLaunches, 2, 'cancel never submits a completion request')
 
-  // A disabled command-bar provider cannot dead-end Resume: the dialog seeds the other verified provider.
+  // A run whose own provider is switched off is not a dead end: the other verified provider finishes it.
   useStore.setState({
     runProvider: 'codex', resumeConfirm: null,
     providers: { ...providers, codex: { ...providers.codex, enabled: false, available: false, status: 'unavailable', reason: 'disabled' } },
@@ -281,8 +298,8 @@ try {
   assert.equal(signalLaunches, 1)
   assert.equal(signalSelection.provider, 'codex')
 
-  assert.equal(nativeConfirms, 0, 'manual resumes use the in-product chooser, never a native yes/no prompt')
-  console.log('resumeProvider.test.ts: universal resume chooser, exact selection, cancel, fallback, and conflict paths passed')
+  assert.equal(nativeConfirms, 0, 'manual resumes use the in-product popup, never a native yes/no prompt')
+  console.log('resumeProvider.test.ts: resume popup, same-model finish, automatic move, cancel, fallback, and conflict paths passed')
 } finally {
   api.launch = originalLaunch
   api.launchSignal = originalLaunchSignal
@@ -290,6 +307,8 @@ try {
   api.runThesisPlan = originalRunThesisPlan
   api.runThesisPlanModule = originalRunThesisPlanModule
   api.pendingAdmissions = originalPendingAdmissions
+  api.providerCheck = originalProviderCheck
+  api.providerUsage = originalProviderUsage
   ;(globalThis as any).window = previousWindow
   ;(globalThis as any).document = previousDocument
   ;(globalThis as any).localStorage = previousStorage
