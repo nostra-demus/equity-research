@@ -1,6 +1,104 @@
 {
-  "generated_at": "2027-01-02T05:37:44Z",
+  "generated_at": "2027-01-02T05:52:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20270102-195",
+      "headline": "LCC Projects Ltd (544918): We are pleased to inform you that the company has received Letter of Acceptance from Gujarat Rail Metro (GMRC) Limited for a contract value of INR. 311.76 Crore (excluding GST).",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ac82d5b5-cd6f-41e3-964a-e364ea11dcb0.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T05:42:50Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The company secured a new contract worth 311.76 crore INR.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company secured a new contract worth 311.76 crore INR.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LCC Projects Ltd",
+          "ticker": "544918",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-193",
+      "headline": "Style Baazar to acquire High Spirit Commercial Ventures for ₹400 crore",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/style-baazar-to-acquire-high-spirit-commercial-ventures-for-rs-400-crore-20064382.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T05:48:37Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Style Baazar is acquiring High Spirit Commercial Ventures for 400 crore INR.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Style Baazar is acquiring High Spirit Commercial Ventures for 400 crore INR.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Style Baazar",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20270102-178",
       "headline": "Gevo Posts Record Revenue of $83 Million",
@@ -1241,6 +1339,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-191",
+      "headline": "Shiva Granito Export Ltd (540072): The Exchange has received the disclosure under Regulation 29(1) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Five Elements Resources Pvt Ltd & Manisha Mayank",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/E5B30CAE_A1A8_43DF_8700_9FF22081D758_110247.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T05:32:52Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Disclosure of a substantial acquisition of shares under SEBI regulations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Disclosure of a substantial acquisition of shares under SEBI regulations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shiva Granito Export Ltd",
+          "ticker": "540072",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-166",
       "headline": "Bhageria Industries Limited: Bhageria Industries Limited has informed the Exchange about Solar Power Project at Arangaon Dumala , Taluka Shrigonda, District Ahilyanagar, Maharashtra Commissioning under the MSKVY 2.0",
       "headline_en": null,
@@ -1693,197 +1840,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270102-172",
-      "headline": "Coal India Powers Ahead With 46% Q3 Production Jump, Strong Offtake Fuels Growth Prospects",
+      "inbox_id": "INB-20270102-190",
+      "headline": "Prakash Steelage Ltd (533239): Prakash Steelage Ltd has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 05/01/2027 ,inter alia, to consider and approve Preferential Issue of Shares",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/coal-india-powers-ahead-with-46-q3-production-jump-strong-offtake-fuels-growth-prospects",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T04:31:39Z",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0cc90b95-30b9-4e8e-813d-442f07d93bc1.pdf",
+      "source_name": "BSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T05:39:21Z",
       "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Coal India reported a 46% jump in Q3 production, indicating strong operational growth.",
+      "prelim_note": "The company is planning a preferential issue of shares, which is a capital-raising event.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "Coal India reported a 46% jump in Q3 production, indicating strong operational growth.",
+      "triage_reason": "The company is planning a preferential issue of shares, which is a capital-raising event.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
+        "materiality": 55,
+        "source_tier": 8,
         "scope": 6,
-        "event": 5,
-        "size": 2,
+        "event": 0,
+        "size": -1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
       },
       "event_types": [
-        "earnings_revenue_margin"
+        "capital_actions"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Coal India",
-          "ticker": null,
+          "name": "Prakash Steelage Ltd",
+          "ticker": "533239",
           "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-128",
-      "headline": "US strikes on Iran disrupts flights, Air India warns of delays and cancellations",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/us-strikes-on-iran-disrupts-flights-air-india-warns-of-delays-and-cancellations/article71882567.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:20:45Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "US military strikes on Iran have caused operational disruptions for Air India, leading to flight delays and cancellations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "US military strikes on Iran have caused operational disruptions for Air India, leading to flight delays and cancellations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-071",
-      "headline": "Intercorp Provisions PEN 185M for El Niño",
-      "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/intercorp-financial-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:28:27Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Intercorp is taking a PEN 185M provision for El Niño, which will directly impact their earnings and cash flow.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Intercorp is taking a PEN 185M provision for El Niño, which will directly impact their earnings and cash flow.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Intercorp",
-          "ticker": null,
-          "listing_country": "PE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-161",
-      "headline": "EquipmentShare's Q3 Revenue Jumps 55%",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/equipmentshares-q3-revenue-jumps-55",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T04:11:44Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "EquipmentShare reported a 55% jump in Q3 revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "EquipmentShare reported a 55% jump in Q3 revenue.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EquipmentShare",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -379992,9 +379992,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 750,
-    "news_picked_today": 286,
-    "news_dropped_today": 464
+    "news_seen_today": 784,
+    "news_picked_today": 299,
+    "news_dropped_today": 485
   },
   "book_momentum": {
     "live_count": 8,
