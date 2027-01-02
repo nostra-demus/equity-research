@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:26:15Z",
+  "generated_at": "2027-01-02T03:38:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-105",
@@ -456,6 +456,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-129",
+      "headline": "'We decide When It Ends, Not You': Iran Warns US, Israel After Fresh Strikes, Says All Assets Now Targets",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/world/we-decide-when-it-ends-not-you-iran-warns-us-israel-after-fresh-strikes-says-all-assets-now-targets-12540540#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:23:40Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Iran has issued a direct threat against US and Israeli assets following fresh military strikes, signaling a significant escalation in geopolitical conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Iran has issued a direct threat against US and Israeli assets following fresh military strikes, signaling a significant escalation in geopolitical conflict.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-113",
       "headline": "Did The US Just Strike Pickaxe Mountain, Iran's Most Secretive Nuclear Site?",
       "headline_en": null,
@@ -874,6 +917,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-128",
+      "headline": "US strikes on Iran disrupts flights, Air India warns of delays and cancellations",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/us-strikes-on-iran-disrupts-flights-air-india-warns-of-delays-and-cancellations/article71882567.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:20:45Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "US military strikes on Iran have caused operational disruptions for Air India, leading to flight delays and cancellations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "US military strikes on Iran have caused operational disruptions for Air India, leading to flight delays and cancellations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-071",
       "headline": "Intercorp Provisions PEN 185M for El Niño",
       "headline_en": null,
@@ -1016,6 +1108,104 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-132",
+      "headline": "Anthropic Apologises For Sharing Claude Chat, Location Data",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/technology/anthropic-apologises-for-sharing-claude-chat-location-data-12540545#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:26:24Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Anthropic has apologized for a data privacy incident involving the sharing of user chat and location data.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Anthropic has apologized for a data privacy incident involving the sharing of user chat and location data.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-133",
+      "headline": "JetBlue Aircraft's Nose Gear Collapses On Landing In Florida",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/world/jetblue-aircrafts-nose-gear-collapses-on-landing-in-florida-12540531#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:18:14Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "A JetBlue aircraft experienced a nose gear collapse upon landing, representing a significant operational and safety incident.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "A JetBlue aircraft experienced a nose gear collapse upon landing, representing a significant operational and safety incident.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JetBlue",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1628,203 +1818,25 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20270102-101",
-      "headline": "Oil jumps in offshore trading, bitcoin slides as U.S. and Israel launch new strikes on Iran",
+      "inbox_id": "INB-20270102-136",
+      "headline": "US-Israel-Iran war: Some flydubai flights impacted by temporary airspace closure in region",
       "headline_en": null,
-      "url": "https://www.marketwatch.com/story/oil-prices-climb-bitcoin-slides-as-u-s-and-israel-launch-new-strikes-on-iran-21184e67?mod=mw_rss_topstories",
-      "source_name": "MarketWatch",
+      "url": "https://www.khaleejtimes.com/business/us-israel-iran-war-some-flydubai-flights-impacted-by-temporary-airspace-closure-in-region",
+      "source_name": "Khaleej Times — Business",
       "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:26:00Z",
+      "found_at": "2027-01-02T03:25:44Z",
       "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Military strikes on Iran represent a major geopolitical escalation likely to disrupt energy markets.",
+      "prelim_note": "flydubai flights are impacted by temporary regional airspace closures due to military conflict.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 73,
-      "triage_reason": "Military strikes on Iran represent a major geopolitical escalation likely to disrupt energy markets.",
-      "region": "GLOBAL",
+      "triage_reason": "flydubai flights are impacted by temporary regional airspace closures due to military conflict.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 90,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-092",
-      "headline": "GOP's Cotton, Thune jump to defend New Year's Day strikes against Iran",
-      "headline_en": null,
-      "url": "https://thehill.com/homenews/senate/6312380-cotton-thune-trump-iran-strike-reactions/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T02:18:50Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Geopolitical escalation involving US strikes against Iran.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Geopolitical escalation involving US strikes against Iran.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-047",
-      "headline": "Trump escalates Iran attacks, sending oil prices higher",
-      "headline_en": null,
-      "url": "https://www.politico.com/news/2027/01/01/trump-iran-attacks-oil-prices-higher-01147270",
-      "source_name": "POLITICO — Energy & Environment",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:57:06Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Escalation of conflict in Iran is driving oil prices higher, creating a global supply shock risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Escalation of conflict in Iran is driving oil prices higher, creating a global supply shock risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-027",
-      "headline": "Bain Capital Specialty Finance Reviews Dividend",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bain-capital-specialty-finance-reviews-dividend",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:19:56Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Bain Capital Specialty Finance is conducting a review of its dividend policy, which may lead to a change in capital allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Bain Capital Specialty Finance is conducting a review of its dividend policy, which may lead to a change in capital allocation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bain Capital Specialty Finance",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-061",
-      "headline": "Indian Railways to add 24 Amrit Bharat trains, boost ticket booking capacity six-fold",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/indian-railways-to-add-24-amrit-bharat-trains-boost-ticket-booking-capacity-six-fold/article71882502.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T01:06:17Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Indian Railways is expanding capacity with 24 new Amrit Bharat trains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Indian Railways is expanding capacity with 24 new Amrit Bharat trains.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
         "event": 2,
@@ -1844,9 +1856,9 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Indian Railways",
+          "name": "flydubai",
           "ticker": null,
-          "listing_country": "IN"
+          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -338698,6 +338710,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0a07bc01952d",
+      "idea_version": "IDEAV-31f5dc66650dc5ed",
+      "idea_version_started_at": "2027-01-02T03:37:17Z",
+      "ticker": "1211",
+      "company": "BYD Company",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is facing its weakest sales growth in six years due to an intensifying domestic price war and decelerating overseas expansion.",
+      "why_now": "The report of the six-year low in sales growth was released on 2027-01-02.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d5ab9600d76a"
+      ],
+      "primary_source_event_id": "EVT-d5ab9600d76a",
+      "source_headlines": [
+        "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows"
+      ],
+      "source_headline": "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows",
+      "source_url": "https://www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
+      "source_name": "Mint",
+      "materiality_max": 83,
+      "newest_source_at": "2027-01-02T03:17:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T03:37:17Z",
+      "updated_at": "2027-01-02T03:37:17Z",
+      "decay_at": "2027-01-03T15:17:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-69be6242b6c3",
       "idea_version": "IDEAV-bd12c2e3a07defd5",
       "idea_version_started_at": "2027-01-01T01:00:44Z",
@@ -339753,76 +339837,6 @@
       "surfaced_at": "2026-12-31T01:04:42Z",
       "updated_at": "2026-12-31T01:04:42Z",
       "decay_at": "2027-01-01T12:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-3bb4c249dc6a",
-      "idea_version": "IDEAV-1f57a429720225e7",
-      "idea_version_started_at": "2026-12-30T03:29:28Z",
-      "ticker": "GOOGL",
-      "company": "Alphabet",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Google Gemini AI code was stolen in a cyberattack, exposing sensitive intellectual property and raising concerns about the security of Alphabet's AI development.",
-      "why_now": "The cyberattack and code theft were reported today.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2fd0c9ac1876"
-      ],
-      "primary_source_event_id": "EVT-2fd0c9ac1876",
-      "source_headlines": [
-        "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
-      ],
-      "source_headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
-      "source_url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-30T03:21:06Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/GOOGL_2026-11-03",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-30T01:54:34Z",
-      "updated_at": "2026-12-30T03:29:28Z",
-      "decay_at": "2026-12-31T15:21:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -342644,9 +342658,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -342654,23 +342668,23 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 276,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 25
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3273,
-      "oldest_retained_at": "2026-12-13T15:08:40Z",
+      "evicted_count": 3274,
+      "oldest_retained_at": "2026-12-13T15:08:41Z",
       "side_counts": {
         "long": {
           "evicted_count": 2028,
           "oldest_retained_at": "2026-12-18T11:20:02Z"
         },
         "short": {
-          "evicted_count": 1249,
-          "oldest_retained_at": "2026-12-13T15:08:40Z"
+          "evicted_count": 1250,
+          "oldest_retained_at": "2026-12-13T15:08:41Z"
         }
       }
     },
@@ -346697,8 +346711,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T15:21:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T03:37:27Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -379726,8 +379740,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3886,
-    "live_count": 61,
+    "surfaced_total": 3887,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -379746,9 +379760,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413,
-    "news_picked_today": 165,
-    "news_dropped_today": 248
+    "news_seen_today": 439,
+    "news_picked_today": 177,
+    "news_dropped_today": 262
   },
   "book_momentum": {
     "live_count": 8,
