@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:28:43Z",
+  "generated_at": "2027-01-02T08:37:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-262",
@@ -1745,6 +1745,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-263",
+      "headline": "Baazar Style Retail Limited: Baazar Style Retail Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+      "headline_en": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_23456_WebXMLFile_20270102_140011966.xml",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2027-01-02T08:30:12Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Baazar Style Retail Limited has announced an acquisition, which is a material corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Baazar Style Retail Limited has announced an acquisition, which is a material corporate event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Style Retail Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-209",
       "headline": "Karnataka Bank Ltd (532652): Imposition of monetary penalty by RBI",
       "headline_en": null,
@@ -1786,55 +1835,6 @@
         {
           "name": "Karnataka Bank Ltd",
           "ticker": "532652",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-217",
-      "headline": "Birla Corporation Ltd (500335): Further to our intimation dated 12th August, 2026, this is to inform you that RCCPL Private Limited (RCCPL), wholly owned material subsidiary of the Company has received an order from the Joint Commissioner, Central Goods and Services Tax & Central Excise, Nagpur-I, Commissionerate, vide which the proceedings initiated against RCCPL pursuant to the Show Cause Notice dated 10th August, 2026 have been dropped.",
-      "headline_en": null,
-      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c1cf04ca-67f6-47d7-98d6-4f3a5cf3b2f0.pdf",
-      "source_name": "BSE India — Corporate Announcements (RSS)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2027-01-02T06:11:05Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Birla Corporation's subsidiary had tax proceedings dropped by the Joint Commissioner.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Birla Corporation's subsidiary had tax proceedings dropped by the Joint Commissioner.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Birla Corporation Ltd",
-          "ticker": "500335",
           "listing_country": "IN"
         }
       ],
