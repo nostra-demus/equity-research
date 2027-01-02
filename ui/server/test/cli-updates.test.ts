@@ -47,6 +47,27 @@ try {
   set('2.1.100', '2.1.400')
   assert.equal((await update(() => false))?.[0].outcome, 'updated', 'a CLI too old to work is healed by its update')
 
+  // A new CLI can pass every check on the computer and still be refused by the provider it talks to. One real
+  // word after the update decides: a sign-in that answered before and refuses now puts the old CLI back.
+  const asked: boolean[] = []
+  const withSignIn = (before: boolean | null, after: boolean | null) => updateClis(['claude'], {
+    command: () => cli, env: () => ({ PATH: process.env.PATH }), stateDir, log: (line) => { logs.push(line) }, works: async () => true,
+    signIn: async (_provider, ask) => { asked.push(ask); return ask ? after : before },
+  })
+  set('2.1.358', '2.1.401')
+  assert.equal((await withSignIn(true, false))?.[0].outcome, 'rolled_back')
+  assert.equal(installed(), '2.1.358')
+  assert.deepEqual(asked, [false, true], 'the last answer is read for free; one word is sent only after a real update')
+  // A sign-in that was already refusing, or that nobody has an answer from, is not the update's doing.
+  assert.equal((await withSignIn(false, false))?.[0].outcome, 'updated')
+  set('2.1.358', '2.1.402')
+  assert.equal((await withSignIn(null, false))?.[0].outcome, 'updated')
+  set('2.1.358', '2.1.403')
+  assert.equal((await withSignIn(true, null))?.[0].outcome, 'updated', 'no answer is not a refusal')
+  asked.length = 0
+  assert.equal((await withSignIn(true, false))?.[0].outcome, 'current')
+  assert.deepEqual(asked, [false], 'nothing is sent when nothing was updated')
+
   // Never while a run is going, or while a deployment waits.
   set('2.1.241', '2.1.358')
   const release = acquireProviderRunDeployLease(stateDir)

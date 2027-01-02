@@ -110,6 +110,10 @@ Every async surface ships all three from its first version:
   - A release that is stuck is mentioned in the Status menu only after 30 minutes (`UPDATE_STUCK_MS`).
   - A data feed that stopped is mentioned there too, and the screen that uses the data says how old it is
     or why a comparison is missing, without repair steps.
+  - What the engine's own check that a run can start found is mentioned there first (`startTroubleNote`):
+    a rehearsal of a run start that failed, a provider that cannot run, or a run that never reached its
+    provider, each with the real reason. The run controls need no second notice: they already use the
+    provider that can run, and say so when a run moves on its own click.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change

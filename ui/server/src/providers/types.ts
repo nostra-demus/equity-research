@@ -163,6 +163,14 @@ export type ProviderExitClassification =
   | { outcome: 'terminated'; reason: string; message?: string }
   | { outcome: 'error'; reason: string; message?: string; outOfCredits?: boolean }
 
+export interface ProviderSignInProof {
+  ok: boolean
+  /** Why the provider refused, when it did. */
+  reason?: string
+  /** The plan reading that came back with the answer, when one did. */
+  usage?: CreditPreflight | null
+}
+
 export interface ProviderAdapter {
   readonly profile: ProviderProfile
   resolveProfile(request: { model?: string; reasoningLevel?: string; profileKey?: string }): ResolvedProviderProfile
@@ -176,5 +184,9 @@ export interface ProviderAdapter {
   readUsage?(): Promise<CreditPreflight | null>
   /** The same reading when a person asks for it. It may cost one word to the smallest model. */
   checkUsage(): Promise<CreditPreflight | null>
+  /** Prove the sign-in by asking it something real, as cheaply as this provider can: one word to the
+   * smallest model, or a free question to the account. ok:false is the provider's own refusal, in its words.
+   * null: nothing could be concluded (cut off, no answer), which is never a refusal. */
+  proveSignIn?(): Promise<ProviderSignInProof | null>
   warmup?(): Promise<void>
 }

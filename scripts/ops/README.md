@@ -172,8 +172,32 @@ nested-tool environment while separately proving the parent subscription authent
 **Both CLIs update themselves.** New models need a new CLI, so a minute after it starts and then every six
 hours the installed engine runs `claude update` and `codex update`, only while no run is active and no
 deployment is waiting. Each line in the log that starts with `[cli-update]` is one change. A new version that
-cannot start runs is replaced by the one before it. `ENGINE_CLI_AUTO_UPDATE=0` in `providers.env` turns this
-off, and new models then wait until somebody updates the CLIs by hand.
+cannot start runs, or after which a sign-in that answered now refuses a one-word test message, is replaced by
+the one before it. `ENGINE_CLI_AUTO_UPDATE=0` in `providers.env` turns this off, and new models then wait
+until somebody updates the CLIs by hand.
+
+**The engine checks by itself that a run can start** (`ui/server/src/start-check.ts`; the rules are in
+`frameworks/PROVIDER_TRANSPARENT_COCKPIT.md`). Lines in the engine log that start with `[start-check]` are its
+findings, and `/api/health` serves the current state under `startCheck`:
+
+- `state` is the rehearsal taken when the engine last started: it ran a run start in every tab with a
+  stand-in provider, in a throwaway folder under `/tmp/nsr-*` that it removes, spending nothing. `passed`,
+  `failed` (with `reason` and the starts that `failed`), `unknown` (it could not be set up or did not finish;
+  this says nothing about runs), or `running`.
+- `undoUpdate: true` means the rehearsal failed on this version and the last verdict before it was a pass.
+  `deploy.sh` waits for the verdict after its health check (up to about two minutes) and, on `undoUpdate`
+  only, rolls back to the last good version exactly as for a failed boot, logging `ALERT no run can start`.
+  The bad version is tried again after the usual back-off, and undone again while it still fails.
+- `providers` holds the hourly readiness proof of each provider and the answer of its sign-in (`signIn`),
+  asked every six hours: one word to the smallest Claude model where the sign-in is a setup token, a free
+  question to the Codex account. `closed: true` means two refusals in a row, and `/api/providers` then
+  reports that provider as unable to run until it answers.
+- `failedStart` is the last run that never reached its provider, kept for a day or until that provider
+  starts a run.
+
+The saved state is `start-check.json` in the engine's state folder; deleting it only forgets the last
+verdict, so the next failed rehearsal has nothing to be compared with and is not undone.
+`ENGINE_START_CHECK=0` in `providers.env` turns the checks off.
 
 **Connector repair boundary.** The fifteen-minute connector sweep only fetches a series when its manifest release
 clock is due, through the staged publication

@@ -246,6 +246,21 @@ test('people see a message only when they can act on it; upkeep is written down 
     expect(await trigger.evaluate((el) => el.outerHTML), state).toBe(calm)
     await expect(bar).toHaveCount(0)
   }
+  // What the engine found when it checked by itself that a run can start: the real reason, in the menu only.
+  const trouble = [
+    [{ kind: 'rehearsal', reason: 'commodity full on claude: invalid provider spawn gate identity' }, 'Live · runs can’t start', 'invalid provider spawn gate identity.'],
+    [{ kind: 'provider', provider: 'codex', reason: 'No model Codex offers can run here', since: '2027-01-02T09:00:00.000Z' }, 'Live · Codex can’t run', 'No model Codex offers can run here.'],
+    [{ kind: 'start', provider: 'claude', what: 'commodity full COCOA', reason: 'Failed to spawn claude CLI', at: '2027-01-02T09:00:00.000Z' }, 'Live · a run could not start', '(commodity full COCOA). Failed to spawn claude CLI.'],
+  ] as const
+  for (const [startTrouble, label, words] of trouble) {
+    await set({ ...waiting('build_failed', 95), startTrouble })
+    await expect(pill).toHaveText(label)
+    await expect(note).toContainText(words)
+    await within(page, note)
+    expect(await trigger.evaluate((el) => el.outerHTML), label).toBe(calm)
+    await expect(bar).toHaveCount(0)
+  }
+  await set({ startTrouble: null })
   await set({ health: 'updating', marketFeed: null })
   await expect(pill).toHaveText('Updating…')
   expect(await trigger.evaluate((el) => el.outerHTML), 'updating').toBe(calm)

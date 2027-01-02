@@ -28,6 +28,14 @@ export interface MarketFeedStatus {
   detail: string
 }
 
+// What the engine found when it checked by itself that a run can start (ui/server/src/start-check.ts, served on
+// `/api/health`). Only the one thing worth saying is read out: a rehearsal of a run start that failed, a
+// provider that cannot run, or the last run that never reached its provider, in that order.
+export type StartTrouble =
+  | { kind: 'rehearsal'; reason: string }
+  | { kind: 'provider'; provider: string; reason: string; since: string }
+  | { kind: 'start'; provider: string; what: string; reason: string; at: string }
+
 // ---- shared research memory (GET /api/memory) ----
 // One small, read-only projection for every cockpit. The canonical records and the full memory payloads
 // stay behind the engine; this contract carries only the plain-English summary and enough proof to trace

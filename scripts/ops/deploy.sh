@@ -1624,9 +1624,33 @@ log_codex_import_blocker() {
   log "CAUSE Codex external-agent import recreated an untracked .codex/agents helper in production — disable external-agent-import-sync; the §28 dirty gate remains closed"
 }
 
+# start_check_verdict — reads one /api/health body on stdin and prints what this watcher does with the
+# engine's own rehearsal of a run start (ui/server/src/start-check.ts: after every restart the engine starts a
+# run in every tab with a stand-in provider, at no cost):
+#   undo  the rehearsal failed on this version AND the last verdict before it was a pass — the engine says so
+#         itself with "undoUpdate":true, so the update is what broke the starts
+#   wait  the rehearsal is still running
+#   go    everything else: it passed, it could not be set up, it failed but nothing better is known to go back
+#         to, the engine reports no rehearsal at all, or the body could not be read
+# Only the engine's explicit verdict can undo an update. Silence, a timeout, or a body this cannot read never does.
+# The match is on the first two fields exactly as the engine writes them; a quote inside any JSON string is
+# escaped, so no message carried elsewhere in the body can spell this out.
+start_check_verdict() {
+  local body
+  body="$(cat)"
+  case "$body" in
+    *'"startCheck":{"state":"failed","undoUpdate":true'*) printf 'undo\n' ;;
+    *'"startCheck":{"state":"running"'*) printf 'wait\n' ;;
+    *) printf 'go\n' ;;
+  esac
+}
+
 # Narrow portable test hook: returns 0 when deployment must be blocked and 1
 # only when every dirty old/new path is inside the append-only data roots.
-if [ "${1:-}" = --check-dirty ]; then
+if [ "${1:-}" = --start-check-verdict ] && [ "$#" -eq 1 ]; then
+  start_check_verdict
+  exit $?
+elif [ "${1:-}" = --check-dirty ]; then
   cd "$PROD" 2>/dev/null || exit 0
   has_nondata_dirty
   exit $?
@@ -1681,6 +1705,24 @@ health_gate() {
     sleep "$HEALTH_INTERVAL"
   done
   return 1
+}
+
+# start_check_gate — after the engine answers /api/health, wait for its rehearsal of a run start and act on
+# the verdict (start_check_verdict above). rc 1 ONLY on the engine's explicit "undo"; rc 0 on a pass, on no
+# verdict within the budget (START_CHECK_TRIES × HEALTH_INTERVAL ≈ 2 min; the rehearsal takes seconds and the
+# engine itself gives up on it sooner), and on an engine that stops answering — health_gate already judged that.
+START_CHECK_TRIES="${DEPLOY_START_CHECK_TRIES:-40}"
+start_check_gate() {
+  local i verdict
+  for i in $(seq 1 "$START_CHECK_TRIES"); do
+    verdict="$(curl -fsS --max-time 3 "http://127.0.0.1:8787/api/health" 2>/dev/null | start_check_verdict || true)"
+    case "$verdict" in
+      undo) return 1 ;;
+      wait) sleep "$HEALTH_INTERVAL" ;;
+      *) return 0 ;;
+    esac
+  done
+  return 0
 }
 
 # rollback_to_mark <bad-sha> — the engine failed to come healthy on <bad-sha>. Roll the prod worktree back to
@@ -1781,6 +1823,15 @@ reconcile_build() {
         # the top-level guard won't re-deploy this SHA until a fix supersedes it.
         if health_gate; then
           log "  engine healthy after restart"
+          # Healthy is not the same as able to start a run: from 2026-08-30 to 2027-01-02 the engine answered
+          # /api/health while it refused every commodity and screener run. So the engine rehearses a start in
+          # every tab after each restart, and an update whose rehearsal fails where the one before passed is
+          # undone exactly like one that failed to boot.
+          if ! start_check_gate; then
+            log "  ALERT no run can start on ${target:0:9} and the version before it could (the engine's own start rehearsal) — rolling back"
+            rollback_to_mark "$target"
+            failed=1
+          fi
         else
           log "  ALERT engine failed /api/health within $(( HEALTH_TRIES * HEALTH_INTERVAL ))s of restarting onto ${target:0:9} — rolling back"
           rollback_to_mark "$target"
