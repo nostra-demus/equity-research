@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks AS (forecast-ledger overdue), AW (kill-criteria overdue), BR (forecast-resolution
-reversal) and BT (a new review settles what it claims to; see its own block below): CLAUDE.md §19 — "a forecast that cannot be checked later is not a forecast" and "the engine
+reversal) and BT / BV / BZ (what a new review must settle, compare and explain; see their own blocks below): CLAUDE.md §19 — "a forecast that cannot be checked later is not a forecast" and "the engine
 must be able to learn from being wrong" — §8, which holds a kill criterion to the same discipline ("a
 required test the thesis must survive," not a closing caveat), and §3/§20, which forbid a later review
 silently reversing an earlier confirmed/falsified verdict (a changed verdict is an error to CLASSIFY and
@@ -730,3 +730,41 @@ def eval_bv_review_comparison(record, review, basename, other_reviews):
                 "price change with price change; run scripts/fetch_market_feed.py --benchmark-leg and use its leg, or "
                 "name the fact that is really missing"]
     return []
+
+# ---- check BZ: a missed forecast says why it missed (creation-time) -----------------------------------------
+# CLAUDE.md §20 asks for the cause of every wrong call, and two readers act on it: the calibration gate (leading
+# error categories) and same-company memory. At landing, 11 of the 14 distinct forecasts the filed reviews had
+# settled as a miss sat in a run where no review named any cause, because `error_taxonomy` describes the whole
+# call and stays empty while the thesis is on track. So the cause belongs to the missed row itself.
+BZ_DATE = "2027-01-04"
+BZ_MISSED = ("falsified", "expired")
+MISS_ERRORS = ("missing data", "stale data", "bad source", "bad extraction", "bad math", "bad base rate",
+               "bad causal inference", "management deception", "exogenous shock", "timing error",
+               "valuation multiple error", "ignored red flag")  # CLAUDE.md §20, word for word
+MISS_NO_ERROR = "no process error shown"  # a 60% forecast misses 4 times in 10; a forced label would be hindsight
+
+def miss_cause(row):
+    """The missed `forecast_results` row's cause — one of MISS_ERRORS or MISS_NO_ERROR — else None: the row is
+    not a miss, or its cause is absent, unknown, or has no reason."""
+    if not isinstance(row, dict) or _review_norm(row.get("status")) not in BZ_MISSED:
+        return None
+    cause = row.get("miss_cause")
+    if not isinstance(cause, dict):
+        return None
+    category, reason = _review_norm(cause.get("category")), cause.get("reason")
+    if category not in MISS_ERRORS + (MISS_NO_ERROR,) or not isinstance(reason, str) or not any(c.isalnum() for c in reason):
+        return None
+    return category
+
+def eval_bz_miss_cause(review, basename):
+    """Check BZ. Returns None when the review predates the contract, else a list of violations. Pure. It tests
+    that a cause is stated, not that it is the right one."""
+    m = _BT_BASENAME.fullmatch(basename)
+    if m and _bt_strict_date(m.group(1)) and m.group(1) < BZ_DATE:
+        return None
+    rows = review.get("forecast_results") if isinstance(review, dict) else None
+    return [f"forecast {row.get('forecast_index')} is '{_review_norm(row.get('status'))}' but its miss_cause is "
+            f"{row.get('miss_cause')!r}; record {{category, reason}} with category one of {', '.join(MISS_ERRORS)}, or "
+            f"'{MISS_NO_ERROR}', and a reason"
+            for row in (rows if isinstance(rows, list) else [])  # a malformed row is check BT's to refuse
+            if isinstance(row, dict) and _review_norm(row.get("status")) in BZ_MISSED and miss_cause(row) is None]
