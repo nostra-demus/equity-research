@@ -1,21 +1,70 @@
 {
-  "generated_at": "2027-01-02T04:03:52Z",
+  "generated_at": "2027-01-02T04:17:01Z",
   "inbox": [
     {
-      "inbox_id": "INB-20270102-137",
-      "headline": "Kaltura Raises Its Full-Year Guidance",
+      "inbox_id": "INB-20270102-157",
+      "headline": "Spire's Core Revenue Jumps 77% in Q3",
       "headline_en": null,
-      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/kaltura-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "url": "https://www.fool.com/earnings/takeaways/2027/01/01/spire-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
       "source_name": "The Motley Fool",
       "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:34:39Z",
+      "found_at": "2027-01-02T04:10:49Z",
       "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation.",
+      "prelim_note": "Spire reported a significant 77% jump in Q3 core revenue.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation.",
+      "triage_reason": "Spire reported a significant 77% jump in Q3 core revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Spire",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20270102-148",
+      "headline": "Kaltura Raises Its Full-Year Guidance",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/kaltura-raises-its-full-year-guidance",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:54:39Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation models.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kaltura raised its full-year guidance, which directly impacts analyst expectations and valuation models.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -41,7 +90,7 @@
       "companies": [
         {
           "name": "Kaltura",
-          "ticker": "KLTR",
+          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -911,6 +960,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-149",
+      "headline": "Naver Financial–Dunamu Merger Blocked: Dilemma Between Digital Finance Innovation and Competition",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285123",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T07:30:05Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "The proposed merger between Naver Financial and Dunamu was blocked by regulators, impacting growth strategy and market competition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The proposed merger between Naver Financial and Dunamu was blocked by regulators, impacting growth strategy and market competition.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver Financial",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Dunamu",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-146",
       "headline": "Major Scare At Florida Airport As JetBlue Plane With 141 On Board Skids Off Runway, 5 Passengers Hospitalised | Video",
       "headline_en": null,
@@ -1597,6 +1701,65 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20270102-156",
+      "headline": "US-Israel strikes on Iran: Emirates halts Dubai check-in; Air India, IndiGo issue flight disruption alerts",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/travel/destinations/us-israel-strikes-iran-emirates-halts-dubai-check-in-air-india-indigo-flight-disruption-20064349.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2027-01-02T03:56:21Z",
+      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
+      "prelim_note": "Regional conflict is causing immediate operational disruptions to major airlines including Emirates, Air India, and IndiGo.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Regional conflict is causing immediate operational disruptions to major airlines including Emirates, Air India, and IndiGo.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Emirates",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20270102-141",
       "headline": "JetBlue plane makes emergency landing in Florida after nose gear failure; 5 injured",
       "headline_en": null,
@@ -1733,158 +1896,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-143",
-      "headline": "[심층 분석] 네이버파이낸셜·두나무 기업결합 불허…한국 디지털 금융산업의 혁신과 독과점 규제 딜레마",
-      "headline_en": "[In-depth analysis] Naver Financial-Dunamu merger rejected... Innovation and monopoly regulation dilemma in Korea's digital finance industry",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285122",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T07:04:27Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Regulatory rejection of the Naver Financial and Dunamu merger impacts the strategic growth and competitive landscape for these firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Regulatory rejection of the Naver Financial and Dunamu merger impacts the strategic growth and competitive landscape for these firms.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver Financial",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Dunamu",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-127",
-      "headline": "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T03:17:46Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "BYD reported its weakest sales growth in 6 years due to an intensifying EV price war in China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "BYD reported its weakest sales growth in 6 years due to an intensifying EV price war in China.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BYD",
-          "ticker": "1211",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20270102-051",
-      "headline": "Microsoft launches MAI Cyber 2 Flash to strengthen cybersecurity at lower costs",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/microsoft-launches-mai-cyber-2-flash-to-strengthen-cybersecurity-at-lower-costs/article71882501.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2027-01-02T00:52:21Z",
-      "sweep_file": "screener/inbox/2027-01-02_sweep.json",
-      "prelim_note": "Microsoft is launching a new cybersecurity product, which could impact its cloud and security revenue segments.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Microsoft is launching a new cybersecurity product, which could impact its cloud and security revenue segments.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -379782,9 +379793,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 485,
-    "news_picked_today": 192,
-    "news_dropped_today": 293
+    "news_seen_today": 535,
+    "news_picked_today": 206,
+    "news_dropped_today": 329
   },
   "book_momentum": {
     "live_count": 8,
