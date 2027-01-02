@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:33:07Z",
+  "generated_at": "2027-01-02T04:35:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20270102-157",
@@ -334677,6 +334677,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-a24d6973e6ca",
+      "idea_version": "IDEAV-1dc06218396d254e",
+      "idea_version_started_at": "2027-01-02T04:33:34Z",
+      "ticker": "INDIGO.NS",
+      "company": "InterGlobe Aviation Ltd.",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Air India and IndiGo are issuing flight disruption alerts and travel advisories due to strikes in the Middle East, which will negatively impact their operations and revenue.",
+      "why_now": "Flight disruptions and advisories were reported on January 2, 2027, due to ongoing geopolitical events.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8df0cbb0596e",
+        "EVT-312c367ddb30",
+        "EVT-f907fe75466d"
+      ],
+      "primary_source_event_id": "EVT-8df0cbb0596e",
+      "source_headlines": [
+        "EquipmentShare's Q3 Revenue Jumps 55%",
+        "US-Israel strikes on Iran: Emirates halts Dubai check-in; Air India, IndiGo issue flight disruption alerts",
+        "Middle East Flights Impacted: Air India, IndiGo, Air India Express Issue Travel Advisory On Cancelled Flights"
+      ],
+      "source_headline": "EquipmentShare's Q3 Revenue Jumps 55%",
+      "source_url": "https://www.nasdaq.com/articles/equipmentshares-q3-revenue-jumps-55",
+      "source_name": "Nasdaq",
+      "materiality_max": 87,
+      "newest_source_at": "2027-01-02T04:11:44Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T04:33:34Z",
+      "updated_at": "2027-01-02T04:33:34Z",
+      "decay_at": "2027-01-03T16:11:44Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-623affde67af",
       "idea_version": "IDEAV-11de0cd7a12bb79c",
       "idea_version_started_at": "2027-01-01T10:33:50Z",
@@ -334740,6 +334813,75 @@
       "surfaced_at": "2027-01-01T10:33:50Z",
       "updated_at": "2027-01-01T10:33:50Z",
       "decay_at": "2027-01-02T22:26:35Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-1c1340cfff22",
+      "idea_version": "IDEAV-6b480723ea3f99da",
+      "idea_version_started_at": "2027-01-02T04:33:34Z",
+      "ticker": "MTNL.NS",
+      "company": "Mahanagar Telephone Nigam Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Mahanagar Telephone Nigam Limited is surrendering its 3G spectrum and closing 3G mobile services, indicating a strategic retreat and potential operational challenges.",
+      "why_now": "The disclosure regarding the surrender of 3G spectrum and closure of services was made on January 2, 2027, effective March 31, 2027.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 73,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7606068fdf7a"
+      ],
+      "primary_source_event_id": "EVT-7606068fdf7a",
+      "source_headlines": [
+        "Mahanagar Telephone Nigam Limited: DISCLOSURE UNDER REGULATIONS 30 & 51 OF SEBI (LODR) REGULATIONS, 2015 - LETTER TO TRAI REGARDING SURRENDER OF 3G SPECTRUM & CLOSURE OF MTNL 3G MOBILE SERVICES IN DELHI AND MUMBAI LICENSED SERVICE AREAS (LSAS), W.E.F. 31.03.2027"
+      ],
+      "source_headline": "Mahanagar Telephone Nigam Limited: DISCLOSURE UNDER REGULATIONS 30 & 51 OF SEBI (LODR) REGULATIONS, 2015 - LETTER TO TRAI REGARDING SURRENDER OF 3G SPECTRUM & CLOSURE OF MTNL 3G MOBILE SERVICES IN DELHI AND MUMBAI LICENSED SERVICE AREAS (LSAS), W.E.F. 31.03.2027",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MTNL_02012027095015_LETTER_SE_02012027.pdf",
+      "source_name": "NSE India — Corporate Announcements (RSS)",
+      "materiality_max": 92,
+      "newest_source_at": "2027-01-02T04:20:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T04:33:34Z",
+      "updated_at": "2027-01-02T04:33:34Z",
+      "decay_at": "2027-01-03T16:20:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -334957,16 +335099,16 @@
     },
     {
       "idea_id": "IDEA-8ecb05947fba",
-      "idea_version": "IDEAV-409d918baaa8f9aa",
-      "idea_version_started_at": "2027-01-02T04:02:38Z",
+      "idea_version": "IDEAV-8499064748f4879c",
+      "idea_version_started_at": "2027-01-02T04:33:34Z",
       "ticker": "KLTR",
       "company": "Kaltura",
       "exchange": "NASDAQ",
       "direction": "long",
       "pair_with": null,
-      "reason": "The company raised its full-year guidance, indicating stronger-than-expected demand or operational efficiency that should lead to upward revisions in earnings estimates.",
-      "why_now": "The guidance increase was announced on 2027-01-02.",
-      "conviction": 75,
+      "reason": "Kaltura raised its full-year guidance, indicating stronger than expected financial performance.",
+      "why_now": "The guidance raise was announced on January 2, 2027.",
+      "conviction": 65,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 65,
       "trade_score_basis": "event_driven_v3",
@@ -335000,17 +335142,17 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-eb178190c997"
+        "EVT-931a40520ab5"
       ],
-      "primary_source_event_id": "EVT-eb178190c997",
+      "primary_source_event_id": "EVT-931a40520ab5",
       "source_headlines": [
         "Kaltura Raises Its Full-Year Guidance"
       ],
       "source_headline": "Kaltura Raises Its Full-Year Guidance",
-      "source_url": "https://www.fool.com/earnings/takeaways/2027/01/01/kaltura-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "source_url": "https://www.nasdaq.com/articles/kaltura-raises-its-full-year-guidance",
+      "source_name": "Nasdaq",
       "materiality_max": 100,
-      "newest_source_at": "2027-01-02T03:34:39Z",
+      "newest_source_at": "2027-01-02T03:54:39Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -335018,8 +335160,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2027-01-02T04:02:38Z",
-      "updated_at": "2027-01-02T04:02:38Z",
-      "decay_at": "2027-01-03T15:34:39Z",
+      "updated_at": "2027-01-02T04:33:34Z",
+      "decay_at": "2027-01-03T15:54:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336002,6 +336144,78 @@
       "surfaced_at": "2027-01-02T01:06:50Z",
       "updated_at": "2027-01-02T01:06:50Z",
       "decay_at": "2027-01-03T12:01:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-cc6148c8d64e",
+      "idea_version": "IDEAV-b73824f7ecfae666",
+      "idea_version_started_at": "2027-01-02T04:33:34Z",
+      "ticker": "SPIRE",
+      "company": "Spire Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Spire reported a significant 77% jump in core revenue for Q3, signaling strong operational execution and customer demand.",
+      "why_now": "The Q3 earnings report was released on January 2, 2027.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b84c065c1746"
+      ],
+      "primary_source_event_id": "EVT-b84c065c1746",
+      "source_headlines": [
+        "Spire's Core Revenue Jumps 77% in Q3"
+      ],
+      "source_headline": "Spire's Core Revenue Jumps 77% in Q3",
+      "source_url": "https://www.fool.com/earnings/takeaways/2027/01/01/spire-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 100,
+      "newest_source_at": "2027-01-02T04:10:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T04:33:34Z",
+      "updated_at": "2027-01-02T04:33:34Z",
+      "decay_at": "2027-01-03T16:10:49Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -338603,6 +338817,79 @@
       "surfaced_at": "2027-01-01T04:52:10Z",
       "updated_at": "2027-01-01T05:14:27Z",
       "decay_at": "2027-01-02T16:49:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-0b883f87bd03",
+      "idea_version": "IDEAV-e98247fd354ff4e2",
+      "idea_version_started_at": "2027-01-02T04:33:34Z",
+      "ticker": "AIRINDIA.NS",
+      "company": "Air India Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Air India is issuing flight disruption alerts and travel advisories due to strikes in the Middle East, which will negatively impact its operations and revenue.",
+      "why_now": "Flight disruptions and advisories were reported on January 2, 2027, due to ongoing geopolitical events.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8df0cbb0596e",
+        "EVT-f907fe75466d"
+      ],
+      "primary_source_event_id": "EVT-8df0cbb0596e",
+      "source_headlines": [
+        "EquipmentShare's Q3 Revenue Jumps 55%",
+        "Middle East Flights Impacted: Air India, IndiGo, Air India Express Issue Travel Advisory On Cancelled Flights"
+      ],
+      "source_headline": "EquipmentShare's Q3 Revenue Jumps 55%",
+      "source_url": "https://www.nasdaq.com/articles/equipmentshares-q3-revenue-jumps-55",
+      "source_name": "Nasdaq",
+      "materiality_max": 87,
+      "newest_source_at": "2027-01-02T04:11:44Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2027-01-02T04:33:34Z",
+      "updated_at": "2027-01-02T04:33:34Z",
+      "decay_at": "2027-01-03T16:11:44Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -342190,78 +342477,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-81f2ba838519",
-      "idea_version": "IDEAV-fc41d5f4f1cd8101",
-      "idea_version_started_at": "2026-12-30T05:09:35Z",
-      "ticker": "IRFC",
-      "company": "Indian Railway Finance Corporation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company faces a significant reduction in a tax liability claim from ₹397 crore to ₹50,000, directly improving its net cash position and removing a major regulatory overhang.",
-      "why_now": "The news broke on 2026-12-30, ahead of the 2027 Budget, providing an immediate catalyst for a re-rating.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8038df276c87"
-      ],
-      "primary_source_event_id": "EVT-8038df276c87",
-      "source_headlines": [
-        "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?"
-      ],
-      "source_headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
-      "source_url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
-      "source_name": "Mint",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-30T04:32:43Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T05:09:35Z",
-      "updated_at": "2026-12-30T05:09:35Z",
-      "decay_at": "2026-12-31T16:32:43Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-76be0086bcc8",
       "idea_version": "IDEAV-ce8de0a18318232b",
       "idea_version_started_at": "2026-12-30T07:26:13Z",
@@ -342702,14 +342917,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       },
       "short": {
         "total_count": 274,
@@ -342719,12 +342934,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3275,
+      "evicted_count": 3276,
       "oldest_retained_at": "2026-12-13T15:08:41Z",
       "side_counts": {
         "long": {
-          "evicted_count": 2028,
-          "oldest_retained_at": "2026-12-18T11:20:02Z"
+          "evicted_count": 2029,
+          "oldest_retained_at": "2026-12-18T12:08:54Z"
         },
         "short": {
           "evicted_count": 1251,
@@ -346608,8 +346823,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-31T16:32:43Z",
-        "archive_reason": "expired",
+        "archived_at": "2027-01-02T04:34:23Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -379784,8 +379999,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3888,
-    "live_count": 63,
+    "surfaced_total": 3892,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
