@@ -120,6 +120,7 @@ export interface SwarmThemeBoardDecl {
   title?: string // what the desk is called (e.g. 'Commodity themes'); absent => 'Investor themes'
   voices?: string // whose views it carries, for "What <voices> expect over the next …"
   screen?: string // repo-relative map from the board's sector rows to listed companies; present => the desk screens them
+  impact?: string // repo-relative map from a price behind a theme to a company's own numbers; absent => no such number
 }
 
 export interface SwarmManifest {

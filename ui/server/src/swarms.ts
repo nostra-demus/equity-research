@@ -119,11 +119,14 @@ function parseThemeBoardDecl(v: any, dataRoot: string, schemasRoot: string | und
   const screenPath = str(v.screen)
   const screen = canonicalRepoPath(screenPath || '') || undefined
   if (screenPath && (!screen || !screen.endsWith('.json') || !screen.startsWith(`${dataRoot}/`))) return undefined
+  const impactPath = str(v.impact)
+  const impact = canonicalRepoPath(impactPath || '') || undefined
+  if (impactPath && (!impact || !impact.endsWith('.json') || !impact.startsWith(`${dataRoot}/`))) return undefined
   // Two short plain-text labels for the screen. A label too long for its place is a manifest mistake.
   const title = str(v.title)
   const voices = str(v.voices)
   if ((title && title.length > 40) || (voices && voices.length > 120)) return undefined
-  return { path: boardPath, ...(sources ? { sources } : {}), ...(command ? { command } : {}), ...(title ? { title } : {}), ...(voices ? { voices } : {}), ...(screen ? { screen } : {}) }
+  return { path: boardPath, ...(sources ? { sources } : {}), ...(command ? { command } : {}), ...(title ? { title } : {}), ...(voices ? { voices } : {}), ...(screen ? { screen } : {}), ...(impact ? { impact } : {}) }
 }
 
 function parseManifest(file: string): SwarmManifest | null {
